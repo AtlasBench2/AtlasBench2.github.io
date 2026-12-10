@@ -1712,7 +1712,7 @@
     const ed = nodeId ? EDGE_BY_KEY[hb.id + '@' + nodeId] : null;
     const relCls = ed ? (REL_PILL[ed.relation_type] || 'amber') : '';
     const isNC = (hb.license || '').includes('NC') || (hb.license || '').includes('Noncommercial');
-    const isGated = (hb.gated || '').startsWith('是') || (hb.gated || '').includes('门控') || /^yes\b/i.test(hb.gated || '') || /gated/i.test(hb.gated || '');
+    const isGated = (hb.gated || '').startsWith('是') || (hb.gated || '').startsWith('部分门控') || /^yes\b|^partially gated/i.test(hb.gated || '');
     return `<article class="ev-card harbor" style="border-left-color:${themeCol(ht)};">
       <div class="ev-meta"><span class="mono">[${esc(hb.id)}]</span><span class="pill ${ht.pill}" style="padding:1px 7px;font-size:10.5px;">${esc(hb.tier_label)}</span></div>
       <b>${esc(hb.name)}</b>
@@ -2344,7 +2344,7 @@
       const ht = HARBOR_TIER[h.tier] || HARBOR_TIER.harbor_native;
       const u1 = safeUrl(h.url), u2 = safeUrl(h.paper_url);
       const isNC = (h.license || '').includes('NC') || (h.license || '').includes('Noncommercial');
-      const isGated = (h.gated || '').startsWith('是') || (h.gated || '').includes('门控') || /^yes\b/i.test(h.gated || '') || /gated/i.test(h.gated || '');
+      const isGated = (h.gated || '').startsWith('是') || (h.gated || '').startsWith('部分门控') || /^yes\b|^partially gated/i.test(h.gated || '');
       return `<article class="lib-item" style="border-left:3px solid ${themeCol(ht)};">
         <div class="lib-item-top">
           <div><span class="mono" style="font-size:11px;color:var(--accent);margin-right:8px;">${esc(h.id)}</span><b>${u1 ? `<a href="${u1}" target="_blank" rel="noopener">${esc(h.name)} ↗</a>` : esc(h.name)}</b></div>
