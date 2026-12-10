@@ -156,18 +156,6 @@
     "what": "Just like drawing architectural drawings, design new proteins (such as custom conjugates, new enzymes, new fluorescent proteins) that do not exist in nature from scratch on demand."
   },
   {
-    "id": "LF-BIO-12",
-    "dom": "生命科学",
-    "dom_en": "Life Sciences",
-    "short": "Living Materials & Therapeutics Vision",
-    "title": "Living materials programming and better drug engineering",
-    "layer": "工具与愿景层",
-    "status": "工具层",
-    "prio": "not applicable",
-    "review_status": "✅ 建议通过",
-    "what": "Programming substances into living materials and engineering the development of better drugs are interdisciplinary macro-application visions."
-  },
-  {
     "id": "LF-BIO-13",
     "dom": "生命科学",
     "dom_en": "Life Sciences",
@@ -190,18 +178,6 @@
     "prio": "P3",
     "review_status": "✅ 建议通过",
     "what": "Using the same set of DNA blueprints, how cells differentiate into completely different fates and predict which genes can be knocked out/activated can change the fate."
-  },
-  {
-    "id": "LF-BIO-15",
-    "dom": "生命科学",
-    "dom_en": "Life Sciences",
-    "short": "Single Cell Basic Processing Toolkit",
-    "title": "Single cell data preprocessing, integration and characterization toolset",
-    "layer": "工具与愿景层",
-    "status": "工具层",
-    "prio": "P2",
-    "review_status": "✅ 建议通过",
-    "what": "Covers 6 upstream data processing tasks: batch integration, streaming batch integration (under development), denoising, visual dimensionality reduction, label migration and basic model evaluation."
   },
   {
     "id": "LF-BIO-16",
@@ -238,18 +214,6 @@
     "prio": "P2",
     "review_status": "✅ 建议通过",
     "what": "From single cell or spatial expression data, infer which cells are \"signaling and talking\" to each other by secreting ligand-receptor molecules."
-  },
-  {
-    "id": "LF-BIO-18",
-    "dom": "生命科学",
-    "dom_en": "Life Sciences",
-    "short": "Spaceomics Toolkit",
-    "title": "Spatial preprocessing, deconvolution, hypervariable genes and simulators",
-    "layer": "工具与愿景层",
-    "status": "工具层",
-    "prio": "P2",
-    "review_status": "✅ 建议通过",
-    "what": "Covers 4 basic tasks: spatial in-situ preprocessing (under development), cell type deconvolution, spatial hypervariable gene detection and spatial simulator."
   },
   {
     "id": "LF-BIO-19",
@@ -300,18 +264,6 @@
     "what": "Answer how much data is needed to build a virtual cell (Scaling Law), how different models maintain biological self-consistency, and how to prevent benchmark leakage."
   },
   {
-    "id": "LF-BIO-22",
-    "dom": "生命科学",
-    "dom_en": "Life Sciences",
-    "short": "Cross-modal alignment toolkit",
-    "title": "Single-cell cross-modal matching and modal prediction toolset",
-    "layer": "工具与愿景层",
-    "status": "工具层",
-    "prio": "P2",
-    "review_status": "✅ 建议通过",
-    "what": "It includes two tool benchmarks: Match Modalities and Predict Modality within single cells."
-  },
-  {
     "id": "LF-BIO-23",
     "dom": "生命科学",
     "dom_en": "Life Sciences",
@@ -358,18 +310,6 @@
     "prio": "P3",
     "review_status": "📝 初版待审",
     "what": "Establish cross-scale mathematical and AI modeling methods from molecules and cells to organisms and ecosystems to reveal how macroscopic life functions emerge from the interactions of microscopic components."
-  },
-  {
-    "id": "LF-BIO-27",
-    "dom": "生命科学",
-    "dom_en": "Life Sciences",
-    "short": "AI biological digital twin and autonomous…",
-    "title": "AI biological digital twin and autonomous biological experiment platform package",
-    "layer": "工具与愿景层",
-    "status": "工具层",
-    "prio": "not applicable",
-    "review_status": "📝 初版待审",
-    "what": "Use AI biological digital twins and autonomous closed-loop experimental platforms (Self-Driving BioLabs) to accelerate the optimization of biological systems and biological processes."
   },
   {
     "id": "LF-BIO-28",
@@ -456,18 +396,6 @@
     "what": "Elucidate the core cell and environmental signal regulation mechanisms for complete regeneration of human tissues and complex organs, and break through bottlenecks that limit mammalian regeneration."
   },
   {
-    "id": "LF-BIO-35",
-    "dom": "生命科学",
-    "dom_en": "Life Sciences",
-    "short": "Xenotransplantation & Biomimetic Organoids",
-    "title": "Alternative pathways to xenotransplantation and biomimetic organoid-on-a-chip in vitro platform packages",
-    "layer": "工具与愿景层",
-    "status": "工具层",
-    "prio": "not applicable",
-    "review_status": "📝 初版待审",
-    "what": "Alleviating organ shortages and reconstructing the human physiological testing environment through alternative xenotransplantation pathways such as gene-edited pigs and bionic organoid chip in vitro platforms."
-  },
-  {
     "id": "LF-BIO-36",
     "dom": "生命科学",
     "dom_en": "Life Sciences",
@@ -478,18 +406,6 @@
     "prio": "P3",
     "review_status": "📝 初版待审",
     "what": "Reveal the molecular mechanism of disease caused by the interaction of multiple factors such as genetic background, environmental exposure and social resources, as well as the rules for the prevention and treatment of major childhood diseases."
-  },
-  {
-    "id": "LF-BIO-37",
-    "dom": "生命科学",
-    "dom_en": "Life Sciences",
-    "short": "Precise phenotype, personalized treatment, genetic...",
-    "title": "Precise phenotyping, personalized treatment, gene editing and patient virtual cell platform package",
-    "layer": "工具与愿景层",
-    "status": "工具层",
-    "prio": "not applicable",
-    "review_status": "📝 初版待审",
-    "what": "Integrate precise phenotyping, personalized customized therapy, gene editing clinical delivery and patient digital twin virtual cell platform package."
   },
   {
     "id": "LF-BIO-38",
@@ -598,18 +514,6 @@
     "prio": "P3",
     "review_status": "📝 初版待审",
     "what": "Elucidate the neural mechanisms of formation, storage consolidation and precise retrieval of working memory and long-term memory in the brain at the neuron, synaptic, biochemical and circuit levels."
-  },
-  {
-    "id": "LF-BIO-47",
-    "dom": "生命科学",
-    "dom_en": "Life Sciences",
-    "short": "Digital storage and manipulation of human memory...",
-    "title": "Digital storage, manipulation and transplantation of human memory",
-    "layer": "工具与愿景层",
-    "status": "工具层",
-    "prio": "not applicable",
-    "review_status": "📝 初版待审",
-    "what": "Explore the vision of digital reading, storage, manipulation and transplantation of human memory."
   },
   {
     "id": "LF-BIO-48A",

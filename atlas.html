@@ -242,18 +242,19 @@
   .lib-btn:hover { border-color: var(--accent); color: var(--text); background: var(--accent-soft); }
 
   /* Center Observatory Canvas */
-  .stage { position: relative; min-width: 0; overflow: hidden; background: var(--bg-canvas); }
+  .stage { position: relative; min-width: 0; overflow: hidden; background: var(--bg-canvas); display: flex; flex-direction: column; }
+  .canvas-wrap { position: relative; flex: 1; min-height: 0; overflow: hidden; }
   canvas#atlas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
   canvas#atlas:active { cursor: grabbing; }
 
   .stage-head {
-    position: absolute; top: 16px; left: 20px; right: 20px; z-index: 8;
-    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; pointer-events: none;
+    position: relative; z-index: 8; flex-shrink: 0;
+    padding: 12px 20px 10px;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
   }
-  .stage-head > * { pointer-events: auto; }
-  .stage-title-wrap { pointer-events: none; max-width: 560px; text-shadow: 0 2px 16px rgba(5,9,20,0.75); }
-  body.light .stage-title-wrap { text-shadow: none; }
-  .stage-title-wrap h1 { font-size: 20px; font-weight: 700; margin: 2px 0 3px; color: var(--text); }
+  .stage-title-wrap { max-width: 640px; }
+  .stage-title-wrap h1 { font-size: 19px; font-weight: 700; margin: 2px 0 2px; color: var(--text); }
   .stage-title-wrap p { font-size: 12px; color: var(--text-muted); }
   .stage-btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 9px; pointer-events: auto; }
   .back-btn {
@@ -453,7 +454,7 @@
       <div class="brand-mark">✦</div>
       <div class="brand-text">
         <b>AI4Sci Atlas <span class="ver-pill">v0.1</span></b>
-        <small>7学科 · 101节点 · 483 权威原题</small>
+        <small>7学科 · 93节点 · 457 权威原题</small>
       </div>
     </div>
 
@@ -481,9 +482,9 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-head">
         <div class="eyebrow">COMPLETE 7-DOMAIN ATLAS</div>
-        <h2 id="navTitle">全学科一体化目录 (101节点)</h2>
+        <h2 id="navTitle">全学科一体化目录 (93节点)</h2>
         <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
-          <button class="icon-btn active" data-gf="all" id="gfAllBtn" style="height:26px;font-size:11px;padding:0 9px;">全部 (101)</button>
+          <button class="icon-btn active" data-gf="all" id="gfAllBtn" style="height:26px;font-size:11px;padding:0 9px;">全部 (93)</button>
           <button class="icon-btn" data-gf="sci" id="gfSciBtn" style="height:26px;font-size:11px;padding:0 9px;">仅科学问题 (86)</button>
         </div>
       </div>
@@ -503,41 +504,43 @@
     <main class="stage" id="stage">
       <div class="stage-head">
         <div class="stage-title-wrap">
-          <div class="eyebrow" id="crumb">LEVEL 0 · ALL 7 DISCIPLINES (101 NODES LIT)</div>
+          <div class="eyebrow" id="crumb">LEVEL 0 · ALL 7 DISCIPLINES (93 NODES)</div>
           <h1 id="stageTitle">AI4Sci 全学科科学问题星图</h1>
-          <p id="stageSub">汇聚 57 份权威科学报告与问题清单（483 题 → 101 节点）</p>
+          <p id="stageSub">汇聚 57 份权威科学报告与问题清单（457 题 → 93 节点）</p>
           <div class="stage-btn-row">
             <button class="back-btn hidden" id="backUpBtn">↑ 返回上一级</button>
           </div>
         </div>
         <div class="stage-chips">
-          <span class="chip" id="statChip">7 学科 · 101 节点 · 131 模型训练任务</span>
+          <span class="chip" id="statChip">7 学科 · 93 节点 · 131 模型训练任务</span>
           <button class="chip chip-btn" id="toggleRightChip">侧栏 ⇄</button>
         </div>
       </div>
 
-      <canvas id="atlas" role="img" aria-label="AI4Sci v0.1 全学科科学问题星图"></canvas>
-      <div id="tooltip" class="tooltip hidden"></div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="atlas" role="img" aria-label="AI4Sci v0.1 全学科科学问题星图"></canvas>
+        <div id="tooltip" class="tooltip hidden"></div>
 
-      <div class="dock" id="dock">
-        <button class="dock-btn on-paper" id="layerPaperBtn">📄 论文卫星</button>
-        <button class="dock-btn on-harbor" id="layerHarborBtn">⬡ Harbor / 平台</button>
-        <span class="dock-sep"></span>
-        <button class="dock-btn on-accent" id="satScopeBtn" title="仅展开选中节点卫星，或全图同时展开">◎ 聚焦展开</button>
-        <button class="dock-btn on-emerald" id="repelBtn" title="调整节点间物理排斥力度，彻底避免拥挤重合">🧲 排斥：标准</button>
-        <button class="dock-btn" id="labelBtn">Aa 标签：智能</button>
+        <div class="dock" id="dock">
+          <button class="dock-btn on-paper" id="layerPaperBtn">📄 论文卫星</button>
+          <button class="dock-btn on-harbor" id="layerHarborBtn">⬡ Harbor / 平台</button>
+          <span class="dock-sep"></span>
+          <button class="dock-btn on-accent" id="satScopeBtn" title="仅展开选中节点卫星，或全图同时展开">◎ 聚焦展开</button>
+          <button class="dock-btn on-emerald" id="repelBtn" title="调整节点间物理排斥力度，彻底避免拥挤重合">🧲 排斥：标准</button>
+          <button class="dock-btn" id="labelBtn">Aa 标签：智能</button>
+        </div>
+
+        <div class="zoom-stack">
+          <button id="zoomIn" title="放大">＋</button>
+          <button id="zoomOut" title="缩小">−</button>
+          <button id="zoomReset" title="复位视野">⊙</button>
+        </div>
+
+        <footer class="stage-foot">
+          <div class="legend" id="legend"></div>
+          <div class="stage-hint">点击节点逐层下钻 · 拖动节点可实时推开周边 · 滚轮缩放 · 按 / 搜索</div>
+        </footer>
       </div>
-
-      <div class="zoom-stack">
-        <button id="zoomIn" title="放大">＋</button>
-        <button id="zoomOut" title="缩小">−</button>
-        <button id="zoomReset" title="复位视野">⊙</button>
-      </div>
-
-      <footer class="stage-foot">
-        <div class="legend" id="legend"></div>
-        <div class="stage-hint">点击节点逐层下钻 · 拖动节点可实时推开周边 · 滚轮缩放 · 按 / 搜索</div>
-      </footer>
     </main>
 
     <aside class="inspector" id="inspector">
@@ -925,9 +928,9 @@
       if (n.y + m > maxY) maxY = n.y + m;
     });
     const bw = Math.max(380, maxX - minX), bh = Math.max(380, maxY - minY);
-    const padTop = 104, padBot = 92, padX = 96;
+    const padTop = 44, padBot = 86, padX = 88;
     const availW = Math.max(260, W - padX), availH = Math.max(240, H - padTop - padBot);
-    const z = Math.max(0.30, Math.min(1.02, Math.min(availW / bw, availH / bh)));
+    const z = Math.max(0.32, Math.min(1.06, Math.min(availW / bw, availH / bh)));
     const shiftScreenY = (padTop - padBot) * 0.5;
     st.tCam = { x: (minX + maxX) * 0.5, y: (minY + maxY) * 0.5 - shiftScreenY / z, z };
     if (instant) st.cam = { ...st.tCam };
@@ -1128,7 +1131,7 @@
     } else if (!st.dom) {
       const root = addN({
         id: 'ROOT-UNIVERSE', kind: 'root', x: 0, y: 0, r: 24, fixed: true, mass: 100,
-        label: L('AI4Sci 宇宙', 'AI4Sci Universe'), sub: L('7 学科 · 101 节点', '7 Disciplines · 101 Nodes'),
+        label: L('AI4Sci 宇宙', 'AI4Sci Universe'), sub: L(`7 学科 · ${ALL_NODES.length} 节点`, `7 Disciplines · ${ALL_NODES.length} Nodes`),
         color: st.light ? '#0284C7' : '#38BDF8', always: true
       });
       // Weighted angular sectors matching visual density: Bio(5 trunks), Phys(13), Chem(10), CS(7), Earth(5), Eng(4), Math(7)
@@ -1664,10 +1667,10 @@
   function renderSidebar() {
     document.querySelectorAll('[data-gf]').forEach(b => b.classList.toggle('active', b.dataset.gf === st.gFilter));
     $('navTitle').textContent = !st.dom
-      ? L('全学科一体化目录 (101)', 'All-Discipline Directory (101)')
+      ? L(`全学科一体化目录 (${ALL_NODES.length})`, `All-Discipline Directory (${ALL_NODES.length})`)
       : (st.dom === 'P0P1' ? L('优先队列', 'Priority Queue') : `${domById(st.dom).name} · ${L('完整目录', 'Directory')}`);
 
-    let html = `<button class="nav-item${!st.dom ? ' active' : ''}" data-act="home"><i class="dot" style="background:var(--accent)"></i><span class="lbl">${L('🌌 全学科宇宙全景', '🌌 All-Discipline Universe')}</span><span class="cnt">101</span></button>`;
+    let html = `<button class="nav-item${!st.dom ? ' active' : ''}" data-act="home"><i class="dot" style="background:var(--accent)"></i><span class="lbl">${L('🌌 全学科宇宙全景', '🌌 All-Discipline Universe')}</span><span class="cnt">${ALL_NODES.length}</span></button>`;
     html += `<div class="nav-sec-label">${L('七大学科（点击展开）', '7 DISCIPLINES (CLICK TO EXPAND)')}</div>`;
 
     D.disciplines.forEach(d => {
@@ -1915,16 +1918,15 @@
       const cntLit = ALL_NODES.filter(n => n.status === '已突破').length;
       const cntProg = ALL_NODES.filter(n => n.status === '进展中').length;
       const cntOpen = ALL_NODES.filter(n => n.status === '未攻克').length;
-      const cntTool = ALL_NODES.filter(n => n.status === '工具层').length;
-      head = `<div class="insp-path"><span>AI4SCI ATLAS V0.1</span></div><h2>${L('全学科科学问题星图总览', 'All-Discipline Scientific Problem Atlas')}</h2><div class="pills"><span class="pill emerald"><i></i>${L('7 学科 · 101 节点', '7 Disciplines · 101 Nodes')}</span><span class="pill accent">${L('57 份权威榜单 · 483 原题', '57 Reports · 483 Questions')}</span><span class="pill blue">${L(`${D.sources.length} 文献`, `${D.sources.length} References`)}</span><span class="pill violet">${L('50 项 Benchmark', '50 Benchmarks')}</span></div>`;
+      const recTotal = Object.keys(D.records || {}).length;
+      head = `<div class="insp-path"><span>AI4SCI ATLAS V0.1</span></div><h2>${L('全学科科学问题星图总览', 'All-Discipline Scientific Problem Atlas')}</h2><div class="pills"><span class="pill emerald"><i></i>${L(`7 学科 · ${ALL_NODES.length} 节点`, `7 Disciplines · ${ALL_NODES.length} Nodes`)}</span><span class="pill accent">${L(`57 份权威报告 · ${recTotal} 原题`, `57 Reports · ${recTotal} Questions`)}</span><span class="pill blue">${L(`${D.sources.length} 文献`, `${D.sources.length} References`)}</span><span class="pill violet">${L(`${HARBOR_TASKS.length} 模型训练任务`, `${HARBOR_TASKS.length} ML Tasks`)}</span></div>`;
       body = `
         <div class="sec-card"><div class="sec-title"><span><span class="idx">01</span>${L('全学科前沿进展分布', 'Frontier Progress Distribution')}</span></div>
           <div class="kv-list">
             <div class="kv-row"><span>🟢 ${L('已突破', 'Breakthrough')}</span><strong>${L(`${cntLit} 项（蛋白三维静态结构）`, `${cntLit} (Static 3D Protein Structure)`)}</strong></div>
             <div class="kv-row"><span>🟡 ${L('进展中', 'In Progress')}</span><strong>${L(`${cntProg} 项（含 3 综合 Benchmark + 4 方法层）`, `${cntProg} (incl. 3 Benchmarks + 4 Methods)`)}</strong></div>
             <div class="kv-row"><span>⚫ ${L('未攻克', 'Open Challenge')}</span><strong>${L(`${cntOpen} 项（核心长期机理与基础理论）`, `${cntOpen} (Core Mechanisms & Theory)`)}</strong></div>
-            <div class="kv-row"><span>🔷 ${L('工具与愿景层', 'Tools & Vision')}</span><strong>${L(`${cntTool} 项（科研基础设施与宏观愿景）`, `${cntTool} (Research Infrastructure & Vision)`)}</strong></div>
-            <div class="kv-row"><span>⬡ ${L('Benchmark 覆盖', 'Benchmark Coverage')}</span><strong>${L('59 / 101 节点已关联公开 Benchmark', '59 / 101 Nodes Linked to Open Benchmarks')}</strong></div>
+            <div class="kv-row"><span>🧠 ${L('模型训练任务', 'Model-Training Tasks')}</span><strong>${L(`${HARBOR_TASKS.length} 道可执行 Harbor 任务`, `${HARBOR_TASKS.length} Executable Harbor Tasks`)}</strong></div>
           </div>
         </div>
         <div class="sec-card" style="border-color:rgba(56,189,248,0.34);">
@@ -1940,7 +1942,7 @@
         </div>
         <div class="sec-card"><div class="sec-title"><span><span class="idx">03</span>${L('一键直达核心视图', 'Quick Navigation')}</span></div>
           <button class="row-link" id="quickHbLib"><span>${L('⬡ 打开 34 项外部 Benchmark / Harbor 生态库', '⬡ Open 34 External Benchmarks / Harbor Registry')}</span><span>${L('浏览 ↗', 'Open ↗')}</span></button>
-          <button class="row-link" id="quickBio"><span>${L('🧬 下钻生命科学五大主干 (55 节点)', '🧬 Explore Life Sciences (5 Trunks · 55 Nodes)')}</span><span>${L('进入 ↗', 'Enter ↗')}</span></button>
+          <button class="row-link" id="quickBio"><span>${L(`🧬 下钻生命科学五大主干 (${D.lifesci55.length} 节点)`, `🧬 Explore Life Sciences (5 Trunks · ${D.lifesci55.length} Nodes)`)}</span><span>${L('进入 ↗', 'Enter ↗')}</span></button>
           <button class="row-link" id="quickChem"><span>${L('⚗️ 下钻化学与材料 (10 节点)', '⚗️ Explore Chemistry & Materials (10 Nodes)')}</span><span>${L('进入 ↗', 'Enter ↗')}</span></button>
           <button class="row-link" id="quickPhys"><span>${L('⚛️ 下钻物理与天文 (13 节点)', '⚛️ Explore Physics & Astronomy (13 Nodes)')}</span><span>${L('进入 ↗', 'Enter ↗')}</span></button>
         </div>
@@ -2005,10 +2007,11 @@
       $('stageSub').textContent = L('优先建设方向：公开数据与评分脚本齐全的重点前沿科学任务', 'Priority scientific benchmark candidates with open datasets and clear scoring protocols');
       $('statChip').textContent = L('12 项重点前沿候选', '12 Priority Candidates');
     } else if (!st.dom) {
-      $('crumb').textContent = 'LEVEL 0 · ALL 7 DISCIPLINES (101 NODES)';
+      const recTotal = Object.keys(D.records || {}).length;
+      $('crumb').textContent = `LEVEL 0 · ALL 7 DISCIPLINES (${ALL_NODES.length} NODES)`;
       $('stageTitle').textContent = L('AI4Sci 全学科科学问题星图', 'AI4Sci Scientific Problem Atlas');
-      $('stageSub').textContent = L('汇聚 57 份权威科学报告与问题清单（483 题 → 101 节点）', '57 authoritative scientific reports & problem lists (483 questions → 101 nodes)');
-      $('statChip').textContent = L(`7 学科 · 101 节点 · ${HARBOR_TASKS.length} 模型训练任务`, `7 Disciplines · 101 Nodes · ${HARBOR_TASKS.length} ML Tasks`);
+      $('stageSub').textContent = L(`汇聚 57 份权威科学报告与问题清单（${recTotal} 题 → ${ALL_NODES.length} 节点）`, `57 authoritative scientific reports & problem lists (${recTotal} questions → ${ALL_NODES.length} nodes)`);
+      $('statChip').textContent = L(`7 学科 · ${ALL_NODES.length} 节点 · ${HARBOR_TASKS.length} 模型训练任务`, `7 Disciplines · ${ALL_NODES.length} Nodes · ${HARBOR_TASKS.length} ML Tasks`);
     } else if (st.dom !== 'DOM-BIO') {
       const d = domById(st.dom);
       $('crumb').textContent = `LEVEL 1 · ${d.name} (${d.node_cnt} NODES)`;
@@ -2027,10 +2030,10 @@
       $('stageSub').textContent = L('本主干涵盖完整问题定义、研究进展、核心短板、代表文献与 Benchmark 生态；点击分支下钻或点击星点展开详情', 'Complete problem definitions, AI progress, open gaps, references & Benchmark ecosystem; click any node for details');
       $('statChip').textContent = L(`${tr.node_cnt} 节点 · ${tr.rec_cnt} 原题`, `${tr.node_cnt} Nodes · ${tr.rec_cnt} Questions`);
     } else {
-      $('crumb').textContent = 'LEVEL 1 · LIFE SCIENCES (5 TRUNKS · 55 NODES)';
-      $('stageTitle').textContent = L('生命科学 · 五大主干全景树（55 节点）', 'Life Sciences · 5-Trunk Overview (55 Nodes)');
+      $('crumb').textContent = `LEVEL 1 · LIFE SCIENCES (5 TRUNKS · ${D.lifesci55.length} NODES)`;
+      $('stageTitle').textContent = L(`生命科学 · 五大主干全景树（${D.lifesci55.length} 节点）`, `Life Sciences · 5-Trunk Overview (${D.lifesci55.length} Nodes)`);
       $('stageSub').textContent = L('T1–T5 五大主干涵盖分子结构到生命演化完整谱系；点击任一主干下钻探索', 'Trunks T1–T5 span molecular structure to neural circuits; click any trunk to drill down');
-      $('statChip').textContent = L('5 主干 · 46 核心科学 + 1 方法规范 + 8 工具层', '5 Trunks · 46 Core Science + 1 Methods + 8 Tooling');
+      $('statChip').textContent = L(`5 主干 · 46 核心科学 + 1 方法规范`, `5 Trunks · 46 Core Science + 1 Methods`);
     }
 
     $('layerPaperBtn').classList.toggle('on-paper', st.showPaper);
@@ -2054,7 +2057,6 @@
         <span class="leg-item"><i class="leg-dot" style="background:${statusHex('已突破')}"></i>${L('已突破', 'Breakthrough')}</span>
         <span class="leg-item"><i class="leg-dot" style="background:${statusHex('进展中')}"></i>${L('进展中', 'In Progress')}</span>
         <span class="leg-item"><i class="leg-ring"></i>${L('未攻克', 'Open Challenge')}</span>
-        <span class="leg-item"><i class="leg-dia" style="background:${statusHex('工具层')}"></i>${L('工具/愿景', 'Tools/Vision')}</span>
         <span class="leg-item"><i class="leg-sq" style="background:var(--blue)"></i>${L('论文', 'Paper')}</span>
         <span class="leg-item"><i class="leg-hex" style="background:var(--violet)"></i>${L('Harbor / 评测层', 'Harbor / Bench')}</span>
       `;
@@ -2585,7 +2587,7 @@
   });
 
   function handleResize() {
-    const rect = $('stage').getBoundingClientRect();
+    const rect = $('canvasWrap').getBoundingClientRect();
     W = Math.max(300, rect.width); H = Math.max(300, rect.height);
     DPR = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
@@ -2698,7 +2700,7 @@
   if (IS_EN) {
     document.title = 'AI4Sci Atlas v0.1 — Interactive Scientific Problem Star Map';
     const bSmall = document.querySelector('.brand-text small');
-    if (bSmall) bSmall.textContent = '7 Disciplines · 101 Nodes · 483 Curated Questions';
+    if (bSmall) bSmall.textContent = `7 Disciplines · ${ALL_NODES.length} Nodes · ${Object.keys(D.records || {}).length} Questions`;
     $('search').placeholder = 'Search problems, papers, Harbor Benchmarks…';
     $('togglePanelsBtn').textContent = '⛶ Full';
     $('exportBtn').textContent = '📷 Export';
@@ -2710,7 +2712,7 @@
     const kpiSmalls = document.querySelectorAll('.kpi-card small');
     if (kpiSmalls[0]) kpiSmalls[0].textContent = 'Model-Training Tasks';
     if (kpiSmalls[1]) kpiSmalls[1].textContent = 'Verified References';
-    if ($('gfAllBtn')) $('gfAllBtn').textContent = 'All (101)';
+    if ($('gfAllBtn')) $('gfAllBtn').textContent = `All (${ALL_NODES.length})`;
     if ($('gfSciBtn')) $('gfSciBtn').textContent = 'Science Only (86)';
     $('authorityBtn').innerHTML = '<span>🏛️ Authoritative Sources</span><span class="mono" style="color:var(--accent);">57 ↗</span>';
     $('harborLibBtn').innerHTML = `<span>⬡ Harbor ML Tasks</span><span class="mono" id="hbBtnCnt" style="color:var(--emerald);">${HARBOR_TASKS.length || HB_LIST.length} ↗</span>`;
@@ -2791,7 +2793,7 @@
   });
 
   makeBgStars();
-  new ResizeObserver(handleResize).observe($('stage'));
+  new ResizeObserver(handleResize).observe($('canvasWrap'));
   handleResize();
   updateAll(true);
   computeBoundsAndFit(true);

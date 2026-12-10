@@ -105,7 +105,7 @@ def classify_tbs_node(path: str, task_id: str) -> tuple[list[str], str]:
             return (["LF-BIO-23"], "生命科学")
         if "perturb" in pl:
             return (["LF-BIO-18A"], "生命科学")
-        return (["LF-BIO-15"], "生命科学")
+        return (["LF-BIO-14"], "生命科学")
     if any(k in pl for k in ["genome", "gene", "gwas", "dna", "crispr", "seq", "phylo", "evol", "microb", "metagenom", "variant"]):
         return (["LF-BIO-24"], "生命科学")
     if any(k in pl for k in ["neuro", "brain", "spike", "eeg", "fmri", "synap", "cilia", "microscop", "image", "segment"]):
@@ -115,7 +115,7 @@ def classify_tbs_node(path: str, task_id: str) -> tuple[list[str], str]:
     if any(k in pl for k in ["cancer", "tumor", "clinic", "patient", "disease", "medical", "drug", "tox", "immun", "pharma"]):
         return (["LF-BIO-38"], "生命科学")
     if "life-sciences" in pl or "biology" in pl or "bio" in pl:
-        return (["LF-BIO-15"], "生命科学")
+        return (["LF-BIO-14"], "生命科学")
 
     # Chemistry & Materials
     if any(k in pl for k in ["cataly", "adsorp", "surface", "dft", "vasp", "ase", "mlip", "interatomic", "phonon", "crystal", "material", "alloy", "battery", "electrolyte", "polymer", "chem", "molecul", "reaction", "synth", "spectra", "nmr", "xrd"]):
@@ -202,7 +202,7 @@ def classify_mle_node(task_id: str) -> tuple[list[str], str]:
             return (["LF-BIO-43"], "生命科学")
         if any(k in tl for k in ["histopath", "cancer", "tumor", "melanoma", "pneumonia", "rsna", "siim", "med", "clinic"]):
             return (["LF-BIO-38"], "生命科学")
-        return (["LF-BIO-15"], "生命科学")
+        return (["LF-BIO-14"], "生命科学")
     if any(k in tl for k in ["icecube", "gw", "seti", "astro", "planet", "phys", "particle", "cern"]):
         return (["TG-PHYS-06"], "物理与天文")
     if any(k in tl for k in ["earth", "quake", "seismic", "weather", "climate", "ocean", "aerial", "satellite", "forest", "soil"]):

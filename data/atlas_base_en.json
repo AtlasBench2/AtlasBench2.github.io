@@ -6,13 +6,13 @@
       "id": "DOM-BIO",
       "name": "Life Sciences",
       "color": "#10B981",
-      "total": 161,
+      "total": 135,
       "g_cnt": 22,
       "p4_cnt": 7,
-      "node_cnt": 55,
+      "node_cnt": 47,
       "sci_cnt": 46,
       "meth_cnt": 1,
-      "tool_cnt": 8
+      "tool_cnt": 0
     },
     {
       "id": "DOM-PHYS",
@@ -93,12 +93,12 @@
       "name": "T1 Biomolecules",
       "full": "Biomolecular Structure, Function & Design",
       "color": "#10B981",
-      "node_cnt": 14,
+      "node_cnt": 13,
       "pilot_cnt": 13,
-      "rec_cnt": 33,
+      "rec_cnt": 31,
       "lit": true,
       "sci_cnt": 13,
-      "tool_cnt": 1,
+      "tool_cnt": 0,
       "meth_cnt": 0
     },
     {
@@ -106,12 +106,12 @@
       "name": "T2 Cells & Virtual Cells",
       "full": "Cell Identity, Spatial Organization & Virtual Cells",
       "color": "#38BDF8",
-      "node_cnt": 12,
+      "node_cnt": 9,
       "pilot_cnt": 9,
-      "rec_cnt": 33,
+      "rec_cnt": 21,
       "lit": true,
       "sci_cnt": 8,
-      "tool_cnt": 3,
+      "tool_cnt": 0,
       "meth_cnt": 1
     },
     {
@@ -119,12 +119,12 @@
       "name": "T3 Gene × Env / Physics",
       "full": "Gene × Environment Phenotypes, Multiscale & Biophysics",
       "color": "#F59E0B",
-      "node_cnt": 11,
+      "node_cnt": 10,
       "pilot_cnt": 0,
-      "rec_cnt": 35,
+      "rec_cnt": 33,
       "lit": true,
       "sci_cnt": 10,
-      "tool_cnt": 1,
+      "tool_cnt": 0,
       "meth_cnt": 0
     },
     {
@@ -132,12 +132,12 @@
       "name": "T4 Regen & Precision Med",
       "full": "Tissue Regeneration, Precision Medicine, Immunity & Aging",
       "color": "#FB7185",
-      "node_cnt": 8,
+      "node_cnt": 6,
       "pilot_cnt": 0,
-      "rec_cnt": 29,
+      "rec_cnt": 20,
       "lit": true,
       "sci_cnt": 6,
-      "tool_cnt": 2,
+      "tool_cnt": 0,
       "meth_cnt": 0
     },
     {
@@ -145,12 +145,12 @@
       "name": "T5 Neural Circuits & Brain",
       "full": "Neural Circuits, Memory Mechanisms & Brain Disorders",
       "color": "#A78BFA",
-      "node_cnt": 10,
+      "node_cnt": 9,
       "pilot_cnt": 0,
-      "rec_cnt": 31,
+      "rec_cnt": 30,
       "lit": true,
       "sci_cnt": 9,
-      "tool_cnt": 1,
+      "tool_cnt": 0,
       "meth_cnt": 0
     }
   ],
@@ -1040,51 +1040,6 @@
       ]
     },
     {
-      "id": "LF-BIO-12",
-      "trunk": "BIO-T1",
-      "branch": "biomolecule design",
-      "short": "Living Materials & Therapeutics Vision",
-      "title": "Living materials programming and better drug engineering",
-      "status": "工具层",
-      "prio": "not applicable",
-      "what": "Programming substances into living materials and engineering the development of better drugs are interdisciplinary macro-application visions.",
-      "progress": "Relying on upstream de novo protein design, small molecule binding prediction and synthetic biology, multi-point collaborative advancement.",
-      "gap": "It belongs to the top-level industrial and engineering vision and needs to be broken down into specific molecules or preparation sub-tasks before it can be evaluated.",
-      "papers": [],
-      "harbors": [],
-      "members": [
-        "G-SCI-011",
-        "G-NAE-008"
-      ],
-      "count": 2,
-      "is_pilot": true,
-      "is_pure_pilot": false,
-      "tg_id": "TG-BIO-04",
-      "layer": "工具与愿景层",
-      "is_lit": false,
-      "review_status": "✅ 建议通过",
-      "ext_benches": [
-        "HB-04"
-      ],
-      "ext_edges": [
-        {
-          "bench_id": "HB-04",
-          "bench_name": "DrugDiscoveryBench",
-          "tier": "harbor_native",
-          "tier_label": "T1 | Native Harbor Format",
-          "node_id": "LF-BIO-12",
-          "discipline": "Life Sciences",
-          "node_short": "Living Materials & Therapeutics Vision",
-          "relation_type": "Research Workflow / Engineering Acceleration",
-          "task_subset": "82 self-contained drug discovery agent tasks (corresponding to target/molecule/cell subsets)",
-          "coverage_limit": "It is a drug development Agent process evaluation and does not replace CASP/ProteinGym physics/experimental truth scoring.",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        }
-      ]
-    },
-    {
       "id": "LF-BIO-13",
       "trunk": "BIO-T2",
       "branch": "Cell identity and lineage",
@@ -1254,135 +1209,6 @@
       "ext_edges": []
     },
     {
-      "id": "LF-BIO-15",
-      "trunk": "BIO-T2",
-      "branch": "Cell identity and lineage",
-      "short": "Single Cell Basic Processing Toolkit",
-      "title": "Single cell data preprocessing, integration and characterization toolset",
-      "status": "工具层",
-      "prio": "P2",
-      "what": "Covers 6 upstream data processing tasks: batch integration, streaming batch integration (under development), denoising, visual dimensionality reduction, label migration and basic model evaluation.",
-      "progress": "The OpenProblems community already has relatively mature standardized workflows and benchmark baselines (scVI/Harmony/scGPT).",
-      "gap": "It belongs to the engineering support layer that serves scientific discovery and the engineering support tool layer, which is used to serve the evaluation of upstream scientific tasks.",
-      "papers": [],
-      "harbors": [
-        {
-          "id": "H-OP-SC6",
-          "name": "OpenProblems Single Cell 6 items",
-          "tier": "tool",
-          "bids": [
-            "B-013",
-            "B-015",
-            "B-016",
-            "B-017",
-            "B-018",
-            "B-020"
-          ],
-          "what": "MIT open source framework, 6 single-cell basic processing and characterization benchmarks (B-015 annotation under development).",
-          "next": "Completion of single-task input/ground truth slicing and underlying data permissions on demand."
-        }
-      ],
-      "members": [
-        "B-013",
-        "B-015",
-        "B-016",
-        "B-017",
-        "B-018",
-        "B-020"
-      ],
-      "count": 6,
-      "is_pilot": true,
-      "is_pure_pilot": false,
-      "tg_id": "TG-BIO-05",
-      "layer": "工具与愿景层",
-      "is_lit": false,
-      "review_status": "✅ 建议通过",
-      "ext_benches": [
-        "HB-01",
-        "HB-02",
-        "HB-05",
-        "HB-15",
-        "HB-16"
-      ],
-      "ext_edges": [
-        {
-          "bench_id": "HB-01",
-          "bench_name": "Terminal-Bench-Science",
-          "tier": "harbor_native",
-          "tier_label": "T1 | Native Harbor Format",
-          "node_id": "LF-BIO-15",
-          "discipline": "Life Sciences",
-          "node_short": "Single Cell Basic Processing Toolkit",
-          "relation_type": "Research Workflow / Engineering Acceleration",
-          "task_subset": "v0.1=70 questions / main=97 questions corresponding to the subject subset in the scientific research terminal task (to be split by single task)",
-          "coverage_limit": "It is a scientific research terminal workflow evaluation and does not represent a breakthrough in underlying scientific mechanisms or physical truth modeling.",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-02",
-          "bench_name": "AI4Sci-Bench (Scale Labs)",
-          "tier": "harbor_native",
-          "tier_label": "T1 | Native Harbor Format",
-          "node_id": "LF-BIO-15",
-          "discipline": "Life Sciences",
-          "node_short": "Single Cell Basic Processing Toolkit",
-          "relation_type": "Research Workflow / Engineering Acceleration",
-          "task_subset": "Disclosure of 33 long-term scientific research experiments and data analysis tasks (HF gated answer half)",
-          "coverage_limit": "It is an end-to-end scientific research workflow evaluation, not a single physical/biological benchmark true value.",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-05",
-          "bench_name": "BiomniBench-DA",
-          "tier": "harbor_native",
-          "tier_label": "T1 | Native Harbor Format",
-          "node_id": "LF-BIO-15",
-          "discipline": "Life Sciences",
-          "node_short": "Single Cell Basic Processing Toolkit",
-          "relation_type": "Research Workflow / Engineering Acceleration",
-          "task_subset": "v2.0.0 official HF publishes 50 open biomedical data analysis tasks",
-          "coverage_limit": "Bioinformatics analysis workflow and process rubric evaluation, does not replace scientific mechanism causal verification",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-15",
-          "bench_name": "ScienceAgentBench [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "T2 | Official Harbor Adapter",
-          "node_id": "LF-BIO-15",
-          "discipline": "Life Sciences",
-          "node_short": "Single Cell Basic Processing Toolkit",
-          "relation_type": "Research Workflow / Engineering Acceleration",
-          "task_subset": "102 data-driven scientific discovery programming tasks from top journals",
-          "coverage_limit": "Partially relies on visual/judge scoring, which is a comparison of scientific research programming workflow",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-16",
-          "bench_name": "BixBench [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "T2 | Official Harbor Adapter",
-          "node_id": "LF-BIO-15",
-          "discipline": "Life Sciences",
-          "node_short": "Single Cell Basic Processing Toolkit",
-          "relation_type": "Research Workflow / Engineering Acceleration",
-          "task_subset": "Real bioinformatics end-to-end code and data analysis task set",
-          "coverage_limit": "Bioinformatics data processing and analysis pipeline evaluation, does not replace biological mechanism or causal modeling",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        }
-      ]
-    },
-    {
       "id": "LF-BIO-16",
       "trunk": "BIO-T2",
       "branch": "Space organization and communication",
@@ -1539,49 +1365,6 @@
       "tg_id": "TG-BIO-06",
       "layer": "科学问题",
       "is_lit": true,
-      "review_status": "✅ 建议通过",
-      "ext_benches": [],
-      "ext_edges": []
-    },
-    {
-      "id": "LF-BIO-18",
-      "trunk": "BIO-T2",
-      "branch": "Space organization and communication",
-      "short": "Spaceomics Toolkit",
-      "title": "Spatial preprocessing, deconvolution, hypervariable genes and simulators",
-      "status": "工具层",
-      "prio": "P2",
-      "what": "Covers 4 basic tasks: spatial in-situ preprocessing (under development), cell type deconvolution, spatial hypervariable gene detection and spatial simulator.",
-      "progress": "Classic methods such as Cell2location and Tangram are mature, and OpenProblems provides a unified framework.",
-      "gap": "It belongs to the upstream tool layer of space biology and is not solely used as a scientific mechanism node.",
-      "papers": [],
-      "harbors": [
-        {
-          "id": "H-OP-SP4",
-          "name": "OpenProblems space 4 items",
-          "tier": "tool",
-          "bids": [
-            "B-019",
-            "B-024",
-            "B-025",
-            "B-026"
-          ],
-          "what": "4 spatial omics processing and simulation benchmarks (B-019 annotation under development).",
-          "next": "The underlying data permission and task code verification are to be supplemented."
-        }
-      ],
-      "members": [
-        "B-019",
-        "B-024",
-        "B-025",
-        "B-026"
-      ],
-      "count": 4,
-      "is_pilot": true,
-      "is_pure_pilot": false,
-      "tg_id": "TG-BIO-06",
-      "layer": "工具与愿景层",
-      "is_lit": false,
       "review_status": "✅ 建议通过",
       "ext_benches": [],
       "ext_edges": []
@@ -1885,45 +1668,6 @@
       ]
     },
     {
-      "id": "LF-BIO-22",
-      "trunk": "BIO-T2",
-      "branch": "AI virtual cells",
-      "short": "Cross-modal alignment toolkit",
-      "title": "Single-cell cross-modal matching and modal prediction toolset",
-      "status": "工具层",
-      "prio": "P2",
-      "what": "It includes two tool benchmarks: Match Modalities and Predict Modality within single cells.",
-      "progress": "Multi-omics alignment methods such as GLUE and MultiVI are relatively mature, and OpenProblems provides a unified interface.",
-      "gap": "It only reflects the alignment between different sequencing modes within a single cell and does not represent the overall mechanism modeling of virtual cells.",
-      "papers": [],
-      "harbors": [
-        {
-          "id": "H-OP-MM2",
-          "name": "OpenProblems Cross-modal 2 items",
-          "tier": "tool",
-          "bids": [
-            "B-021",
-            "B-023"
-          ],
-          "what": "Single-cell multi-omics modality matching and cross-modality prediction benchmark tasks.",
-          "next": "Complete data slicing and underlying license verification are to be completed."
-        }
-      ],
-      "members": [
-        "B-021",
-        "B-023"
-      ],
-      "count": 2,
-      "is_pilot": true,
-      "is_pure_pilot": false,
-      "tg_id": "TG-BIO-07",
-      "layer": "工具与愿景层",
-      "is_lit": false,
-      "review_status": "✅ 建议通过",
-      "ext_benches": [],
-      "ext_edges": []
-    },
-    {
       "id": "LF-BIO-23",
       "trunk": "BIO-T3",
       "branch": "Genotype × environment phenotypic plasticity and breeding",
@@ -2105,51 +1849,6 @@
       "review_status": "📝 初版待审",
       "ext_benches": [],
       "ext_edges": []
-    },
-    {
-      "id": "LF-BIO-27",
-      "trunk": "BIO-T3",
-      "branch": "Multi-scale biological systems, digital twins and synthetic cells",
-      "short": "AI biological digital twin and autonomous…",
-      "title": "AI biological digital twin and autonomous biological experiment platform package",
-      "status": "工具层",
-      "prio": "not applicable",
-      "what": "Use AI biological digital twins and autonomous closed-loop experimental platforms (Self-Driving BioLabs) to accelerate the optimization of biological systems and biological processes.",
-      "progress": "Automated cloud labs and large language model experiment planning agents (e.g. BioPlanner, Coscientist BioExtension) have been prototyped in standard cloning and fermentation optimization.",
-      "gap": "It belongs to the engineering platform and infrastructure layer and does not replace basic scientific mechanism determination. It is currently limited by wet experiment standard interfaces, long-term fault tolerance and safety audits.",
-      "papers": [],
-      "harbors": [],
-      "members": [
-        "A-DOE25BIO-04",
-        "A-DOE25BIO-05"
-      ],
-      "count": 2,
-      "is_pilot": false,
-      "is_pure_pilot": false,
-      "tg_id": "TG-BIO-09",
-      "layer": "工具与愿景层",
-      "is_lit": false,
-      "review_status": "📝 初版待审",
-      "ext_benches": [
-        "HB-07"
-      ],
-      "ext_edges": [
-        {
-          "bench_id": "HB-07",
-          "bench_name": "Autonomous Science Bench (ASB)",
-          "tier": "harbor_native",
-          "tier_label": "T1 | Native Harbor Format",
-          "node_id": "LF-BIO-27",
-          "discipline": "Life Sciences",
-          "node_short": "AI biological digital twin and autonomous…",
-          "relation_type": "Research Workflow / Engineering Acceleration",
-          "task_subset": "v0.1 contains 6 DBTL independent experiment planning campaigns",
-          "coverage_limit": "Corresponds to the engineering capabilities of independent biological experimental platforms and does not replace basic life mechanism determination lights.",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        }
-      ]
     },
     {
       "id": "LF-BIO-28",
@@ -2417,33 +2116,6 @@
       "ext_edges": []
     },
     {
-      "id": "LF-BIO-35",
-      "trunk": "BIO-T4",
-      "branch": "Tissue and organ regeneration and replacement platform",
-      "short": "Xenotransplantation & Biomimetic Organoids",
-      "title": "Alternative pathways to xenotransplantation and biomimetic organoid-on-a-chip in vitro platform packages",
-      "status": "工具层",
-      "prio": "not applicable",
-      "what": "Alleviating organ shortages and reconstructing the human physiological testing environment through alternative xenotransplantation pathways such as gene-edited pigs and bionic organoid chip in vitro platforms.",
-      "progress": "Multi-gene-edited pig kidney/heart xenografts have entered human clinical compassionate use trials, and microfluidic multi-organ chips combined with AI readout are rapidly developing in toxicological screening.",
-      "gap": "It belongs to the translational medical engineering and in vitro replacement platform layer and does not replace the basic regeneration mechanism. Long-term xenogeneic immune rejection and cross-organ chip standardization are still engineering pain points.",
-      "papers": [],
-      "harbors": [],
-      "members": [
-        "G-SCI-023",
-        "G-CAST2026-009"
-      ],
-      "count": 2,
-      "is_pilot": false,
-      "is_pure_pilot": false,
-      "tg_id": "single column outside tree",
-      "layer": "工具与愿景层",
-      "is_lit": false,
-      "review_status": "📝 初版待审",
-      "ext_benches": [],
-      "ext_edges": []
-    },
-    {
       "id": "LF-BIO-36",
       "trunk": "BIO-T4",
       "branch": "Precision medicine and multi-factor mechanisms of health diseases",
@@ -2543,88 +2215,6 @@
           "relation_type": "Community Extension Benchmark",
           "task_subset": "End-to-end biomedical ML modeling agent task suite (protein/single cell/drug/imaging)",
           "coverage_limit": "Non-native Harbor (T3 candidate for transfer, pre-release warehouse), you need to verify the license and write an adapter",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        }
-      ]
-    },
-    {
-      "id": "LF-BIO-37",
-      "trunk": "BIO-T4",
-      "branch": "Precision medicine and multi-factor mechanisms of health diseases",
-      "short": "Precise phenotype, personalized treatment, genetic...",
-      "title": "Precise phenotyping, personalized treatment, gene editing and patient virtual cell platform package",
-      "status": "工具层",
-      "prio": "not applicable",
-      "what": "Integrate precise phenotyping, personalized customized therapy, gene editing clinical delivery and patient digital twin virtual cell platform package.",
-      "progress": "CRISPR base/lead editing has been approved for the first clinical therapy (such as sickle cell disease), and multi-modal clinical large-scale models and AI-assisted diagnosis have entered the multi-center verification stage.",
-      "gap": "It is a collection of clinical engineering and personalized medical platforms, and is not mixed with the basic pathogenic mechanism nodes; precise in vivo delivery, off-target safety and clinical regulatory verification are still core barriers.",
-      "papers": [],
-      "harbors": [],
-      "members": [
-        "G-SCI-015",
-        "G-SCI-043",
-        "R-LIFE-004",
-        "R-LIFE-007",
-        "R-LIFE-008",
-        "R-LIFE-047",
-        "A-CELL24-10"
-      ],
-      "count": 7,
-      "is_pilot": false,
-      "is_pure_pilot": false,
-      "tg_id": "TG-BIO-12",
-      "layer": "工具与愿景层",
-      "is_lit": false,
-      "review_status": "📝 初版待审",
-      "ext_benches": [
-        "HB-09",
-        "HB-10",
-        "HB-18"
-      ],
-      "ext_edges": [
-        {
-          "bench_id": "HB-09",
-          "bench_name": "ScienceVision",
-          "tier": "harbor_native",
-          "tier_label": "T1 | Native Harbor Format",
-          "node_id": "LF-BIO-37",
-          "discipline": "Life Sciences",
-          "node_short": "Precise phenotype, personalized treatment, genetic...",
-          "relation_type": "Q&A / Cognitive Reference",
-          "task_subset": "250 scientific observation visual reasoning tasks (50 per domain)",
-          "coverage_limit": "It measures scientific image observation and multi-modal visual understanding, and does not replace physical/pathological quantitative prediction modeling.",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-10",
-          "bench_name": "HealthAgentBench (Microsoft)",
-          "tier": "harbor_native",
-          "tier_label": "T1 | Native Harbor Format",
-          "node_id": "LF-BIO-37",
-          "discipline": "Life Sciences",
-          "node_short": "Precise phenotype, personalized treatment, genetic...",
-          "relation_type": "Research Workflow / Engineering Acceleration",
-          "task_subset": "75 clinical multimodal and EHR agent tasks covering 9 categories of medical scenarios",
-          "coverage_limit": "It belongs to the clinical engineering and tool application layer and does not replace the study of disease pathogenesis or biological causality.",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-18",
-          "bench_name": "MedAgentBench [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "T2 | Official Harbor Adapter",
-          "node_id": "LF-BIO-37",
-          "discipline": "Life Sciences",
-          "node_short": "Precise phenotype, personalized treatment, genetic...",
-          "relation_type": "Research Workflow / Engineering Acceleration",
-          "task_subset": "300 Virtual Electronic Medical Record (FHIR) Clinical Agent Interaction Tasks",
-          "coverage_limit": "It is an interactive evaluation of clinical information tools and does not represent a breakthrough in the pathogenesis of complex diseases.",
           "review_status": "",
           "task_or_paper_ids": "",
           "io_and_scoring_target": ""
@@ -3034,32 +2624,6 @@
       "tg_id": "TG-BIO-18",
       "layer": "科学问题",
       "is_lit": true,
-      "review_status": "📝 初版待审",
-      "ext_benches": [],
-      "ext_edges": []
-    },
-    {
-      "id": "LF-BIO-47",
-      "trunk": "BIO-T5",
-      "branch": "Brain memory mechanism and digital engineering vision",
-      "short": "Digital storage and manipulation of human memory...",
-      "title": "Digital storage, manipulation and transplantation of human memory",
-      "status": "工具层",
-      "prio": "not applicable",
-      "what": "Explore the vision of digital reading, storage, manipulation and transplantation of human memory.",
-      "progress": "Invasive brain-computer interfaces have achieved clinical breakthroughs in motor intention and speech decoding, and hippocampal prostheses have demonstrated simple sequence memory assistance prototypes in rats and a handful of epilepsy patients.",
-      "gap": "It belongs to a very long-term neuroengineering vision and is built before the memory mechanism of LF-BIO-46 is completely elucidated. It is currently not suitable as a scientific mechanism or evaluation node.",
-      "papers": [],
-      "harbors": [],
-      "members": [
-        "G-SCI-097"
-      ],
-      "count": 1,
-      "is_pilot": false,
-      "is_pure_pilot": false,
-      "tg_id": "single column outside tree",
-      "layer": "工具与愿景层",
-      "is_lit": false,
       "review_status": "📝 初版待审",
       "ext_benches": [],
       "ext_edges": []
@@ -6958,18 +6522,6 @@
       "grp": "TG-CHEM-02",
       "leaf": "—"
     },
-    "G-SCI-011": {
-      "id": "G-SCI-011",
-      "q": "How can matter be programmed into living materials?",
-      "path": "Grand Challenges List",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "Life Sciences",
-      "grp": "TG-BIO-04",
-      "leaf": "LF-BIO-12"
-    },
     "G-SCI-013": {
       "id": "G-SCI-013",
       "q": "Can we predict the next pandemic?",
@@ -6993,18 +6545,6 @@
       "dom": "Life Sciences",
       "grp": "TG-BIO-15",
       "leaf": "LF-BIO-40"
-    },
-    "G-SCI-015": {
-      "id": "G-SCI-015",
-      "q": "Can we design and manufacture medicines customized for individual people?",
-      "path": "Grand Challenges List",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "Life Sciences",
-      "grp": "TG-BIO-12",
-      "leaf": "LF-BIO-37"
     },
     "G-SCI-016": {
       "id": "G-SCI-016",
@@ -7078,18 +6618,6 @@
       "grp": "TG-BIO-14",
       "leaf": "LF-BIO-39"
     },
-    "G-SCI-023": {
-      "id": "G-SCI-023",
-      "q": "Can xenotransplantation solve the shortage of donor organs?",
-      "path": "Grand Challenges List",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "Life Sciences",
-      "grp": "SINGLETON",
-      "leaf": "LF-BIO-35"
-    },
     "G-SCI-025": {
       "id": "G-SCI-025",
       "q": "Can we stop ourselves from aging?",
@@ -7149,18 +6677,6 @@
       "dom": "Life Sciences",
       "grp": "TG-BIO-20",
       "leaf": "LF-BIO-49"
-    },
-    "G-SCI-043": {
-      "id": "G-SCI-043",
-      "q": "How might genome editing be used to cure disease?",
-      "path": "Grand Challenges List",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "Life Sciences",
-      "grp": "TG-BIO-12",
-      "leaf": "LF-BIO-37"
     },
     "G-SCI-044": {
       "id": "G-SCI-044",
@@ -7557,18 +7073,6 @@
       "dom": "Life Sciences",
       "grp": "TG-BIO-20",
       "leaf": "LF-BIO-49"
-    },
-    "G-SCI-097": {
-      "id": "G-SCI-097",
-      "q": "Can human memory be stored, manipulated, and transplanted digitally?",
-      "path": "Grand Challenges List",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "Life Sciences",
-      "grp": "SINGLETON",
-      "leaf": "LF-BIO-47"
     },
     "G-SCI-098": {
       "id": "G-SCI-098",
@@ -8386,18 +7890,6 @@
       "grp": "TG-BIO-17",
       "leaf": "LF-BIO-45"
     },
-    "G-CAST2026-009": {
-      "id": "G-CAST2026-009",
-      "q": "Biological tissue biomimetic organoid chip",
-      "path": "Grand Challenges List",
-      "src": "CAST: Top 10 Frontier Scientific Questions (2026)",
-      "year": "2026",
-      "url": "https://www.cast.org.cn/xw/MTBD/art/2026/art_704bddece8a5455dbcc1f17904dc349b.html",
-      "harbor": "none",
-      "dom": "Life Sciences",
-      "grp": "SINGLETON",
-      "leaf": "LF-BIO-35"
-    },
     "G-CAST2026-010": {
       "id": "G-CAST2026-010",
       "q": "Correlation between Alzheimer's disease and changes in cerebral lymphoid and lymphatic circulation dynamics",
@@ -8470,18 +7962,6 @@
       "grp": "TG-ENG-03",
       "leaf": "—"
     },
-    "G-NAE-008": {
-      "id": "G-NAE-008",
-      "q": "Engineer better medicines",
-      "path": "Grand Challenges List",
-      "src": "NAE Grand Challenges for Engineering (2008), reproduced in Impacts of National Science Foundation Engineering Research Support on Society (2024), Table 3-2",
-      "year": "2008",
-      "url": "https://www.nationalacademies.org/read/27873/chapter/5",
-      "harbor": "none",
-      "dom": "Life Sciences",
-      "grp": "TG-BIO-04",
-      "leaf": "LF-BIO-12"
-    },
     "G-NAE-009": {
       "id": "G-NAE-009",
       "q": "Reverse-engineer the brain",
@@ -8542,18 +8022,6 @@
       "grp": "SINGLETON",
       "leaf": "LF-BIO-36"
     },
-    "R-LIFE-004": {
-      "id": "R-LIFE-004",
-      "q": "And, importantly, how can we harness this knowledge for precision medicine—personalizing treatment and prevention approaches for each individual—to improve health for all?",
-      "path": "Official Roadmap",
-      "src": "NIDDK Strategic Plan for Research (December 2021, updated April 2025)",
-      "year": "2025",
-      "url": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/2025/NIDDK-StrategicPlanforResearch_updated2025_508.pdf",
-      "harbor": "none",
-      "dom": "Life Sciences",
-      "grp": "TG-BIO-12",
-      "leaf": "LF-BIO-37"
-    },
     "R-LIFE-005": {
       "id": "R-LIFE-005",
       "q": "Identifying and characterizing genetic and molecular mechanisms of health and disease",
@@ -8577,30 +8045,6 @@
       "dom": "Life Sciences",
       "grp": "TG-BIO-11",
       "leaf": "LF-BIO-34"
-    },
-    "R-LIFE-007": {
-      "id": "R-LIFE-007",
-      "q": "Precision phenotyping: new windows into understanding health and disease",
-      "path": "Official Roadmap",
-      "src": "NIDDK Strategic Plan for Research (December 2021, updated April 2025)",
-      "year": "2025",
-      "url": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/2025/NIDDK-StrategicPlanforResearch_updated2025_508.pdf",
-      "harbor": "none",
-      "dom": "Life Sciences",
-      "grp": "TG-BIO-12",
-      "leaf": "LF-BIO-37"
-    },
-    "R-LIFE-008": {
-      "id": "R-LIFE-008",
-      "q": "Developing precision health approaches",
-      "path": "Official Roadmap",
-      "src": "NIDDK Strategic Plan for Research (December 2021, updated April 2025)",
-      "year": "2025",
-      "url": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/2025/NIDDK-StrategicPlanforResearch_updated2025_508.pdf",
-      "harbor": "none",
-      "dom": "Life Sciences",
-      "grp": "TG-BIO-12",
-      "leaf": "LF-BIO-37"
     },
     "R-LIFE-009": {
       "id": "R-LIFE-009",
@@ -9057,18 +8501,6 @@
       "dom": "Energy & Engineering",
       "grp": "TG-ENG-02",
       "leaf": "—"
-    },
-    "R-LIFE-047": {
-      "id": "R-LIFE-047",
-      "q": "Achieve Individualized Surveillance and Care",
-      "path": "Official Roadmap",
-      "src": "A New Biology for the 21st Century: Ensuring the United States Leads the Coming Biology Revolution — Report in Brief",
-      "year": "2009",
-      "url": "https://nap.nationalacademies.org/resource/12764/new_biology_final.pdf",
-      "harbor": "none",
-      "dom": "Life Sciences",
-      "grp": "TG-BIO-12",
-      "leaf": "LF-BIO-37"
     },
     "R-LIFE-048": {
       "id": "R-LIFE-048",
@@ -10894,30 +10326,6 @@
       "grp": "TG-BIO-09",
       "leaf": "LF-BIO-26"
     },
-    "A-DOE25BIO-04": {
-      "id": "A-DOE25BIO-04",
-      "q": "How can AI-driven digital twins enhance the design and optimization of biosystems, ensuring accurate uncertainty quantification and robust performance?",
-      "path": "AI Strategy Report",
-      "src": "Envisioning Frontiers in AI and Computing for Biological Research — Workshop Brochure",
-      "year": "2025",
-      "url": "https://science.osti.gov/-/media/ber/pdf/workshop-reports/2025/DSL_Frontiers-in-AI-Workshop-Brochure_R3.pdf",
-      "harbor": "none",
-      "dom": "Life Sciences",
-      "grp": "TG-BIO-09",
-      "leaf": "LF-BIO-27"
-    },
-    "A-DOE25BIO-05": {
-      "id": "A-DOE25BIO-05",
-      "q": "How can autonomous experimentation advance design and optimization of biosystems and bioprocesses?",
-      "path": "AI Strategy Report",
-      "src": "Envisioning Frontiers in AI and Computing for Biological Research — Workshop Brochure",
-      "year": "2025",
-      "url": "https://science.osti.gov/-/media/ber/pdf/workshop-reports/2025/DSL_Frontiers-in-AI-Workshop-Brochure_R3.pdf",
-      "harbor": "none",
-      "dom": "Life Sciences",
-      "grp": "TG-BIO-09",
-      "leaf": "LF-BIO-27"
-    },
     "A-DOE25BIO-06": {
       "id": "A-DOE25BIO-06",
       "q": "How can novel AI/ML approaches be integrated with genomic research to discover and manipulate molecular mechanisms in plants, microbes, and microbial communities?",
@@ -11278,18 +10686,6 @@
       "grp": "TG-BIO-06",
       "leaf": "LF-BIO-16"
     },
-    "A-CELL24-10": {
-      "id": "A-CELL24-10",
-      "q": "DIAGNOSTIC VIRTUAL CELL MODELS FOR INDIVIDUAL PATIENTS",
-      "path": "AI Strategy Report",
-      "src": "How to build the virtual cell with artificial intelligence: Priorities and opportunities",
-      "year": "2024",
-      "url": "https://doi.org/10.1016/j.cell.2024.11.015",
-      "harbor": "none",
-      "dom": "Life Sciences",
-      "grp": "TG-BIO-12",
-      "leaf": "LF-BIO-37"
-    },
     "A-CELL24-11": {
       "id": "A-CELL24-11",
       "q": "A HYPOTHESIS-GENERATING FRAMEWORK FOR SCIENTIFIC RESEARCH",
@@ -11446,18 +10842,6 @@
       "grp": "TG-BIO-01",
       "leaf": "LF-BIO-01A"
     },
-    "B-013": {
-      "id": "B-013",
-      "q": "Batch Integration",
-      "path": "Open Benchmark",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "Life Sciences",
-      "grp": "TG-BIO-05",
-      "leaf": "LF-BIO-15"
-    },
     "B-014": {
       "id": "B-014",
       "q": "Cell-Cell Communication",
@@ -11470,90 +10854,6 @@
       "grp": "TG-BIO-06",
       "leaf": "LF-BIO-17B"
     },
-    "B-015": {
-      "id": "B-015",
-      "q": "Cyto Batch Integration",
-      "path": "Open Benchmark",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "Life Sciences",
-      "grp": "TG-BIO-05",
-      "leaf": "LF-BIO-15"
-    },
-    "B-016": {
-      "id": "B-016",
-      "q": "Denoising",
-      "path": "Open Benchmark",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "Life Sciences",
-      "grp": "TG-BIO-05",
-      "leaf": "LF-BIO-15"
-    },
-    "B-017": {
-      "id": "B-017",
-      "q": "Dimensionality Reduction for Visualisation",
-      "path": "Open Benchmark",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "Life Sciences",
-      "grp": "TG-BIO-05",
-      "leaf": "LF-BIO-15"
-    },
-    "B-018": {
-      "id": "B-018",
-      "q": "Foundation Models",
-      "path": "Open Benchmark",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "Life Sciences",
-      "grp": "TG-BIO-05",
-      "leaf": "LF-BIO-15"
-    },
-    "B-019": {
-      "id": "B-019",
-      "q": "iST Preprocessing",
-      "path": "Open Benchmark",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "Life Sciences",
-      "grp": "TG-BIO-06",
-      "leaf": "LF-BIO-18"
-    },
-    "B-020": {
-      "id": "B-020",
-      "q": "Label Projection",
-      "path": "Open Benchmark",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "Life Sciences",
-      "grp": "TG-BIO-05",
-      "leaf": "LF-BIO-15"
-    },
-    "B-021": {
-      "id": "B-021",
-      "q": "Match Modalities",
-      "path": "Open Benchmark",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "Life Sciences",
-      "grp": "TG-BIO-07",
-      "leaf": "LF-BIO-22"
-    },
     "B-022": {
       "id": "B-022",
       "q": "Perturbation Prediction",
@@ -11565,54 +10865,6 @@
       "dom": "Life Sciences",
       "grp": "TG-BIO-07",
       "leaf": "LF-BIO-20A"
-    },
-    "B-023": {
-      "id": "B-023",
-      "q": "Predict Modality",
-      "path": "Open Benchmark",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "Life Sciences",
-      "grp": "TG-BIO-07",
-      "leaf": "LF-BIO-22"
-    },
-    "B-024": {
-      "id": "B-024",
-      "q": "Spatial Decomposition",
-      "path": "Open Benchmark",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "Life Sciences",
-      "grp": "TG-BIO-06",
-      "leaf": "LF-BIO-18"
-    },
-    "B-025": {
-      "id": "B-025",
-      "q": "Spatial Simulators",
-      "path": "Open Benchmark",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "Life Sciences",
-      "grp": "TG-BIO-06",
-      "leaf": "LF-BIO-18"
-    },
-    "B-026": {
-      "id": "B-026",
-      "q": "Spatially Variable Genes",
-      "path": "Open Benchmark",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "Life Sciences",
-      "grp": "TG-BIO-06",
-      "leaf": "LF-BIO-18"
     },
     "B-027": {
       "id": "B-027",
@@ -14845,8 +14097,7 @@
         "TG-PHYS-09B",
         "TG-MATH-06",
         "TG-EARTH-01",
-        "TG-ENG-02",
-        "LF-BIO-15"
+        "TG-ENG-02"
       ],
       "l0_targets": [
         "TG-PHYS-09B",
@@ -14887,8 +14138,7 @@
       "nodes": [
         "TG-CS-05",
         "TG-CHEM-01A",
-        "TG-CHEM-02",
-        "LF-BIO-15"
+        "TG-CHEM-02"
       ],
       "l0_targets": [
         "TG-CS-05"
@@ -14966,8 +14216,7 @@
       "nodes": [
         "LF-BIO-06",
         "LF-BIO-08",
-        "LF-BIO-20A",
-        "LF-BIO-12"
+        "LF-BIO-20A"
       ],
       "l0_targets": [
         "BIO-T1",
@@ -15002,7 +14251,6 @@
       ],
       "nodes": [
         "LF-BIO-13",
-        "LF-BIO-15",
         "LF-BIO-36",
         "LF-BIO-38"
       ],
@@ -15079,8 +14327,7 @@
         "TG-CS-05",
         "TG-CHEM-01A",
         "TG-CHEM-04",
-        "LF-BIO-11",
-        "LF-BIO-27"
+        "LF-BIO-11"
       ],
       "l0_targets": [
         "TG-CS-05",
@@ -15156,7 +14403,6 @@
       ],
       "nodes": [
         "LF-BIO-16",
-        "LF-BIO-37",
         "TG-CHEM-06",
         "TG-ENG-03"
       ],
@@ -15192,7 +14438,6 @@
       ],
       "nodes": [
         "LF-BIO-36",
-        "LF-BIO-37",
         "LF-BIO-38"
       ],
       "l0_targets": [
@@ -15381,7 +14626,6 @@
       ],
       "nodes": [
         "TG-CS-05",
-        "LF-BIO-15",
         "TG-CHEM-02",
         "TG-EARTH-05"
       ],
@@ -15417,7 +14661,6 @@
       ],
       "nodes": [
         "LF-BIO-13",
-        "LF-BIO-15",
         "LF-BIO-23",
         "LF-BIO-38"
       ],
@@ -15485,8 +14728,7 @@
         "Life Sciences"
       ],
       "nodes": [
-        "LF-BIO-36",
-        "LF-BIO-37"
+        "LF-BIO-36"
       ],
       "l0_targets": [],
       "value": "300 standardized virtual electronic medical record interaction tasks, together with HealthAgentBench, strengthen the life sciences T4 precision medical engineering layer.",
@@ -16130,21 +15372,6 @@
       "io_and_scoring_target": ""
     },
     {
-      "bench_id": "HB-01",
-      "bench_name": "Terminal-Bench-Science",
-      "tier": "harbor_native",
-      "tier_label": "T1 | Native Harbor Format",
-      "node_id": "LF-BIO-15",
-      "discipline": "Life Sciences",
-      "node_short": "Single Cell Basic Processing Toolkit",
-      "relation_type": "Research Workflow / Engineering Acceleration",
-      "task_subset": "v0.1=70 questions / main=97 questions corresponding to the subject subset in the scientific research terminal task (to be split by single task)",
-      "coverage_limit": "It is a scientific research terminal workflow evaluation and does not represent a breakthrough in underlying scientific mechanisms or physical truth modeling.",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
       "bench_id": "HB-02",
       "bench_name": "AI4Sci-Bench (Scale Labs)",
       "tier": "harbor_native",
@@ -16182,21 +15409,6 @@
       "node_id": "TG-CHEM-02",
       "discipline": "Chemistry & Materials",
       "node_short": "Inverse Material Design & Autonomous Synthesis",
-      "relation_type": "Research Workflow / Engineering Acceleration",
-      "task_subset": "Disclosure of 33 long-term scientific research experiments and data analysis tasks (HF gated answer half)",
-      "coverage_limit": "It is an end-to-end scientific research workflow evaluation, not a single physical/biological benchmark true value.",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-02",
-      "bench_name": "AI4Sci-Bench (Scale Labs)",
-      "tier": "harbor_native",
-      "tier_label": "T1 | Native Harbor Format",
-      "node_id": "LF-BIO-15",
-      "discipline": "Life Sciences",
-      "node_short": "Single Cell Basic Processing Toolkit",
       "relation_type": "Research Workflow / Engineering Acceleration",
       "task_subset": "Disclosure of 33 long-term scientific research experiments and data analysis tasks (HF gated answer half)",
       "coverage_limit": "It is an end-to-end scientific research workflow evaluation, not a single physical/biological benchmark true value.",
@@ -16325,21 +15537,6 @@
       "io_and_scoring_target": ""
     },
     {
-      "bench_id": "HB-04",
-      "bench_name": "DrugDiscoveryBench",
-      "tier": "harbor_native",
-      "tier_label": "T1 | Native Harbor Format",
-      "node_id": "LF-BIO-12",
-      "discipline": "Life Sciences",
-      "node_short": "Living Materials & Therapeutics Vision",
-      "relation_type": "Research Workflow / Engineering Acceleration",
-      "task_subset": "82 self-contained drug discovery agent tasks (corresponding to target/molecule/cell subsets)",
-      "coverage_limit": "It is a drug development Agent process evaluation and does not replace CASP/ProteinGym physics/experimental truth scoring.",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
       "bench_id": "HB-05",
       "bench_name": "BiomniBench-DA",
       "tier": "harbor_native",
@@ -16347,21 +15544,6 @@
       "node_id": "LF-BIO-13",
       "discipline": "Life Sciences",
       "node_short": "Cell type definition and characterization",
-      "relation_type": "Research Workflow / Engineering Acceleration",
-      "task_subset": "v2.0.0 official HF publishes 50 open biomedical data analysis tasks",
-      "coverage_limit": "Bioinformatics analysis workflow and process rubric evaluation, does not replace scientific mechanism causal verification",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-05",
-      "bench_name": "BiomniBench-DA",
-      "tier": "harbor_native",
-      "tier_label": "T1 | Native Harbor Format",
-      "node_id": "LF-BIO-15",
-      "discipline": "Life Sciences",
-      "node_short": "Single Cell Basic Processing Toolkit",
       "relation_type": "Research Workflow / Engineering Acceleration",
       "task_subset": "v2.0.0 official HF publishes 50 open biomedical data analysis tasks",
       "coverage_limit": "Bioinformatics analysis workflow and process rubric evaluation, does not replace scientific mechanism causal verification",
@@ -16505,21 +15687,6 @@
       "io_and_scoring_target": "Input: sequence/design candidate space and experimental budget → Output: multiple rounds of design exploration decisions; scoring: biological activity indicators returned by the offline experiment container"
     },
     {
-      "bench_id": "HB-07",
-      "bench_name": "Autonomous Science Bench (ASB)",
-      "tier": "harbor_native",
-      "tier_label": "T1 | Native Harbor Format",
-      "node_id": "LF-BIO-27",
-      "discipline": "Life Sciences",
-      "node_short": "AI biological digital twin and autonomous…",
-      "relation_type": "Research Workflow / Engineering Acceleration",
-      "task_subset": "v0.1 contains 6 DBTL independent experiment planning campaigns",
-      "coverage_limit": "Corresponds to the engineering capabilities of independent biological experimental platforms and does not replace basic life mechanism determination lights.",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
       "bench_id": "HB-08",
       "bench_name": "COMPOSITE-STEM",
       "tier": "harbor_native",
@@ -16599,21 +15766,6 @@
       "bench_name": "ScienceVision",
       "tier": "harbor_native",
       "tier_label": "T1 | Native Harbor Format",
-      "node_id": "LF-BIO-37",
-      "discipline": "Life Sciences",
-      "node_short": "Precise phenotype, personalized treatment, genetic...",
-      "relation_type": "Q&A / Cognitive Reference",
-      "task_subset": "250 scientific observation visual reasoning tasks (50 per domain)",
-      "coverage_limit": "It measures scientific image observation and multi-modal visual understanding, and does not replace physical/pathological quantitative prediction modeling.",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-09",
-      "bench_name": "ScienceVision",
-      "tier": "harbor_native",
-      "tier_label": "T1 | Native Harbor Format",
       "node_id": "TG-CHEM-06",
       "discipline": "Chemistry & Materials",
       "node_short": "Atomic scale preparation and functional assembly",
@@ -16647,21 +15799,6 @@
       "node_id": "LF-BIO-36",
       "discipline": "Life Sciences",
       "node_short": "Gene–Environment–Social Disease Etiology",
-      "relation_type": "Research Workflow / Engineering Acceleration",
-      "task_subset": "75 clinical multimodal and EHR agent tasks covering 9 categories of medical scenarios",
-      "coverage_limit": "It belongs to the clinical engineering and tool application layer and does not replace the study of disease pathogenesis or biological causality.",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-10",
-      "bench_name": "HealthAgentBench (Microsoft)",
-      "tier": "harbor_native",
-      "tier_label": "T1 | Native Harbor Format",
-      "node_id": "LF-BIO-37",
-      "discipline": "Life Sciences",
-      "node_short": "Precise phenotype, personalized treatment, genetic...",
       "relation_type": "Research Workflow / Engineering Acceleration",
       "task_subset": "75 clinical multimodal and EHR agent tasks covering 9 categories of medical scenarios",
       "coverage_limit": "It belongs to the clinical engineering and tool application layer and does not replace the study of disease pathogenesis or biological causality.",
@@ -16914,21 +16051,6 @@
       "bench_name": "ScienceAgentBench [Harbor Adapter]",
       "tier": "harbor_adapter",
       "tier_label": "T2 | Official Harbor Adapter",
-      "node_id": "LF-BIO-15",
-      "discipline": "Life Sciences",
-      "node_short": "Single Cell Basic Processing Toolkit",
-      "relation_type": "Research Workflow / Engineering Acceleration",
-      "task_subset": "102 data-driven scientific discovery programming tasks from top journals",
-      "coverage_limit": "Partially relies on visual/judge scoring, which is a comparison of scientific research programming workflow",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-15",
-      "bench_name": "ScienceAgentBench [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "T2 | Official Harbor Adapter",
       "node_id": "TG-CHEM-02",
       "discipline": "Chemistry & Materials",
       "node_short": "Inverse Material Design & Autonomous Synthesis",
@@ -16962,21 +16084,6 @@
       "node_id": "LF-BIO-13",
       "discipline": "Life Sciences",
       "node_short": "Cell type definition and characterization",
-      "relation_type": "Research Workflow / Engineering Acceleration",
-      "task_subset": "Real bioinformatics end-to-end code and data analysis task set",
-      "coverage_limit": "Bioinformatics data processing and analysis pipeline evaluation, does not replace biological mechanism or causal modeling",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-16",
-      "bench_name": "BixBench [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "T2 | Official Harbor Adapter",
-      "node_id": "LF-BIO-15",
-      "discipline": "Life Sciences",
-      "node_short": "Single Cell Basic Processing Toolkit",
       "relation_type": "Research Workflow / Engineering Acceleration",
       "task_subset": "Real bioinformatics end-to-end code and data analysis task set",
       "coverage_limit": "Bioinformatics data processing and analysis pipeline evaluation, does not replace biological mechanism or causal modeling",
@@ -17067,21 +16174,6 @@
       "node_id": "LF-BIO-36",
       "discipline": "Life Sciences",
       "node_short": "Gene–Environment–Social Disease Etiology",
-      "relation_type": "Research Workflow / Engineering Acceleration",
-      "task_subset": "300 Virtual Electronic Medical Record (FHIR) Clinical Agent Interaction Tasks",
-      "coverage_limit": "It is an interactive evaluation of clinical information tools and does not represent a breakthrough in the pathogenesis of complex diseases.",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-18",
-      "bench_name": "MedAgentBench [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "T2 | Official Harbor Adapter",
-      "node_id": "LF-BIO-37",
-      "discipline": "Life Sciences",
-      "node_short": "Precise phenotype, personalized treatment, genetic...",
       "relation_type": "Research Workflow / Engineering Acceleration",
       "task_subset": "300 Virtual Electronic Medical Record (FHIR) Clinical Agent Interaction Tasks",
       "coverage_limit": "It is an interactive evaluation of clinical information tools and does not represent a breakthrough in the pathogenesis of complex diseases.",

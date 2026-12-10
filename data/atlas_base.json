@@ -6,13 +6,13 @@
       "id": "DOM-BIO",
       "name": "生命科学",
       "color": "#10B981",
-      "total": 161,
+      "total": 135,
       "g_cnt": 22,
       "p4_cnt": 7,
-      "node_cnt": 55,
+      "node_cnt": 47,
       "sci_cnt": 46,
       "meth_cnt": 1,
-      "tool_cnt": 8
+      "tool_cnt": 0
     },
     {
       "id": "DOM-PHYS",
@@ -93,12 +93,12 @@
       "name": "T1 生物大分子",
       "full": "生物大分子结构、功能与设计",
       "color": "#10B981",
-      "node_cnt": 14,
+      "node_cnt": 13,
       "pilot_cnt": 13,
-      "rec_cnt": 33,
+      "rec_cnt": 31,
       "lit": true,
       "sci_cnt": 13,
-      "tool_cnt": 1,
+      "tool_cnt": 0,
       "meth_cnt": 0
     },
     {
@@ -106,12 +106,12 @@
       "name": "T2 细胞与虚拟细胞",
       "full": "细胞身份、空间组织与虚拟细胞",
       "color": "#38BDF8",
-      "node_cnt": 12,
+      "node_cnt": 9,
       "pilot_cnt": 9,
-      "rec_cnt": 33,
+      "rec_cnt": 21,
       "lit": true,
       "sci_cnt": 8,
-      "tool_cnt": 3,
+      "tool_cnt": 0,
       "meth_cnt": 1
     },
     {
@@ -119,12 +119,12 @@
       "name": "T3 基因×环境/物理",
       "full": "基因×环境表型、多尺度与生物物理",
       "color": "#F59E0B",
-      "node_cnt": 11,
+      "node_cnt": 10,
       "pilot_cnt": 0,
-      "rec_cnt": 35,
+      "rec_cnt": 33,
       "lit": true,
       "sci_cnt": 10,
-      "tool_cnt": 1,
+      "tool_cnt": 0,
       "meth_cnt": 0
     },
     {
@@ -132,12 +132,12 @@
       "name": "T4 再生与精准医学",
       "full": "组织再生、精准医学、免疫与衰老",
       "color": "#FB7185",
-      "node_cnt": 8,
+      "node_cnt": 6,
       "pilot_cnt": 0,
-      "rec_cnt": 29,
+      "rec_cnt": 20,
       "lit": true,
       "sci_cnt": 6,
-      "tool_cnt": 2,
+      "tool_cnt": 0,
       "meth_cnt": 0
     },
     {
@@ -145,12 +145,12 @@
       "name": "T5 神经环路与脑",
       "full": "神经环路、记忆机制与脑疾病",
       "color": "#A78BFA",
-      "node_cnt": 10,
+      "node_cnt": 9,
       "pilot_cnt": 0,
-      "rec_cnt": 31,
+      "rec_cnt": 30,
       "lit": true,
       "sci_cnt": 9,
-      "tool_cnt": 1,
+      "tool_cnt": 0,
       "meth_cnt": 0
     }
   ],
@@ -1040,51 +1040,6 @@
       ]
     },
     {
-      "id": "LF-BIO-12",
-      "trunk": "BIO-T1",
-      "branch": "生物分子设计",
-      "short": "活体材料与药物愿景",
-      "title": "活体材料编程与更优药物工程",
-      "status": "工具层",
-      "prio": "不适用",
-      "what": "把物质编程为活体材料、工程化研发更优药物，属于跨学科宏观应用愿景。",
-      "progress": "依托上游从头蛋白设计、小分子结合预测与合成生物学多点协同推进。",
-      "gap": "属于顶层产业与工程愿景，需要拆解成具体分子或制剂子任务后才能评测。",
-      "papers": [],
-      "harbors": [],
-      "members": [
-        "G-SCI-011",
-        "G-NAE-008"
-      ],
-      "count": 2,
-      "is_pilot": true,
-      "is_pure_pilot": false,
-      "tg_id": "TG-BIO-04",
-      "layer": "工具与愿景层",
-      "is_lit": false,
-      "review_status": "✅ 建议通过",
-      "ext_benches": [
-        "HB-04"
-      ],
-      "ext_edges": [
-        {
-          "bench_id": "HB-04",
-          "bench_name": "DrugDiscoveryBench",
-          "tier": "harbor_native",
-          "tier_label": "T1｜原生 Harbor 格式",
-          "node_id": "LF-BIO-12",
-          "discipline": "生命科学",
-          "node_short": "活体材料与药物愿景",
-          "relation_type": "科研工作流/工程加速",
-          "task_subset": "82 项自包含药物发现 Agent 任务（对应靶点/分子/细胞子集）",
-          "coverage_limit": "属药物研发 Agent 流程评测，不替代 CASP/ProteinGym 物理/实验真值打分",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        }
-      ]
-    },
-    {
       "id": "LF-BIO-13",
       "trunk": "BIO-T2",
       "branch": "细胞身份与谱系",
@@ -1254,135 +1209,6 @@
       "ext_edges": []
     },
     {
-      "id": "LF-BIO-15",
-      "trunk": "BIO-T2",
-      "branch": "细胞身份与谱系",
-      "short": "单细胞基础处理工具包",
-      "title": "单细胞数据预处理、整合与表征工具集",
-      "status": "工具层",
-      "prio": "P2",
-      "what": "涵盖批次整合、流式批次整合（开发中）、去噪、可视化降维、标签迁移与基础模型评测 6 项上游数据处理任务。",
-      "progress": "OpenProblems 社区已有较成熟的标准化工作流和基准基线（scVI / Harmony / scGPT）。",
-      "gap": "属于服务科学发现的工程支撑层，属工程支撑工具层，用于服务上游科学任务评测。",
-      "papers": [],
-      "harbors": [
-        {
-          "id": "H-OP-SC6",
-          "name": "OpenProblems 单细胞 6 项",
-          "tier": "tool",
-          "bids": [
-            "B-013",
-            "B-015",
-            "B-016",
-            "B-017",
-            "B-018",
-            "B-020"
-          ],
-          "what": "MIT 开源框架，6 项单细胞基础处理与表征基准（B-015 标注开发中）。",
-          "next": "按需补齐单任务输入/真值切片与底层数据许可。"
-        }
-      ],
-      "members": [
-        "B-013",
-        "B-015",
-        "B-016",
-        "B-017",
-        "B-018",
-        "B-020"
-      ],
-      "count": 6,
-      "is_pilot": true,
-      "is_pure_pilot": false,
-      "tg_id": "TG-BIO-05",
-      "layer": "工具与愿景层",
-      "is_lit": false,
-      "review_status": "✅ 建议通过",
-      "ext_benches": [
-        "HB-01",
-        "HB-02",
-        "HB-05",
-        "HB-15",
-        "HB-16"
-      ],
-      "ext_edges": [
-        {
-          "bench_id": "HB-01",
-          "bench_name": "Terminal-Bench-Science",
-          "tier": "harbor_native",
-          "tier_label": "T1｜原生 Harbor 格式",
-          "node_id": "LF-BIO-15",
-          "discipline": "生命科学",
-          "node_short": "单细胞基础处理工具包",
-          "relation_type": "科研工作流/工程加速",
-          "task_subset": "v0.1=70题 / main=97题科研终端任务中对应学科子集（待按单任务拆分）",
-          "coverage_limit": "属科研终端工作流评测，不代表底层科学机理或物理真值建模突破",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-02",
-          "bench_name": "AI4Sci-Bench (Scale Labs)",
-          "tier": "harbor_native",
-          "tier_label": "T1｜原生 Harbor 格式",
-          "node_id": "LF-BIO-15",
-          "discipline": "生命科学",
-          "node_short": "单细胞基础处理工具包",
-          "relation_type": "科研工作流/工程加速",
-          "task_subset": "公开 33 项长程科研实验与数据分析任务（HF 门控答案半部）",
-          "coverage_limit": "属端到端科研工作流评测，非单一物理/生物基准真值",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-05",
-          "bench_name": "BiomniBench-DA",
-          "tier": "harbor_native",
-          "tier_label": "T1｜原生 Harbor 格式",
-          "node_id": "LF-BIO-15",
-          "discipline": "生命科学",
-          "node_short": "单细胞基础处理工具包",
-          "relation_type": "科研工作流/工程加速",
-          "task_subset": "v2.0.0 官方 HF 公开 50 项开放生物医学数据分析任务",
-          "coverage_limit": "属生信分析工作流与过程 rubric 评测，不替代科学机理因果验证",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-15",
-          "bench_name": "ScienceAgentBench [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "T2｜官方 Harbor 适配器",
-          "node_id": "LF-BIO-15",
-          "discipline": "生命科学",
-          "node_short": "单细胞基础处理工具包",
-          "relation_type": "科研工作流/工程加速",
-          "task_subset": "102 项源自顶刊的数据驱动科学发现编程任务",
-          "coverage_limit": "部分依赖视觉/裁判评分，属科研编程工作流对照",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-16",
-          "bench_name": "BixBench [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "T2｜官方 Harbor 适配器",
-          "node_id": "LF-BIO-15",
-          "discipline": "生命科学",
-          "node_short": "单细胞基础处理工具包",
-          "relation_type": "科研工作流/工程加速",
-          "task_subset": "真实生物信息学端到端代码与数据分析任务集",
-          "coverage_limit": "属生信数据处理分析流水线评测，不替代生物学机理或因果建模",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        }
-      ]
-    },
-    {
       "id": "LF-BIO-16",
       "trunk": "BIO-T2",
       "branch": "空间组织与通讯",
@@ -1539,49 +1365,6 @@
       "tg_id": "TG-BIO-06",
       "layer": "科学问题",
       "is_lit": true,
-      "review_status": "✅ 建议通过",
-      "ext_benches": [],
-      "ext_edges": []
-    },
-    {
-      "id": "LF-BIO-18",
-      "trunk": "BIO-T2",
-      "branch": "空间组织与通讯",
-      "short": "空间组学工具包",
-      "title": "空间预处理、解卷积、高变基因与模拟器",
-      "status": "工具层",
-      "prio": "P2",
-      "what": "涵盖空间原位预处理（开发中）、细胞类型解卷积、空间高变基因检测与空间模拟器 4 项基础任务。",
-      "progress": "Cell2location、Tangram 等经典方法成熟，OpenProblems 提供统一框架。",
-      "gap": "属空间生物学上游工具层，不单独作为科学机理节点定灯。",
-      "papers": [],
-      "harbors": [
-        {
-          "id": "H-OP-SP4",
-          "name": "OpenProblems 空间 4 项",
-          "tier": "tool",
-          "bids": [
-            "B-019",
-            "B-024",
-            "B-025",
-            "B-026"
-          ],
-          "what": "4 项空间组学处理与模拟基准（B-019 标注开发中）。",
-          "next": "待补底层数据许可与任务代码核验。"
-        }
-      ],
-      "members": [
-        "B-019",
-        "B-024",
-        "B-025",
-        "B-026"
-      ],
-      "count": 4,
-      "is_pilot": true,
-      "is_pure_pilot": false,
-      "tg_id": "TG-BIO-06",
-      "layer": "工具与愿景层",
-      "is_lit": false,
       "review_status": "✅ 建议通过",
       "ext_benches": [],
       "ext_edges": []
@@ -1885,45 +1668,6 @@
       ]
     },
     {
-      "id": "LF-BIO-22",
-      "trunk": "BIO-T2",
-      "branch": "AI 虚拟细胞",
-      "short": "跨模态对齐工具包",
-      "title": "单细胞跨模态匹配与模态预测工具集",
-      "status": "工具层",
-      "prio": "P2",
-      "what": "包含单细胞内多组学匹配（Match Modalities）与跨模态预测（Predict Modality）两项工具基准。",
-      "progress": "GLUE、MultiVI 等多组学对齐方法已较成熟，OpenProblems 提供统一接口。",
-      "gap": "仅反映单细胞内部不同测序模态间的对齐，不代表虚拟细胞整体机理建模。",
-      "papers": [],
-      "harbors": [
-        {
-          "id": "H-OP-MM2",
-          "name": "OpenProblems 跨模态 2 项",
-          "tier": "tool",
-          "bids": [
-            "B-021",
-            "B-023"
-          ],
-          "what": "单细胞多组学模态匹配与跨模态预测基准任务。",
-          "next": "待补完整数据切片与底层许可核验。"
-        }
-      ],
-      "members": [
-        "B-021",
-        "B-023"
-      ],
-      "count": 2,
-      "is_pilot": true,
-      "is_pure_pilot": false,
-      "tg_id": "TG-BIO-07",
-      "layer": "工具与愿景层",
-      "is_lit": false,
-      "review_status": "✅ 建议通过",
-      "ext_benches": [],
-      "ext_edges": []
-    },
-    {
       "id": "LF-BIO-23",
       "trunk": "BIO-T3",
       "branch": "基因型×环境表型可塑性与育种",
@@ -2105,51 +1849,6 @@
       "review_status": "📝 初版待审",
       "ext_benches": [],
       "ext_edges": []
-    },
-    {
-      "id": "LF-BIO-27",
-      "trunk": "BIO-T3",
-      "branch": "多尺度生物系统、数字孪生与合成细胞",
-      "short": "AI 生物数字孪生与自主…",
-      "title": "AI 生物数字孪生与自主生物实验平台包",
-      "status": "工具层",
-      "prio": "不适用",
-      "what": "利用 AI 生物数字孪生与自主闭环实验平台（Self-Driving BioLabs）加速生物系统与生物过程优化。",
-      "progress": "自动化云实验室与大语言模型实验规划代理（如 BioPlanner、Coscientist 生物拓展）已在标准克隆与发酵优化中展示原型。",
-      "gap": "属于工程平台与基础设施层，不替代基础科学机理定灯；当前受限于湿实验标准接口、长周期容错与安全审计。",
-      "papers": [],
-      "harbors": [],
-      "members": [
-        "A-DOE25BIO-04",
-        "A-DOE25BIO-05"
-      ],
-      "count": 2,
-      "is_pilot": false,
-      "is_pure_pilot": false,
-      "tg_id": "TG-BIO-09",
-      "layer": "工具与愿景层",
-      "is_lit": false,
-      "review_status": "📝 初版待审",
-      "ext_benches": [
-        "HB-07"
-      ],
-      "ext_edges": [
-        {
-          "bench_id": "HB-07",
-          "bench_name": "Autonomous Science Bench (ASB)",
-          "tier": "harbor_native",
-          "tier_label": "T1｜原生 Harbor 格式",
-          "node_id": "LF-BIO-27",
-          "discipline": "生命科学",
-          "node_short": "AI 生物数字孪生与自主…",
-          "relation_type": "科研工作流/工程加速",
-          "task_subset": "v0.1 含 6 项 DBTL 自主实验规划战役",
-          "coverage_limit": "对应自主生物实验平台工程能力，不替代基础生命机理定灯",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        }
-      ]
     },
     {
       "id": "LF-BIO-28",
@@ -2417,33 +2116,6 @@
       "ext_edges": []
     },
     {
-      "id": "LF-BIO-35",
-      "trunk": "BIO-T4",
-      "branch": "组织器官再生与替代平台",
-      "short": "异种移植替代路径与仿生类…",
-      "title": "异种移植替代路径与仿生类器官芯片体外平台包",
-      "status": "工具层",
-      "prio": "不适用",
-      "what": "通过基因编辑猪等异种移植替代路径与仿生类器官芯片体外平台缓解器官短缺并重构人体生理测试环境。",
-      "progress": "多基因编辑猪肾/心异种移植已进入人体临床同情用药试验，微流控多器官芯片结合 AI 读出在毒理筛选中快速发展。",
-      "gap": "属转化医学工程与体外替代平台层，不替代基础再生机理定灯；异种长期免疫排斥与跨器官芯片标准化仍是工程痛点。",
-      "papers": [],
-      "harbors": [],
-      "members": [
-        "G-SCI-023",
-        "G-CAST2026-009"
-      ],
-      "count": 2,
-      "is_pilot": false,
-      "is_pure_pilot": false,
-      "tg_id": "树外单列",
-      "layer": "工具与愿景层",
-      "is_lit": false,
-      "review_status": "📝 初版待审",
-      "ext_benches": [],
-      "ext_edges": []
-    },
-    {
       "id": "LF-BIO-36",
       "trunk": "BIO-T4",
       "branch": "精准医学与健康疾病多因素机制",
@@ -2543,88 +2215,6 @@
           "relation_type": "社区拓展 Benchmark",
           "task_subset": "端到端生物医学 ML 建模代理任务套件（蛋白/单细胞/药物/影像）",
           "coverage_limit": "非原生 Harbor（T3 待转候选，预发布仓库），需核验许可并编写适配器",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        }
-      ]
-    },
-    {
-      "id": "LF-BIO-37",
-      "trunk": "BIO-T4",
-      "branch": "精准医学与健康疾病多因素机制",
-      "short": "精准表型、个体化治疗、基…",
-      "title": "精准表型、个体化治疗、基因编辑与患者虚拟细胞平台包",
-      "status": "工具层",
-      "prio": "不适用",
-      "what": "集成精准表型刻画、个体化定制疗法、基因编辑临床递送与患者数字孪生虚拟细胞平台包。",
-      "progress": "CRISPR 碱基/先导编辑已获批首个临床疗法（如镰状细胞病），多模态临床大模型与 AI 辅助诊断进入多中心验证阶段。",
-      "gap": "属临床工程与个体化医疗平台集合，不与基础致病机理节点混评；体内精准递送、脱靶安全与临床监管验证仍是核心壁垒。",
-      "papers": [],
-      "harbors": [],
-      "members": [
-        "G-SCI-015",
-        "G-SCI-043",
-        "R-LIFE-004",
-        "R-LIFE-007",
-        "R-LIFE-008",
-        "R-LIFE-047",
-        "A-CELL24-10"
-      ],
-      "count": 7,
-      "is_pilot": false,
-      "is_pure_pilot": false,
-      "tg_id": "TG-BIO-12",
-      "layer": "工具与愿景层",
-      "is_lit": false,
-      "review_status": "📝 初版待审",
-      "ext_benches": [
-        "HB-09",
-        "HB-10",
-        "HB-18"
-      ],
-      "ext_edges": [
-        {
-          "bench_id": "HB-09",
-          "bench_name": "ScienceVision",
-          "tier": "harbor_native",
-          "tier_label": "T1｜原生 Harbor 格式",
-          "node_id": "LF-BIO-37",
-          "discipline": "生命科学",
-          "node_short": "精准表型、个体化治疗、基…",
-          "relation_type": "问答/认知对照",
-          "task_subset": "250 项科学观察视觉推理任务（每领域 50 项）",
-          "coverage_limit": "测的是科学图像观察与多模态视觉理解，不替代物理/病理定量预测建模",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-10",
-          "bench_name": "HealthAgentBench (Microsoft)",
-          "tier": "harbor_native",
-          "tier_label": "T1｜原生 Harbor 格式",
-          "node_id": "LF-BIO-37",
-          "discipline": "生命科学",
-          "node_short": "精准表型、个体化治疗、基…",
-          "relation_type": "科研工作流/工程加速",
-          "task_subset": "75 项涵盖 9 类医疗场景的临床多模态与 EHR 代理任务",
-          "coverage_limit": "属临床工程与工具应用层，不替代疾病致病机理或生物因果研究",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-18",
-          "bench_name": "MedAgentBench [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "T2｜官方 Harbor 适配器",
-          "node_id": "LF-BIO-37",
-          "discipline": "生命科学",
-          "node_short": "精准表型、个体化治疗、基…",
-          "relation_type": "科研工作流/工程加速",
-          "task_subset": "300 项虚拟电子病历（FHIR）临床代理交互任务",
-          "coverage_limit": "属临床信息工具交互评测，不代表复杂疾病致病机理突破",
           "review_status": "",
           "task_or_paper_ids": "",
           "io_and_scoring_target": ""
@@ -3034,32 +2624,6 @@
       "tg_id": "TG-BIO-18",
       "layer": "科学问题",
       "is_lit": true,
-      "review_status": "📝 初版待审",
-      "ext_benches": [],
-      "ext_edges": []
-    },
-    {
-      "id": "LF-BIO-47",
-      "trunk": "BIO-T5",
-      "branch": "大脑记忆机制与数字化工程愿景",
-      "short": "人类记忆数字化存储、操控…",
-      "title": "人类记忆数字化存储、操控与移植",
-      "status": "工具层",
-      "prio": "不适用",
-      "what": "探索人类记忆的数字化读取、存储、操控与移植工程愿景。",
-      "progress": "侵入式脑机接口已在运动意图与语音解码上实现临床突破，海马假体在大鼠与极少数癫痫患者中展示简单序列记忆辅助原型。",
-      "gap": "属于极远期神经工程愿景，建立在 LF-BIO-46 记忆机理彻底阐明之前，当前不适合作为科学机理或评测节点定灯。",
-      "papers": [],
-      "harbors": [],
-      "members": [
-        "G-SCI-097"
-      ],
-      "count": 1,
-      "is_pilot": false,
-      "is_pure_pilot": false,
-      "tg_id": "树外单列",
-      "layer": "工具与愿景层",
-      "is_lit": false,
       "review_status": "📝 初版待审",
       "ext_benches": [],
       "ext_edges": []
@@ -6958,18 +6522,6 @@
       "grp": "TG-CHEM-02",
       "leaf": "—"
     },
-    "G-SCI-011": {
-      "id": "G-SCI-011",
-      "q": "How can matter be programmed into living materials?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "TG-BIO-04",
-      "leaf": "LF-BIO-12"
-    },
     "G-SCI-013": {
       "id": "G-SCI-013",
       "q": "Can we predict the next pandemic?",
@@ -6993,18 +6545,6 @@
       "dom": "生命科学",
       "grp": "TG-BIO-15",
       "leaf": "LF-BIO-40"
-    },
-    "G-SCI-015": {
-      "id": "G-SCI-015",
-      "q": "Can we design and manufacture medicines customized for individual people?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "TG-BIO-12",
-      "leaf": "LF-BIO-37"
     },
     "G-SCI-016": {
       "id": "G-SCI-016",
@@ -7078,18 +6618,6 @@
       "grp": "TG-BIO-14",
       "leaf": "LF-BIO-39"
     },
-    "G-SCI-023": {
-      "id": "G-SCI-023",
-      "q": "Can xenotransplantation solve the shortage of donor organs?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "LF-BIO-35"
-    },
     "G-SCI-025": {
       "id": "G-SCI-025",
       "q": "Can we stop ourselves from aging?",
@@ -7149,18 +6677,6 @@
       "dom": "生命科学",
       "grp": "TG-BIO-20",
       "leaf": "LF-BIO-49"
-    },
-    "G-SCI-043": {
-      "id": "G-SCI-043",
-      "q": "How might genome editing be used to cure disease?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "TG-BIO-12",
-      "leaf": "LF-BIO-37"
     },
     "G-SCI-044": {
       "id": "G-SCI-044",
@@ -7557,18 +7073,6 @@
       "dom": "生命科学",
       "grp": "TG-BIO-20",
       "leaf": "LF-BIO-49"
-    },
-    "G-SCI-097": {
-      "id": "G-SCI-097",
-      "q": "Can human memory be stored, manipulated, and transplanted digitally?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "LF-BIO-47"
     },
     "G-SCI-098": {
       "id": "G-SCI-098",
@@ -8386,18 +7890,6 @@
       "grp": "TG-BIO-17",
       "leaf": "LF-BIO-45"
     },
-    "G-CAST2026-009": {
-      "id": "G-CAST2026-009",
-      "q": "生物组织仿生类器官芯片",
-      "path": "综合榜单",
-      "src": "中国科协：2026十大前沿科学问题",
-      "year": "2026",
-      "url": "https://www.cast.org.cn/xw/MTBD/art/2026/art_704bddece8a5455dbcc1f17904dc349b.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "LF-BIO-35"
-    },
     "G-CAST2026-010": {
       "id": "G-CAST2026-010",
       "q": "阿尔兹海默症 与脑类淋巴及淋巴循环动力学变化相关性",
@@ -8470,18 +7962,6 @@
       "grp": "TG-ENG-03",
       "leaf": "—"
     },
-    "G-NAE-008": {
-      "id": "G-NAE-008",
-      "q": "Engineer better medicines",
-      "path": "综合榜单",
-      "src": "NAE Grand Challenges for Engineering (2008), reproduced in Impacts of National Science Foundation Engineering Research Support on Society (2024), Table 3-2",
-      "year": "2008",
-      "url": "https://www.nationalacademies.org/read/27873/chapter/5",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "TG-BIO-04",
-      "leaf": "LF-BIO-12"
-    },
     "G-NAE-009": {
       "id": "G-NAE-009",
       "q": "Reverse-engineer the brain",
@@ -8542,18 +8022,6 @@
       "grp": "SINGLETON",
       "leaf": "LF-BIO-36"
     },
-    "R-LIFE-004": {
-      "id": "R-LIFE-004",
-      "q": "And, importantly, how can we harness this knowledge for precision medicine—personalizing treatment and prevention approaches for each individual—to improve health for all?",
-      "path": "官方路线图",
-      "src": "NIDDK Strategic Plan for Research (December 2021, updated April 2025)",
-      "year": "2025",
-      "url": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/2025/NIDDK-StrategicPlanforResearch_updated2025_508.pdf",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "TG-BIO-12",
-      "leaf": "LF-BIO-37"
-    },
     "R-LIFE-005": {
       "id": "R-LIFE-005",
       "q": "Identifying and characterizing genetic and molecular mechanisms of health and disease",
@@ -8577,30 +8045,6 @@
       "dom": "生命科学",
       "grp": "TG-BIO-11",
       "leaf": "LF-BIO-34"
-    },
-    "R-LIFE-007": {
-      "id": "R-LIFE-007",
-      "q": "Precision phenotyping: new windows into understanding health and disease",
-      "path": "官方路线图",
-      "src": "NIDDK Strategic Plan for Research (December 2021, updated April 2025)",
-      "year": "2025",
-      "url": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/2025/NIDDK-StrategicPlanforResearch_updated2025_508.pdf",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "TG-BIO-12",
-      "leaf": "LF-BIO-37"
-    },
-    "R-LIFE-008": {
-      "id": "R-LIFE-008",
-      "q": "Developing precision health approaches",
-      "path": "官方路线图",
-      "src": "NIDDK Strategic Plan for Research (December 2021, updated April 2025)",
-      "year": "2025",
-      "url": "https://www.niddk.nih.gov/-/media/Files/Strategic-Plans/2025/NIDDK-StrategicPlanforResearch_updated2025_508.pdf",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "TG-BIO-12",
-      "leaf": "LF-BIO-37"
     },
     "R-LIFE-009": {
       "id": "R-LIFE-009",
@@ -9057,18 +8501,6 @@
       "dom": "能源与工程",
       "grp": "TG-ENG-02",
       "leaf": "—"
-    },
-    "R-LIFE-047": {
-      "id": "R-LIFE-047",
-      "q": "Achieve Individualized Surveillance and Care",
-      "path": "官方路线图",
-      "src": "A New Biology for the 21st Century: Ensuring the United States Leads the Coming Biology Revolution — Report in Brief",
-      "year": "2009",
-      "url": "https://nap.nationalacademies.org/resource/12764/new_biology_final.pdf",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "TG-BIO-12",
-      "leaf": "LF-BIO-37"
     },
     "R-LIFE-048": {
       "id": "R-LIFE-048",
@@ -10894,30 +10326,6 @@
       "grp": "TG-BIO-09",
       "leaf": "LF-BIO-26"
     },
-    "A-DOE25BIO-04": {
-      "id": "A-DOE25BIO-04",
-      "q": "How can AI-driven digital twins enhance the design and optimization of biosystems, ensuring accurate uncertainty quantification and robust performance?",
-      "path": "AI战略报告",
-      "src": "Envisioning Frontiers in AI and Computing for Biological Research — Workshop Brochure",
-      "year": "2025",
-      "url": "https://science.osti.gov/-/media/ber/pdf/workshop-reports/2025/DSL_Frontiers-in-AI-Workshop-Brochure_R3.pdf",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "TG-BIO-09",
-      "leaf": "LF-BIO-27"
-    },
-    "A-DOE25BIO-05": {
-      "id": "A-DOE25BIO-05",
-      "q": "How can autonomous experimentation advance design and optimization of biosystems and bioprocesses?",
-      "path": "AI战略报告",
-      "src": "Envisioning Frontiers in AI and Computing for Biological Research — Workshop Brochure",
-      "year": "2025",
-      "url": "https://science.osti.gov/-/media/ber/pdf/workshop-reports/2025/DSL_Frontiers-in-AI-Workshop-Brochure_R3.pdf",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "TG-BIO-09",
-      "leaf": "LF-BIO-27"
-    },
     "A-DOE25BIO-06": {
       "id": "A-DOE25BIO-06",
       "q": "How can novel AI/ML approaches be integrated with genomic research to discover and manipulate molecular mechanisms in plants, microbes, and microbial communities?",
@@ -11278,18 +10686,6 @@
       "grp": "TG-BIO-06",
       "leaf": "LF-BIO-16"
     },
-    "A-CELL24-10": {
-      "id": "A-CELL24-10",
-      "q": "DIAGNOSTIC VIRTUAL CELL MODELS FOR INDIVIDUAL PATIENTS",
-      "path": "AI战略报告",
-      "src": "How to build the virtual cell with artificial intelligence: Priorities and opportunities",
-      "year": "2024",
-      "url": "https://doi.org/10.1016/j.cell.2024.11.015",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "TG-BIO-12",
-      "leaf": "LF-BIO-37"
-    },
     "A-CELL24-11": {
       "id": "A-CELL24-11",
       "q": "A HYPOTHESIS-GENERATING FRAMEWORK FOR SCIENTIFIC RESEARCH",
@@ -11446,18 +10842,6 @@
       "grp": "TG-BIO-01",
       "leaf": "LF-BIO-01A"
     },
-    "B-013": {
-      "id": "B-013",
-      "q": "Batch Integration",
-      "path": "公开评测基准",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "生命科学",
-      "grp": "TG-BIO-05",
-      "leaf": "LF-BIO-15"
-    },
     "B-014": {
       "id": "B-014",
       "q": "Cell-Cell Communication",
@@ -11470,90 +10854,6 @@
       "grp": "TG-BIO-06",
       "leaf": "LF-BIO-17B"
     },
-    "B-015": {
-      "id": "B-015",
-      "q": "Cyto Batch Integration",
-      "path": "公开评测基准",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "生命科学",
-      "grp": "TG-BIO-05",
-      "leaf": "LF-BIO-15"
-    },
-    "B-016": {
-      "id": "B-016",
-      "q": "Denoising",
-      "path": "公开评测基准",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "生命科学",
-      "grp": "TG-BIO-05",
-      "leaf": "LF-BIO-15"
-    },
-    "B-017": {
-      "id": "B-017",
-      "q": "Dimensionality Reduction for Visualisation",
-      "path": "公开评测基准",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "生命科学",
-      "grp": "TG-BIO-05",
-      "leaf": "LF-BIO-15"
-    },
-    "B-018": {
-      "id": "B-018",
-      "q": "Foundation Models",
-      "path": "公开评测基准",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "生命科学",
-      "grp": "TG-BIO-05",
-      "leaf": "LF-BIO-15"
-    },
-    "B-019": {
-      "id": "B-019",
-      "q": "iST Preprocessing",
-      "path": "公开评测基准",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "生命科学",
-      "grp": "TG-BIO-06",
-      "leaf": "LF-BIO-18"
-    },
-    "B-020": {
-      "id": "B-020",
-      "q": "Label Projection",
-      "path": "公开评测基准",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "生命科学",
-      "grp": "TG-BIO-05",
-      "leaf": "LF-BIO-15"
-    },
-    "B-021": {
-      "id": "B-021",
-      "q": "Match Modalities",
-      "path": "公开评测基准",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "生命科学",
-      "grp": "TG-BIO-07",
-      "leaf": "LF-BIO-22"
-    },
     "B-022": {
       "id": "B-022",
       "q": "Perturbation Prediction",
@@ -11565,54 +10865,6 @@
       "dom": "生命科学",
       "grp": "TG-BIO-07",
       "leaf": "LF-BIO-20A"
-    },
-    "B-023": {
-      "id": "B-023",
-      "q": "Predict Modality",
-      "path": "公开评测基准",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "生命科学",
-      "grp": "TG-BIO-07",
-      "leaf": "LF-BIO-22"
-    },
-    "B-024": {
-      "id": "B-024",
-      "q": "Spatial Decomposition",
-      "path": "公开评测基准",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "生命科学",
-      "grp": "TG-BIO-06",
-      "leaf": "LF-BIO-18"
-    },
-    "B-025": {
-      "id": "B-025",
-      "q": "Spatial Simulators",
-      "path": "公开评测基准",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "生命科学",
-      "grp": "TG-BIO-06",
-      "leaf": "LF-BIO-18"
-    },
-    "B-026": {
-      "id": "B-026",
-      "q": "Spatially Variable Genes",
-      "path": "公开评测基准",
-      "src": "OpenProblems Single-Cell Benchmarks",
-      "year": "undated",
-      "url": "https://openproblems.bio/benchmarks/",
-      "harbor": "partial_need_protocol",
-      "dom": "生命科学",
-      "grp": "TG-BIO-06",
-      "leaf": "LF-BIO-18"
     },
     "B-027": {
       "id": "B-027",
@@ -14845,8 +14097,7 @@
         "TG-PHYS-09B",
         "TG-MATH-06",
         "TG-EARTH-01",
-        "TG-ENG-02",
-        "LF-BIO-15"
+        "TG-ENG-02"
       ],
       "l0_targets": [
         "TG-PHYS-09B",
@@ -14887,8 +14138,7 @@
       "nodes": [
         "TG-CS-05",
         "TG-CHEM-01A",
-        "TG-CHEM-02",
-        "LF-BIO-15"
+        "TG-CHEM-02"
       ],
       "l0_targets": [
         "TG-CS-05"
@@ -14966,8 +14216,7 @@
       "nodes": [
         "LF-BIO-06",
         "LF-BIO-08",
-        "LF-BIO-20A",
-        "LF-BIO-12"
+        "LF-BIO-20A"
       ],
       "l0_targets": [
         "BIO-T1",
@@ -15002,7 +14251,6 @@
       ],
       "nodes": [
         "LF-BIO-13",
-        "LF-BIO-15",
         "LF-BIO-36",
         "LF-BIO-38"
       ],
@@ -15079,8 +14327,7 @@
         "TG-CS-05",
         "TG-CHEM-01A",
         "TG-CHEM-04",
-        "LF-BIO-11",
-        "LF-BIO-27"
+        "LF-BIO-11"
       ],
       "l0_targets": [
         "TG-CS-05",
@@ -15156,7 +14403,6 @@
       ],
       "nodes": [
         "LF-BIO-16",
-        "LF-BIO-37",
         "TG-CHEM-06",
         "TG-ENG-03"
       ],
@@ -15192,7 +14438,6 @@
       ],
       "nodes": [
         "LF-BIO-36",
-        "LF-BIO-37",
         "LF-BIO-38"
       ],
       "l0_targets": [
@@ -15381,7 +14626,6 @@
       ],
       "nodes": [
         "TG-CS-05",
-        "LF-BIO-15",
         "TG-CHEM-02",
         "TG-EARTH-05"
       ],
@@ -15417,7 +14661,6 @@
       ],
       "nodes": [
         "LF-BIO-13",
-        "LF-BIO-15",
         "LF-BIO-23",
         "LF-BIO-38"
       ],
@@ -15485,8 +14728,7 @@
         "生命科学"
       ],
       "nodes": [
-        "LF-BIO-36",
-        "LF-BIO-37"
+        "LF-BIO-36"
       ],
       "l0_targets": [],
       "value": "300 项标准化虚拟电子病历交互任务，与 HealthAgentBench 共同补强生命科学 T4 精准医疗工程层。",
@@ -16130,21 +15372,6 @@
       "io_and_scoring_target": ""
     },
     {
-      "bench_id": "HB-01",
-      "bench_name": "Terminal-Bench-Science",
-      "tier": "harbor_native",
-      "tier_label": "T1｜原生 Harbor 格式",
-      "node_id": "LF-BIO-15",
-      "discipline": "生命科学",
-      "node_short": "单细胞基础处理工具包",
-      "relation_type": "科研工作流/工程加速",
-      "task_subset": "v0.1=70题 / main=97题科研终端任务中对应学科子集（待按单任务拆分）",
-      "coverage_limit": "属科研终端工作流评测，不代表底层科学机理或物理真值建模突破",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
       "bench_id": "HB-02",
       "bench_name": "AI4Sci-Bench (Scale Labs)",
       "tier": "harbor_native",
@@ -16182,21 +15409,6 @@
       "node_id": "TG-CHEM-02",
       "discipline": "化学与材料",
       "node_short": "按需材料逆向设计与智能合成",
-      "relation_type": "科研工作流/工程加速",
-      "task_subset": "公开 33 项长程科研实验与数据分析任务（HF 门控答案半部）",
-      "coverage_limit": "属端到端科研工作流评测，非单一物理/生物基准真值",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-02",
-      "bench_name": "AI4Sci-Bench (Scale Labs)",
-      "tier": "harbor_native",
-      "tier_label": "T1｜原生 Harbor 格式",
-      "node_id": "LF-BIO-15",
-      "discipline": "生命科学",
-      "node_short": "单细胞基础处理工具包",
       "relation_type": "科研工作流/工程加速",
       "task_subset": "公开 33 项长程科研实验与数据分析任务（HF 门控答案半部）",
       "coverage_limit": "属端到端科研工作流评测，非单一物理/生物基准真值",
@@ -16325,21 +15537,6 @@
       "io_and_scoring_target": ""
     },
     {
-      "bench_id": "HB-04",
-      "bench_name": "DrugDiscoveryBench",
-      "tier": "harbor_native",
-      "tier_label": "T1｜原生 Harbor 格式",
-      "node_id": "LF-BIO-12",
-      "discipline": "生命科学",
-      "node_short": "活体材料与药物愿景",
-      "relation_type": "科研工作流/工程加速",
-      "task_subset": "82 项自包含药物发现 Agent 任务（对应靶点/分子/细胞子集）",
-      "coverage_limit": "属药物研发 Agent 流程评测，不替代 CASP/ProteinGym 物理/实验真值打分",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
       "bench_id": "HB-05",
       "bench_name": "BiomniBench-DA",
       "tier": "harbor_native",
@@ -16347,21 +15544,6 @@
       "node_id": "LF-BIO-13",
       "discipline": "生命科学",
       "node_short": "细胞类型定义与表征",
-      "relation_type": "科研工作流/工程加速",
-      "task_subset": "v2.0.0 官方 HF 公开 50 项开放生物医学数据分析任务",
-      "coverage_limit": "属生信分析工作流与过程 rubric 评测，不替代科学机理因果验证",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-05",
-      "bench_name": "BiomniBench-DA",
-      "tier": "harbor_native",
-      "tier_label": "T1｜原生 Harbor 格式",
-      "node_id": "LF-BIO-15",
-      "discipline": "生命科学",
-      "node_short": "单细胞基础处理工具包",
       "relation_type": "科研工作流/工程加速",
       "task_subset": "v2.0.0 官方 HF 公开 50 项开放生物医学数据分析任务",
       "coverage_limit": "属生信分析工作流与过程 rubric 评测，不替代科学机理因果验证",
@@ -16505,21 +15687,6 @@
       "io_and_scoring_target": "输入：序列/设计候选空间与实验预算 → 输出：多轮设计探索决策；评分：离线实验容器返回之生物活性指标"
     },
     {
-      "bench_id": "HB-07",
-      "bench_name": "Autonomous Science Bench (ASB)",
-      "tier": "harbor_native",
-      "tier_label": "T1｜原生 Harbor 格式",
-      "node_id": "LF-BIO-27",
-      "discipline": "生命科学",
-      "node_short": "AI 生物数字孪生与自主…",
-      "relation_type": "科研工作流/工程加速",
-      "task_subset": "v0.1 含 6 项 DBTL 自主实验规划战役",
-      "coverage_limit": "对应自主生物实验平台工程能力，不替代基础生命机理定灯",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
       "bench_id": "HB-08",
       "bench_name": "COMPOSITE-STEM",
       "tier": "harbor_native",
@@ -16599,21 +15766,6 @@
       "bench_name": "ScienceVision",
       "tier": "harbor_native",
       "tier_label": "T1｜原生 Harbor 格式",
-      "node_id": "LF-BIO-37",
-      "discipline": "生命科学",
-      "node_short": "精准表型、个体化治疗、基…",
-      "relation_type": "问答/认知对照",
-      "task_subset": "250 项科学观察视觉推理任务（每领域 50 项）",
-      "coverage_limit": "测的是科学图像观察与多模态视觉理解，不替代物理/病理定量预测建模",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-09",
-      "bench_name": "ScienceVision",
-      "tier": "harbor_native",
-      "tier_label": "T1｜原生 Harbor 格式",
       "node_id": "TG-CHEM-06",
       "discipline": "化学与材料",
       "node_short": "原子尺度制备与功能组装",
@@ -16647,21 +15799,6 @@
       "node_id": "LF-BIO-36",
       "discipline": "生命科学",
       "node_short": "遗传-环境-社会多因素致…",
-      "relation_type": "科研工作流/工程加速",
-      "task_subset": "75 项涵盖 9 类医疗场景的临床多模态与 EHR 代理任务",
-      "coverage_limit": "属临床工程与工具应用层，不替代疾病致病机理或生物因果研究",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-10",
-      "bench_name": "HealthAgentBench (Microsoft)",
-      "tier": "harbor_native",
-      "tier_label": "T1｜原生 Harbor 格式",
-      "node_id": "LF-BIO-37",
-      "discipline": "生命科学",
-      "node_short": "精准表型、个体化治疗、基…",
       "relation_type": "科研工作流/工程加速",
       "task_subset": "75 项涵盖 9 类医疗场景的临床多模态与 EHR 代理任务",
       "coverage_limit": "属临床工程与工具应用层，不替代疾病致病机理或生物因果研究",
@@ -16914,21 +16051,6 @@
       "bench_name": "ScienceAgentBench [Harbor Adapter]",
       "tier": "harbor_adapter",
       "tier_label": "T2｜官方 Harbor 适配器",
-      "node_id": "LF-BIO-15",
-      "discipline": "生命科学",
-      "node_short": "单细胞基础处理工具包",
-      "relation_type": "科研工作流/工程加速",
-      "task_subset": "102 项源自顶刊的数据驱动科学发现编程任务",
-      "coverage_limit": "部分依赖视觉/裁判评分，属科研编程工作流对照",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-15",
-      "bench_name": "ScienceAgentBench [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "T2｜官方 Harbor 适配器",
       "node_id": "TG-CHEM-02",
       "discipline": "化学与材料",
       "node_short": "按需材料逆向设计与智能合成",
@@ -16962,21 +16084,6 @@
       "node_id": "LF-BIO-13",
       "discipline": "生命科学",
       "node_short": "细胞类型定义与表征",
-      "relation_type": "科研工作流/工程加速",
-      "task_subset": "真实生物信息学端到端代码与数据分析任务集",
-      "coverage_limit": "属生信数据处理分析流水线评测，不替代生物学机理或因果建模",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-16",
-      "bench_name": "BixBench [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "T2｜官方 Harbor 适配器",
-      "node_id": "LF-BIO-15",
-      "discipline": "生命科学",
-      "node_short": "单细胞基础处理工具包",
       "relation_type": "科研工作流/工程加速",
       "task_subset": "真实生物信息学端到端代码与数据分析任务集",
       "coverage_limit": "属生信数据处理分析流水线评测，不替代生物学机理或因果建模",
@@ -17067,21 +16174,6 @@
       "node_id": "LF-BIO-36",
       "discipline": "生命科学",
       "node_short": "遗传-环境-社会多因素致…",
-      "relation_type": "科研工作流/工程加速",
-      "task_subset": "300 项虚拟电子病历（FHIR）临床代理交互任务",
-      "coverage_limit": "属临床信息工具交互评测，不代表复杂疾病致病机理突破",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-18",
-      "bench_name": "MedAgentBench [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "T2｜官方 Harbor 适配器",
-      "node_id": "LF-BIO-37",
-      "discipline": "生命科学",
-      "node_short": "精准表型、个体化治疗、基…",
       "relation_type": "科研工作流/工程加速",
       "task_subset": "300 项虚拟电子病历（FHIR）临床代理交互任务",
       "coverage_limit": "属临床信息工具交互评测，不代表复杂疾病致病机理突破",
