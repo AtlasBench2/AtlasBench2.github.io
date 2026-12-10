@@ -861,7 +861,7 @@
           <div class="field">
             <label>绑定星图节点（共 ${STATE.nodes.length} 节点）<span class="req">*</span></label>
             <select class="select" id="fNode">
-              ${domNodes.map(n => `<option value="${esc(n.id)}" ${f.node_id === n.id ? 'selected' : ''}>${esc(n.id)} · ${esc(n.short)} [${esc(n.prio)}]</option>`).join('')}
+              ${domNodes.map(n => `<option value="${esc(n.id)}" ${f.node_id === n.id ? 'selected' : ''}>${esc(n.id)} · ${esc(n.short)}</option>`).join('')}
             </select>
           </div>
           ${selNode ? `
@@ -871,7 +871,6 @@
                   <span class="pill accent mono">${esc(selNode.id)}</span>
                   <span class="pill">${esc(selNode.layer)}</span>
                   <span class="pill">${esc(selNode.status)}</span>
-                  <span class="pill">排期 ${esc(selNode.prio)}</span>
                 </div>
                 <strong>${esc(selNode.title)}</strong>
                 <div style="color:var(--text-muted);margin-top:4px;">${esc(selNode.what)}</div>

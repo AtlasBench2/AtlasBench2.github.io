@@ -447,8 +447,6 @@
 
     <nav class="breadcrumb" id="breadcrumb" aria-label="当前所在层级路径"></nav>
 
-    <button class="p0p1-jump" id="p0p1JumpBtn" title="筛选展示全学科 12 个 P0/P1 优先评测方向">🚀 P0/P1 优先队列 (12)</button>
-
     <div class="spacer"></div>
 
     <div class="search-box">
@@ -558,9 +556,7 @@
       可在左侧栏点击「🏛️ 权威问题来源榜单」浏览全部 58 份报告及对应题数。</p>
       <h3>02 / 学科层级与四层分类结构</h3>
       <p>为便于清晰衡量 AI 的真实科学能力，101 个节点按性质划分为四层：<strong>核心科学问题（86）</strong>、<strong>跨学科方法与规范（4）</strong>、<strong>综合评测基准（3）</strong>以及<strong>工具与愿景层（8）</strong>。其中生命科学已率先完成 T1–T5 五大主干的三级试点展开（55 节点），其余六大学科按二级问题簇呈现（46 节点），后续将按同等颗粒度持续细化。</p>
-      <h3>03 / 节点上的 P0 / P1 / P2 / P3 含义</h3>
-      <p><strong>P0–P3 表示 Harbor 评测任务包的工程推进优先级，并非科研重要性排名：</strong>P0（3 项）为数据与评分脚本齐全的首批实施任务；P1（9 项）为高区分度前沿痛点，第二批优先封包；P2 为成熟基线对照与支撑工具；P3 为长期基础理论前沿或数据受限方向。</p>
-      <h3>04 / 文献证据与外部基准库</h3>
+      <h3>03 / 文献证据与外部基准库</h3>
       <p>全图共关联 <strong>123 条去重学术文献与官方出处</strong>（均附可点击原文链接），以及 <strong>16 个既有评测平台 + 34 项外部 Harbor / Bench 基准</strong>（14 项 T1 原生 Harbor、14 项 T2 官方适配器、6 项 T3 社区拓展基准），帮助专家快速对比已有评测覆盖并定位空白方向。</p>
     </div>
   </div>
@@ -1589,7 +1585,6 @@
       `${i > 0 ? '<span class="bc-sep">›</span>' : ''}<button class="bc-item${i === parts.length - 1 ? ' cur' : ''}" data-bc="${i}">${esc(p.lbl)}</button>`
     ).join('');
     $('breadcrumb').querySelectorAll('[data-bc]').forEach(b => { b.onclick = () => parts[+b.dataset.bc].fn(); });
-    $('p0p1JumpBtn').classList.toggle('active', st.dom === 'P0P1');
   }
 
   function renderSidebar() {
@@ -1597,7 +1592,6 @@
     $('navTitle').textContent = !st.dom ? '全学科一体化目录 (101)' : (st.dom === 'P0P1' ? 'P0/P1 Harbor 优先队列' : `${domById(st.dom).name} · 完整目录`);
 
     let html = `<button class="nav-item${!st.dom ? ' active' : ''}" data-act="home"><i class="dot" style="background:var(--accent)"></i><span class="lbl">🌌 全学科宇宙全景</span><span class="cnt">101</span></button>`;
-    html += `<button class="nav-item${st.dom === 'P0P1' ? ' active' : ''}" data-act="p0p1"><i class="dot" style="background:var(--emerald)"></i><span class="lbl">🚀 P0/P1 跨学科优先队列</span><span class="cnt">12</span></button>`;
     html += `<div class="nav-sec-label">七大学科（全部点亮·点击展开）</div>`;
 
     D.disciplines.forEach(d => {
@@ -1622,7 +1616,7 @@
             mine.forEach(n => {
               const sm = STATUS_COLOR[n.status] || {};
               const dotCls = sm.ring ? 'ring' : (sm.diamond ? 'dia' : '');
-              const ptag = (n.prio === 'P0' || n.prio === 'P1') ? `<span class="mini-tag ${n.prio.toLowerCase()}">${n.prio}</span>` : '';
+              const ptag = '';
               html += `<button class="nav-item lv2${st.sel?.id === n.id ? ' active' : ''}" data-act="node" data-id="${n.id}" title="${esc(n.title)}">
                 <i class="dot ${dotCls}" style="background:${statusHex(n.status)}"></i><span class="lbl">${esc(n.short)}</span>${ptag}
               </button>`;
@@ -1634,8 +1628,7 @@
           const sm = STATUS_COLOR[n.status] || {};
           const dotCls = sm.ring ? 'ring' : '';
           let tag = '';
-          if (n.prio === 'P0' || n.prio === 'P1') tag = `<span class="mini-tag ${n.prio.toLowerCase()}">${n.prio}</span>`;
-          else if (n.layer === '评测基准层') tag = `<span class="mini-tag eval">评测</span>`;
+          if (n.layer === '评测基准层') tag = `<span class="mini-tag eval">评测</span>`;
           else if (n.layer === '跨学科方法层') tag = `<span class="mini-tag meth">方法</span>`;
           html += `<button class="nav-item lv1${st.sel?.id === n.id ? ' active' : ''}" data-act="node" data-id="${n.id}" title="${esc(n.title)}">
             <i class="dot ${dotCls}" style="background:${statusHex(n.status)}"></i><span class="lbl">${esc(n.short)}</span>${tag}
@@ -1728,7 +1721,6 @@
         <div class="pills">
           <span class="pill ${ls.pill}">${esc(ls.short)}</span>
           <span class="pill ${sm.pill}"><i></i>${esc(o.status)}</span>
-          ${pr ? `<span class="pill ${pr.pill}" title="${esc(pr.desc)}">Harbor ${esc(pr.short)}</span>` : ''}
           ${exts.length ? `<span class="pill emerald">+${exts.length} 外部Bench</span>` : ''}
           <span class="pill">${o.count} 条原题</span>
         </div>`;
@@ -1739,8 +1731,7 @@
       } else if (st.tab === 'harbors') {
         body = (plats.length || exts.length)
           ? `${plats.length ? `<div class="sec-title"><span>既有评测平台 / Harbor 挂载 (${plats.length})</span></div>` + plats.map(harborCardHtml).join('') : ''}
-             ${exts.length ? `<div class="sec-title" style="margin-top:4px;"><span>外部 Harbor / 科学基准关联 (${exts.length})</span></div>` + exts.map(hb => extBenchCardHtml(hb, o.id)).join('') : ''}
-             ${pr ? `<div class="sec-card"><div class="sec-title"><span>Harbor 封包推进优先级</span></div><p class="sec-p">${esc(pr.desc)}</p></div>` : ''}`
+             ${exts.length ? `<div class="sec-title" style="margin-top:4px;"><span>外部 Harbor / 科学基准关联 (${exts.length})</span></div>` + exts.map(hb => extBenchCardHtml(hb, o.id)).join('') : ''}`
           : `<div class="sec-card"><p class="sec-p" style="color:var(--text-muted)">当前暂无直接公开评测平台或外部 Harbor 基准，适合作为原创科学评测任务方向。</p></div>`;
       } else if (st.tab === 'raw') {
         body = rawListHtml(o.members);
@@ -1766,7 +1757,6 @@
           <div class="sec-card progress"><div class="sec-title"><span><span class="idx">02</span>当前 AI 进展 · PROGRESS</span></div><p class="sec-p">${esc(o.progress)}</p></div>
           <div class="sec-card gap"><div class="sec-title"><span><span class="idx">03</span>核心短板 · OPEN GAPS</span></div><p class="sec-p">${esc(o.gap)}</p></div>
           ${o.cross_bench && o.cross_bench !== '—' ? `<div class="sec-card"><div class="sec-title"><span>跨学科借用基准</span></div><p class="sec-p">${esc(o.cross_bench)}</p></div>` : ''}
-          ${pr ? `<div class="sec-card"><div class="sec-title"><span><span class="idx">04</span>Harbor 推进优先级</span></div><p class="sec-p">${esc(pr.desc)}</p></div>` : ''}
           ${o.papers && o.papers.length ? `<div class="sec-title" style="margin-top:2px;margin-bottom:-6px;"><span>代表来源速览</span><span>${o.papers.length} 条</span></div>` + o.papers.slice(0, 2).map(paperCardHtml).join('') : ''}
           ${plats.length ? `<div class="sec-title" style="margin-top:2px;margin-bottom:-6px;"><span>既有评测平台 / Harbor</span></div>` + plats.map(harborCardHtml).join('') : ''}
           ${exts.length ? `<div class="sec-title" style="margin-top:2px;margin-bottom:-6px;"><span>外部 Harbor / 科学基准</span><span>${exts.length} 项</span></div>` + exts.slice(0, 3).map(hb => extBenchCardHtml(hb, o.id)).join('') : ''}
@@ -1823,7 +1813,7 @@
       const toolC = mine.filter(n => n.layer === '工具与愿景层').length;
       const pendC = mine.filter(n => (n.review_status || '').includes('待审')).length;
       const p01 = mine.filter(n => ['P0', 'P1'].includes(n.prio)).length;
-      head = `<div class="insp-path"><span>一级学科</span> · <span class="mono">${esc(o.id)}</span></div><h2>${esc(o.name)}</h2><div class="pills"><span class="pill emerald"><i></i>${sciC} 核心科学</span>${methC ? `<span class="pill blue">${methC} 方法/评测</span>` : ''}${toolC ? `<span class="pill">${toolC} 工具层</span>` : ''}<span class="pill amber">${p01} 项 P0/P1</span><span class="pill">${o.total} 条原题</span></div>`;
+      head = `<div class="insp-path"><span>一级学科</span> · <span class="mono">${esc(o.id)}</span></div><h2>${esc(o.name)}</h2><div class="pills"><span class="pill emerald"><i></i>${sciC} 核心科学</span>${methC ? `<span class="pill blue">${methC} 方法/评测</span>` : ''}${toolC ? `<span class="pill">${toolC} 工具层</span>` : ''}<span class="pill">${o.total} 条原题</span></div>`;
       body = isBio
         ? `<div class="sec-card"><div class="sec-title"><span>生命科学五大主干（全部点亮）</span></div>${D.trunks.map(tr => `<button class="row-link" data-jump-trunk="${tr.id}"><span>${esc(tr.name)} · ${esc(tr.full)}</span><span class="mono">${tr.node_cnt} 点 ↗</span></button>`).join('')}</div>`
         : `<div class="sec-card"><div class="sec-title"><span>学科内全部点亮节点 (${mine.length})</span></div>${mine.map(n => `<button class="row-link" data-jump-node="${esc(n.id)}"><span>${esc(n.short)}</span><span class="mono" style="color:${statusHex(n.status)}">${esc(n.status)} ↗</span></button>`).join('')}</div>`;
@@ -1856,7 +1846,6 @@
         </div>
         <div class="sec-card"><div class="sec-title"><span><span class="idx">03</span>一键直达核心视图</span></div>
           <button class="row-link" id="quickHbLib"><span>⬡ 打开 34 项外部 Harbor / 科学基准库</span><span>浏览 ↗</span></button>
-          <button class="row-link" id="quickP0P1"><span>🚀 查看跨学科 P0/P1 Harbor 优先队列 (12项)</span><span>进入 ↗</span></button>
           <button class="row-link" id="quickBio"><span>🧬 下钻生命科学五大主干 (55 节点)</span><span>进入 ↗</span></button>
           <button class="row-link" id="quickChem"><span>⚗️ 下钻化学与材料 (10 节点)</span><span>进入 ↗</span></button>
           <button class="row-link" id="quickPhys"><span>⚛️ 下钻物理与天文 (13 节点)</span><span>进入 ↗</span></button>
@@ -2060,8 +2049,7 @@
     if (h) {
       let tag = '', title = h.label, sub = '';
       if (h.kind === 'node') {
-        const pr = PRIO_EXPLAIN[h.data.prio];
-        tag = `${h.data.layer} · ${h.data.status}${pr ? ' · ' + pr.short : ''}`;
+        tag = `${h.data.layer} · ${h.data.status}`;
         title = h.data.title; sub = h.data.what.slice(0, 66) + '…';
       } else if (h.kind === 'paper') { tag = `论文证据 · ${h.data.venue}`; title = h.data.name; sub = h.data.summary; }
       else if (h.kind === 'harbor') { tag = `Harbor 挂载 · ${(HARBOR_TIER[h.data.tier] || {}).label || h.data.tier}`; title = h.data.name; sub = h.data.what; }
@@ -2112,7 +2100,6 @@
 
   // Controls
   $('brandHome').onclick = goUniverse;
-  $('p0p1JumpBtn').onclick = goP0P1Queue;
   $('backUpBtn').onclick = goUpOneLevel;
   document.querySelectorAll('[data-gf]').forEach(b => {
     b.onclick = () => {
@@ -2318,7 +2305,7 @@
   const searchPool = [
     ...ALL_NODES.map(n => ({
       title: n.title,
-      sub: `${n.dom} · ${n.id} · ${n.layer} · ${n.status}${n.prio ? ' · ' + n.prio : ''}`,
+      sub: `${n.dom} · ${n.id} · ${n.layer} · ${n.status}`,
       kw: `${n.id} ${n.orig_tg || ''} ${n.tg_id || ''} ${n.title} ${n.short} ${n.what} ${n.dom}`,
       run: () => { st.dom = n.dom_id; st.trunk = n.isBio ? n.trunk : null; st.branch = null; st.gFilter = 'all'; selectItem(n, 'node', null, true); }
     })),
