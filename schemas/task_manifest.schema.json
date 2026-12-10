@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scimodel.github.io/schemas/task_manifest.schema.json",
+  "title": "SciModel Modular Harbor Task Manifest (v0.2)",
+  "type": "object",
+  "required": ["schema_version", "submitted_at", "submitter", "target_atlas_version", "modules"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": ["scimodel-task-v0.1", "scimodel-task-v0.2"]
+    },
+    "submitted_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "submitter": { "type": "string", "minLength": 1 },
+    "target_atlas_version": { "type": "string", "minLength": 1 },
+    "modules": {
+      "type": "object",
+      "required": ["m1_science", "m2_data_license", "m3_eval_env", "m4_artifacts"],
+      "properties": {
+        "m1_science": {
+          "type": "object",
+          "required": ["confirmed", "node_id", "scope"],
+          "properties": {
+            "confirmed": { "type": "boolean" },
+            "discipline": { "type": "string" },
+            "node_id": { "type": "string", "minLength": 3 },
+            "node_short": { "type": "string" },
+            "task_title": { "type": "string" },
+            "scope": { "type": "string", "minLength": 1 },
+            "scientific_value": { "type": "string" }
+          }
+        },
+        "m2_data_license": {
+          "type": "object",
+          "required": ["confirmed", "code_license", "data_license", "leakage_control"],
+          "properties": {
+            "confirmed": { "type": "boolean" },
+            "code_license": { "type": "string", "minLength": 1 },
+            "data_license": { "type": "string", "minLength": 1 },
+            "leakage_control": { "type": "string", "minLength": 1 },
+            "manifest_sha256": { "type": "string" }
+          }
+        },
+        "m3_eval_env": {
+          "type": "object",
+          "required": ["confirmed", "io_spec", "primary_metric", "hardware"],
+          "properties": {
+            "confirmed": { "type": "boolean" },
+            "io_spec": { "type": "string", "minLength": 1 },
+            "primary_metric": { "type": "string", "minLength": 1 },
+            "secondary_metrics": { "type": "string" },
+            "hardware": { "type": "string", "minLength": 1 },
+            "oracle_expectation": { "type": "string" },
+            "noop_expectation": { "type": "string" }
+          }
+        },
+        "m4_artifacts": {
+          "type": "object",
+          "required": ["confirmed", "harbor_version"],
+          "properties": {
+            "confirmed": { "type": "boolean" },
+            "harbor_version": { "type": "string", "minLength": 1 },
+            "files": { "type": "array", "items": { "type": "string" } },
+            "external_dataset_url": { "type": "string" },
+            "dockerfile_inline": { "type": "string" },
+            "eval_script_inline": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}
