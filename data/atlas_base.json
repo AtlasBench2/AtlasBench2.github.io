@@ -91,7 +91,7 @@
     {
       "id": "BIO-T1",
       "dom_id": "DOM-BIO",
-      "name": "T1 生物大分子",
+      "name": "生物大分子",
       "full": "生物大分子结构、功能与设计",
       "color": "#10B981",
       "node_cnt": 12,
@@ -103,7 +103,7 @@
     {
       "id": "BIO-T2",
       "dom_id": "DOM-BIO",
-      "name": "T2 细胞与虚拟细胞",
+      "name": "细胞与虚拟细胞",
       "full": "细胞系统、空间组织与合成细胞",
       "color": "#0EA5E9",
       "node_cnt": 12,
@@ -115,7 +115,7 @@
     {
       "id": "BIO-T3",
       "dom_id": "DOM-BIO",
-      "name": "T3 基因环境与多尺度",
+      "name": "基因环境与多尺度",
       "full": "基因环境互作与多尺度生命系统",
       "color": "#F59E0B",
       "node_cnt": 8,
@@ -127,7 +127,7 @@
     {
       "id": "BIO-T4",
       "dom_id": "DOM-BIO",
-      "name": "T4 再生与精准健康",
+      "name": "再生与精准健康",
       "full": "再生、疾病与精准健康",
       "color": "#F43F5E",
       "node_cnt": 6,
@@ -139,7 +139,7 @@
     {
       "id": "BIO-T5",
       "dom_id": "DOM-BIO",
-      "name": "T5 神经环路与脑健康",
+      "name": "神经环路与脑健康",
       "full": "神经环路、脑计算与脑健康",
       "color": "#A855F7",
       "node_cnt": 9,

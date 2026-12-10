@@ -91,7 +91,7 @@
     {
       "id": "BIO-T1",
       "dom_id": "DOM-BIO",
-      "name": "T1 Biomolecules",
+      "name": "Biomolecules",
       "full": "Biomolecular Structure, Function & Design",
       "color": "#10B981",
       "node_cnt": 12,
@@ -103,7 +103,7 @@
     {
       "id": "BIO-T2",
       "dom_id": "DOM-BIO",
-      "name": "T2 Cellular Systems",
+      "name": "Cellular Systems",
       "full": "Cellular Systems, Spatial Organization & Synthetic Cells",
       "color": "#0EA5E9",
       "node_cnt": 12,
@@ -115,7 +115,7 @@
     {
       "id": "BIO-T3",
       "dom_id": "DOM-BIO",
-      "name": "T3 Gene × Env & Multiscale",
+      "name": "Gene × Env & Multiscale",
       "full": "Gene–Environment Interactions & Multiscale Living Systems",
       "color": "#F59E0B",
       "node_cnt": 8,
@@ -127,7 +127,7 @@
     {
       "id": "BIO-T4",
       "dom_id": "DOM-BIO",
-      "name": "T4 Regen & Precision Health",
+      "name": "Regen & Precision Health",
       "full": "Regeneration, Disease & Precision Health",
       "color": "#F43F5E",
       "node_cnt": 6,
@@ -139,7 +139,7 @@
     {
       "id": "BIO-T5",
       "dom_id": "DOM-BIO",
-      "name": "T5 Neural Circuits & Brain",
+      "name": "Neural Circuits & Brain",
       "full": "Neural Circuits, Brain Computation & Brain Health",
       "color": "#A855F7",
       "node_cnt": 9,
