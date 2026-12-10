@@ -31,9 +31,9 @@
     "source_benchmark": "Terminal-Bench-Science",
     "source_benchmark_id": "HB-01",
     "node_ids": [
-      "TG-MATH-01"
+      "TG-CS-04"
     ],
-    "discipline": "数学",
+    "discipline": "信息与计算",
     "tags": [
       "AI4Sci",
       "Harbor",
@@ -207,7 +207,7 @@
     "source_benchmark": "Terminal-Bench-Science",
     "source_benchmark_id": "HB-01",
     "node_ids": [
-      "TG-MATH-01"
+      "TG-MATH-02"
     ],
     "discipline": "数学",
     "tags": [
@@ -251,7 +251,7 @@
     "source_benchmark": "Terminal-Bench-Science",
     "source_benchmark_id": "HB-01",
     "node_ids": [
-      "TG-MATH-01"
+      "TG-MATH-02"
     ],
     "discipline": "数学",
     "tags": [
@@ -273,9 +273,9 @@
     "source_benchmark": "Terminal-Bench-Science",
     "source_benchmark_id": "HB-01",
     "node_ids": [
-      "TG-MATH-01"
+      "TG-CS-04"
     ],
-    "discipline": "数学",
+    "discipline": "信息与计算",
     "tags": [
       "AI4Sci",
       "Harbor",
@@ -295,9 +295,9 @@
     "source_benchmark": "Terminal-Bench-Science",
     "source_benchmark_id": "HB-01",
     "node_ids": [
-      "TG-MATH-01"
+      "TG-CS-04"
     ],
-    "discipline": "数学",
+    "discipline": "信息与计算",
     "tags": [
       "AI4Sci",
       "Harbor",
