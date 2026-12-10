@@ -413,6 +413,18 @@
   .lib-item-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
   .lib-item b { font-size: 13.5px; color: var(--text); }
   .lib-item p { font-size: 12.5px; color: var(--text-muted); margin: 6px 0; line-height: 1.6; }
+  .auth-q-wrap { margin-top: 9px; border-radius: 8px; border: 1px solid var(--border); background: rgba(15,23,42,0.28); overflow: hidden; }
+  body.light .auth-q-wrap { background: #F8FAFC; }
+  .auth-q-head { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border-bottom: 1px solid var(--border); font-size: 11px; color: var(--text-muted); }
+  .auth-q-list { max-height: 210px; overflow-y: auto; padding: 4px 0; }
+  .auth-q-row { display: flex; align-items: flex-start; gap: 8px; padding: 5px 10px; font-size: 12px; line-height: 1.5; border-bottom: 1px dashed rgba(148,163,184,0.14); }
+  .auth-q-row:last-child { border-bottom: none; }
+  .auth-q-idx { flex: 0 0 26px; font-family: ui-monospace,monospace; font-size: 11px; color: var(--text-dim); text-align: right; padding-top: 1px; }
+  .auth-q-text { flex: 1; color: var(--text); word-break: break-word; }
+  .auth-q-node { flex: 0 0 auto; font-size: 10.5px; padding: 1.5px 7px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--accent); cursor: pointer; white-space: nowrap; transition: border-color 0.15s, background 0.15s; }
+  .auth-q-node:hover { border-color: var(--accent); background: rgba(56,189,248,0.12); }
+  .auth-toggle-btn { font-size: 11px; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); background: transparent; color: var(--text-muted); cursor: pointer; }
+  .auth-toggle-btn:hover { color: var(--text); border-color: var(--accent); }
 
   canvas#atlas { touch-action: none; }
   body.embedded { --header-h: 46px; }
@@ -581,7 +593,8 @@
         <button class="icon-btn" data-authcat="ai4sci">AI4Sci 战略报告</button>
         <button class="icon-btn" data-authcat="decadal">学科十年规划</button>
         <button class="icon-btn" data-authcat="bench">开源 Benchmark</button>
-        <input id="authSearch" type="text" placeholder="搜索报告名、机构（如 Science、中国科协、DOE、NASEM、NIH）…" />
+        <input id="authSearch" type="text" placeholder="搜索报告名、机构或具体原题关键词（如 prime、蛋白质、气候）…" />
+        <button class="icon-btn" id="authExpandAllBtn" title="一键展开或收起全部报告的原题明细">收起明细</button>
         <span class="chip" id="authCount">显示 58 / 58</span>
       </div>
       <div id="authList"></div>
@@ -2155,6 +2168,13 @@
     if (/AI for Science|virtual cell|age of artificial intelligence|age of AI|artificial intelligence in science|AI in the Life Sciences|AI and Computing/i.test(src)) return 'ai4sci';
     return 'decadal';
   }
+  const RECORD_TO_NODE = (() => {
+    const m = new Map();
+    ALL_NODES.forEach(n => {
+      (n.members || []).forEach(rid => { if (!m.has(rid)) m.set(rid, n); });
+    });
+    return m;
+  })();
   const AUTH_LIST = (() => {
     const map = new Map();
     Object.entries(D.records || {}).forEach(([rid, r]) => {
@@ -2166,31 +2186,56 @@
           count: 0,
           years: new Set(),
           url: safeUrl(r.url) || '',
-          samples: []
+          records: []
         });
       }
       const item = map.get(name);
       item.count++;
       if (r.year) item.years.add(String(r.year));
       if (!item.url && safeUrl(r.url)) item.url = safeUrl(r.url);
-      if (item.samples.length < 2 && r.q) item.samples.push(r.q);
+      const nd = RECORD_TO_NODE.get(rid);
+      item.records.push({
+        rid,
+        q: r.q || '',
+        year: r.year ? String(r.year) : '',
+        url: safeUrl(r.url) || '',
+        nodeId: nd ? nd.id : '',
+        nodeShort: nd ? nd.short : ''
+      });
     });
     return Array.from(map.values()).sort((a, b) => b.count - a.count);
   })();
 
   let authCatFilter = 'all';
+  let authCollapsedSet = new Set();
+  let authAllCollapsed = false;
   function renderAuthorityLib() {
     const kw = ($('authSearch')?.value || '').trim().toLowerCase();
     const list = AUTH_LIST.filter(item => {
       if (authCatFilter !== 'all' && item.cat !== authCatFilter) return false;
       if (!kw) return true;
-      return (item.name + ' ' + item.samples.join(' ')).toLowerCase().includes(kw);
+      if (item.name.toLowerCase().includes(kw)) return true;
+      return item.records.some(r => r.q.toLowerCase().includes(kw) || r.rid.toLowerCase().includes(kw) || r.nodeShort.toLowerCase().includes(kw));
     });
     const totalQ = list.reduce((acc, x) => acc + x.count, 0);
     $('authCount').textContent = `显示 ${list.length} / ${AUTH_LIST.length} 份（${totalQ} 条原题）`;
-    $('authList').innerHTML = list.map(item => {
+    const expBtn = $('authExpandAllBtn');
+    if (expBtn) expBtn.textContent = authAllCollapsed ? '展开全部明细' : '收起全部明细';
+
+    $('authList').innerHTML = list.map((item, idx) => {
       const cm = AUTH_CAT_META[item.cat] || AUTH_CAT_META.decadal;
       const yrs = Array.from(item.years).sort().join(' / ');
+      const isCollapsed = authCollapsedSet.has(item.name);
+      const matchedRecs = kw && !item.name.toLowerCase().includes(kw)
+        ? item.records.filter(r => r.q.toLowerCase().includes(kw) || r.rid.toLowerCase().includes(kw) || r.nodeShort.toLowerCase().includes(kw))
+        : item.records;
+      const qRows = matchedRecs.map((r, qi) => `
+        <div class="auth-q-row">
+          <span class="auth-q-idx">${qi + 1}.</span>
+          <span class="auth-q-text">${esc(r.q)}</span>
+          ${r.nodeId ? `<button class="auth-q-node" data-auth-jump="${esc(r.nodeId)}" title="在星图中定位该科学问题节点">${esc(r.nodeShort || r.nodeId)} ↗</button>` : ''}
+        </div>
+      `).join('');
       return `<article class="lib-item">
         <div class="lib-item-top">
           <div><b>${item.url ? `<a href="${item.url}" target="_blank" rel="noopener">${esc(item.name)} ↗</a>` : esc(item.name)}</b></div>
@@ -2198,14 +2243,48 @@
             <span class="pill ${cm.pill}" style="font-size:10.5px;padding:1.5px 7px;">${esc(cm.label)}</span>
             ${yrs ? `<span class="pill mono" style="font-size:10.5px;padding:1.5px 7px;">${esc(yrs)}</span>` : ''}
             <span class="pill emerald mono" style="font-size:10.5px;padding:1.5px 7px;">${item.count} 条原题</span>
+            <button class="auth-toggle-btn" data-auth-toggle="${idx}">${isCollapsed ? '展开原题 ▾' : '收起 ▴'}</button>
           </div>
         </div>
-        ${item.samples.length ? `<p style="margin-top:6px;font-size:12px;color:var(--text-muted);">代表问题：${item.samples.map(s => esc(s.slice(0, 56) + (s.length > 56 ? '…' : ''))).join(' ｜ ')}</p>` : ''}
+        ${!isCollapsed ? `<div class="auth-q-wrap">
+          <div class="auth-q-head">
+            <span>共收录 ${matchedRecs.length} 条原题${matchedRecs.length > 5 ? '（可在框内向下滚动浏览全部）' : ''}</span>
+            <span>点击右侧标签可定位至星图节点</span>
+          </div>
+          <div class="auth-q-list">${qRows}</div>
+        </div>` : ''}
       </article>`;
     }).join('');
+
+    $('authList').querySelectorAll('[data-auth-toggle]').forEach(btn => {
+      btn.onclick = () => {
+        const item = list[Number(btn.dataset.authToggle)];
+        if (!item) return;
+        if (authCollapsedSet.has(item.name)) authCollapsedSet.delete(item.name);
+        else authCollapsedSet.add(item.name);
+        renderAuthorityLib();
+      };
+    });
+    $('authList').querySelectorAll('[data-auth-jump]').forEach(btn => {
+      btn.onclick = () => {
+        const nd = nodeById(btn.dataset.authJump);
+        if (!nd) return;
+        $('authorityModal').close();
+        st.dom = nd.dom_id; st.trunk = nd.isBio ? nd.trunk : null; st.branch = null;
+        selectItem(nd, 'node', null, true);
+      };
+    });
   }
   $('authorityBtn').onclick = () => { renderAuthorityLib(); $('authorityModal').showModal(); };
   $('authSearch').addEventListener('input', renderAuthorityLib);
+  if ($('authExpandAllBtn')) {
+    $('authExpandAllBtn').onclick = () => {
+      authAllCollapsed = !authAllCollapsed;
+      if (authAllCollapsed) AUTH_LIST.forEach(x => authCollapsedSet.add(x.name));
+      else authCollapsedSet.clear();
+      renderAuthorityLib();
+    };
+  }
   document.querySelectorAll('[data-authcat]').forEach(b => {
     b.onclick = () => {
       authCatFilter = b.dataset.authcat;
