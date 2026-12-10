@@ -6,7 +6,7 @@
       "id": "DOM-BIO",
       "name": "生命科学",
       "color": "#10B981",
-      "total": 184,
+      "total": 161,
       "g_cnt": 22,
       "p4_cnt": 7,
       "node_cnt": 55,
@@ -18,7 +18,7 @@
       "id": "DOM-PHYS",
       "name": "物理与天文",
       "color": "#818CF8",
-      "total": 131,
+      "total": 113,
       "g_cnt": 10,
       "p4_cnt": 1,
       "node_cnt": 13,
@@ -30,7 +30,7 @@
       "id": "DOM-CHEM",
       "name": "化学与材料",
       "color": "#F59E0B",
-      "total": 81,
+      "total": 74,
       "g_cnt": 9,
       "p4_cnt": 3,
       "node_cnt": 10,
@@ -42,7 +42,7 @@
       "id": "DOM-CS",
       "name": "信息与计算",
       "color": "#38BDF8",
-      "total": 54,
+      "total": 45,
       "g_cnt": 7,
       "p4_cnt": 0,
       "node_cnt": 7,
@@ -54,7 +54,7 @@
       "id": "DOM-EARTH",
       "name": "地球与气候",
       "color": "#14B8A6",
-      "total": 39,
+      "total": 38,
       "g_cnt": 5,
       "p4_cnt": 2,
       "node_cnt": 5,
@@ -66,7 +66,7 @@
       "id": "DOM-ENG",
       "name": "能源与工程",
       "color": "#FB7185",
-      "total": 32,
+      "total": 26,
       "g_cnt": 3,
       "p4_cnt": 0,
       "node_cnt": 4,
@@ -78,7 +78,7 @@
       "id": "DOM-MATH",
       "name": "数学",
       "color": "#E879F9",
-      "total": 30,
+      "total": 26,
       "g_cnt": 7,
       "p4_cnt": 3,
       "node_cnt": 7,
@@ -6886,18 +6886,6 @@
     }
   ],
   "records": {
-    "G-SCI-001": {
-      "id": "G-SCI-001",
-      "q": "What makes prime numbers so special?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "数学",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
     "G-SCI-002": {
       "id": "G-SCI-002",
       "q": "Will the Navier–Stokes problem ever be solved?",
@@ -6922,30 +6910,6 @@
       "grp": "TG-MATH-03",
       "leaf": "—"
     },
-    "G-SCI-004": {
-      "id": "G-SCI-004",
-      "q": "Are there more color pigments to discover?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "化学与材料",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-SCI-005": {
-      "id": "G-SCI-005",
-      "q": "Will the periodic table ever be complete?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "化学与材料",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
     "G-SCI-006": {
       "id": "G-SCI-006",
       "q": "How can we measure interface phenomena on the microscopic level?",
@@ -6968,18 +6932,6 @@
       "harbor": "none",
       "dom": "化学与材料",
       "grp": "TG-CHEM-03",
-      "leaf": "—"
-    },
-    "G-SCI-008": {
-      "id": "G-SCI-008",
-      "q": "Why does life require chirality?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "化学与材料",
-      "grp": "SINGLETON",
       "leaf": "—"
     },
     "G-SCI-009": {
@@ -7017,18 +6969,6 @@
       "dom": "生命科学",
       "grp": "TG-BIO-04",
       "leaf": "LF-BIO-12"
-    },
-    "G-SCI-012": {
-      "id": "G-SCI-012",
-      "q": "What drives reproduction in living systems?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "化学与材料",
-      "grp": "SINGLETON",
-      "leaf": "—"
     },
     "G-SCI-013": {
       "id": "G-SCI-013",
@@ -7090,18 +7030,6 @@
       "grp": "TG-BIO-13",
       "leaf": "LF-BIO-38"
     },
-    "G-SCI-018": {
-      "id": "G-SCI-018",
-      "q": "Is there a scientific basis to the Meridian System in traditional Chinese medicine?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
     "G-SCI-019": {
       "id": "G-SCI-019",
       "q": "How will the next generation of vaccines be made?",
@@ -7162,18 +7090,6 @@
       "grp": "SINGLETON",
       "leaf": "LF-BIO-35"
     },
-    "G-SCI-024": {
-      "id": "G-SCI-024",
-      "q": "What could help conservation of the oceans?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
     "G-SCI-025": {
       "id": "G-SCI-025",
       "q": "Can we stop ourselves from aging?",
@@ -7198,18 +7114,6 @@
       "grp": "TG-BIO-05",
       "leaf": "LF-BIO-14"
     },
-    "G-SCI-027": {
-      "id": "G-SCI-027",
-      "q": "Why are some genomes so big and others very small?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
     "G-SCI-028": {
       "id": "G-SCI-028",
       "q": "Will it be possible to cure all cancers?",
@@ -7221,102 +7125,6 @@
       "dom": "生命科学",
       "grp": "TG-BIO-13",
       "leaf": "LF-BIO-38"
-    },
-    "G-SCI-029": {
-      "id": "G-SCI-029",
-      "q": "What genes make us uniquely human?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-SCI-030": {
-      "id": "G-SCI-030",
-      "q": "How do migratory animals know where they're going?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-SCI-031": {
-      "id": "G-SCI-031",
-      "q": "How many species are there on Earth?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-SCI-032": {
-      "id": "G-SCI-032",
-      "q": "How do organisms evolve?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-SCI-033": {
-      "id": "G-SCI-033",
-      "q": "Why did dinosaurs grow to be so big?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-SCI-034": {
-      "id": "G-SCI-034",
-      "q": "Did ancient humans interbreed with other human-like ancestors?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-SCI-035": {
-      "id": "G-SCI-035",
-      "q": "Why do humans get so attached to dogs and cats?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-SCI-036": {
-      "id": "G-SCI-036",
-      "q": "Will the world's population keep growing indefinitely?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "—"
     },
     "G-SCI-037": {
       "id": "G-SCI-037",
@@ -7330,30 +7138,6 @@
       "grp": "TG-BIO-10",
       "leaf": "LF-BIO-30"
     },
-    "G-SCI-038": {
-      "id": "G-SCI-038",
-      "q": "Is de-extinction possible?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-SCI-039": {
-      "id": "G-SCI-039",
-      "q": "Can humans hibernate?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
     "G-SCI-040": {
       "id": "G-SCI-040",
       "q": "Where do human emotions originate?",
@@ -7365,30 +7149,6 @@
       "dom": "生命科学",
       "grp": "TG-BIO-20",
       "leaf": "LF-BIO-49"
-    },
-    "G-SCI-041": {
-      "id": "G-SCI-041",
-      "q": "Will humans look physically different in the future?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-SCI-042": {
-      "id": "G-SCI-042",
-      "q": "Why were there species explosions and mass extinction?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "—"
     },
     "G-SCI-043": {
       "id": "G-SCI-043",
@@ -7486,18 +7246,6 @@
       "grp": "TG-PHYS-04",
       "leaf": "—"
     },
-    "G-SCI-051": {
-      "id": "G-SCI-051",
-      "q": "Is it possible to live permanently on another planet?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "物理与天文",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
     "G-SCI-052": {
       "id": "G-SCI-052",
       "q": "Why do black holes exist?",
@@ -7532,18 +7280,6 @@
       "harbor": "none",
       "dom": "物理与天文",
       "grp": "TG-PHYS-08",
-      "leaf": "—"
-    },
-    "G-SCI-055": {
-      "id": "G-SCI-055",
-      "q": "What is the origin of cosmic rays?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "物理与天文",
-      "grp": "SINGLETON",
       "leaf": "—"
     },
     "G-SCI-056": {
@@ -7582,18 +7318,6 @@
       "grp": "TG-PHYS-08",
       "leaf": "—"
     },
-    "G-SCI-059": {
-      "id": "G-SCI-059",
-      "q": "What is preventing humans from carrying out deep-space exploration?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "物理与天文",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
     "G-SCI-060": {
       "id": "G-SCI-060",
       "q": "Is Einstein's general theory of relativity correct?",
@@ -7604,54 +7328,6 @@
       "harbor": "none",
       "dom": "物理与天文",
       "grp": "TG-PHYS-06",
-      "leaf": "—"
-    },
-    "G-SCI-061": {
-      "id": "G-SCI-061",
-      "q": "How are pulsars formed?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "物理与天文",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-SCI-062": {
-      "id": "G-SCI-062",
-      "q": "Is our Milky Way Galaxy special?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "物理与天文",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-SCI-063": {
-      "id": "G-SCI-063",
-      "q": "What is the volume, composition, and significance of the deep biosphere?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "物理与天文",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-SCI-064": {
-      "id": "G-SCI-064",
-      "q": "Will humans one day have to leave the planet (or die trying)?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "物理与天文",
-      "grp": "SINGLETON",
       "leaf": "—"
     },
     "G-SCI-065": {
@@ -7702,18 +7378,6 @@
       "grp": "TG-PHYS-06",
       "leaf": "—"
     },
-    "G-SCI-069": {
-      "id": "G-SCI-069",
-      "q": "Is there a diffraction limit?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "物理与天文",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
     "G-SCI-070": {
       "id": "G-SCI-070",
       "q": "What is the microscopic mechanism for high-temperature superconductivity?",
@@ -7726,30 +7390,6 @@
       "grp": "TG-PHYS-10",
       "leaf": "—"
     },
-    "G-SCI-071": {
-      "id": "G-SCI-071",
-      "q": "What are the limits of heat transfer in matter?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "物理与天文",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-SCI-072": {
-      "id": "G-SCI-072",
-      "q": "What are the fundamental principles of collective motion?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "物理与天文",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
     "G-SCI-073": {
       "id": "G-SCI-073",
       "q": "What are the smallest building blocks of matter?",
@@ -7760,30 +7400,6 @@
       "harbor": "none",
       "dom": "物理与天文",
       "grp": "TG-PHYS-05",
-      "leaf": "—"
-    },
-    "G-SCI-074": {
-      "id": "G-SCI-074",
-      "q": "Will we ever travel at the speed of light?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "物理与天文",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-SCI-075": {
-      "id": "G-SCI-075",
-      "q": "What is quantum uncertainty and why is it important?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "物理与天文",
-      "grp": "SINGLETON",
       "leaf": "—"
     },
     "G-SCI-076": {
@@ -7822,30 +7438,6 @@
       "grp": "TG-PHYS-03",
       "leaf": "—"
     },
-    "G-SCI-079": {
-      "id": "G-SCI-079",
-      "q": "Can we make a real, human-size invisibility cloak?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "物理与天文",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-SCI-080": {
-      "id": "G-SCI-080",
-      "q": "Are there any particles that behave oppositely to the properties or states of photons?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "物理与天文",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
     "G-SCI-081": {
       "id": "G-SCI-081",
       "q": "Will the Bose-Einstein condensate be widely used in the future?",
@@ -7856,30 +7448,6 @@
       "harbor": "none",
       "dom": "物理与天文",
       "grp": "TG-PHYS-10",
-      "leaf": "—"
-    },
-    "G-SCI-082": {
-      "id": "G-SCI-082",
-      "q": "Can humans make intense lasers with incoherence comparable to sunlight?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "物理与天文",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-SCI-083": {
-      "id": "G-SCI-083",
-      "q": "What is the maximum speed to which we can accelerate a particle?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "物理与天文",
-      "grp": "SINGLETON",
       "leaf": "—"
     },
     "G-SCI-084": {
@@ -7930,18 +7498,6 @@
       "grp": "TG-CS-06",
       "leaf": "—"
     },
-    "G-SCI-088": {
-      "id": "G-SCI-088",
-      "q": "Can AI replace a doctor?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "信息与计算",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
     "G-SCI-089": {
       "id": "G-SCI-089",
       "q": "Can topological quantum computing be realized?",
@@ -7952,18 +7508,6 @@
       "harbor": "none",
       "dom": "物理与天文",
       "grp": "TG-PHYS-10",
-      "leaf": "—"
-    },
-    "G-SCI-090": {
-      "id": "G-SCI-090",
-      "q": "Can DNA act as an information storage medium?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "信息与计算",
-      "grp": "SINGLETON",
       "leaf": "—"
     },
     "G-SCI-091": {
@@ -7988,30 +7532,6 @@
       "harbor": "none",
       "dom": "能源与工程",
       "grp": "TG-ENG-02",
-      "leaf": "—"
-    },
-    "G-SCI-093": {
-      "id": "G-SCI-093",
-      "q": "How can we develop manufacturing systems on Mars?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "能源与工程",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-SCI-094": {
-      "id": "G-SCI-094",
-      "q": "Is a future of only self-driving cars realistic?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "能源与工程",
-      "grp": "SINGLETON",
       "leaf": "—"
     },
     "G-SCI-095": {
@@ -8074,54 +7594,6 @@
       "grp": "TG-BIO-20",
       "leaf": "LF-BIO-49"
     },
-    "G-SCI-100": {
-      "id": "G-SCI-100",
-      "q": "Why do we fall in love?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-SCI-101": {
-      "id": "G-SCI-101",
-      "q": "How did speech evolve and what parts of the brain control it?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-SCI-102": {
-      "id": "G-SCI-102",
-      "q": "How smart are nonhuman animals?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-SCI-103": {
-      "id": "G-SCI-103",
-      "q": "Why are most people right-handed?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
     "G-SCI-104": {
       "id": "G-SCI-104",
       "q": "Can we cure neurodegenerative diseases?",
@@ -8133,18 +7605,6 @@
       "dom": "生命科学",
       "grp": "TG-BIO-19",
       "leaf": "LF-BIO-48A"
-    },
-    "G-SCI-105": {
-      "id": "G-SCI-105",
-      "q": "Is it possible to predict the future?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "—"
     },
     "G-SCI-106": {
       "id": "G-SCI-106",
@@ -8242,18 +7702,6 @@
       "grp": "TG-CHEM-07",
       "leaf": "—"
     },
-    "G-SCI-114": {
-      "id": "G-SCI-114",
-      "q": "Will we soon see the end of monocultures like wheat, maize, rice, and soy?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "地球与气候",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
     "G-SCI-115": {
       "id": "G-SCI-115",
       "q": "Could we live in a fossil-fuel-free world?",
@@ -8276,30 +7724,6 @@
       "harbor": "none",
       "dom": "能源与工程",
       "grp": "TG-ENG-02",
-      "leaf": "—"
-    },
-    "G-SCI-117": {
-      "id": "G-SCI-117",
-      "q": "Will cold fusion ever be possible?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "能源与工程",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-SCI-118": {
-      "id": "G-SCI-118",
-      "q": "Will injectable, disease-fighting nanobots ever be a reality?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "信息与计算",
-      "grp": "SINGLETON",
       "leaf": "—"
     },
     "G-SCI-119": {
@@ -8362,30 +7786,6 @@
       "grp": "TG-CS-07",
       "leaf": "—"
     },
-    "G-SCI-124": {
-      "id": "G-SCI-124",
-      "q": "Can quantum artificial intelligence imitate the human brain?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "信息与计算",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-SCI-125": {
-      "id": "G-SCI-125",
-      "q": "Could we integrate with computers to form a human-machine hybrid species?",
-      "path": "综合榜单",
-      "src": "SJTU & Science: 125 Questions—Exploration and Discovery (2021 released bilingual list)",
-      "year": "2021",
-      "url": "https://news.sjtu.edu.cn/mtjj/20210412/145693.html",
-      "harbor": "none",
-      "dom": "信息与计算",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
     "G-CAST2021-001": {
       "id": "G-CAST2021-001",
       "q": "如何突破大尺寸晶体材料的制备理论和技术？",
@@ -8434,18 +7834,6 @@
       "grp": "TG-PHYS-01",
       "leaf": "—"
     },
-    "G-CAST2021-005": {
-      "id": "G-CAST2021-005",
-      "q": "地球以外有统一的时间规则吗？",
-      "path": "综合榜单",
-      "src": "中国科协：2021十大前沿科学问题",
-      "year": "2021",
-      "url": "https://www.cast.org.cn/xw/TTXW/art/2021/art_bfc153e076cb428a8dd17f51be05011c.html",
-      "harbor": "none",
-      "dom": "物理与天文",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
     "G-CAST2021-006": {
       "id": "G-CAST2021-006",
       "q": "大脑中的记忆是如何产生和重现的？",
@@ -8468,18 +7856,6 @@
       "harbor": "none",
       "dom": "能源与工程",
       "grp": "TG-ENG-02",
-      "leaf": "—"
-    },
-    "G-CAST2021-008": {
-      "id": "G-CAST2021-008",
-      "q": "铝合金超低温变形双增效应的物理机制是什么？",
-      "path": "综合榜单",
-      "src": "中国科协：2021十大前沿科学问题",
-      "year": "2021",
-      "url": "https://www.cast.org.cn/xw/TTXW/art/2021/art_bfc153e076cb428a8dd17f51be05011c.html",
-      "harbor": "none",
-      "dom": "化学与材料",
-      "grp": "SINGLETON",
       "leaf": "—"
     },
     "G-CAST2021-009": {
@@ -8614,18 +7990,6 @@
       "grp": "TG-PHYS-06",
       "leaf": "—"
     },
-    "G-CAST2022-010": {
-      "id": "G-CAST2022-010",
-      "q": "制约海水提铀的关键科学问题是什么？",
-      "path": "综合榜单",
-      "src": "中国科协：2022十大前沿科学问题",
-      "year": "2022",
-      "url": "https://www.cast.org.cn/xw/TTXW/art/2022/art_5da7b234103c40bd9acbb9a08dc5f60b.html",
-      "harbor": "none",
-      "dom": "化学与材料",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
     "G-CAST2023-001": {
       "id": "G-CAST2023-001",
       "q": "如何实现低能耗人工智能？",
@@ -8636,18 +8000,6 @@
       "harbor": "none",
       "dom": "信息与计算",
       "grp": "TG-CS-06",
-      "leaf": "—"
-    },
-    "G-CAST2023-002": {
-      "id": "G-CAST2023-002",
-      "q": "如何实现飞行器在上层大气层机动飞行？",
-      "path": "综合榜单",
-      "src": "中国科协：2023十大前沿科学问题",
-      "year": "2023",
-      "url": "https://www.cast.org.cn/xw/BWTJ/art/2023/art_32e91b9e6bdd45d5aa8c1dd01b6c72aa.html",
-      "harbor": "none",
-      "dom": "能源与工程",
-      "grp": "SINGLETON",
       "leaf": "—"
     },
     "G-CAST2023-003": {
@@ -8674,18 +8026,6 @@
       "grp": "TG-PHYS-09",
       "leaf": "—"
     },
-    "G-CAST2023-005": {
-      "id": "G-CAST2023-005",
-      "q": "影响高性能纤维发展的基础科学问题是什么？",
-      "path": "综合榜单",
-      "src": "中国科协：2023十大前沿科学问题",
-      "year": "2023",
-      "url": "https://www.cast.org.cn/xw/BWTJ/art/2023/art_32e91b9e6bdd45d5aa8c1dd01b6c72aa.html",
-      "harbor": "none",
-      "dom": "化学与材料",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
     "G-CAST2023-006": {
       "id": "G-CAST2023-006",
       "q": "全球气候变化背景下作物如何适应土壤环境？",
@@ -8697,18 +8037,6 @@
       "dom": "生命科学",
       "grp": "TG-BIO-08",
       "leaf": "LF-BIO-24"
-    },
-    "G-CAST2023-007": {
-      "id": "G-CAST2023-007",
-      "q": "现代陆地生态系统是如何起源的？",
-      "path": "综合榜单",
-      "src": "中国科协：2023十大前沿科学问题",
-      "year": "2023",
-      "url": "https://www.cast.org.cn/xw/BWTJ/art/2023/art_32e91b9e6bdd45d5aa8c1dd01b6c72aa.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
-      "leaf": "—"
     },
     "G-CAST2023-008": {
       "id": "G-CAST2023-008",
@@ -8816,18 +8144,6 @@
       "harbor": "none",
       "dom": "能源与工程",
       "grp": "TG-ENG-02",
-      "leaf": "—"
-    },
-    "G-CAST2024-007": {
-      "id": "G-CAST2024-007",
-      "q": "中国境内发现的古人类是否为现代中国人的祖先",
-      "path": "综合榜单",
-      "src": "中国科协：2024十大前沿科学问题",
-      "year": "2024",
-      "url": "https://www.cast.org.cn/xkx/xw/bwtj/art/2024/art_1423562033.html",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
       "leaf": "—"
     },
     "G-CAST2024-008": {
@@ -9070,18 +8386,6 @@
       "grp": "TG-BIO-17",
       "leaf": "LF-BIO-45"
     },
-    "G-CAST2026-008": {
-      "id": "G-CAST2026-008",
-      "q": "“AI+”构建6G通信智能体网络的机理探究",
-      "path": "综合榜单",
-      "src": "中国科协：2026十大前沿科学问题",
-      "year": "2026",
-      "url": "https://www.cast.org.cn/xw/MTBD/art/2026/art_704bddece8a5455dbcc1f17904dc349b.html",
-      "harbor": "none",
-      "dom": "信息与计算",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
     "G-CAST2026-009": {
       "id": "G-CAST2026-009",
       "q": "生物组织仿生类器官芯片",
@@ -9154,18 +8458,6 @@
       "grp": "TG-EARTH-05",
       "leaf": "—"
     },
-    "G-NAE-005": {
-      "id": "G-NAE-005",
-      "q": "Provide access to clean water",
-      "path": "综合榜单",
-      "src": "NAE Grand Challenges for Engineering (2008), reproduced in Impacts of National Science Foundation Engineering Research Support on Society (2024), Table 3-2",
-      "year": "2008",
-      "url": "https://www.nationalacademies.org/read/27873/chapter/5",
-      "harbor": "none",
-      "dom": "能源与工程",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
     "G-NAE-006": {
       "id": "G-NAE-006",
       "q": "Restore and improve urban infrastructure",
@@ -9176,18 +8468,6 @@
       "harbor": "none",
       "dom": "能源与工程",
       "grp": "TG-ENG-03",
-      "leaf": "—"
-    },
-    "G-NAE-007": {
-      "id": "G-NAE-007",
-      "q": "Advance health informatics",
-      "path": "综合榜单",
-      "src": "NAE Grand Challenges for Engineering (2008), reproduced in Impacts of National Science Foundation Engineering Research Support on Society (2024), Table 3-2",
-      "year": "2008",
-      "url": "https://www.nationalacademies.org/read/27873/chapter/5",
-      "harbor": "none",
-      "dom": "生命科学",
-      "grp": "SINGLETON",
       "leaf": "—"
     },
     "G-NAE-008": {
@@ -9213,54 +8493,6 @@
       "dom": "生命科学",
       "grp": "TG-BIO-17",
       "leaf": "LF-BIO-44"
-    },
-    "G-NAE-010": {
-      "id": "G-NAE-010",
-      "q": "Prevent nuclear terror",
-      "path": "综合榜单",
-      "src": "NAE Grand Challenges for Engineering (2008), reproduced in Impacts of National Science Foundation Engineering Research Support on Society (2024), Table 3-2",
-      "year": "2008",
-      "url": "https://www.nationalacademies.org/read/27873/chapter/5",
-      "harbor": "none",
-      "dom": "能源与工程",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-NAE-011": {
-      "id": "G-NAE-011",
-      "q": "Secure cyberspace",
-      "path": "综合榜单",
-      "src": "NAE Grand Challenges for Engineering (2008), reproduced in Impacts of National Science Foundation Engineering Research Support on Society (2024), Table 3-2",
-      "year": "2008",
-      "url": "https://www.nationalacademies.org/read/27873/chapter/5",
-      "harbor": "none",
-      "dom": "信息与计算",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-NAE-012": {
-      "id": "G-NAE-012",
-      "q": "Enhance virtual reality",
-      "path": "综合榜单",
-      "src": "NAE Grand Challenges for Engineering (2008), reproduced in Impacts of National Science Foundation Engineering Research Support on Society (2024), Table 3-2",
-      "year": "2008",
-      "url": "https://www.nationalacademies.org/read/27873/chapter/5",
-      "harbor": "none",
-      "dom": "信息与计算",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
-    "G-NAE-013": {
-      "id": "G-NAE-013",
-      "q": "Advance personalized learning",
-      "path": "综合榜单",
-      "src": "NAE Grand Challenges for Engineering (2008), reproduced in Impacts of National Science Foundation Engineering Research Support on Society (2024), Table 3-2",
-      "year": "2008",
-      "url": "https://www.nationalacademies.org/read/27873/chapter/5",
-      "harbor": "none",
-      "dom": "信息与计算",
-      "grp": "SINGLETON",
-      "leaf": "—"
     },
     "G-NAE-014": {
       "id": "G-NAE-014",
@@ -11374,18 +10606,6 @@
       "grp": "TG-CS-04",
       "leaf": "—"
     },
-    "R-NL-097": {
-      "id": "R-NL-097",
-      "q": "Birch and Swinnerton-Dyer Conjecture",
-      "path": "官方路线图",
-      "src": "Clay Mathematics Institute Millennium Prize Problems",
-      "year": "2000",
-      "url": "https://www.claymath.org/millennium-problems/",
-      "harbor": "none",
-      "dom": "数学",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
     "R-NL-098": {
       "id": "R-NL-098",
       "q": "Hodge Conjecture",
@@ -11408,18 +10628,6 @@
       "harbor": "none",
       "dom": "数学",
       "grp": "TG-MATH-02",
-      "leaf": "—"
-    },
-    "R-NL-100": {
-      "id": "R-NL-100",
-      "q": "P vs NP",
-      "path": "官方路线图",
-      "src": "Clay Mathematics Institute Millennium Prize Problems",
-      "year": "2000",
-      "url": "https://www.claymath.org/millennium-problems/",
-      "harbor": "none",
-      "dom": "数学",
-      "grp": "SINGLETON",
       "leaf": "—"
     },
     "R-NL-101": {
@@ -11446,18 +10654,6 @@
       "grp": "TG-MATH-03",
       "leaf": "—"
     },
-    "R-NL-103": {
-      "id": "R-NL-103",
-      "q": "Yang-Mills & the Mass Gap",
-      "path": "官方路线图",
-      "src": "Clay Mathematics Institute Millennium Prize Problems",
-      "year": "2000",
-      "url": "https://www.claymath.org/millennium-problems/",
-      "harbor": "none",
-      "dom": "数学",
-      "grp": "SINGLETON",
-      "leaf": "—"
-    },
     "R-NL-104": {
       "id": "R-NL-104",
       "q": "Are such planets habitable?",
@@ -11480,18 +10676,6 @@
       "harbor": "none",
       "dom": "物理与天文",
       "grp": "TG-PHYS-08",
-      "leaf": "—"
-    },
-    "R-NL-106": {
-      "id": "R-NL-106",
-      "q": "Magnetic Resonance Imaging Magnet Field Strength Limits",
-      "path": "官方路线图",
-      "src": "The Current Status and Future Direction of High-Magnetic-Field Science and Technology in the United States",
-      "year": "2024",
-      "url": "https://www.nationalacademies.org/read/27830",
-      "harbor": "none",
-      "dom": "物理与天文",
-      "grp": "SINGLETON",
       "leaf": "—"
     },
     "A-DOE23-01": {
