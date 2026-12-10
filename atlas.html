@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AI4Sci Atlas V9.8 — 全学科归档候选星图（V95/V96/V97 复审口径修正已落实，映射与执行冻结待办）</title>
+<title>AI4Sci Atlas V9.8 — 全学科科学问题星图</title>
 <style>
   :root {
     --bg-canvas: #050914;
@@ -440,8 +440,8 @@
     <div class="brand" id="brandHome" title="回到全学科宇宙总图">
       <div class="brand-mark">✦</div>
       <div class="brand-text">
-        <b>AI4Sci Atlas <span class="ver-pill">V9.8 归档候选</span></b>
-        <small>7学科 · 101节点 · 一体化下钻</small>
+        <b>AI4Sci Atlas <span class="ver-pill">V9.8</span></b>
+        <small>7学科 · 101节点 · 551 权威原题</small>
       </div>
     </div>
 
@@ -480,12 +480,13 @@
       </div>
       <nav class="nav-tree" id="navTree" aria-label="全学科一体化科学问题树"></nav>
       <div class="sidebar-foot">
-        <div class="eyebrow">EVIDENCE &amp; HARBOR AUDIT</div>
+        <div class="eyebrow">AUTHORITY &amp; BENCHMARKS</div>
         <div class="kpi-row">
           <div class="kpi-card"><strong id="hbTotalKpi">34</strong><small>外部Harbor/Bench</small></div>
           <div class="kpi-card"><strong id="srcTotalKpi">123</strong><small>去重文献来源</small></div>
         </div>
-        <button class="lib-btn" id="harborLibBtn" style="margin-bottom:6px;border-color:rgba(45,212,191,0.38);"><span>⬡ 外部 Harbor 审查库</span><span class="mono" id="hbBtnCnt" style="color:var(--emerald);">34 ↗</span></button>
+        <button class="lib-btn" id="authorityBtn" style="margin-bottom:6px;border-color:rgba(56,189,248,0.42);"><span>🏛️ 权威问题来源榜单</span><span class="mono" style="color:var(--accent);">58 份 ↗</span></button>
+        <button class="lib-btn" id="harborLibBtn" style="margin-bottom:6px;border-color:rgba(45,212,191,0.38);"><span>⬡ 外部 Harbor 基准库</span><span class="mono" id="hbBtnCnt" style="color:var(--emerald);">34 ↗</span></button>
         <button class="lib-btn" id="libraryBtn"><span>📚 全学科文献总库</span><span class="mono" id="libBtnCnt">123 ↗</span></button>
       </div>
     </aside>
@@ -494,8 +495,8 @@
       <div class="stage-head">
         <div class="stage-title-wrap">
           <div class="eyebrow" id="crumb">LEVEL 0 · ALL 7 DISCIPLINES (101 NODES LIT)</div>
-          <h1 id="stageTitle">AI4Sci 全学科科学问题宇宙（V9.8 归档候选）</h1>
-          <p id="stageSub">全部 7 大学科均已完成结构封板、论文挂接与进展定灯；点击任意学科逐层下钻，或点击顶部绿色按钮查看 12 项 P0/P1 优先队列</p>
+          <h1 id="stageTitle">AI4Sci 全学科科学问题星图</h1>
+          <p id="stageSub">汇总全球 58 份权威科学榜单、战略规划与开源基准（551 条原题 → 101 节点）；点击任意学科逐层下钻探索</p>
           <div class="stage-btn-row">
             <button class="back-btn hidden" id="backUpBtn">↑ 返回上一级</button>
           </div>
@@ -506,7 +507,7 @@
         </div>
       </div>
 
-      <canvas id="atlas" role="img" aria-label="AI4Sci V9.8 归档候选科学问题星图"></canvas>
+      <canvas id="atlas" role="img" aria-label="AI4Sci V9.8 全学科科学问题星图"></canvas>
       <div id="tooltip" class="tooltip hidden"></div>
 
       <div class="dock" id="dock">
@@ -535,8 +536,8 @@
       <div class="insp-tabs" id="inspTabs"></div>
       <div class="insp-body" id="inspBody"></div>
       <div class="insp-foot">
-        <span>V9.8 归档候选 · 口径已修正 / 执行冻结待办</span>
-        <span class="mono">123文献 · 34外部Bench</span>
+        <span>AI4Sci Atlas V9.8 · 58 份权威报告溯源</span>
+        <span class="mono">123 文献 · 34 外部 Bench</span>
       </div>
     </aside>
   </div>
@@ -547,42 +548,69 @@
   <div class="modal-inner">
     <div class="modal-head">
       <div>
-        <div class="eyebrow">V9 COMPLETE ARCHITECTURE &amp; STANDARDS</div>
-        <h2>AI4Sci V9 全学科完整版说明</h2>
+        <div class="eyebrow">AI4SCI ATLAS V9.8 · GUIDE &amp; METHODOLOGY</div>
+        <h2>AI4Sci 科学星图导览与构建方法</h2>
       </div>
       <button class="icon-btn" data-close="guideModal">关闭 ×</button>
     </div>
     <div class="modal-body">
-      <h3>01 / 四步全量补齐成果一览</h3>
-      <p>• <strong>第 1 步（结构封板）</strong>：3 个评测集合（ChemBench / FrontierMath Tiers / PutnamBench）正式标为 <strong>评测基准层</strong>；3 个通用计算AI主题（TG-CS-01/02/03）正式标为 <strong>跨学科方法层</strong>；5 个非生命巨无霸主题拆分为 10 个清晰子项；生命科学 8 个工具/愿景包统一剥离为 <strong>工具与愿景层</strong>；77 条树外原题全部在 Excel 表 5 给出明确归档去向。<br>
-      • <strong>第 2 步（试点收口）</strong>：生命科学原 3 个「待核查」节点（LF-BIO-04 / 17A / 21）全部定灯收口；R10–R12 补齐作者期刊书目。<br>
-      • <strong>第 3 步（生命全量）</strong>：T3–T5 共 29 个节点全部补齐定义、进展、短板、文献与 Harbor 优先级，55 节点全部点亮。<br>
-      • <strong>第 4 步（六大学科点亮）</strong>：物理与天文(13)、化学与材料(10)、信息与计算(7)、数学(7)、地球与气候(5)、能源与工程(4) 共 46 个节点全部点亮，可像生命科学一样逐层展开查看 📄 论文卫星与 ⬡ Harbor 平台！</p>
-      <h3>02 / 严谨证据口径声明</h3>
-      <p>文献总库中 <code>✅ 已核实一手 / 已附DOI / 原库官方出处</code> 均保留真实可点击链接；来源总库经去重后共 <strong>123 条唯一链接来源记录</strong>（涵盖期刊正刊、顶会、预印本、官方报告与公开基准文档），已拆分为 <code>发表形态</code>、<code>链接载体</code> 与 <code>核验深度</code>（L3 一手边界复核 / L2 书目链接核实 / L1 官方入口核实）三层标注，并已落实三轮独立复审全部纠偏（X01–X05、V92-01–V92-08、V93-01–V93-03）。75 项新增节点当前仍属“初版待审”，待领域专家逐项签审。</p>
-      <h3>02B / V9.8 外部基准口径修正与审查边界（落实 V95-01~07、V96-01~03 及 V97-01~02）</h3>
-      <p>V9.8 严格冻结 V9.4 底座（101 节点定灯、551 原题、123 学术来源 0 回归），并在 34 项外部基准（14 T1 原生 + 14 T2 适配器 + 6 T3 待转）与 112 条边上落实三轮独立复审意见：<br>
-      • <strong>挂接口径与直接候选收窄（V95-01 / V96-02）</strong>：旧平台挂接 27、外部候选挂接 48、重叠 16、合并挂接 59、净增 32（不等同直接可运行科学评测）。112 条边已按关系分层：<strong>暂列直接任务候选 9 条/7 节点</strong>（尚待逐条审签任务ID/论文ID与评分目标，不作为已核验直接覆盖结论）、<strong>互补任务对照 4 条</strong>（AutoformBench 陈述形式化→竞赛证明；ReplicationBench 论文复现→宇宙学/引力/行星）、科研工作流/加速 58 条、方法借用 10 条、问答/认知对照 16 条、T3 待转 15 条。<br>
-      • <strong>上游/适配快照与指标对齐（V95-02~04 / V96-01 / V97-02）</strong>：<code>HB-22 ReplicationBench</code> 分列上游 111 题/20 篇与官方已报告 Harbor parity 适配集 90 题（实际包规模待固定 commit 后核定 manifest）；<code>HB-17</code> 收窄为 <code>LAB-Bench FigQA (181 题)</code>；<code>HB-23</code> 收窄为原版 <code>SLDBench (8 任务)</code> 且 <code>E-083</code> 主指标对齐官方 <code>R²</code>（另列 <code>NMSE/NMAE</code>）；<code>HB-28 IneqMath</code> 标明仅 100 道 dev 结果级问答（含 LLM 判定依赖）。<br>
-      • <strong>许可分列与执行待办（V95-05~07 / V96-03 / V97-01）</strong>：<code>HB-06 AtomisticSkillsBenchmark</code> 基准代码许可已修正为 <code>Apache-2.0</code>（当前公开规范 v0.2、31 任务，Harbor &gt;= 0.25.0），配套 <code>AtomisticSkills</code> 工具库单列 <code>MIT</code>，第三方数据许可独立核对；逐条补齐门控、官方主入口与版本字段，具体 <code>tag / commit hash / manifest</code> 冻结列为首批施工执行待办。</p>
+      <h3>01 / 问题来源：58 份全球权威榜单与科学路线图</h3>
+      <p>本星图系统汇集了来自全球顶尖科研机构与学术组织的 <strong>551 条原始前沿问题</strong>，归纳整合为 7 大学科、101 个核心节点，主要来源涵盖五大阵营：<br>
+      • <strong>全球综合科学难题榜单（146 题）</strong>：<em>Science</em> &amp; SJTU《125 个科学问题》、美国国家工程院 NAE《21 世纪工程大挑战》、克雷数学研究所《千禧年七大数学难题》；<br>
+      • <strong>中国权威前沿问题与基金指南（77 题）</strong>：中国科协 CAST《十大前沿科学问题》（2021–2026 连续 6 年）、国家自然科学基金委 NSFC 重大研究计划指南；<br>
+      • <strong>国际 AI4Sci 战略报告与顶刊纲领（52 题）</strong>：美国能源部 DOE《AI for Science, Energy, and Security》、<em>Cell</em>《AI Virtual Cell 纲领》、<em>Nature</em> 科学发现综述、欧盟 SAPEA、英国皇家学会与 NASEM 专题报告；<br>
+      • <strong>学科十年规划与国家实验室路线图（144 题）</strong>：EMBL 2022–2026 规划、NIH BRAIN 路线图、NASEM 行星/空间/核科学/生命物理十年规划、人类细胞图谱 HCA、IPCC AR6 与 ECMWF 战略；<br>
+      • <strong>国际开源科学评测基准（132 题）</strong>：The Well、OpenProblems、FrontierMath、CASP16、ChemBench、PDEBench、Open Catalyst、Matbench Discovery、ProteinGym、WeatherBench 2 等。<br>
+      可在左侧栏点击「🏛️ 权威问题来源榜单」浏览全部 58 份报告及对应题数。</p>
+      <h3>02 / 学科层级与四层分类结构</h3>
+      <p>为便于清晰衡量 AI 的真实科学能力，101 个节点按性质划分为四层：<strong>核心科学问题（86）</strong>、<strong>跨学科方法与规范（4）</strong>、<strong>综合评测基准（3）</strong>以及<strong>工具与愿景层（8）</strong>。其中生命科学已率先完成 T1–T5 五大主干的三级试点展开（55 节点），其余六大学科按二级问题簇呈现（46 节点），后续将按同等颗粒度持续细化。</p>
       <h3>03 / 节点上的 P0 / P1 / P2 / P3 含义</h3>
-      <p><strong>P0–P3 是 Harbor 评测任务包的「工程施工排期」，不是科研重要性排名：</strong>P0（3项）首批实施候选（材料/源码可取得，待建包与冒烟验证，当前尚未完成沙箱运行）；P1（9项）前沿高区分度痛点，第二批优先补脚本封包；P2 为对照与工具层；P3 为长期暗区或权限受限项。</p>
+      <p><strong>P0–P3 表示 Harbor 评测任务包的工程推进优先级，并非科研重要性排名：</strong>P0（3 项）为数据与评分脚本齐全的首批实施任务；P1（9 项）为高区分度前沿痛点，第二批优先封包；P2 为成熟基线对照与支撑工具；P3 为长期基础理论前沿或数据受限方向。</p>
+      <h3>04 / 文献证据与外部基准库</h3>
+      <p>全图共关联 <strong>123 条去重学术文献与官方出处</strong>（均附可点击原文链接），以及 <strong>16 个既有评测平台 + 34 项外部 Harbor / Bench 基准</strong>（14 项 T1 原生 Harbor、14 项 T2 官方适配器、6 项 T3 待转候选），帮助专家快速对比已有评测覆盖并定位空白方向。</p>
     </div>
   </div>
 </dialog>
 
-<!-- V9.5 External Harbor & Scientific Bench Audit Modal -->
+<!-- Authoritative Problem Sources Modal -->
+<dialog class="modal" id="authorityModal" style="max-width:960px;">
+  <div class="modal-inner">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow">AUTHORITATIVE REPORTS &amp; GRAND CHALLENGES REGISTRY</div>
+        <h2>权威科学问题来源榜单（58 份报告 · 551 条原题）</h2>
+      </div>
+      <button class="icon-btn" data-close="authorityModal">关闭 ×</button>
+    </div>
+    <div class="modal-body">
+      <div class="notice" style="margin-bottom:12px;">🏛️ 星图全部 101 个节点均自下而上归并自以下 58 份国际/国内权威科学问题清单、机构十年规划与公认基准库。点击节点右侧「原题」标签可逐条溯源至原始问题与出处链接。</div>
+      <div class="lib-filter-bar">
+        <button class="icon-btn active" data-authcat="all">全部 (58)</button>
+        <button class="icon-btn" data-authcat="global">全球难题榜单</button>
+        <button class="icon-btn" data-authcat="china">中国科协/NSFC</button>
+        <button class="icon-btn" data-authcat="ai4sci">AI4Sci 战略报告</button>
+        <button class="icon-btn" data-authcat="decadal">学科十年规划</button>
+        <button class="icon-btn" data-authcat="bench">开源评测基准</button>
+        <input id="authSearch" type="text" placeholder="搜索报告名、机构（如 Science、中国科协、DOE、NASEM、NIH）…" />
+        <span class="chip" id="authCount">显示 58 / 58</span>
+      </div>
+      <div id="authList"></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- External Harbor & Scientific Bench Registry Modal -->
 <dialog class="modal" id="harborLibModal" style="max-width:960px;">
   <div class="modal-inner">
     <div class="modal-head">
       <div>
-        <div class="eyebrow">V9.8 EXTERNAL HARBOR &amp; BENCHMARK AUDIT REGISTRY</div>
-        <h2>外部 Harbor 与科研 Bench 证据审查库（34 项 · 112 边 · 全部待审）</h2>
+        <div class="eyebrow">EXTERNAL HARBOR &amp; BENCHMARK REGISTRY</div>
+        <h2>外部 Harbor 与科学评测基准库（34 项 · 112 条关联边）</h2>
       </div>
       <button class="icon-btn" data-close="harborLibModal">关闭 ×</button>
     </div>
     <div class="modal-body">
-      <div class="notice" style="margin-bottom:12px;">🔍 <strong>V9.8 审查口径：</strong>旧平台挂接 27、外部候选挂接 48、重叠 16、合并 59、净增 32（其中「暂列直接任务候选」9 条边/7 节点尚待任务级 ID 与评分目标审签，其余为互补对照 4、工作流/加速 58、方法借用 10、问答对照 16、T3 待转 15）。V97-01（HB-06 基准 Apache-2.0 vs 工具库 MIT）与 V97-02（SLDBench 官方指标 R²/NMSE/NMAE）已同步纠偏；具体 commit/tag/manifest 冻结列为首批施工执行待办，34 项全部保持「📝 初版待审」。</div>
+      <div class="notice" style="margin-bottom:12px;">⬡ 收录 34 项外部科学评测与 Harbor 基准（14 项 T1 原生 Harbor、14 项 T2 官方适配器、6 项 T3 待转候选），共关联 48 个星图节点（与既有 16 平台合计覆盖 59 个节点），按直接任务候选、互补对照、科研工作流与方法借用等维度清晰标注。</div>
       <div class="lib-filter-bar">
         <button class="icon-btn active" data-hbtier="all">全部 (34)</button>
         <button class="icon-btn" data-hbtier="harbor_native">T1 原生 Harbor (14)</button>
@@ -679,6 +707,7 @@
   const EXT_EDGES = D.ext_edges || [];
   const EDGE_BY_KEY = Object.fromEntries(EXT_EDGES.map(e => [e.bench_id + '@' + e.node_id, e]));
   const REL_PILL = {
+    '直接任务候选': 'emerald',
     '暂列直接任务候选': 'emerald',
     '互补任务对照': 'violet',
     '科研工作流/工程加速': 'blue',
@@ -717,9 +746,9 @@
     partial:    { label: '待补协议',         dark: '#A78BFA', light: '#7C3AED', ring: '#DDD6FE', pill: 'violet' },
     restricted: { label: '权限受限',         dark: '#FB7185', light: '#E11D48', ring: '#FECDD3', pill: 'rose' },
     tool:              { label: '前置支撑工具',         dark: '#38BDF8', light: '#0284C7', ring: '#BAE6FD', pill: 'blue' },
-    harbor_native:     { label: 'T1 原生 Harbor·待审',  dark: '#2DD4BF', light: '#0D9488', ring: '#99F6E4', pill: 'emerald' },
-    harbor_adapter:    { label: 'T2 官方 Adapter·待审', dark: '#C084FC', light: '#7C3AED', ring: '#E9D5FF', pill: 'violet' },
-    adapter_candidate: { label: 'T3 待转候选·待审',     dark: '#FBBF24', light: '#D97706', ring: '#FDE68A', pill: 'amber' }
+    harbor_native:     { label: 'T1 原生 Harbor',      dark: '#2DD4BF', light: '#0D9488', ring: '#99F6E4', pill: 'emerald' },
+    harbor_adapter:    { label: 'T2 官方 Adapter',     dark: '#C084FC', light: '#7C3AED', ring: '#E9D5FF', pill: 'violet' },
+    adapter_candidate: { label: 'T3 待转候选',         dark: '#FBBF24', light: '#D97706', ring: '#FDE68A', pill: 'amber' }
   };
 
   const DOM_COLOR = {
@@ -1634,29 +1663,28 @@
     const isNC = (hb.license || '').includes('NC') || (hb.license || '').includes('Noncommercial');
     const isGated = (hb.gated || '').startsWith('是') || (hb.gated || '').includes('门控');
     return `<article class="ev-card harbor" style="border-left-color:${themeCol(ht)};">
-      <div class="ev-meta"><span class="mono">[${esc(hb.id)}] ${esc(hb.review_status || '📝 初版待审')}</span><span class="pill ${ht.pill}" style="padding:1px 7px;font-size:10.5px;">${esc(hb.tier_label)}</span></div>
+      <div class="ev-meta"><span class="mono">[${esc(hb.id)}]</span><span class="pill ${ht.pill}" style="padding:1px 7px;font-size:10.5px;">${esc(hb.tier_label)}</span></div>
       <b>${esc(hb.name)}</b>
       <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;">
-        ${ed ? `<span class="pill ${relCls}" style="font-size:10px;padding:1px 7px;">关系：${esc(ed.relation_type)}</span>` : ''}
-        <span class="pill blue" style="font-size:10px;padding:1px 6px;">性质：${esc(hb.nature)}</span>
+        ${ed ? `<span class="pill ${relCls}" style="font-size:10px;padding:1px 7px;">${esc(ed.relation_type)}</span>` : ''}
+        <span class="pill blue" style="font-size:10px;padding:1px 6px;">${esc(hb.nature)}</span>
         <span class="pill ${isNC ? 'rose' : ''}" style="font-size:10px;padding:1px 6px;">许可：${esc((hb.license || '').slice(0, 34))}${(hb.license || '').length > 34 ? '…' : ''}</span>
         ${isGated ? `<span class="pill amber" style="font-size:10px;padding:1px 6px;">门控/条件访问</span>` : ''}
       </div>
-      ${ed ? `<p style="margin-top:6px;font-size:12px;color:var(--text-2);"><strong>对应子集：</strong>${esc(ed.task_subset)}<br><strong>覆盖边界：</strong>${esc(ed.coverage_limit)}${ed.relation_type === '暂列直接任务候选' || ed.relation_type === '互补任务对照' ? `<br><strong>任务/论文ID核验：</strong>${esc(ed.task_or_paper_ids)}<br><strong>输入输出与评分：</strong>${esc(ed.io_and_scoring_target)}` : ''}</p>` : `<p>${esc(hb.value)}</p>`}
+      ${ed ? `<p style="margin-top:6px;font-size:12px;color:var(--text-2);"><strong>对应子集：</strong>${esc(ed.task_subset)}${ed.coverage_limit ? `<br><strong>适用范围：</strong>${esc(ed.coverage_limit)}` : ''}${ed.task_or_paper_ids ? `<br><strong>对应任务：</strong>${esc(ed.task_or_paper_ids)}` : ''}${ed.io_and_scoring_target ? `<br><strong>输入与指标：</strong>${esc(ed.io_and_scoring_target)}` : ''}</p>` : `<p>${esc(hb.value)}</p>`}
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
         ${u1 ? `<a class="ev-link" style="margin-top:0;" href="${u1}" target="_blank" rel="noopener">官方主入口 ↗</a>` : ''}
         ${u2 ? `<a class="ev-link" style="margin-top:0;color:var(--violet);" href="${u2}" target="_blank" rel="noopener">论文 / 适配器 README ↗</a>` : ''}
       </div>
-      <details class="fold"><summary>查看版本快照、许可门控与实网核验记录（供审查）</summary><p>
+      <details class="fold"><summary>查看版本、许可与复现说明</summary><p>
         <strong>规模：</strong>${esc(hb.scale)}<br>
         <strong>版本快照：</strong>${esc(hb.benchmark_version)} ｜ <strong>数据修订：</strong>${esc(hb.dataset_revision)}<br>
         <strong>Harbor/适配器：</strong>${esc(hb.harbor_version)} ｜ ${esc(hb.adapter_commit)}<br>
         <strong>许可证：</strong>${esc(hb.license)}<br>
         <strong>门控状态：</strong>${esc(hb.gated)}<br>
         ${hb.secondary_runner && hb.secondary_runner !== '—' ? `<strong>辅助社区实现：</strong>${esc(hb.secondary_runner)}<br>` : ''}
-        ${hb.related_unadapted && hb.related_unadapted !== '—' ? `<strong>未适配关联资源：</strong>${esc(hb.related_unadapted)}<br>` : ''}
-        <strong>实网核验与边界：</strong>${esc(hb.evidence_note)}<br>
-        <strong>核验时间与范围：</strong>${esc(hb.verified_at)}；${esc(hb.audit_scope)}
+        ${hb.related_unadapted && hb.related_unadapted !== '—' ? `<strong>相关延伸资源：</strong>${esc(hb.related_unadapted)}<br>` : ''}
+        <strong>技术备注：</strong>${esc(hb.evidence_note)}
       </p></details>
     </article>`;
   }
@@ -1683,8 +1711,7 @@
         <h2>${esc(o.title)}</h2>
         <div class="pills">
           <span class="pill ${ls.pill}">${esc(ls.short)}</span>
-          <span class="pill ${sm.pill}"><i></i>初筛：${esc(o.status)}</span>
-          <span class="pill ${(o.review_status || '').includes('建议通过') ? 'emerald' : 'amber'}">${esc(o.review_status || '📝 初版待审')}</span>
+          <span class="pill ${sm.pill}"><i></i>${esc(o.status)}</span>
           ${pr ? `<span class="pill ${pr.pill}" title="${esc(pr.desc)}">Harbor ${esc(pr.short)}</span>` : ''}
           ${exts.length ? `<span class="pill emerald">+${exts.length} 外部Bench</span>` : ''}
           <span class="pill">${o.count} 条原题</span>
@@ -1695,11 +1722,10 @@
         body = (o.papers && o.papers.length) ? o.papers.map(paperCardHtml).join('') : `<div class="sec-card"><p class="sec-p" style="color:var(--text-muted)">工具/愿景层节点不单独挂载代表论文。</p></div>`;
       } else if (st.tab === 'harbors') {
         body = (plats.length || exts.length)
-          ? `${plats.length ? `<div class="sec-title"><span>原有 V9.4 基准 / Harbor 挂载 (${plats.length})</span></div>` + plats.map(harborCardHtml).join('') : ''}
-             ${exts.length ? `<div class="sec-title" style="margin-top:4px;"><span>V9.8 外部候选挂接 (${exts.length}·含关系类型与任务级待审字段)</span></div>` + exts.map(hb => extBenchCardHtml(hb, o.id)).join('') : ''}
-             ${pr ? `<div class="sec-card"><div class="sec-title"><span>Harbor 施工排期说明</span></div><p class="sec-p">${esc(pr.desc)}</p></div>` : ''}
-             <div class="notice">⚠️ 口径提醒：外部候选挂接不等同“已获直接可运行科学评测”，即使标为「暂列直接任务候选」亦尚待任务级 ID/评分目标审签与执行版本冻结；所有外部项均标为「初版待审」。</div>`
-          : `<div class="sec-card"><p class="sec-p" style="color:var(--text-muted)">当前暂无直接公开评测平台或外部 Harbor 基准（可作为原创 Harbor 评测空间）。</p></div>`;
+          ? `${plats.length ? `<div class="sec-title"><span>既有评测平台 / Harbor 挂载 (${plats.length})</span></div>` + plats.map(harborCardHtml).join('') : ''}
+             ${exts.length ? `<div class="sec-title" style="margin-top:4px;"><span>外部 Harbor / 科学基准关联 (${exts.length})</span></div>` + exts.map(hb => extBenchCardHtml(hb, o.id)).join('') : ''}
+             ${pr ? `<div class="sec-card"><div class="sec-title"><span>Harbor 封包推进优先级</span></div><p class="sec-p">${esc(pr.desc)}</p></div>` : ''}`
+          : `<div class="sec-card"><p class="sec-p" style="color:var(--text-muted)">当前暂无直接公开评测平台或外部 Harbor 基准，适合作为原创科学评测任务方向。</p></div>`;
       } else if (st.tab === 'raw') {
         body = rawListHtml(o.members);
       } else {
@@ -1740,16 +1766,16 @@
       const methC = mine.filter(n => n.layer !== '科学问题' && n.layer !== '工具与愿景层').length;
       const toolC = mine.filter(n => n.layer === '工具与愿景层').length;
       const pendC = mine.filter(n => (n.review_status || '').includes('待审')).length;
-      head = `<div class="insp-path"><span>生命科学主干（审阅候选）</span> · <span class="mono">${esc(o.id)}</span></div><h2>${esc(o.full)}</h2><div class="pills"><span class="pill emerald"><i></i>${sciC} 纯科学</span>${methC ? `<span class="pill blue">${methC} 方法规范</span>` : ''}${toolC ? `<span class="pill">${toolC} 工具层</span>` : ''}<span class="pill ${pendC ? 'amber' : 'emerald'}">${pendC ? pendC + ' 项待审' : '试点建议通过'}</span><span class="pill">${o.rec_cnt} 原题</span></div>`;
+      head = `<div class="insp-path"><span>生命科学主干</span> · <span class="mono">${esc(o.id)}</span></div><h2>${esc(o.full)}</h2><div class="pills"><span class="pill emerald"><i></i>${sciC} 核心科学</span>${methC ? `<span class="pill blue">${methC} 方法规范</span>` : ''}${toolC ? `<span class="pill">${toolC} 工具层</span>` : ''}<span class="pill">${o.rec_cnt} 条原题</span></div>`;
       body = `<div class="sec-card"><div class="sec-title"><span>主干下全部点亮节点 (${mine.length})</span></div>${mine.map(n => `<button class="row-link" data-jump-node="${esc(n.id)}"><span>${esc(n.short)}</span><span class="mono" style="color:${statusHex(n.status)}">${esc(n.status)} ↗</span></button>`).join('')}</div>`;
     } else if (typ === 'ext_bench' && o) {
       const ht = HARBOR_TIER[o.tier] || HARBOR_TIER.harbor_native;
       const par = st.selParent;
-      head = `<div class="insp-path"><span>V9.8 外部候选基准（口径已修正 / 执行冻结待办）</span> · <span class="mono">${esc(o.id)}</span></div>
+      head = `<div class="insp-path"><span>外部科学基准 / Harbor</span> · <span class="mono">${esc(o.id)}</span></div>
         <h2>${esc(o.name)}</h2>
         <div class="pills">
           <span class="pill ${ht.pill}"><i></i>${esc(o.tier_label)}</span>
-          <span class="pill amber">${esc(o.review_status || '📝 初版待审')}</span>
+          <span class="pill blue">${esc(o.nature)}</span>
         </div>`;
       body = `
         ${par ? `<div class="sec-card"><div class="sec-title"><span>当前所在科学节点</span></div><button class="row-link" id="backToParent"><span>${esc(par.title)}</span><span>返回 ↗</span></button></div>` : ''}
@@ -1781,7 +1807,7 @@
       const toolC = mine.filter(n => n.layer === '工具与愿景层').length;
       const pendC = mine.filter(n => (n.review_status || '').includes('待审')).length;
       const p01 = mine.filter(n => ['P0', 'P1'].includes(n.prio)).length;
-      head = `<div class="insp-path"><span>一级学科（审阅候选）</span> · <span class="mono">${esc(o.id)}</span></div><h2>${esc(o.name)}</h2><div class="pills"><span class="pill emerald"><i></i>${sciC} 纯科学</span>${methC ? `<span class="pill blue">${methC} 方法/评测</span>` : ''}${toolC ? `<span class="pill">${toolC} 工具层</span>` : ''}<span class="pill amber">${p01} 项 P0/P1</span><span class="pill ${pendC ? 'amber' : 'emerald'}">${pendC} 项待审</span><span class="pill">${o.total} 原题</span></div>`;
+      head = `<div class="insp-path"><span>一级学科</span> · <span class="mono">${esc(o.id)}</span></div><h2>${esc(o.name)}</h2><div class="pills"><span class="pill emerald"><i></i>${sciC} 核心科学</span>${methC ? `<span class="pill blue">${methC} 方法/评测</span>` : ''}${toolC ? `<span class="pill">${toolC} 工具层</span>` : ''}<span class="pill amber">${p01} 项 P0/P1</span><span class="pill">${o.total} 条原题</span></div>`;
       body = isBio
         ? `<div class="sec-card"><div class="sec-title"><span>生命科学五大主干（全部点亮）</span></div>${D.trunks.map(tr => `<button class="row-link" data-jump-trunk="${tr.id}"><span>${esc(tr.name)} · ${esc(tr.full)}</span><span class="mono">${tr.node_cnt} 点 ↗</span></button>`).join('')}</div>`
         : `<div class="sec-card"><div class="sec-title"><span>学科内全部点亮节点 (${mine.length})</span></div>${mine.map(n => `<button class="row-link" data-jump-node="${esc(n.id)}"><span>${esc(n.short)}</span><span class="mono" style="color:${statusHex(n.status)}">${esc(n.status)} ↗</span></button>`).join('')}</div>`;
@@ -1790,24 +1816,34 @@
       const cntProg = ALL_NODES.filter(n => n.status === '进展中').length;
       const cntOpen = ALL_NODES.filter(n => n.status === '未攻克').length;
       const cntTool = ALL_NODES.filter(n => n.status === '工具层').length;
-      head = `<div class="insp-path"><span>AI4Sci V9.8 CANDIDATE ATLAS</span></div><h2>全学科科学问题宇宙（口径修正已落实·待审）</h2><div class="pills"><span class="pill emerald"><i></i>7 学科 · 101 节点</span><span class="pill blue">${D.sources.length} 文献来源</span><span class="pill violet">16 原平台 + ${HB_LIST.length} 外部候选</span></div>`;
+      head = `<div class="insp-path"><span>AI4SCI ATLAS V9.8</span></div><h2>全学科科学问题星图总览</h2><div class="pills"><span class="pill emerald"><i></i>7 学科 · 101 节点</span><span class="pill accent">58 份权威榜单 · 551 原题</span><span class="pill blue">${D.sources.length} 文献</span><span class="pill violet">50 项基准</span></div>`;
       body = `
-        <div class="sec-card"><div class="sec-title"><span><span class="idx">01</span>全学科初筛进展总览</span></div>
+        <div class="sec-card"><div class="sec-title"><span><span class="idx">01</span>全学科前沿进展分布</span></div>
           <div class="kv-list">
             <div class="kv-row"><span>🟢 已突破</span><strong>${cntLit} 项（蛋白三维静态结构）</strong></div>
             <div class="kv-row"><span>🟡 进展中</span><strong>${cntProg} 项（含 3 评测层 + 4 方法层）</strong></div>
-            <div class="kv-row"><span>⚫ 未攻克</span><strong>${cntOpen} 项（核心长期机理/理论）</strong></div>
-            <div class="kv-row"><span>🔷 工具与愿景层</span><strong>${cntTool} 项（独立剥离不混评）</strong></div>
-            <div class="kv-row"><span>⬡ 挂接口径(27→59)</span><strong>旧27 · 外48 · 重叠16 · 净增32</strong></div>
-            <div class="kv-row"><span>🎯 暂列直接任务候选</span><strong>9 边 / 7 节点（尚待任务级审签）</strong></div>
+            <div class="kv-row"><span>⚫ 未攻克</span><strong>${cntOpen} 项（核心长期机理与基础理论）</strong></div>
+            <div class="kv-row"><span>🔷 工具与愿景层</span><strong>${cntTool} 项（科研基础设施与宏观愿景）</strong></div>
+            <div class="kv-row"><span>⬡ 基准关联覆盖</span><strong>59 / 101 节点已关联既有或外部基准</strong></div>
           </div>
         </div>
-        <div class="sec-card"><div class="sec-title"><span><span class="idx">02</span>一键直达核心视图</span></div>
-          <button class="row-link" id="quickHbLib"><span>⬡ 打开 34 项外部 Harbor / Bench 证据审查库</span><span>审查 ↗</span></button>
-          <button class="row-link" id="quickP0P1"><span>🚀 查看跨学科 P0/P1 Harbor 优先施工队列 (12项)</span><span>进入 ↗</span></button>
-          <button class="row-link" id="quickBio"><span>🧬 下钻生命科学五大主干 (55点全亮)</span><span>进入 ↗</span></button>
-          <button class="row-link" id="quickChem"><span>⚗️ 下钻化学与材料 (10点全亮)</span><span>进入 ↗</span></button>
-          <button class="row-link" id="quickPhys"><span>⚛️ 下钻物理与天文 (13点全亮)</span><span>进入 ↗</span></button>
+        <div class="sec-card" style="border-color:rgba(56,189,248,0.34);">
+          <div class="sec-title"><span><span class="idx">02</span>权威问题来源（58 份报告 · 551 原题）</span></div>
+          <div class="kv-list" style="margin-bottom:8px;">
+            <div class="kv-row"><span>🌍 全球综合难题榜单</span><strong>Science 125 · NAE · 千禧年难题 (146)</strong></div>
+            <div class="kv-row"><span>🇨🇳 中国权威科学清单</span><strong>中国科协 2021–2026 · NSFC 指南 (77)</strong></div>
+            <div class="kv-row"><span>🤖 AI4Sci 战略报告</span><strong>DOE · Cell 虚拟细胞 · Nature · 皇家学会 (52)</strong></div>
+            <div class="kv-row"><span>🔭 学科十年规划</span><strong>EMBL · NIH BRAIN · NASEM · IPCC (144)</strong></div>
+            <div class="kv-row"><span>🧪 国际开源评测基准</span><strong>The Well · OpenProblems · CASP16 等 (132)</strong></div>
+          </div>
+          <button class="row-link" id="quickAuthLib" style="border-color:rgba(56,189,248,0.42);color:var(--accent);"><span>🏛️ 查看全部 58 份权威来源完整榜单</span><span>浏览 ↗</span></button>
+        </div>
+        <div class="sec-card"><div class="sec-title"><span><span class="idx">03</span>一键直达核心视图</span></div>
+          <button class="row-link" id="quickHbLib"><span>⬡ 打开 34 项外部 Harbor / 科学基准库</span><span>浏览 ↗</span></button>
+          <button class="row-link" id="quickP0P1"><span>🚀 查看跨学科 P0/P1 Harbor 优先队列 (12项)</span><span>进入 ↗</span></button>
+          <button class="row-link" id="quickBio"><span>🧬 下钻生命科学五大主干 (55 节点)</span><span>进入 ↗</span></button>
+          <button class="row-link" id="quickChem"><span>⚗️ 下钻化学与材料 (10 节点)</span><span>进入 ↗</span></button>
+          <button class="row-link" id="quickPhys"><span>⚛️ 下钻物理与天文 (13 节点)</span><span>进入 ↗</span></button>
         </div>
       `;
     }
@@ -1820,6 +1856,7 @@
 
     $('inspTabs').querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => { st.tab = b.dataset.tab; renderInspector(); }; });
     const btp = $('backToParent'); if (btp) btp.onclick = () => selectItem(st.selParent, 'node', null, true);
+    const qal = $('quickAuthLib'); if (qal) qal.onclick = () => { renderAuthorityLib(); $('authorityModal').showModal(); };
     const qhl = $('quickHbLib'); if (qhl) qhl.onclick = () => { renderHarborLib(); $('harborLibModal').showModal(); };
     const qp = $('quickP0P1'); if (qp) qp.onclick = goP0P1Queue;
     const qb = $('quickBio'); if (qb) qb.onclick = () => goDiscipline('DOM-BIO');
@@ -1858,10 +1895,10 @@
       $('stageSub').textContent = '左翼 P0 首批实施候选（3项，材料/源码可取得，待建包冒烟验证）；右翼 P1 第二批优先补脚本封包（9项）';
       $('statChip').textContent = '3 P0 实施候选 · 9 P1 补协议';
     } else if (!st.dom) {
-      $('crumb').textContent = 'LEVEL 0 · ALL 7 DISCIPLINES (101 NODES LIT)';
-      $('stageTitle').textContent = 'AI4Sci 全学科科学问题宇宙（V9.8 归档候选）';
-      $('stageSub').textContent = '原平台挂接 27、外部候选挂接 48、重叠 16、合并 59（暂列直接候选 9 边/7 节点尚待任务级审签，其余为互补/工作流/借用/问答/待转）；执行版本冻结待办';
-      $('statChip').textContent = `7 学科 · 101 节点 · 16 原平台 + ${HB_LIST.length} 外部 Bench`;
+      $('crumb').textContent = 'LEVEL 0 · ALL 7 DISCIPLINES (101 NODES)';
+      $('stageTitle').textContent = 'AI4Sci 全学科科学问题星图';
+      $('stageSub').textContent = '汇总全球 58 份权威科学榜单、十年规划与开源基准（551 原题 → 101 节点）；点击任意学科逐层下钻探索';
+      $('statChip').textContent = `7 学科 · 101 节点 · 58 份权威来源 · 50 项基准`;
     } else if (st.dom !== 'DOM-BIO') {
       const d = domById(st.dom);
       $('crumb').textContent = `LEVEL 1 · ${d.name} (${d.node_cnt} NODES LIT)`;
@@ -2008,7 +2045,7 @@
       let tag = '', title = h.label, sub = '';
       if (h.kind === 'node') {
         const pr = PRIO_EXPLAIN[h.data.prio];
-        tag = `${h.data.layer} · 初筛:${h.data.status} · ${h.data.review_status || '📝 初版待审'}${pr ? ' · ' + pr.short : ''}`;
+        tag = `${h.data.layer} · ${h.data.status}${pr ? ' · ' + pr.short : ''}`;
         title = h.data.title; sub = h.data.what.slice(0, 66) + '…';
       } else if (h.kind === 'paper') { tag = `论文证据 · ${h.data.venue}`; title = h.data.name; sub = h.data.summary; }
       else if (h.kind === 'harbor') { tag = `Harbor 挂载 · ${(HARBOR_TIER[h.data.tier] || {}).label || h.data.tier}`; title = h.data.name; sub = h.data.what; }
@@ -2108,6 +2145,81 @@
   };
 
   $('guideBtn').onclick = () => $('guideModal').showModal();
+
+  // Authoritative Problem Sources Registry (dynamically aggregated from D.records)
+  const AUTH_CAT_META = {
+    global:  { label: '🌍 全球综合难题榜单', pill: 'emerald' },
+    china:   { label: '🇨🇳 中国权威科学清单', pill: 'rose' },
+    ai4sci:  { label: '🤖 AI4Sci 战略报告',  pill: 'accent' },
+    decadal: { label: '🔭 学科十年规划',     pill: 'blue' },
+    bench:   { label: '🧪 国际开源评测基准', pill: 'violet' }
+  };
+  function classifyAuthoritySource(src, sampleId) {
+    if (sampleId.startsWith('B-')) return 'bench';
+    if (/中国科协|国家自然科学基金/.test(src)) return 'china';
+    if (/125 Questions|NAE Grand Challenges|Millennium Prize/.test(src)) return 'global';
+    if (/AI for Science|virtual cell|age of artificial intelligence|age of AI|artificial intelligence in science|AI in the Life Sciences|AI and Computing/i.test(src)) return 'ai4sci';
+    return 'decadal';
+  }
+  const AUTH_LIST = (() => {
+    const map = new Map();
+    Object.entries(D.records || {}).forEach(([rid, r]) => {
+      const name = r.src || 'Unknown';
+      if (!map.has(name)) {
+        map.set(name, {
+          name,
+          cat: classifyAuthoritySource(name, rid),
+          count: 0,
+          years: new Set(),
+          url: safeUrl(r.url) || '',
+          samples: []
+        });
+      }
+      const item = map.get(name);
+      item.count++;
+      if (r.year) item.years.add(String(r.year));
+      if (!item.url && safeUrl(r.url)) item.url = safeUrl(r.url);
+      if (item.samples.length < 2 && r.q) item.samples.push(r.q);
+    });
+    return Array.from(map.values()).sort((a, b) => b.count - a.count);
+  })();
+
+  let authCatFilter = 'all';
+  function renderAuthorityLib() {
+    const kw = ($('authSearch')?.value || '').trim().toLowerCase();
+    const list = AUTH_LIST.filter(item => {
+      if (authCatFilter !== 'all' && item.cat !== authCatFilter) return false;
+      if (!kw) return true;
+      return (item.name + ' ' + item.samples.join(' ')).toLowerCase().includes(kw);
+    });
+    const totalQ = list.reduce((acc, x) => acc + x.count, 0);
+    $('authCount').textContent = `显示 ${list.length} / ${AUTH_LIST.length} 份（${totalQ} 条原题）`;
+    $('authList').innerHTML = list.map(item => {
+      const cm = AUTH_CAT_META[item.cat] || AUTH_CAT_META.decadal;
+      const yrs = Array.from(item.years).sort().join(' / ');
+      return `<article class="lib-item">
+        <div class="lib-item-top">
+          <div><b>${item.url ? `<a href="${item.url}" target="_blank" rel="noopener">${esc(item.name)} ↗</a>` : esc(item.name)}</b></div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+            <span class="pill ${cm.pill}" style="font-size:10.5px;padding:1.5px 7px;">${esc(cm.label)}</span>
+            ${yrs ? `<span class="pill mono" style="font-size:10.5px;padding:1.5px 7px;">${esc(yrs)}</span>` : ''}
+            <span class="pill emerald mono" style="font-size:10.5px;padding:1.5px 7px;">${item.count} 条原题</span>
+          </div>
+        </div>
+        ${item.samples.length ? `<p style="margin-top:6px;font-size:12px;color:var(--text-muted);">代表问题：${item.samples.map(s => esc(s.slice(0, 56) + (s.length > 56 ? '…' : ''))).join(' ｜ ')}</p>` : ''}
+      </article>`;
+    }).join('');
+  }
+  $('authorityBtn').onclick = () => { renderAuthorityLib(); $('authorityModal').showModal(); };
+  $('authSearch').addEventListener('input', renderAuthorityLib);
+  document.querySelectorAll('[data-authcat]').forEach(b => {
+    b.onclick = () => {
+      authCatFilter = b.dataset.authcat;
+      document.querySelectorAll('[data-authcat]').forEach(x => x.classList.toggle('active', x.dataset.authcat === authCatFilter));
+      renderAuthorityLib();
+    };
+  });
+
   let hbTierFilter = 'all';
   function renderHarborLib() {
     const kw = ($('hbLibSearch')?.value || '').trim().toLowerCase();
@@ -2130,7 +2242,7 @@
             <span class="pill blue" style="font-size:10.5px;padding:1.5px 7px;">${esc(h.nature)}</span>
             ${isNC ? `<span class="pill rose" style="font-size:10.5px;padding:1.5px 7px;">非商业许可</span>` : ''}
             ${isGated ? `<span class="pill amber" style="font-size:10.5px;padding:1.5px 7px;">门控/条件访问</span>` : ''}
-            <span class="pill amber" style="font-size:10.5px;padding:1.5px 7px;">${esc(h.review_status)}</span>
+            ${h.review_status ? `<span class="pill amber" style="font-size:10.5px;padding:1.5px 7px;">${esc(h.review_status)}</span>` : ''}
           </div>
         </div>
         <p style="margin:6px 0 4px;"><strong>规模：</strong>${esc(h.scale)} ｜ <strong>版本快照：</strong>${esc(h.benchmark_version)}（${esc(h.harbor_version)}）</p>

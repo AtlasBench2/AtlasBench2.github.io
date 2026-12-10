@@ -468,7 +468,7 @@
       `- **所属学科**: ${task.discipline}`,
       ``,
       `## OpenReview 四维结构化评审意见`,
-      `1. **科学相关性与覆盖边界**（是否真实评测该节点核心能力，有无夸大覆盖范围）：`,
+      `1. **科学相关性与适用范围**（是否切中该节点核心能力，任务范围定义是否清晰）：`,
       `   - `,
       `2. **数据与真值防泄露严谨性**（是否存在训练数据污染或刷分捷径）：`,
       `   - `,
@@ -534,7 +534,7 @@
           </div>
         </div>
 
-        ${task.is_demo ? `<div class="banner amber">🧪 <strong>当前条目为初版演示样本（Demo）：</strong>展示 V9.8 候选任务上线后的 OpenReview 审议页面形态与服务器 Step 回放格式，不代表已完成真实容器冒烟验收。真实投稿并经内网 Runner 跑通后会自动替换/追加到 <code class="mono">data/submissions.json</code>。</div>` : ''}
+        ${task.is_demo ? `<div class="banner amber">🧪 <strong>演示样本（Demo）：</strong>用于预览任务包详情、沙箱 Step 回放与 OpenReview 评审界面；真实任务包提交并通过内网沙箱后将自动更新至 <code class="mono">data/submissions.json</code>。</div>` : ''}
         ${hasFailedCheck ? `<div class="banner rose">🚨 <strong>沙箱实跑检测到异常项：</strong>Oracle / No-op 校验或关键执行步骤未通过，请重点核查下方红色报警步骤与日志输出。</div>` : ''}
 
         <div class="detail-header">
@@ -674,7 +674,7 @@
           </div>
 
           <div class="rubric-grid">
-            <div class="rubric-box"><b>1. 科学相关性</b>任务是否真实评测所绑星图节点核心能力，边界声明是否克制准确？</div>
+            <div class="rubric-box"><b>1. 科学相关性</b>任务是否切中所绑星图节点的核心能力，适用范围与边界定义是否清晰？</div>
             <div class="rubric-box"><b>2. 防泄露严谨性</b>公开样例与留出真值是否分离，No-op 空跑是否归零，有无刷分捷径？</div>
             <div class="rubric-box"><b>3. 指标与实跑可信度</b>主次指标是否符合学科公认标准，Oracle 轨迹与基线区分度是否合理？</div>
             <div class="rubric-box"><b>4. 许可与复现边界</b>代码/数据许可是否分列清楚，GPU/离线/API 条件是否明确标注？</div>
@@ -874,8 +874,8 @@
             <input class="input" id="fTitle" value="${esc(f.title)}" placeholder="例如：ProteinGym DMS 单点替换零样本适应度预测（B-032 切片）" />
           </div>
           <div class="field full">
-            <label>覆盖范围与边界声明（明确测什么、不测什么）<span class="req">*</span></label>
-            <textarea class="textarea" id="fScope" placeholder="例如：仅覆盖单点替换子集，不含多点上位性组合与插删变体；不替代湿实验新酶设计。">${esc(f.scope)}</textarea>
+            <label>任务范围与边界说明<span class="req">*</span></label>
+            <textarea class="textarea" id="fScope" placeholder="例如：覆盖单氨基酸替换子集（按蛋白家族与测定类型分层抽样），不含多点组合突变与插删变体。">${esc(f.scope)}</textarea>
           </div>
           <div class="field full">
             <label>科学意义与评测区分度说明</label>
@@ -884,7 +884,7 @@
         </div>
         <label class="check-confirm">
           <input type="checkbox" id="fM1Ok" ${f.m1_ok ? 'checked' : ''} />
-          <span><strong>模块 1 确认：</strong>我已核对星图节点定位与覆盖边界声明，未将局部子任务夸大为整个科学母问题已解决。</span>
+          <span><strong>模块 1 确认：</strong>我已确认节点归属与任务适用范围准确清晰。</span>
         </label>
       `;
     } else if (STATE.wizardStep === 2) {

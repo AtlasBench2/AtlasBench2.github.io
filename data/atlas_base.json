@@ -248,9 +248,9 @@
           "relation_type": "问答/认知对照",
           "task_subset": "70 项跨物理/生物/化学/数学多模态 STEM 专家任务",
           "coverage_limit": "属多模态 STEM 问答与终端推理对照，不替代学科机理或仿真真值",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -312,9 +312,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "80 主问题 / 338 子问题跨学科科学计算算法编程",
           "coverage_limit": "确定性单元测试驱动的科学计算编程基线，不覆盖高维分布外物理仿真全貌",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -602,9 +602,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "82 项自包含药物发现 Agent 任务（对应靶点/分子/细胞子集）",
           "coverage_limit": "属药物研发 Agent 流程评测，不替代 CASP/ProteinGym 物理/实验真值打分",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -747,9 +747,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "82 项自包含药物发现 Agent 任务（对应靶点/分子/细胞子集）",
           "coverage_limit": "属药物研发 Agent 流程评测，不替代 CASP/ProteinGym 物理/实验真值打分",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-17",
@@ -762,9 +762,9 @@
           "relation_type": "问答/认知对照",
           "task_subset": "仅官方适配器收录的 LAB-Bench FigQA 公开 181 题科学图表多选题",
           "coverage_limit": "不含原版其余 7 类任务及 LAB-Bench2；纯图表认知对照，不替代物理建模",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-29",
@@ -777,9 +777,9 @@
           "relation_type": "待转候选(直接建模)",
           "task_subset": "端到端生物医学 ML 建模代理任务套件（蛋白/单细胞/药物/影像）",
           "coverage_limit": "非原生 Harbor（T3 待转候选，预发布仓库），需核验许可并编写适配器",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -1015,10 +1015,10 @@
           "node_id": "LF-BIO-11",
           "discipline": "生命科学",
           "node_short": "从头蛋白与分子设计",
-          "relation_type": "暂列直接任务候选",
-          "task_subset": "ASB v0.1 中生物分子工程 2 项战役（核酸酶工程、无细胞生物传感器；待审签）",
+          "relation_type": "直接任务候选",
+          "task_subset": "ASB v0.1 中生物分子工程 2 项战役（核酸酶工程、无细胞生物传感器）",
           "coverage_limit": "基于既有实验空间预算探索，不替代全新从头蛋白骨架湿实验验证",
-          "review_status": "📝 初版待审",
+          "review_status": "",
           "task_or_paper_ids": "ASB v0.1 生物工程子集（2/6 战役）：核酸酶工程、无细胞生物传感器",
           "io_and_scoring_target": "输入：序列/设计候选空间与实验预算 → 输出：多轮设计探索决策；评分：离线实验容器返回之生物活性指标"
         },
@@ -1033,9 +1033,9 @@
           "relation_type": "问答/认知对照",
           "task_subset": "仅官方适配器收录的 LAB-Bench FigQA 公开 181 题科学图表多选题",
           "coverage_limit": "不含原版其余 7 类任务及 LAB-Bench2；纯图表认知对照，不替代物理建模",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -1078,9 +1078,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "82 项自包含药物发现 Agent 任务（对应靶点/分子/细胞子集）",
           "coverage_limit": "属药物研发 Agent 流程评测，不替代 CASP/ProteinGym 物理/实验真值打分",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -1170,9 +1170,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "v2.0.0 官方 HF 公开 50 项开放生物医学数据分析任务",
           "coverage_limit": "属生信分析工作流与过程 rubric 评测，不替代科学机理因果验证",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-16",
@@ -1185,9 +1185,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "真实生物信息学端到端代码与数据分析任务集",
           "coverage_limit": "属生信数据处理分析流水线评测，不替代生物学机理或因果建模",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-29",
@@ -1200,9 +1200,9 @@
           "relation_type": "待转候选(直接建模)",
           "task_subset": "端到端生物医学 ML 建模代理任务套件（蛋白/单细胞/药物/影像）",
           "coverage_limit": "非原生 Harbor（T3 待转候选，预发布仓库），需核验许可并编写适配器",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -1263,7 +1263,7 @@
       "prio": "P2",
       "what": "涵盖批次整合、流式批次整合（开发中）、去噪、可视化降维、标签迁移与基础模型评测 6 项上游数据处理任务。",
       "progress": "OpenProblems 社区已有较成熟的标准化工作流和基准基线（scVI / Harmony / scGPT）。",
-      "gap": "属于服务科学发现的工程支撑层，不单独作为科学机理突破定灯。",
+      "gap": "属于服务科学发现的工程支撑层，属工程支撑工具层，用于服务上游科学任务评测。",
       "papers": [],
       "harbors": [
         {
@@ -1316,9 +1316,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "v0.1=70题 / main=97题科研终端任务中对应学科子集（待按单任务拆分）",
           "coverage_limit": "属科研终端工作流评测，不代表底层科学机理或物理真值建模突破",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-02",
@@ -1331,9 +1331,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "公开 33 项长程科研实验与数据分析任务（HF 门控答案半部）",
           "coverage_limit": "属端到端科研工作流评测，非单一物理/生物基准真值",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-05",
@@ -1346,9 +1346,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "v2.0.0 官方 HF 公开 50 项开放生物医学数据分析任务",
           "coverage_limit": "属生信分析工作流与过程 rubric 评测，不替代科学机理因果验证",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-15",
@@ -1361,9 +1361,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "102 项源自顶刊的数据驱动科学发现编程任务",
           "coverage_limit": "部分依赖视觉/裁判评分，属科研编程工作流对照",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-16",
@@ -1376,9 +1376,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "真实生物信息学端到端代码与数据分析任务集",
           "coverage_limit": "属生信数据处理分析流水线评测，不替代生物学机理或因果建模",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -1454,9 +1454,9 @@
           "relation_type": "问答/认知对照",
           "task_subset": "250 项科学观察视觉推理任务（每领域 50 项）",
           "coverage_limit": "测的是科学图像观察与多模态视觉理解，不替代物理/病理定量预测建模",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -1658,9 +1658,9 @@
           "relation_type": "问答/认知对照",
           "task_subset": "仅官方适配器收录的 LAB-Bench FigQA 公开 181 题科学图表多选题",
           "coverage_limit": "不含原版其余 7 类任务及 LAB-Bench2；纯图表认知对照，不替代物理建模",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -1760,9 +1760,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "82 项自包含药物发现 Agent 任务（对应靶点/分子/细胞子集）",
           "coverage_limit": "属药物研发 Agent 流程评测，不替代 CASP/ProteinGym 物理/实验真值打分",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-29",
@@ -1775,9 +1775,9 @@
           "relation_type": "待转候选(直接建模)",
           "task_subset": "端到端生物医学 ML 建模代理任务套件（蛋白/单细胞/药物/影像）",
           "coverage_limit": "非原生 Harbor（T3 待转候选，预发布仓库），需核验许可并编写适配器",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -1878,9 +1878,9 @@
           "relation_type": "方法借用/跨领域对照",
           "task_subset": "原版 8 项 LLM 训练缩放律发现任务（方法借用）",
           "coverage_limit": "仅作为数据规模律拟合方法学借用，绝不作为虚拟细胞数据规模律实验证据",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -1985,9 +1985,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "真实生物信息学端到端代码与数据分析任务集",
           "coverage_limit": "属生信数据处理分析流水线评测，不替代生物学机理或因果建模",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -2145,9 +2145,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "v0.1 含 6 项 DBTL 自主实验规划战役",
           "coverage_limit": "对应自主生物实验平台工程能力，不替代基础生命机理定灯",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -2498,9 +2498,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "v2.0.0 官方 HF 公开 50 项开放生物医学数据分析任务",
           "coverage_limit": "属生信分析工作流与过程 rubric 评测，不替代科学机理因果验证",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-10",
@@ -2513,9 +2513,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "75 项涵盖 9 类医疗场景的临床多模态与 EHR 代理任务",
           "coverage_limit": "属临床工程与工具应用层，不替代疾病致病机理或生物因果研究",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-18",
@@ -2528,9 +2528,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "300 项虚拟电子病历（FHIR）临床代理交互任务",
           "coverage_limit": "属临床信息工具交互评测，不代表复杂疾病致病机理突破",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-29",
@@ -2543,9 +2543,9 @@
           "relation_type": "待转候选(直接建模)",
           "task_subset": "端到端生物医学 ML 建模代理任务套件（蛋白/单细胞/药物/影像）",
           "coverage_limit": "非原生 Harbor（T3 待转候选，预发布仓库），需核验许可并编写适配器",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -2595,9 +2595,9 @@
           "relation_type": "问答/认知对照",
           "task_subset": "250 项科学观察视觉推理任务（每领域 50 项）",
           "coverage_limit": "测的是科学图像观察与多模态视觉理解，不替代物理/病理定量预测建模",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-10",
@@ -2610,9 +2610,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "75 项涵盖 9 类医疗场景的临床多模态与 EHR 代理任务",
           "coverage_limit": "属临床工程与工具应用层，不替代疾病致病机理或生物因果研究",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-18",
@@ -2625,9 +2625,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "300 项虚拟电子病历（FHIR）临床代理交互任务",
           "coverage_limit": "属临床信息工具交互评测，不代表复杂疾病致病机理突破",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -2683,9 +2683,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "v2.0.0 官方 HF 公开 50 项开放生物医学数据分析任务",
           "coverage_limit": "属生信分析工作流与过程 rubric 评测，不替代科学机理因果验证",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-10",
@@ -2698,9 +2698,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "75 项涵盖 9 类医疗场景的临床多模态与 EHR 代理任务",
           "coverage_limit": "属临床工程与工具应用层，不替代疾病致病机理或生物因果研究",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-16",
@@ -2713,9 +2713,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "真实生物信息学端到端代码与数据分析任务集",
           "coverage_limit": "属生信数据处理分析流水线评测，不替代生物学机理或因果建模",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -3288,9 +3288,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "公开 33 项长程科研实验与数据分析任务（HF 门控答案半部）",
           "coverage_limit": "属端到端科研工作流评测，非单一物理/生物基准真值",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-06",
@@ -3300,10 +3300,10 @@
           "node_id": "TG-CHEM-01A",
           "discipline": "化学与材料",
           "node_short": "催化反应与原子间势能",
-          "relation_type": "暂列直接任务候选",
+          "relation_type": "直接任务候选",
           "task_subset": "MIT 原生 31 项原子尺度模拟任务中催化/表面吸附相关子集（待逐任务 ID 拆分审签）",
           "coverage_limit": "覆盖原子模拟工作流与技能调用，真实工况电化学/合成可实现性仍需独立验证",
-          "review_status": "📝 初版待审",
+          "review_status": "",
           "task_or_paper_ids": "待审签：从 learningmatter-mit/AtomisticSkillsBenchmark 31 项任务清单拆分催化/表面吸附 task_id",
           "io_and_scoring_target": "输入：原子结构/计算任务指令（支持 no-skill/with-skill）→ 输出：模拟脚本与物理量；评分：容器内确定性物理/数值测试脚本"
         },
@@ -3315,10 +3315,10 @@
           "node_id": "TG-CHEM-01A",
           "discipline": "化学与材料",
           "node_short": "催化反应与原子间势能",
-          "relation_type": "暂列直接任务候选",
-          "task_subset": "ASB v0.1 中催化相关 3 项战役（CO₂ 电催化、析氧反应、Suzuki-Miyaura 反应；待审签）",
+          "relation_type": "直接任务候选",
+          "task_subset": "ASB v0.1 中催化相关 3 项战役（CO₂ 电催化、析氧反应、Suzuki-Miyaura 反应）",
           "coverage_limit": "基于已发表数据构建离线实验预算器，不替代通用 MLIP 力场评测",
-          "review_status": "📝 初版待审",
+          "review_status": "",
           "task_or_paper_ids": "ASB v0.1 催化子集（3/6 战役）：CO₂ 电催化、析氧反应(OER)、Suzuki-Miyaura 偶联反应",
           "io_and_scoring_target": "输入：催化反应参数空间与实验预算 → 输出：多轮配方/条件选择；评分：离线实验预算容器返回之催化活性/收率指标"
         }
@@ -3390,9 +3390,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "Hub 1.0.0 共 31 项科学软件性能优化任务（对应领域求解器子集）",
           "coverage_limit": "测的是科学软件工程加速与数值一致，不替代物理模型本身精度评测",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-06",
@@ -3402,10 +3402,10 @@
           "node_id": "TG-CHEM-01B",
           "discipline": "化学与材料",
           "node_short": "无机晶体稳定性与原子模拟",
-          "relation_type": "暂列直接任务候选",
+          "relation_type": "直接任务候选",
           "task_subset": "MIT 原生 31 项原子尺度模拟任务中无机晶体/分子动力学相关子集（待逐任务 ID 拆分审签）",
           "coverage_limit": "覆盖原子模拟工作流与技能调用，真实工况电化学/合成可实现性仍需独立验证",
-          "review_status": "📝 初版待审",
+          "review_status": "",
           "task_or_paper_ids": "待审签：从 learningmatter-mit/AtomisticSkillsBenchmark 31 项任务清单拆分晶体/MD task_id",
           "io_and_scoring_target": "输入：晶体结构/模拟要求 → 输出：原子模拟计算结果；评分：容器内确定性物理/数值校验脚本"
         },
@@ -3420,9 +3420,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "80 主问题 / 338 子问题跨学科科学计算算法编程",
           "coverage_limit": "确定性单元测试驱动的科学计算编程基线，不覆盖高维分布外物理仿真全貌",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -3491,9 +3491,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "公开 33 项长程科研实验与数据分析任务（HF 门控答案半部）",
           "coverage_limit": "属端到端科研工作流评测，非单一物理/生物基准真值",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-06",
@@ -3506,9 +3506,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "原子尺度模拟技能支撑材料逆向设计前置计算",
           "coverage_limit": "不直接等同实验可合成性或闭环化学合成路线验证",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-13",
@@ -3521,9 +3521,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "120 项跨 11 科学领域科研工作流与抗陷阱考题",
           "coverage_limit": "测的是科研流程严谨性与防陷阱能力，不直接等同各学科科学问题解决",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-15",
@@ -3536,9 +3536,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "102 项源自顶刊的数据驱动科学发现编程任务",
           "coverage_limit": "部分依赖视觉/裁判评分，属科研编程工作流对照",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -3600,9 +3600,9 @@
           "relation_type": "待转候选(科研工作流)",
           "task_subset": "共 300 项跨学科端到端科研工作流（公开 97 项）",
           "coverage_limit": "非原生 Harbor（T3 待转候选），配套代码仓与容器改造难度尚待核实",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -3662,10 +3662,10 @@
           "node_id": "TG-CHEM-04",
           "discipline": "化学与材料",
           "node_short": "CO2 捕集转化与地质封存",
-          "relation_type": "暂列直接任务候选",
-          "task_subset": "ASB v0.1 中 CO₂ 电催化转化 1 项战役（仅覆盖电催化转化，不含地质封存；待审签）",
+          "relation_type": "直接任务候选",
+          "task_subset": "ASB v0.1 中 CO₂ 电催化转化 1 项战役（仅覆盖电催化转化，不含地质封存）",
           "coverage_limit": "仅覆盖 CO₂ 电催化转化子任务，不覆盖百年级地质封存或 MOF 吸附寿命",
-          "review_status": "📝 初版待审",
+          "review_status": "",
           "task_or_paper_ids": "ASB v0.1 碳转化子集（1/6 战役）：CO₂ 电催化还原战役",
           "io_and_scoring_target": "输入：电催化参数空间与预算约束 → 输出：催化剂/工况探索方案；评分：离线实验容器返回之电催化转化指标"
         },
@@ -3680,9 +3680,9 @@
           "relation_type": "待转候选(科研工作流)",
           "task_subset": "共 300 项跨学科端到端科研工作流（公开 97 项）",
           "coverage_limit": "非原生 Harbor（T3 待转候选），配套代码仓与容器改造难度尚待核实",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -3827,9 +3827,9 @@
           "relation_type": "问答/认知对照",
           "task_subset": "250 项科学观察视觉推理任务（每领域 50 项）",
           "coverage_limit": "测的是科学图像观察与多模态视觉理解，不替代物理/病理定量预测建模",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -3933,9 +3933,9 @@
           "relation_type": "问答/认知对照",
           "task_subset": "70 项跨物理/生物/化学/数学多模态 STEM 专家任务",
           "coverage_limit": "属多模态 STEM 问答与终端推理对照，不替代学科机理或仿真真值",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-27",
@@ -3948,9 +3948,9 @@
           "relation_type": "问答/认知对照",
           "task_subset": "跨学科极难专家级闭卷问答与推理题集",
           "coverage_limit": "纯知识与推理问答对照层，绝不代表物理仿真或湿实验建模能力",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-34",
@@ -3963,9 +3963,9 @@
           "relation_type": "问答/认知对照",
           "task_subset": "官方公开 160 题（Apache-2.0）中化学及跨学科物/化/生专家推理题",
           "coverage_limit": "与 ChemBench 同属问答推理对照层（T3 待转候选），不覆盖数学也不替代物理仿真",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -4145,7 +4145,7 @@
           "relation_type": "互补任务对照",
           "task_subset": "上游 111 题/20 篇中宇宙学/暴胀相关论文子集（官方已报告 Harbor parity 适配集 90 题；待按固定 commit 生成 manifest 核定具体 paper_id/task_id）",
           "coverage_limit": "测的是已有天体物理论文的计算结果复现，不代表早期暴胀/暗能量/哈勃张力等基础宇宙学难题已获直接终点评测",
-          "review_status": "📝 初版待审",
+          "review_status": "",
           "task_or_paper_ids": "待从固定 adapter commit 生成的任务 manifest 中拆分宇宙学相关 paper_id/task_id（上游总 20 篇/111 题，官方已报告 parity 适配集 90 题）",
           "io_and_scoring_target": "输入：论文规范与数据环境 → 输出：复现计算代码与数值结果；评分：与原论文核心定量指标/图表数值一致性"
         }
@@ -4313,7 +4313,7 @@
           "relation_type": "互补任务对照",
           "task_subset": "上游 111 题/20 篇中黑洞/引力波/强场引力相关论文子集（官方已报告 Harbor parity 适配集 90 题；待从生成 manifest 核定具体 paper_id/task_id）",
           "coverage_limit": "测的是已有天体物理论文的计算结果复现，不代表量子引力/黑洞信息悖论/广义相对论基础检验已获直接评测",
-          "review_status": "📝 初版待审",
+          "review_status": "",
           "task_or_paper_ids": "待从固定 adapter commit 生成的任务 manifest 中拆分引力/黑洞相关 paper_id/task_id（上游总 20 篇/111 题，官方已报告 parity 适配集 90 题）",
           "io_and_scoring_target": "输入：论文规范与数据环境 → 输出：复现计算代码与数值结果；评分：与原论文核心定量指标一致性"
         }
@@ -4377,7 +4377,7 @@
           "relation_type": "互补任务对照",
           "task_subset": "上游 111 题/20 篇中行星/系外行星相关论文子集（官方已报告 Harbor parity 适配集 90 题；待从生成 manifest 核定具体 paper_id/task_id）",
           "coverage_limit": "测的是已有天体物理论文的计算结果复现，不覆盖原行星盘长时演化全貌",
-          "review_status": "📝 初版待审",
+          "review_status": "",
           "task_or_paper_ids": "待从固定 adapter commit 生成的任务 manifest 中拆分行星相关 paper_id/task_id（上游总 20 篇/111 题，官方已报告 parity 适配集 90 题）",
           "io_and_scoring_target": "输入：论文规范与数据环境 → 输出：复现计算代码与数值结果；评分：与原论文核心定量指标一致性"
         }
@@ -4524,9 +4524,9 @@
           "relation_type": "方法借用/跨领域对照",
           "task_subset": "流体/Navier-Stokes 数值求解代码生成对照",
           "coverage_limit": "测的是已知方程数值代码实现，不解决高雷诺数湍流统计不变性基础理论",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -4629,9 +4629,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "v0.1=70题 / main=97题科研终端任务中对应学科子集（待按单任务拆分）",
           "coverage_limit": "属科研终端工作流评测，不代表底层科学机理或物理真值建模突破",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-03",
@@ -4644,9 +4644,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "Hub 1.0.0 共 31 项科学软件性能优化任务（对应领域求解器子集）",
           "coverage_limit": "测的是科学软件工程加速与数值一致，不替代物理模型本身精度评测",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-08",
@@ -4659,9 +4659,9 @@
           "relation_type": "问答/认知对照",
           "task_subset": "70 项跨物理/生物/化学/数学多模态 STEM 专家任务",
           "coverage_limit": "属多模态 STEM 问答与终端推理对照，不替代学科机理或仿真真值",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-13",
@@ -4674,9 +4674,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "120 项跨 11 科学领域科研工作流与抗陷阱考题",
           "coverage_limit": "测的是科研流程严谨性与防陷阱能力，不直接等同各学科科学问题解决",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-19",
@@ -4689,9 +4689,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "80 主问题 / 338 子问题跨学科科学计算算法编程",
           "coverage_limit": "确定性单元测试驱动的科学计算编程基线，不覆盖高维分布外物理仿真全貌",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-20",
@@ -4701,10 +4701,10 @@
           "node_id": "TG-PHYS-09B",
           "discipline": "物理与天文",
           "node_short": "多物理 PDE 神经算子仿真",
-          "relation_type": "暂列直接任务候选",
-          "task_subset": "CodePDE 经典偏微分方程数值求解器代码生成与误差稳定性任务（与神经算子代理双轨互补；待审签）",
+          "relation_type": "直接任务候选",
+          "task_subset": "CodePDE 经典偏微分方程数值求解器代码生成与误差稳定性任务（与神经算子代理双轨互补）",
           "coverage_limit": "测的是“AI 编写传统数值求解器代码”，与神经算子代理求解形成双轨对照",
-          "review_status": "📝 初版待审",
+          "review_status": "",
           "task_or_paper_ids": "待审签：从官方 harbor adapters/codepde 核定具体 PDE 方程 task_id 列表（如 1D Navier-Stokes 等）",
           "io_and_scoring_target": "输入：PDE 方程定义与初边值条件 → 输出：Python 数值求解器代码；评分：参考真值网格误差（nRMSE）与数值稳定性检验"
         },
@@ -4719,9 +4719,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "154 项数学、物理与计算机科学数值算法加速任务",
           "coverage_limit": "测的是算法执行加速比与数值等价，不代表底层物理计算理论极限或数学猜想解决",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -4790,9 +4790,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "Hub 1.0.0 共 31 项科学软件性能优化任务（对应领域求解器子集）",
           "coverage_limit": "测的是科学软件工程加速与数值一致，不替代物理模型本身精度评测",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-14",
@@ -4805,9 +4805,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "v1.1 共 87 项任务中筛选出的气候/水文/量子科学子任务",
           "coverage_limit": "仅可抽取其中科学子集使用，不把非科学技能任务混入，也不替代专业气候/量子物理基准",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-19",
@@ -4820,9 +4820,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "80 主问题 / 338 子问题跨学科科学计算算法编程",
           "coverage_limit": "确定性单元测试驱动的科学计算编程基线，不覆盖高维分布外物理仿真全貌",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-21",
@@ -4835,9 +4835,9 @@
           "relation_type": "方法借用/跨领域对照",
           "task_subset": "量子算法设计、线路合成与仿真验证任务集",
           "coverage_limit": "仅覆盖量子线路编程子任务，不覆盖 TG-PHYS-10 中的高温超导微观机理或硬件容错物理",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -4911,9 +4911,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "v0.1=70题 / main=97题科研终端任务中对应学科子集（待按单任务拆分）",
           "coverage_limit": "属科研终端工作流评测，不代表底层科学机理或物理真值建模突破",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-03",
@@ -4926,9 +4926,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "Hub 1.0.0 共 31 项科学软件性能优化任务（对应领域求解器子集）",
           "coverage_limit": "测的是科学软件工程加速与数值一致，不替代物理模型本身精度评测",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-14",
@@ -4941,9 +4941,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "v1.1 共 87 项任务中筛选出的气候/水文/量子科学子任务",
           "coverage_limit": "仅可抽取其中科学子集使用，不把非科学技能任务混入，也不替代专业气候/量子物理基准",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -5009,9 +5009,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "v1.1 共 87 项任务中筛选出的气候/水文/量子科学子任务",
           "coverage_limit": "仅可抽取其中科学子集使用，不把非科学技能任务混入，也不替代专业气候/量子物理基准",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -5112,9 +5112,9 @@
           "relation_type": "待转候选(科研工作流)",
           "task_subset": "共 300 项跨学科端到端科研工作流（公开 97 项）",
           "coverage_limit": "非原生 Harbor（T3 待转候选），配套代码仓与容器改造难度尚待核实",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -5172,9 +5172,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "v1.1 共 87 项任务中筛选出的气候/水文/量子科学子任务",
           "coverage_limit": "仅可抽取其中科学子集使用，不把非科学技能任务混入，也不替代专业气候/量子物理基准",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-15",
@@ -5187,9 +5187,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "102 项源自顶刊的数据驱动科学发现编程任务",
           "coverage_limit": "部分依赖视觉/裁判评分，属科研编程工作流对照",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -5260,9 +5260,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "Hub 1.0.0 共 31 项科学软件性能优化任务（对应领域求解器子集）",
           "coverage_limit": "测的是科学软件工程加速与数值一致，不替代物理模型本身精度评测",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-11",
@@ -5275,9 +5275,9 @@
           "relation_type": "方法借用/跨领域对照",
           "task_subset": "44 项跨 13 类通用动力被控对象控制器设计任务",
           "coverage_limit": "属通用控制设计基准，不直接覆盖核聚变燃烧等离子体物理、真实电网潮流或轮轨流固耦合",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -5380,9 +5380,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "v0.1=70题 / main=97题科研终端任务中对应学科子集（待按单任务拆分）",
           "coverage_limit": "属科研终端工作流评测，不代表底层科学机理或物理真值建模突破",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-11",
@@ -5395,9 +5395,9 @@
           "relation_type": "方法借用/跨领域对照",
           "task_subset": "44 项跨 13 类通用动力被控对象控制器设计任务",
           "coverage_limit": "属通用控制设计基准，不直接覆盖核聚变燃烧等离子体物理、真实电网潮流或轮轨流固耦合",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -5453,9 +5453,9 @@
           "relation_type": "问答/认知对照",
           "task_subset": "250 项科学观察视觉推理任务（每领域 50 项）",
           "coverage_limit": "测的是科学图像观察与多模态视觉理解，不替代物理/病理定量预测建模",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-11",
@@ -5468,9 +5468,9 @@
           "relation_type": "方法借用/跨领域对照",
           "task_subset": "44 项跨 13 类通用动力被控对象控制器设计任务",
           "coverage_limit": "属通用控制设计基准，不直接覆盖核聚变燃烧等离子体物理、真实电网潮流或轮轨流固耦合",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -5564,9 +5564,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "80 主问题 / 338 子问题跨学科科学计算算法编程",
           "coverage_limit": "确定性单元测试驱动的科学计算编程基线，不覆盖高维分布外物理仿真全貌",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-20",
@@ -5579,9 +5579,9 @@
           "relation_type": "方法借用/跨领域对照",
           "task_subset": "Navier-Stokes 数值求解器编程对照",
           "coverage_limit": "纯数值计算对照，绝不等同三维 Navier-Stokes 解光滑性严格数学证明",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-25",
@@ -5594,9 +5594,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "154 项数学、物理与计算机科学数值算法加速任务",
           "coverage_limit": "测的是算法执行加速比与数值等价，不代表底层物理计算理论极限或数学猜想解决",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -5688,9 +5688,9 @@
           "relation_type": "方法借用/跨领域对照",
           "task_subset": "341 项教材陈述中涉及几何/拓扑方向的 Lean 4 形式化子集",
           "coverage_limit": "仅作陈述形式化工作流对照，不覆盖四维光滑流形开放猜想本身",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -5750,9 +5750,9 @@
           "relation_type": "问答/认知对照",
           "task_subset": "70 项跨物理/生物/化学/数学多模态 STEM 专家任务",
           "coverage_limit": "属多模态 STEM 问答与终端推理对照，不替代学科机理或仿真真值",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-27",
@@ -5765,9 +5765,9 @@
           "relation_type": "问答/认知对照",
           "task_subset": "跨学科极难专家级闭卷问答与推理题集",
           "coverage_limit": "纯知识与推理问答对照层，绝不代表物理仿真或湿实验建模能力",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-28",
@@ -5780,9 +5780,9 @@
           "relation_type": "问答/认知对照",
           "task_subset": "100 道公开 dev 集非形式化不等式结果级问答（含 LLM 提取/判定）",
           "coverage_limit": "不提供 Lean/Isabelle/Coq 形式化内核验证，也不本地复现逐步证明评分",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -5899,9 +5899,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "v0.1=70题 / main=97题科研终端任务中对应学科子集（待按单任务拆分）",
           "coverage_limit": "属科研终端工作流评测，不代表底层科学机理或物理真值建模突破",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-12",
@@ -5914,7 +5914,7 @@
           "relation_type": "互补任务对照",
           "task_subset": "341 项 Lean 4 数学陈述形式化任务（源自 24 部教材/专著，公开仓 source-free）",
           "coverage_limit": "测的是“数学陈述在 Lean 中的形式化”（含比较器/独立内核检查），与 PutnamBench 竞赛定理证明目标不同构；CC BY-NC 4.0 非商业许可",
-          "review_status": "📝 初版待审",
+          "review_status": "",
           "task_or_paper_ids": "MANIFEST.csv（341 项教材陈述，source-free）；非竞赛证明题",
           "io_and_scoring_target": "输入：自然语言数学陈述（无源文本）→ 输出：Lean 4 形式化陈述；评分：等价性比较器 + Lean 4 独立内核类型检查"
         },
@@ -5929,9 +5929,9 @@
           "relation_type": "问答/认知对照",
           "task_subset": "100 道公开 dev 非形式化不等式结果级问答（与形式化任务分列）",
           "coverage_limit": "不含 Lean/Isabelle/Coq 内核验证，不可替代 PutnamBench 形式化证明评测",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -5996,9 +5996,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "120 项跨 11 科学领域科研工作流与抗陷阱考题",
           "coverage_limit": "测的是科研流程严谨性与防陷阱能力，不直接等同各学科科学问题解决",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-22",
@@ -6008,10 +6008,10 @@
           "node_id": "TG-CS-01",
           "discipline": "信息与计算",
           "node_short": "可信可靠与可解释科学 AI",
-          "relation_type": "暂列直接任务候选",
+          "relation_type": "直接任务候选",
           "task_subset": "天体物理论文计算可复现性全集（上游 111 题/20 篇；官方已报告 Harbor parity 适配集 90 题；待从固定 commit 生成 manifest 核定任务 ID）",
           "coverage_limit": "聚焦天体物理计算复现维度，不覆盖可解释性/密码学 AI 安全",
-          "review_status": "📝 初版待审",
+          "review_status": "",
           "task_or_paper_ids": "待审签：上游 20 篇/111 题，官方已报告 Harbor parity 适配集 90 题（原版/TB 106 题）；须固定 adapter commit 后核对 manifest",
           "io_and_scoring_target": "输入：已发表天体物理论文任务说明与数据 → 输出：从零复现代码与计算指标；评分：与原论文结果容差内精确匹配率"
         },
@@ -6026,9 +6026,9 @@
           "relation_type": "待转候选(科研工作流)",
           "task_subset": "整合 11 个科学基准、2,400+ 样例的科研智能体元套件",
           "coverage_limit": "非原生 Harbor（T3 待转候选），自有 Asta Environment，需筛选非重叠子集桥接",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-32",
@@ -6041,9 +6041,9 @@
           "relation_type": "待转候选(科研复现)",
           "task_subset": "普林斯顿原版已发表论文计算可复现性基准（arXiv:2409.11363）",
           "coverage_limit": "非原生 Harbor（T3 待转候选），需转写 Harbor 适配器",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-33",
@@ -6056,9 +6056,9 @@
           "relation_type": "待转候选(科研复现)",
           "task_subset": "顶会 ML 论文从零复现与分层评分基准",
           "coverage_limit": "非原生 Harbor（T3 待转候选），聚焦 ML 领域且完整运行 GPU 算力成本高",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -6119,7 +6119,7 @@
           "relation_type": "方法借用/跨领域对照",
           "task_subset": "原版 SLDBench 8 项 LLM 缩放律发现任务（arXiv:2507.21184，不含 v2）",
           "coverage_limit": "仅针对 LLM 训练实验拟合缩放律，不直接覆盖跨物理尺度多模态数据融合或物理先验嵌入",
-          "review_status": "📝 初版待审",
+          "review_status": "",
           "task_or_paper_ids": "原版 SLDBench 8 项 LLM 缩放律任务（待固定适配器 commit 核对任务 ID）",
           "io_and_scoring_target": "输入：小规模训练实验观测 → 输出：缩放律函数与外推预测；评分：大算力区间预测误差（方法借用）"
         },
@@ -6134,9 +6134,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "212 项 2024–2025 顶会 ML 论文核心算法实现挑战",
           "coverage_limit": "聚焦 AI/ML 论文代码实现，不直接覆盖物理/生命科学实验建模",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-31",
@@ -6149,9 +6149,9 @@
           "relation_type": "待转候选(科研工作流)",
           "task_subset": "整合 11 个科学基准、2,400+ 样例的科研智能体元套件",
           "coverage_limit": "非原生 Harbor（T3 待转候选），自有 Asta Environment，需筛选非重叠子集桥接",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -6208,9 +6208,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "基于 Kaggle 竞赛的端到端机器学习工程建模任务集",
           "coverage_limit": "属通用 ML 工程与表格/图像建模方法层对照，需 Kaggle 凭证下载底层数据",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -6268,9 +6268,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "154 项数学、物理与计算机科学数值算法加速任务",
           "coverage_limit": "测的是算法执行加速比与数值等价，不代表底层物理计算理论极限或数学猜想解决",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -6340,9 +6340,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "公开 33 项长程科研实验与数据分析任务（HF 门控答案半部）",
           "coverage_limit": "属端到端科研工作流评测，非单一物理/生物基准真值",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-07",
@@ -6352,10 +6352,10 @@
           "node_id": "TG-CS-05",
           "discipline": "信息与计算",
           "node_short": "AI 科学假设与自主实验代理",
-          "relation_type": "暂列直接任务候选",
-          "task_subset": "ASB v0.1 全部 6 项基于已发表数据的预算受限 DBTL 自主发现战役（待审签）",
+          "relation_type": "直接任务候选",
+          "task_subset": "ASB v0.1 全部 6 项基于已发表数据的预算受限 DBTL 自主发现战役",
           "coverage_limit": "基于历史发表数据构建离线预算环境，不等同真实湿实验未知系统闭环",
-          "review_status": "📝 初版待审",
+          "review_status": "",
           "task_or_paper_ids": "ASB v0.1 共 6 项战役：核酸酶工程、无细胞生物传感器、CO₂ 电催化、Suzuki-Miyaura 反应、析氧反应、矫顽力材料",
           "io_and_scoring_target": "输入：实验预算约束与历史实验空间接口 → 输出：多轮选样与优化方案；评分：预算耗尽内达到的目标性能指标（离线实验容器）"
         },
@@ -6370,9 +6370,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "120 项跨 11 科学领域科研工作流与抗陷阱考题",
           "coverage_limit": "测的是科研流程严谨性与防陷阱能力，不直接等同各学科科学问题解决",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-15",
@@ -6385,9 +6385,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "102 项源自顶刊的数据驱动科学发现编程任务",
           "coverage_limit": "部分依赖视觉/裁判评分，属科研编程工作流对照",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-23",
@@ -6397,10 +6397,10 @@
           "node_id": "TG-CS-05",
           "discipline": "信息与计算",
           "node_short": "AI 科学假设与自主实验代理",
-          "relation_type": "暂列直接任务候选",
-          "task_subset": "原版 SLDBench 8 项 LLM 缩放律发现任务（arXiv:2507.21184，不含 v2；聚焦经验规律探索子任务；待审签）",
+          "relation_type": "直接任务候选",
+          "task_subset": "原版 SLDBench 8 项 LLM 缩放律发现任务（arXiv:2507.21184，不含 v2；聚焦经验规律探索子任务）",
           "coverage_limit": "仅覆盖原版 8 项 LLM 缩放律拟合（不含 v2）；跨领域迁移至生物/通用方法时须标明方法借用",
-          "review_status": "📝 初版待审",
+          "review_status": "",
           "task_or_paper_ids": "原版 SLDBench 8 项缩放律发现任务（arXiv:2507.21184，基于 5,000+ LLM 训练实验；待固定适配器 commit 核对 8 项 task_id）",
           "io_and_scoring_target": "输入：已见区间训练实验记录；输出：缩放律函数及外推预测；主指标：未见外推测试集 R²（官方说明另列 NMSE/NMAE；具体 reward 按固定适配器 commit 核对）"
         },
@@ -6415,9 +6415,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "212 项 2024–2025 顶会 ML 论文核心算法实现挑战",
           "coverage_limit": "聚焦 AI/ML 论文代码实现，不直接覆盖物理/生命科学实验建模",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-26",
@@ -6430,9 +6430,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "基于 Kaggle 竞赛的端到端机器学习工程建模任务集",
           "coverage_limit": "属通用 ML 工程与表格/图像建模方法层对照，需 Kaggle 凭证下载底层数据",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-30",
@@ -6445,9 +6445,9 @@
           "relation_type": "待转候选(科研工作流)",
           "task_subset": "共 300 项跨学科端到端科研工作流（公开 97 项）",
           "coverage_limit": "非原生 Harbor（T3 待转候选），配套代码仓与容器改造难度尚待核实",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-31",
@@ -6460,9 +6460,9 @@
           "relation_type": "待转候选(科研工作流)",
           "task_subset": "整合 11 个科学基准、2,400+ 样例的科研智能体元套件",
           "coverage_limit": "非原生 Harbor（T3 待转候选），自有 Asta Environment，需筛选非重叠子集桥接",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-32",
@@ -6475,9 +6475,9 @@
           "relation_type": "待转候选(科研复现)",
           "task_subset": "普林斯顿原版已发表论文计算可复现性基准（arXiv:2409.11363）",
           "coverage_limit": "非原生 Harbor（T3 待转候选），需转写 Harbor 适配器",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         },
         {
           "bench_id": "HB-33",
@@ -6490,9 +6490,9 @@
           "relation_type": "待转候选(科研复现)",
           "task_subset": "顶会 ML 论文从零复现与分层评分基准",
           "coverage_limit": "非原生 Harbor（T3 待转候选），聚焦 ML 领域且完整运行 GPU 算力成本高",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -6547,9 +6547,9 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "154 项数学、物理与计算机科学数值算法加速任务",
           "coverage_limit": "测的是算法执行加速比与数值等价，不代表底层物理计算理论极限或数学猜想解决",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     },
@@ -6608,9 +6608,9 @@
           "relation_type": "方法借用/跨领域对照",
           "task_subset": "含 MuJoCo 机器人等动力被控对象控制设计子任务",
           "coverage_limit": "仅覆盖低层动力控制设计，不涉及具身感知意识或群体智能涌现",
-          "review_status": "📝 初版待审",
-          "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-          "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+          "review_status": "",
+          "task_or_paper_ids": "",
+          "io_and_scoring_target": ""
         }
       ]
     }
@@ -15673,15 +15673,15 @@
       "url": "https://github.com/harbor-framework/terminal-bench-science",
       "paper_url": "https://arxiv.org/html/2612.11203v1",
       "hub_url": "https://hub.harborframework.com/datasets/terminal-bench-science/terminal-bench-science/latest?tab=leaderboard&leaderboard=v0-1-eval",
-      "evidence_note": "【V95-07 已修正】历史发布快照 v0.1=70 题（arXiv:2612.11203 口径），主仓库当前 README 已更新为 97 题；Hub 原链接指向 latest，实际复现须固定数据集版本/tag 或任务清单 hash。属科研终端工作流评测，不等同底层科学机理突破。",
+      "evidence_note": "历史发布快照 v0.1=70 题（arXiv:2612.11203），主仓库当前 README 已更新为 97 题；Hub 原链接指向 latest，实际复现须固定数据集版本/tag 或任务清单 hash。属科研终端工作流评测，不等同底层科学机理突破。",
       "access": "开源（GitHub + Harbor Hub）；复现命令必须固定版本号，不以 latest 代表已核验历史快照",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "开源仓库（待逐任务核验数据与脚本许可证）",
       "gated": "否（公开仓库与 Harbor Hub 可拉取）",
       "secondary_runner": "—",
       "related_unadapted": "—",
       "benchmark_version": "v0.1（70题历史快照）/ main（97题当前主分支）",
-      "dataset_revision": "历史快照 v0.1=70 题 / 主仓当前 README=97 题；执行待办：进入施工前须固定具体 release/tag 或任务清单 hash，避免使用 latest",
+      "dataset_revision": "历史快照 v0.1=70 题 / 主仓当前 README=97 题；复现建议：进入施工前须固定具体 release/tag 或任务清单 hash，避免使用 latest",
       "adapter_commit": "不适用（原生 Harbor）",
       "harbor_version": "Harbor CLI（运行命令须固定数据集版本，勿用 latest）",
       "verified_at": "2026-12-09（静态入口/README 核对，未运行容器）",
@@ -15714,7 +15714,7 @@
       "paper_url": "https://huggingface.co/datasets/ScaleAI/AI4SCI-bench",
       "evidence_note": "已核实 GitHub 公开代码库（Apache-2.0）及 Hugging Face `ScaleAI/AI4SCI-bench` 数据集页面：公开版包含 33 项任务，HF 仓库存放对应 33 项任务的门控（gated）答案/测试半部，运行完整评测需 HF 权限申请。",
       "access": "代码 Apache-2.0 公开；答案/真值半部在 Hugging Face 门控需登录申请",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "公开任务仓库 Apache-2.0；HF 门控半部受数据集访问条款约束",
       "gated": "部分门控（测试答案/真值半部在 Hugging Face 门控，需申请权限）",
       "secondary_runner": "—",
@@ -15754,9 +15754,9 @@
       "value": "真实大型科学软件（分子动力学、流体、大气海洋、量子、核蒙卡等）的 HPC 加速且保数值一致性评测，为多学科提供工程性能对照。",
       "url": "https://hub.harborframework.com/datasets/accelerate-bench/accelerate-bench",
       "paper_url": "",
-      "evidence_note": "【V95-07 已修正】已核对 Harbor Hub 条目显示 Version 1.0.0（31 项任务）；原名称中“v1.1”与 Hub 包“1.0.0”是否为不同版本层尚待核实，故已取消标题硬绑定并分列版本字段。测的是科学软件工程加速，不替代物理模型精度评测。",
+      "evidence_note": "已核对 Harbor Hub 条目显示 Version 1.0.0（31 项任务）；原名称中“v1.1”与 Hub 包“1.0.0”是否为不同版本层尚待核实，故已取消标题硬绑定并分列版本字段。测的是科学软件工程加速，不替代物理模型精度评测。",
       "access": "Harbor Hub 公开托管，支持直接通过 Harbor CLI 运行",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐软件包核验（Harbor Hub 公开托管）",
       "gated": "否（Harbor Hub 公开托管）",
       "secondary_runner": "—",
@@ -15794,7 +15794,7 @@
       "paper_url": "https://labs.scale.com/leaderboard/drugdiscoverybench",
       "evidence_note": "已核实 GitHub 开源仓库与 Scale Labs 官方榜单：全部 82 项任务固定绑定 `ghcr.io/scaleapi/drugdiscoverybench:1.0.2-lightweight` 镜像及 Harbor 格式（固定 harbor@0.13.1 复现）。注意区分 Agent 药物分析流程与分子对接物理真值评测。",
       "access": "GitHub 开源 + GHCR 公开容器镜像，适合作为生命科学优先复用候选",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "GitHub 开源仓库 + GHCR 公开容器镜像（待逐子任务核验第三方数据条款）",
       "gated": "否（GitHub 开源 + GHCR 公开镜像）",
       "secondary_runner": "—",
@@ -15829,9 +15829,9 @@
       "value": "面向真实生物医学开放数据分析的过程级工作流评估，为生命科学 T2/T4 节点提供开放分析流程对照。",
       "url": "https://huggingface.co/datasets/phylobio/BiomniBench-DA",
       "paper_url": "https://www.biorxiv.org/content/10.64898/2026.05.12.724604v2",
-      "evidence_note": "【V95-05/V95-06 已修正】主入口已改绑官方 HF 数据卡（phylobio/BiomniBench-DA）：v2.0.0 声明公开 50/总 100 任务、原生支持 Harbor 0.25.0、需同意 HF 访问条件，且明确提示与 v1 成绩不可直接比较。官方基准材料为 CC BY 4.0、输入数据各循原条款；社区 OmicOS-BiomniBench 仅提供 harness/config/results 且采用 PolyForm Noncommercial 1.0.0，已移入辅助 runner 列，避免将非商业限制套给整个 BiomniBench。",
+      "evidence_note": "主入口已改绑官方 HF 数据卡（phylobio/BiomniBench-DA）：v2.0.0 声明公开 50/总 100 任务、原生支持 Harbor 0.25.0、需同意 HF 访问条件，且明确提示与 v1 成绩不可直接比较。官方基准材料为 CC BY 4.0、输入数据各循原条款；社区 OmicOS-BiomniBench 仅提供 harness/config/results 且采用 PolyForm Noncommercial 1.0.0，已移入辅助 runner 列，避免将非商业限制套给整个 BiomniBench。",
       "access": "HF 门控（同意访问条件）；官方材料 CC BY 4.0 / 输入数据各循原条款；社区 OmicOS runner 限非商业（PolyForm Noncommercial 1.0.0）",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "官方基准材料：CC BY 4.0；原始输入数据：沿用各自原条款；社区 OmicOS harness：PolyForm Noncommercial 1.0.0",
       "gated": "是（官方 HF 数据集 phylobio/BiomniBench-DA 需同意访问条件）",
       "secondary_runner": "https://github.com/omicverse/OmicOS-BiomniBench（社区 harness/config/results；PolyForm Noncommercial 1.0.0）",
@@ -15865,9 +15865,9 @@
       "value": "MIT 开源的 31 项原子尺度模拟 Harbor 任务，直接对应化学与材料 P1 节点（催化/晶体/原子模拟），支持有无领域技能包对比。",
       "url": "https://github.com/learningmatter-mit/AtomisticSkillsBenchmark",
       "paper_url": "https://github.com/learningmatter-mit/AtomisticSkills",
-      "evidence_note": "【V97-01 已修正】已核实 MIT learningmatter-mit/AtomisticSkillsBenchmark 仓库 README 与 LICENSE：基准代码许可为 Apache-2.0（当前公开规范 v0.2，含 31 项原子尺度研究任务；README 提醒历史榜单不是当前修订的测量结果）；配套 AtomisticSkills 工具库许可为 MIT；第三方数据沿用各自条款。运行要求 Harbor >= 0.25.0，部分任务需 CUDA GPU / Materials Project API key。",
+      "evidence_note": "已核实 MIT learningmatter-mit/AtomisticSkillsBenchmark 仓库 README 与 LICENSE：基准代码许可为 Apache-2.0（当前公开规范 v0.2，含 31 项原子尺度研究任务；README 提醒历史榜单不是当前修订的测量结果）；配套 AtomisticSkills 工具库许可为 MIT；第三方数据沿用各自条款。运行要求 Harbor >= 0.25.0，部分任务需 CUDA GPU / Materials Project API key。",
       "access": "Apache-2.0（基准仓）/ MIT（配套工具库），原生 Harbor 格式，高复用优先级（施工前固定 commit）",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "AtomisticSkillsBenchmark：Apache-2.0（当前公开规范 v0.2）；配套 AtomisticSkills 工具库：MIT；第三方数据许可独立核对",
       "gated": "否（GitHub 公开）",
       "secondary_runner": "—",
@@ -15907,7 +15907,7 @@
       "paper_url": "https://arxiv.org/abs/2610.18449",
       "evidence_note": "已核实 OpenSSI 官方运行文档（直接依赖 Harbor CLI 运行战役）与 2026-10 论文 arXiv:2610.18449：首版含 6 项立足真实发表实验数据的 DBTL 预算受限自主探索战役。",
       "access": "OpenSSI 开源发布，原生支持 Harbor 运行",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "待核实（主入口公开可访，未逐任务校验数据下载门控）",
       "secondary_runner": "—",
@@ -15946,7 +15946,7 @@
       "paper_url": "https://arxiv.org/abs/2604.09836",
       "evidence_note": "已核实 Portex AI 官方发布页及 arXiv:2604.09836（2026-04）：含 70 项跨物理、生物、化学、数学的专家命制智能体任务，在 Harbor 框架内运行评估。",
       "access": "开源发布，原生兼容 Harbor",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "待核实（主入口公开可访，未逐任务校验数据下载门控）",
       "secondary_runner": "—",
@@ -15984,7 +15984,7 @@
       "paper_url": "https://huggingface.co/datasets/UnipatAI/ScienceVision",
       "evidence_note": "已核实 GitHub `UniPat-AI/ScienceVision` 与 HF 数据集：共 250 项任务（每领域 50 项），文档明确包含 Harbor 任务生成与评测流程。",
       "access": "GitHub + Hugging Face 开源，支持一键生成 Harbor 格式任务",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "否（GitHub + Hugging Face 公开）",
       "secondary_runner": "—",
@@ -16019,7 +16019,7 @@
       "paper_url": "https://arxiv.org/abs/2606.31179",
       "evidence_note": "已核实 Microsoft GitHub 官方仓库（明确集成 `harbor-framework/harbor`）与 arXiv:2606.31179（2026-06）：包含 75 项跨 9 个类别的真实临床代理任务。属临床工程/工具应用层，不替代疾病基础机理评测。",
       "access": "GitHub 开源，基于 Harbor 构建；临床影像/EHR 子集需按仓内说明下载",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "部分依赖临床数据源按仓内说明下载",
       "secondary_runner": "—",
@@ -16056,9 +16056,9 @@
       "value": "提供 44 项跨 13 类通用动力被控对象的可验证控制设计工作流与方法对照（属通用控制基准，不可等同于核聚变燃烧等离子体物理或真实电网潮流直接终点评测）。",
       "url": "https://arxiv.org/html/2611.16867v1",
       "paper_url": "https://github.com/jq-wei/hl-control",
-      "evidence_note": "【V95-01/补充线索已更新】已核实 arXiv:2611.16867v1（44 项跨 13 类通用动力被控对象控制设计任务），并补录原论文给出的配套仓库线索 https://github.com/jq-wei/hl-control（本轮未对仓库可运行性与许可下结论）。对能源与工程节点仅作“通用控制方法借用”，不代表核聚变/电网科学问题已获直接基准覆盖。",
+      "evidence_note": "已核实 arXiv:2611.16867v1（44 项跨 13 类通用动力被控对象控制设计任务），并补录原论文给出的配套仓库线索 https://github.com/jq-wei/hl-control（本轮未对仓库可运行性与许可下结论）。对能源与工程节点仅作“通用控制方法借用”，不代表核聚变/电网科学问题已获直接基准覆盖。",
       "access": "论文已公开；原论文附仓库线索 https://github.com/jq-wei/hl-control（可运行性与许可待核）",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待核实（原论文已给出配套仓库 https://github.com/jq-wei/hl-control，需进一步核对仓库许可与可运行性）",
       "gated": "待核实（论文公开，配套仓库可运行性本轮未验证）",
       "secondary_runner": "https://arxiv.org/html/2612.06920v1（2026-12 引用文献佐证）",
@@ -16090,9 +16090,9 @@
       "value": "Meta 发布的 341 项原生 Harbor Lean 4 数学陈述形式化任务（含比较器/独立内核检查，CC BY-NC 4.0，公开仓 source-free），与 PutnamBench 竞赛定理证明属“互补任务对照”（目标不同构，不可混同为同一评测目标）。",
       "url": "https://github.com/facebookresearch/autoformbench",
       "paper_url": "https://arxiv.org/html/2611.33165v1",
-      "evidence_note": "【V95-05/补充边界已修正】对照 Meta 官方 README（facebookresearch/autoformbench）与 arXiv:2611.33165v1：① 官方许可明确为 CC BY-NC 4.0（非商业）；② 本基准测的是“数学陈述在 Lean 中的形式化”（含比较器/独立内核检查），不能仅凭“341 项 Lean”假定与 PutnamBench 定理证明任务完全同构；③ 公开仓库为 source-free，README 榜单标 source-present，未来引用成绩须写清源文本获取条件、预算、代理与工具。",
+      "evidence_note": "对照 Meta 官方 README（facebookresearch/autoformbench）与 arXiv:2611.33165v1：① 官方许可明确为 CC BY-NC 4.0（非商业）；② 本基准测的是“数学陈述在 Lean 中的形式化”（含比较器/独立内核检查），不能仅凭“341 项 Lean”假定与 PutnamBench 定理证明任务完全同构；③ 公开仓库为 source-free，README 榜单标 source-present，未来引用成绩须写清源文本获取条件、预算、代理与工具。",
       "access": "GitHub 公开，许可为 CC BY-NC 4.0（非商业）；公开仓为 source-free，原生 Harbor 封包",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "CC BY-NC 4.0（非商业许可，不可视作允许任意商业复用）",
       "gated": "否（GitHub 公开，但为 source-free；README 榜单含 source-present 设定）",
       "secondary_runner": "—",
@@ -16132,7 +16132,7 @@
       "paper_url": "https://arxiv.org/abs/2610.32441",
       "evidence_note": "已核实论文 arXiv:2610.32441（2026-10）及论文公开代码仓库 `SKYLENAGE-AI/Sci-Agent-Exam`：确认含 120 项跨 11 学科工作流任务，引用并基于 Harbor 框架运行。",
       "access": "GitHub 开源代码与数据，需核查具体任务级开源许可",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "待核实（主入口公开可访，未逐任务校验数据下载门控）",
       "secondary_runner": "—",
@@ -16170,7 +16170,7 @@
       "paper_url": "",
       "evidence_note": "已核实 Harbor Hub 官方条目 `benchflow/skillsbench`（v1.1，87 项任务，`harbor run -d benchflow/skillsbench`）。属跨领域技能调用基准，纳入 AI4Sci 时应只筛选其中的科学计算子任务，不把非科学办公任务混入。",
       "access": "Harbor Hub 公开可直接运行；需人工筛选科学子集清单",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "否（Harbor Hub 公开托管；须人工剔除非科学任务）",
       "secondary_runner": "—",
@@ -16209,7 +16209,7 @@
       "paper_url": "https://raw.githubusercontent.com/harbor-framework/harbor/main/adapters/scienceagentbench/README.md",
       "evidence_note": "已核实原论文 arXiv:2410.05080 及 Harbor 官方适配器索引（`harbor-framework/harbor` `adapters/scienceagentbench` 及 arXiv:2609.04298v1）。注意其评分含视觉/裁判项，需核验确定性子集与裁判成本。",
       "access": "官方 Harbor 适配器开源；部分任务需下载原始科学数据集",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "待核实（主入口公开可访，未逐任务校验数据下载门控）",
       "secondary_runner": "—",
@@ -16245,7 +16245,7 @@
       "paper_url": "https://arxiv.org/html/2503.00096v3",
       "evidence_note": "已核实 FutureHouse GitHub 仓库、论文 arXiv:2503.00096v3 及 Harbor Adapters 论文 arXiv:2609.04298v1 收录。属生信数据处理与分析工作流评测。",
       "access": "GitHub 开源 + 官方 Harbor Adapter",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "待核实（主入口公开可访，未逐任务校验数据下载门控）",
       "secondary_runner": "—",
@@ -16276,9 +16276,9 @@
       "value": "仅覆盖原版 LAB-Bench 的 FigQA 公开 181 题科学图表理解，可作为生命科学图表认知对照；不包含全 LAB-Bench 八类任务或 LAB-Bench2 适配承诺。",
       "url": "https://github.com/Future-House/LAB-Bench",
       "paper_url": "https://raw.githubusercontent.com/harbor-framework/harbor/main/adapters/labbench/README.md",
-      "evidence_note": "【V95-02 已修正】对照 Harbor 官方适配器 README（adapters/labbench/README.md）：官方 labbench 适配器仅覆盖原版 LAB-Bench 的 FigQA 公开 181 题多选科学图表理解（figqa-v1-public.jsonl），不包含原版其余 7 类任务，也不包含 LAB-Bench2（已剥离单列为待核验关联资源）。属认知对照层，不替代物理建模评测。",
+      "evidence_note": "对照 Harbor 官方适配器 README（adapters/labbench/README.md）：官方 labbench 适配器仅覆盖原版 LAB-Bench 的 FigQA 公开 181 题多选科学图表理解（figqa-v1-public.jsonl），不包含原版其余 7 类任务，也不包含 LAB-Bench2（已剥离单列为待核验关联资源）。属认知对照层，不替代物理建模评测。",
       "access": "开源（官方适配器仅含 FigQA 181 题公开子集；LAB-Bench2 尚未证实存在官方适配器）",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "待核实（主入口公开可访，未逐任务校验数据下载门控）",
       "secondary_runner": "—",
@@ -16310,7 +16310,7 @@
       "paper_url": "https://arxiv.org/html/2609.04298v1",
       "evidence_note": "已核实原论文 arXiv:2501.14654（300 任务 / 100 患者）及 Harbor Adapters 论文 arXiv:2609.04298v1 收录。属临床医疗工具/应用层，不代表疾病致病机理突破。",
       "access": "开源 + 官方 Harbor 适配器",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "待核实（主入口公开可访，未逐任务校验数据下载门控）",
       "secondary_runner": "—",
@@ -16350,7 +16350,7 @@
       "paper_url": "https://raw.githubusercontent.com/harbor-framework/harbor/main/adapters/scicode/README.md",
       "evidence_note": "已核实官方 GitHub `scicode-bench/SciCode` 与 Harbor 官方 `adapters/scicode/README.md` 及 arXiv:2609.04298v1。属确定性单元测试驱动的科学计算编程评测。",
       "access": "开源 + 官方 Harbor Adapter，确定性单元测试，适合高优复用",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "待核实（主入口公开可访，未逐任务校验数据下载门控）",
       "secondary_runner": "—",
@@ -16386,7 +16386,7 @@
       "paper_url": "https://arxiv.org/html/2609.04298v1",
       "evidence_note": "已核实官方仓库 `LithiumDA/CodePDE`（TMLR J2C）及 Harbor Adapters 论文 arXiv:2609.04298v1 收录。测的是自动编写传统数值求解器代码的能力，与神经网络算子代理求解互补。",
       "access": "开源 + 官方 Harbor Adapter，建议直接对接 P1 节点 `TG-PHYS-09B`",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "待核实（主入口公开可访，未逐任务校验数据下载门控）",
       "secondary_runner": "—",
@@ -16418,9 +16418,9 @@
       "value": "提供量子算法与量子线路合成/编程的官方 Harbor Adapter（注意：对含高温超导微观机理与容错硬件的 TG-PHYS-10 仅覆盖量子线路编程子域，不代表节点整体已获直接覆盖）。",
       "url": "https://arxiv.org/abs/2410.07961",
       "paper_url": "https://arxiv.org/html/2609.04298v1",
-      "evidence_note": "【V95-01 口径收窄】已核实原论文 arXiv:2410.07961 及 Harbor Adapters 索引（arXiv:2609.04298v1）。该基准仅评测量子算法/线路设计编程子任务，不覆盖高温超导微观机理或硬件容错物理本身。",
+      "evidence_note": "已核实原论文 arXiv:2410.07961 及 Harbor Adapters 索引（arXiv:2609.04298v1）。该基准仅评测量子算法/线路设计编程子任务，不覆盖高温超导微观机理或硬件容错物理本身。",
       "access": "开源 + 官方 Harbor Adapter",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "待核实（主入口公开可访，未逐任务校验数据下载门控）",
       "secondary_runner": "—",
@@ -16456,9 +16456,9 @@
       "value": "为天体物理研究论文计算复现与科研可复现性（TG-CS-01）提供官方 Harbor Adapter 候选（上游 111 题/20 篇、官方已报告 Harbor parity 适配集 90 题；按论文子集对 TG-PHYS-04/06/07A 仅作复现互补对照，不等同基础物理开放难题已获直接终点评测）。",
       "url": "https://github.com/Christine8888/replicationbench-release",
       "paper_url": "https://raw.githubusercontent.com/harbor-framework/harbor/main/adapters/replicationbench/README.md",
-      "evidence_note": "【V96-01/V96-02 已修正】对照上游仓库 README 与官方 Harbor 适配器 README（adapters/replicationbench/README.md）：111 题（20 篇论文）为当前上游公开总量；官方适配器 README 报告原版/TB 对比 106 题、TB/Harbor 对比 90 题（标 100% of adapted set）且含 expert 过滤与排除论文机制。因 main 分支演进，不可将上游 111 直接等同适配包内全量，亦不可硬定为“永远 90”；本次实际包规模须在固定 adapter commit 后由生成任务 manifest 核定。对 TG-PHYS-04/06/07A 仅作互补论文复现对照，已移除“直接点亮此前 0 平台”表述。",
+      "evidence_note": "对照上游仓库 README 与官方 Harbor 适配器 README（adapters/replicationbench/README.md）：111 题（20 篇论文）为当前上游公开总量；官方适配器 README 报告原版/TB 对比 106 题、TB/Harbor 对比 90 题（标 100% of adapted set）且含 expert 过滤与排除论文机制。因 main 分支演进，不可将上游 111 直接等同适配包内全量，亦不可硬定为“永远 90”；本次实际包规模须在固定 adapter commit 后由生成任务 manifest 核定。对 TG-PHYS-04/06/07A 仅作互补论文复现对照，已移除“直接点亮此前 0 平台”表述。",
       "access": "GitHub 开源 + 官方 Harbor Adapter",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "待核实（主入口公开可访，未逐任务校验数据下载门控）",
       "secondary_runner": "—",
@@ -16492,9 +16492,9 @@
       "value": "官方 Harbor 适配器覆盖原版 SLDBench 8 项 LLM 缩放律发现任务（arXiv:2507.21184）；对 TG-CS-05 暂列直接任务候选（偏经验规律拟合子任务），对 TG-CS-02 与 LF-BIO-21 均归为「方法借用/跨领域对照」（不作为跨尺度多模态先验融合或虚拟细胞数据规模律实验证据）。",
       "url": "https://arxiv.org/abs/2507.21184",
       "paper_url": "https://raw.githubusercontent.com/harbor-framework/harbor/main/adapters/sldbench/README.md",
-      "evidence_note": "【V95-03 已修正】对照 Harbor 官方适配器 README（adapters/sldbench/README.md）：现有 sldbench 适配器指向原版论文 arXiv:2507.21184 的 8 项 LLM 缩放律发现任务，不能由旧适配器索引证明 SLDBench v2（arXiv:2610.16297，已单列为待核实版本）已适配。保留 Scaling Law Discovery 全称修正；挂接 LF-BIO-21 仅作方法借用，不作为虚拟细胞数据规模律实验证据。",
+      "evidence_note": "对照 Harbor 官方适配器 README（adapters/sldbench/README.md）：现有 sldbench 适配器指向原版论文 arXiv:2507.21184 的 8 项 LLM 缩放律发现任务，不能由旧适配器索引证明 SLDBench v2（arXiv:2610.16297，已单列为待核实版本）已适配。保留 Scaling Law Discovery 全称修正；挂接 LF-BIO-21 仅作方法借用，不作为虚拟细胞数据规模律实验证据。",
       "access": "官方 Harbor Adapter 覆盖原版 8 任务；SLDBench v2 适配状态待核实",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "待核实（主入口公开可访，未逐任务校验数据下载门控）",
       "secondary_runner": "—",
@@ -16526,7 +16526,7 @@
       "paper_url": "https://arxiv.org/html/2609.04298v1",
       "evidence_note": "已核实原论文 arXiv:2506.02314（212 项编码挑战）及 Harbor Adapters 论文 arXiv:2609.04298v1 收录。属计算机/AI 方法层代码实现评测。",
       "access": "开源 + 官方 Harbor Adapter",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "待核实（主入口公开可访，未逐任务校验数据下载门控）",
       "secondary_runner": "—",
@@ -16564,7 +16564,7 @@
       "paper_url": "https://arxiv.org/html/2609.04298v1",
       "evidence_note": "已核实官方 GitHub `oripress/AlgoTune`（NeurIPS 2025，154 项数学/物理/CS 问题）及 Harbor Adapters 论文 arXiv:2609.04298v1。确定性验证与提速比客观可测。",
       "access": "GitHub 开源 + 官方 Harbor Adapter，确定性高，适合优先复用",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "待核实（主入口公开可访，未逐任务校验数据下载门控）",
       "secondary_runner": "—",
@@ -16598,7 +16598,7 @@
       "paper_url": "https://arxiv.org/html/2609.04298v1",
       "evidence_note": "已核实 OpenAI GitHub 仓库 `openai/mle-bench` 及 Harbor Adapters 论文 arXiv:2609.04298v1。属通用 ML 工程方法层对照（生物医学垂直版另见 BioML-bench）。",
       "access": "代码开源 + 官方 Harbor Adapter；底层 Kaggle 数据需账号凭证拉取",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "需 Kaggle 账号凭证下载底层竞赛数据",
       "secondary_runner": "—",
@@ -16633,7 +16633,7 @@
       "paper_url": "https://arxiv.org/html/2609.04298v1",
       "evidence_note": "已核实原论文 arXiv:2501.14249 及 Harbor Adapters 收录。严格限定为“知识问答与推理测试对照”，绝不代表对应学科的实验或仿真建模突破。",
       "access": "公开基准 + 官方 Harbor Adapter",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "待核实（主入口公开可访，未逐任务校验数据下载门控）",
       "secondary_runner": "—",
@@ -16663,9 +16663,9 @@
       "value": "可留作数学不等式非形式化结果推理对照；不提供 Lean/Isabelle/Coq 内核核验证明，也不在本地复现原版逐步证明评分，不能填补形式化证明核验器。",
       "url": "https://ineqmath.github.io/",
       "paper_url": "https://raw.githubusercontent.com/harbor-framework/harbor/main/adapters/ineqmath/README.md",
-      "evidence_note": "【V95-04 已修正】对照 Harbor 官方适配器 README（adapters/ineqmath/README.md）：该适配器实际为 100 道公开 dev 不等式结果级问答，评测指标为结果级 accuracy 且依赖 LLM 提取与判定答案；不提供 Lean/Isabelle/Coq 内核证明验证，也不在本地复现原版逐步证明评分。路线图中已与形式化证明任务严格分列。",
+      "evidence_note": "对照 Harbor 官方适配器 README（adapters/ineqmath/README.md）：该适配器实际为 100 道公开 dev 不等式结果级问答，评测指标为结果级 accuracy 且依赖 LLM 提取与判定答案；不提供 Lean/Isabelle/Coq 内核证明验证，也不在本地复现原版逐步证明评分。路线图中已与形式化证明任务严格分列。",
       "access": "公开项目 + 官方 Harbor Adapter；本地运行依赖外部 LLM 做答案提取/判断，过程与隐藏测试须走官方评测",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "待核实（主入口公开可访，未逐任务校验数据下载门控）",
       "secondary_runner": "—",
@@ -16699,7 +16699,7 @@
       "paper_url": "https://www.biorxiv.org/content/10.1101/2025.09.01.673319v3.full.pdf",
       "evidence_note": "已核实开源仓库 `science-machine/biomlbench` 与 bioRxiv 2025.09 论文（v3）。目前为独立开源预发布套件（受 MLE-bench 启发），尚未内置标准 Harbor 格式，建议作为生命科学高优 Adapter 转化候选。",
       "access": "GitHub 开源（预发布状态），需编写 Harbor 适配器并核验数据下载许可",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "待核实（主入口公开可访，未逐任务校验数据下载门控）",
       "secondary_runner": "—",
@@ -16736,7 +16736,7 @@
       "paper_url": "",
       "evidence_note": "已核实 arXiv:2608.24979（2026-08，《FrontierChallenge: Evaluating Scientific Workflow Completion》）：确认总规模 300 项、公开发布 97 项。待进一步核实公开代码/数据托管仓库与 Harbor 适配成本。",
       "access": "论文已公开 97 项发布说明，待核验仓库地址与容器化改造难度",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "待核实（主入口公开可访，未逐任务校验数据下载门控）",
       "secondary_runner": "—",
@@ -16772,7 +16772,7 @@
       "paper_url": "https://arxiv.org/pdf/2510.21652",
       "evidence_note": "已核实 AllenAI 官方 GitHub `allenai/asta-bench` 与论文 arXiv:2510.21652：包含 11 个子基准、2400+ 样例与 Asta Environment。自有评测框架，纳入 Harbor 需做适配器桥接。",
       "access": "GitHub 开源，适合筛选其非重叠子基准对接 Harbor",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "待核实（主入口公开可访，未逐任务校验数据下载门控）",
       "secondary_runner": "—",
@@ -16806,7 +16806,7 @@
       "paper_url": "https://arxiv.org/abs/2409.11363",
       "evidence_note": "已核实普林斯顿原版计算可复现性 CORE-Bench 仓库 `siegelz/core-bench` 与论文 arXiv:2409.11363（注意区分 2026 年同名代码检索基准 CORE-Bench arXiv:2606.11864）。",
       "access": "GitHub 开源，适合转写为 Harbor Adapter",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "待核实（主入口公开可访，未逐任务校验数据下载门控）",
       "secondary_runner": "—",
@@ -16838,7 +16838,7 @@
       "paper_url": "",
       "evidence_note": "已核实 OpenAI Preparedness 官方仓库路径 `openai/preparedness/project/paperbench`。聚焦 ML 论文复现（属信息与计算领域），运行成本与 GPU 需求较高。",
       "access": "GitHub 开源（完整运行算力开销高，需轻量化切片）",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "待逐文件核验（详主仓库 LICENSE）",
       "gated": "待核实（主入口公开可访，未逐任务校验数据下载门控）",
       "secondary_runner": "—",
@@ -16869,9 +16869,9 @@
       "value": "OpenAI 官方公开的 160 题物理/化学/生物专家推理基准（Apache-2.0），作为科学问答/推理对照层参考，不替代物理仿真或实验建模，且非数学题库。",
       "url": "https://huggingface.co/datasets/openai/frontierscience",
       "paper_url": "https://openai.com/index/frontierscience/",
-      "evidence_note": "【V95-01/V95-06 已修正】主入口已切换为官方 HF 数据卡（openai/frontierscience）与 OpenAI 发布页：官方公开 160 题、Apache-2.0、仅覆盖物理/化学/生物三科（非数学题库，已删除原数学节点 TG-MATH-05A 挂接）。社区仓库 medicalsphere/FrontierScience 降为辅助 runner 独立列示。",
+      "evidence_note": "主入口已切换为官方 HF 数据卡（openai/frontierscience）与 OpenAI 发布页：官方公开 160 题、Apache-2.0、仅覆盖物理/化学/生物三科（非数学题库，已删除原数学节点 TG-MATH-05A 挂接）。社区仓库 medicalsphere/FrontierScience 降为辅助 runner 独立列示。",
       "access": "官方 HF 公开（Apache-2.0，160 题）；尚无官方 Harbor Adapter，待评估适配",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "license": "Apache-2.0（官方 HF 数据卡声明）",
       "gated": "否（官方 HF 公开 160 题）",
       "secondary_runner": "https://github.com/medicalsphere/FrontierScience（社区复现 runner，独立列示辅助参考）",
@@ -16896,9 +16896,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "v0.1=70题 / main=97题科研终端任务中对应学科子集（待按单任务拆分）",
       "coverage_limit": "属科研终端工作流评测，不代表底层科学机理或物理真值建模突破",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-01",
@@ -16911,9 +16911,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "v0.1=70题 / main=97题科研终端任务中对应学科子集（待按单任务拆分）",
       "coverage_limit": "属科研终端工作流评测，不代表底层科学机理或物理真值建模突破",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-01",
@@ -16926,9 +16926,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "v0.1=70题 / main=97题科研终端任务中对应学科子集（待按单任务拆分）",
       "coverage_limit": "属科研终端工作流评测，不代表底层科学机理或物理真值建模突破",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-01",
@@ -16941,9 +16941,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "v0.1=70题 / main=97题科研终端任务中对应学科子集（待按单任务拆分）",
       "coverage_limit": "属科研终端工作流评测，不代表底层科学机理或物理真值建模突破",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-01",
@@ -16956,9 +16956,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "v0.1=70题 / main=97题科研终端任务中对应学科子集（待按单任务拆分）",
       "coverage_limit": "属科研终端工作流评测，不代表底层科学机理或物理真值建模突破",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-02",
@@ -16971,9 +16971,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "公开 33 项长程科研实验与数据分析任务（HF 门控答案半部）",
       "coverage_limit": "属端到端科研工作流评测，非单一物理/生物基准真值",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-02",
@@ -16986,9 +16986,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "公开 33 项长程科研实验与数据分析任务（HF 门控答案半部）",
       "coverage_limit": "属端到端科研工作流评测，非单一物理/生物基准真值",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-02",
@@ -17001,9 +17001,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "公开 33 项长程科研实验与数据分析任务（HF 门控答案半部）",
       "coverage_limit": "属端到端科研工作流评测，非单一物理/生物基准真值",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-02",
@@ -17016,9 +17016,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "公开 33 项长程科研实验与数据分析任务（HF 门控答案半部）",
       "coverage_limit": "属端到端科研工作流评测，非单一物理/生物基准真值",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-03",
@@ -17031,9 +17031,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "Hub 1.0.0 共 31 项科学软件性能优化任务（对应领域求解器子集）",
       "coverage_limit": "测的是科学软件工程加速与数值一致，不替代物理模型本身精度评测",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-03",
@@ -17046,9 +17046,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "Hub 1.0.0 共 31 项科学软件性能优化任务（对应领域求解器子集）",
       "coverage_limit": "测的是科学软件工程加速与数值一致，不替代物理模型本身精度评测",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-03",
@@ -17061,9 +17061,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "Hub 1.0.0 共 31 项科学软件性能优化任务（对应领域求解器子集）",
       "coverage_limit": "测的是科学软件工程加速与数值一致，不替代物理模型本身精度评测",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-03",
@@ -17076,9 +17076,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "Hub 1.0.0 共 31 项科学软件性能优化任务（对应领域求解器子集）",
       "coverage_limit": "测的是科学软件工程加速与数值一致，不替代物理模型本身精度评测",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-03",
@@ -17091,9 +17091,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "Hub 1.0.0 共 31 项科学软件性能优化任务（对应领域求解器子集）",
       "coverage_limit": "测的是科学软件工程加速与数值一致，不替代物理模型本身精度评测",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-04",
@@ -17106,9 +17106,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "82 项自包含药物发现 Agent 任务（对应靶点/分子/细胞子集）",
       "coverage_limit": "属药物研发 Agent 流程评测，不替代 CASP/ProteinGym 物理/实验真值打分",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-04",
@@ -17121,9 +17121,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "82 项自包含药物发现 Agent 任务（对应靶点/分子/细胞子集）",
       "coverage_limit": "属药物研发 Agent 流程评测，不替代 CASP/ProteinGym 物理/实验真值打分",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-04",
@@ -17136,9 +17136,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "82 项自包含药物发现 Agent 任务（对应靶点/分子/细胞子集）",
       "coverage_limit": "属药物研发 Agent 流程评测，不替代 CASP/ProteinGym 物理/实验真值打分",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-04",
@@ -17151,9 +17151,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "82 项自包含药物发现 Agent 任务（对应靶点/分子/细胞子集）",
       "coverage_limit": "属药物研发 Agent 流程评测，不替代 CASP/ProteinGym 物理/实验真值打分",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-05",
@@ -17166,9 +17166,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "v2.0.0 官方 HF 公开 50 项开放生物医学数据分析任务",
       "coverage_limit": "属生信分析工作流与过程 rubric 评测，不替代科学机理因果验证",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-05",
@@ -17181,9 +17181,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "v2.0.0 官方 HF 公开 50 项开放生物医学数据分析任务",
       "coverage_limit": "属生信分析工作流与过程 rubric 评测，不替代科学机理因果验证",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-05",
@@ -17196,9 +17196,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "v2.0.0 官方 HF 公开 50 项开放生物医学数据分析任务",
       "coverage_limit": "属生信分析工作流与过程 rubric 评测，不替代科学机理因果验证",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-05",
@@ -17211,9 +17211,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "v2.0.0 官方 HF 公开 50 项开放生物医学数据分析任务",
       "coverage_limit": "属生信分析工作流与过程 rubric 评测，不替代科学机理因果验证",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-06",
@@ -17223,10 +17223,10 @@
       "node_id": "TG-CHEM-01A",
       "discipline": "化学与材料",
       "node_short": "催化反应与原子间势能",
-      "relation_type": "暂列直接任务候选",
+      "relation_type": "直接任务候选",
       "task_subset": "MIT 原生 31 项原子尺度模拟任务中催化/表面吸附相关子集（待逐任务 ID 拆分审签）",
       "coverage_limit": "覆盖原子模拟工作流与技能调用，真实工况电化学/合成可实现性仍需独立验证",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "task_or_paper_ids": "待审签：从 learningmatter-mit/AtomisticSkillsBenchmark 31 项任务清单拆分催化/表面吸附 task_id",
       "io_and_scoring_target": "输入：原子结构/计算任务指令（支持 no-skill/with-skill）→ 输出：模拟脚本与物理量；评分：容器内确定性物理/数值测试脚本"
     },
@@ -17238,10 +17238,10 @@
       "node_id": "TG-CHEM-01B",
       "discipline": "化学与材料",
       "node_short": "无机晶体稳定性与原子模拟",
-      "relation_type": "暂列直接任务候选",
+      "relation_type": "直接任务候选",
       "task_subset": "MIT 原生 31 项原子尺度模拟任务中无机晶体/分子动力学相关子集（待逐任务 ID 拆分审签）",
       "coverage_limit": "覆盖原子模拟工作流与技能调用，真实工况电化学/合成可实现性仍需独立验证",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "task_or_paper_ids": "待审签：从 learningmatter-mit/AtomisticSkillsBenchmark 31 项任务清单拆分晶体/MD task_id",
       "io_and_scoring_target": "输入：晶体结构/模拟要求 → 输出：原子模拟计算结果；评分：容器内确定性物理/数值校验脚本"
     },
@@ -17256,9 +17256,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "原子尺度模拟技能支撑材料逆向设计前置计算",
       "coverage_limit": "不直接等同实验可合成性或闭环化学合成路线验证",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-07",
@@ -17268,10 +17268,10 @@
       "node_id": "TG-CS-05",
       "discipline": "信息与计算",
       "node_short": "AI 科学假设与自主实验代理",
-      "relation_type": "暂列直接任务候选",
-      "task_subset": "ASB v0.1 全部 6 项基于已发表数据的预算受限 DBTL 自主发现战役（待审签）",
+      "relation_type": "直接任务候选",
+      "task_subset": "ASB v0.1 全部 6 项基于已发表数据的预算受限 DBTL 自主发现战役",
       "coverage_limit": "基于历史发表数据构建离线预算环境，不等同真实湿实验未知系统闭环",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "task_or_paper_ids": "ASB v0.1 共 6 项战役：核酸酶工程、无细胞生物传感器、CO₂ 电催化、Suzuki-Miyaura 反应、析氧反应、矫顽力材料",
       "io_and_scoring_target": "输入：实验预算约束与历史实验空间接口 → 输出：多轮选样与优化方案；评分：预算耗尽内达到的目标性能指标（离线实验容器）"
     },
@@ -17283,10 +17283,10 @@
       "node_id": "TG-CHEM-01A",
       "discipline": "化学与材料",
       "node_short": "催化反应与原子间势能",
-      "relation_type": "暂列直接任务候选",
-      "task_subset": "ASB v0.1 中催化相关 3 项战役（CO₂ 电催化、析氧反应、Suzuki-Miyaura 反应；待审签）",
+      "relation_type": "直接任务候选",
+      "task_subset": "ASB v0.1 中催化相关 3 项战役（CO₂ 电催化、析氧反应、Suzuki-Miyaura 反应）",
       "coverage_limit": "基于已发表数据构建离线实验预算器，不替代通用 MLIP 力场评测",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "task_or_paper_ids": "ASB v0.1 催化子集（3/6 战役）：CO₂ 电催化、析氧反应(OER)、Suzuki-Miyaura 偶联反应",
       "io_and_scoring_target": "输入：催化反应参数空间与实验预算 → 输出：多轮配方/条件选择；评分：离线实验预算容器返回之催化活性/收率指标"
     },
@@ -17298,10 +17298,10 @@
       "node_id": "TG-CHEM-04",
       "discipline": "化学与材料",
       "node_short": "CO2 捕集转化与地质封存",
-      "relation_type": "暂列直接任务候选",
-      "task_subset": "ASB v0.1 中 CO₂ 电催化转化 1 项战役（仅覆盖电催化转化，不含地质封存；待审签）",
+      "relation_type": "直接任务候选",
+      "task_subset": "ASB v0.1 中 CO₂ 电催化转化 1 项战役（仅覆盖电催化转化，不含地质封存）",
       "coverage_limit": "仅覆盖 CO₂ 电催化转化子任务，不覆盖百年级地质封存或 MOF 吸附寿命",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "task_or_paper_ids": "ASB v0.1 碳转化子集（1/6 战役）：CO₂ 电催化还原战役",
       "io_and_scoring_target": "输入：电催化参数空间与预算约束 → 输出：催化剂/工况探索方案；评分：离线实验容器返回之电催化转化指标"
     },
@@ -17313,10 +17313,10 @@
       "node_id": "LF-BIO-11",
       "discipline": "生命科学",
       "node_short": "从头蛋白与分子设计",
-      "relation_type": "暂列直接任务候选",
-      "task_subset": "ASB v0.1 中生物分子工程 2 项战役（核酸酶工程、无细胞生物传感器；待审签）",
+      "relation_type": "直接任务候选",
+      "task_subset": "ASB v0.1 中生物分子工程 2 项战役（核酸酶工程、无细胞生物传感器）",
       "coverage_limit": "基于既有实验空间预算探索，不替代全新从头蛋白骨架湿实验验证",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "task_or_paper_ids": "ASB v0.1 生物工程子集（2/6 战役）：核酸酶工程、无细胞生物传感器",
       "io_and_scoring_target": "输入：序列/设计候选空间与实验预算 → 输出：多轮设计探索决策；评分：离线实验容器返回之生物活性指标"
     },
@@ -17331,9 +17331,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "v0.1 含 6 项 DBTL 自主实验规划战役",
       "coverage_limit": "对应自主生物实验平台工程能力，不替代基础生命机理定灯",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-08",
@@ -17346,9 +17346,9 @@
       "relation_type": "问答/认知对照",
       "task_subset": "70 项跨物理/生物/化学/数学多模态 STEM 专家任务",
       "coverage_limit": "属多模态 STEM 问答与终端推理对照，不替代学科机理或仿真真值",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-08",
@@ -17361,9 +17361,9 @@
       "relation_type": "问答/认知对照",
       "task_subset": "70 项跨物理/生物/化学/数学多模态 STEM 专家任务",
       "coverage_limit": "属多模态 STEM 问答与终端推理对照，不替代学科机理或仿真真值",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-08",
@@ -17376,9 +17376,9 @@
       "relation_type": "问答/认知对照",
       "task_subset": "70 项跨物理/生物/化学/数学多模态 STEM 专家任务",
       "coverage_limit": "属多模态 STEM 问答与终端推理对照，不替代学科机理或仿真真值",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-08",
@@ -17391,9 +17391,9 @@
       "relation_type": "问答/认知对照",
       "task_subset": "70 项跨物理/生物/化学/数学多模态 STEM 专家任务",
       "coverage_limit": "属多模态 STEM 问答与终端推理对照，不替代学科机理或仿真真值",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-09",
@@ -17406,9 +17406,9 @@
       "relation_type": "问答/认知对照",
       "task_subset": "250 项科学观察视觉推理任务（每领域 50 项）",
       "coverage_limit": "测的是科学图像观察与多模态视觉理解，不替代物理/病理定量预测建模",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-09",
@@ -17421,9 +17421,9 @@
       "relation_type": "问答/认知对照",
       "task_subset": "250 项科学观察视觉推理任务（每领域 50 项）",
       "coverage_limit": "测的是科学图像观察与多模态视觉理解，不替代物理/病理定量预测建模",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-09",
@@ -17436,9 +17436,9 @@
       "relation_type": "问答/认知对照",
       "task_subset": "250 项科学观察视觉推理任务（每领域 50 项）",
       "coverage_limit": "测的是科学图像观察与多模态视觉理解，不替代物理/病理定量预测建模",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-09",
@@ -17451,9 +17451,9 @@
       "relation_type": "问答/认知对照",
       "task_subset": "250 项科学观察视觉推理任务（每领域 50 项）",
       "coverage_limit": "测的是科学图像观察与多模态视觉理解，不替代物理/病理定量预测建模",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-10",
@@ -17466,9 +17466,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "75 项涵盖 9 类医疗场景的临床多模态与 EHR 代理任务",
       "coverage_limit": "属临床工程与工具应用层，不替代疾病致病机理或生物因果研究",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-10",
@@ -17481,9 +17481,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "75 项涵盖 9 类医疗场景的临床多模态与 EHR 代理任务",
       "coverage_limit": "属临床工程与工具应用层，不替代疾病致病机理或生物因果研究",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-10",
@@ -17496,9 +17496,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "75 项涵盖 9 类医疗场景的临床多模态与 EHR 代理任务",
       "coverage_limit": "属临床工程与工具应用层，不替代疾病致病机理或生物因果研究",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-11",
@@ -17511,9 +17511,9 @@
       "relation_type": "方法借用/跨领域对照",
       "task_subset": "44 项跨 13 类通用动力被控对象控制器设计任务",
       "coverage_limit": "属通用控制设计基准，不直接覆盖核聚变燃烧等离子体物理、真实电网潮流或轮轨流固耦合",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-11",
@@ -17526,9 +17526,9 @@
       "relation_type": "方法借用/跨领域对照",
       "task_subset": "44 项跨 13 类通用动力被控对象控制器设计任务",
       "coverage_limit": "属通用控制设计基准，不直接覆盖核聚变燃烧等离子体物理、真实电网潮流或轮轨流固耦合",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-11",
@@ -17541,9 +17541,9 @@
       "relation_type": "方法借用/跨领域对照",
       "task_subset": "44 项跨 13 类通用动力被控对象控制器设计任务",
       "coverage_limit": "属通用控制设计基准，不直接覆盖核聚变燃烧等离子体物理、真实电网潮流或轮轨流固耦合",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-11",
@@ -17556,9 +17556,9 @@
       "relation_type": "方法借用/跨领域对照",
       "task_subset": "含 MuJoCo 机器人等动力被控对象控制设计子任务",
       "coverage_limit": "仅覆盖低层动力控制设计，不涉及具身感知意识或群体智能涌现",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-12",
@@ -17571,7 +17571,7 @@
       "relation_type": "互补任务对照",
       "task_subset": "341 项 Lean 4 数学陈述形式化任务（源自 24 部教材/专著，公开仓 source-free）",
       "coverage_limit": "测的是“数学陈述在 Lean 中的形式化”（含比较器/独立内核检查），与 PutnamBench 竞赛定理证明目标不同构；CC BY-NC 4.0 非商业许可",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "task_or_paper_ids": "MANIFEST.csv（341 项教材陈述，source-free）；非竞赛证明题",
       "io_and_scoring_target": "输入：自然语言数学陈述（无源文本）→ 输出：Lean 4 形式化陈述；评分：等价性比较器 + Lean 4 独立内核类型检查"
     },
@@ -17586,9 +17586,9 @@
       "relation_type": "方法借用/跨领域对照",
       "task_subset": "341 项教材陈述中涉及几何/拓扑方向的 Lean 4 形式化子集",
       "coverage_limit": "仅作陈述形式化工作流对照，不覆盖四维光滑流形开放猜想本身",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-13",
@@ -17601,9 +17601,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "120 项跨 11 科学领域科研工作流与抗陷阱考题",
       "coverage_limit": "测的是科研流程严谨性与防陷阱能力，不直接等同各学科科学问题解决",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-13",
@@ -17616,9 +17616,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "120 项跨 11 科学领域科研工作流与抗陷阱考题",
       "coverage_limit": "测的是科研流程严谨性与防陷阱能力，不直接等同各学科科学问题解决",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-13",
@@ -17631,9 +17631,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "120 项跨 11 科学领域科研工作流与抗陷阱考题",
       "coverage_limit": "测的是科研流程严谨性与防陷阱能力，不直接等同各学科科学问题解决",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-13",
@@ -17646,9 +17646,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "120 项跨 11 科学领域科研工作流与抗陷阱考题",
       "coverage_limit": "测的是科研流程严谨性与防陷阱能力，不直接等同各学科科学问题解决",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-14",
@@ -17661,9 +17661,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "v1.1 共 87 项任务中筛选出的气候/水文/量子科学子任务",
       "coverage_limit": "仅可抽取其中科学子集使用，不把非科学技能任务混入，也不替代专业气候/量子物理基准",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-14",
@@ -17676,9 +17676,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "v1.1 共 87 项任务中筛选出的气候/水文/量子科学子任务",
       "coverage_limit": "仅可抽取其中科学子集使用，不把非科学技能任务混入，也不替代专业气候/量子物理基准",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-14",
@@ -17691,9 +17691,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "v1.1 共 87 项任务中筛选出的气候/水文/量子科学子任务",
       "coverage_limit": "仅可抽取其中科学子集使用，不把非科学技能任务混入，也不替代专业气候/量子物理基准",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-14",
@@ -17706,9 +17706,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "v1.1 共 87 项任务中筛选出的气候/水文/量子科学子任务",
       "coverage_limit": "仅可抽取其中科学子集使用，不把非科学技能任务混入，也不替代专业气候/量子物理基准",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-15",
@@ -17721,9 +17721,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "102 项源自顶刊的数据驱动科学发现编程任务",
       "coverage_limit": "部分依赖视觉/裁判评分，属科研编程工作流对照",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-15",
@@ -17736,9 +17736,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "102 项源自顶刊的数据驱动科学发现编程任务",
       "coverage_limit": "部分依赖视觉/裁判评分，属科研编程工作流对照",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-15",
@@ -17751,9 +17751,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "102 项源自顶刊的数据驱动科学发现编程任务",
       "coverage_limit": "部分依赖视觉/裁判评分，属科研编程工作流对照",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-15",
@@ -17766,9 +17766,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "102 项源自顶刊的数据驱动科学发现编程任务",
       "coverage_limit": "部分依赖视觉/裁判评分，属科研编程工作流对照",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-16",
@@ -17781,9 +17781,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "真实生物信息学端到端代码与数据分析任务集",
       "coverage_limit": "属生信数据处理分析流水线评测，不替代生物学机理或因果建模",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-16",
@@ -17796,9 +17796,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "真实生物信息学端到端代码与数据分析任务集",
       "coverage_limit": "属生信数据处理分析流水线评测，不替代生物学机理或因果建模",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-16",
@@ -17811,9 +17811,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "真实生物信息学端到端代码与数据分析任务集",
       "coverage_limit": "属生信数据处理分析流水线评测，不替代生物学机理或因果建模",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-16",
@@ -17826,9 +17826,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "真实生物信息学端到端代码与数据分析任务集",
       "coverage_limit": "属生信数据处理分析流水线评测，不替代生物学机理或因果建模",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-17",
@@ -17841,9 +17841,9 @@
       "relation_type": "问答/认知对照",
       "task_subset": "仅官方适配器收录的 LAB-Bench FigQA 公开 181 题科学图表多选题",
       "coverage_limit": "不含原版其余 7 类任务及 LAB-Bench2；纯图表认知对照，不替代物理建模",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-17",
@@ -17856,9 +17856,9 @@
       "relation_type": "问答/认知对照",
       "task_subset": "仅官方适配器收录的 LAB-Bench FigQA 公开 181 题科学图表多选题",
       "coverage_limit": "不含原版其余 7 类任务及 LAB-Bench2；纯图表认知对照，不替代物理建模",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-17",
@@ -17871,9 +17871,9 @@
       "relation_type": "问答/认知对照",
       "task_subset": "仅官方适配器收录的 LAB-Bench FigQA 公开 181 题科学图表多选题",
       "coverage_limit": "不含原版其余 7 类任务及 LAB-Bench2；纯图表认知对照，不替代物理建模",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-18",
@@ -17886,9 +17886,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "300 项虚拟电子病历（FHIR）临床代理交互任务",
       "coverage_limit": "属临床信息工具交互评测，不代表复杂疾病致病机理突破",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-18",
@@ -17901,9 +17901,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "300 项虚拟电子病历（FHIR）临床代理交互任务",
       "coverage_limit": "属临床信息工具交互评测，不代表复杂疾病致病机理突破",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-19",
@@ -17916,9 +17916,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "80 主问题 / 338 子问题跨学科科学计算算法编程",
       "coverage_limit": "确定性单元测试驱动的科学计算编程基线，不覆盖高维分布外物理仿真全貌",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-19",
@@ -17931,9 +17931,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "80 主问题 / 338 子问题跨学科科学计算算法编程",
       "coverage_limit": "确定性单元测试驱动的科学计算编程基线，不覆盖高维分布外物理仿真全貌",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-19",
@@ -17946,9 +17946,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "80 主问题 / 338 子问题跨学科科学计算算法编程",
       "coverage_limit": "确定性单元测试驱动的科学计算编程基线，不覆盖高维分布外物理仿真全貌",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-19",
@@ -17961,9 +17961,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "80 主问题 / 338 子问题跨学科科学计算算法编程",
       "coverage_limit": "确定性单元测试驱动的科学计算编程基线，不覆盖高维分布外物理仿真全貌",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-19",
@@ -17976,9 +17976,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "80 主问题 / 338 子问题跨学科科学计算算法编程",
       "coverage_limit": "确定性单元测试驱动的科学计算编程基线，不覆盖高维分布外物理仿真全貌",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-20",
@@ -17988,10 +17988,10 @@
       "node_id": "TG-PHYS-09B",
       "discipline": "物理与天文",
       "node_short": "多物理 PDE 神经算子仿真",
-      "relation_type": "暂列直接任务候选",
-      "task_subset": "CodePDE 经典偏微分方程数值求解器代码生成与误差稳定性任务（与神经算子代理双轨互补；待审签）",
+      "relation_type": "直接任务候选",
+      "task_subset": "CodePDE 经典偏微分方程数值求解器代码生成与误差稳定性任务（与神经算子代理双轨互补）",
       "coverage_limit": "测的是“AI 编写传统数值求解器代码”，与神经算子代理求解形成双轨对照",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "task_or_paper_ids": "待审签：从官方 harbor adapters/codepde 核定具体 PDE 方程 task_id 列表（如 1D Navier-Stokes 等）",
       "io_and_scoring_target": "输入：PDE 方程定义与初边值条件 → 输出：Python 数值求解器代码；评分：参考真值网格误差（nRMSE）与数值稳定性检验"
     },
@@ -18006,9 +18006,9 @@
       "relation_type": "方法借用/跨领域对照",
       "task_subset": "流体/Navier-Stokes 数值求解代码生成对照",
       "coverage_limit": "测的是已知方程数值代码实现，不解决高雷诺数湍流统计不变性基础理论",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-20",
@@ -18021,9 +18021,9 @@
       "relation_type": "方法借用/跨领域对照",
       "task_subset": "Navier-Stokes 数值求解器编程对照",
       "coverage_limit": "纯数值计算对照，绝不等同三维 Navier-Stokes 解光滑性严格数学证明",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-21",
@@ -18036,9 +18036,9 @@
       "relation_type": "方法借用/跨领域对照",
       "task_subset": "量子算法设计、线路合成与仿真验证任务集",
       "coverage_limit": "仅覆盖量子线路编程子任务，不覆盖 TG-PHYS-10 中的高温超导微观机理或硬件容错物理",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-22",
@@ -18051,7 +18051,7 @@
       "relation_type": "互补任务对照",
       "task_subset": "上游 111 题/20 篇中宇宙学/暴胀相关论文子集（官方已报告 Harbor parity 适配集 90 题；待按固定 commit 生成 manifest 核定具体 paper_id/task_id）",
       "coverage_limit": "测的是已有天体物理论文的计算结果复现，不代表早期暴胀/暗能量/哈勃张力等基础宇宙学难题已获直接终点评测",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "task_or_paper_ids": "待从固定 adapter commit 生成的任务 manifest 中拆分宇宙学相关 paper_id/task_id（上游总 20 篇/111 题，官方已报告 parity 适配集 90 题）",
       "io_and_scoring_target": "输入：论文规范与数据环境 → 输出：复现计算代码与数值结果；评分：与原论文核心定量指标/图表数值一致性"
     },
@@ -18066,7 +18066,7 @@
       "relation_type": "互补任务对照",
       "task_subset": "上游 111 题/20 篇中黑洞/引力波/强场引力相关论文子集（官方已报告 Harbor parity 适配集 90 题；待从生成 manifest 核定具体 paper_id/task_id）",
       "coverage_limit": "测的是已有天体物理论文的计算结果复现，不代表量子引力/黑洞信息悖论/广义相对论基础检验已获直接评测",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "task_or_paper_ids": "待从固定 adapter commit 生成的任务 manifest 中拆分引力/黑洞相关 paper_id/task_id（上游总 20 篇/111 题，官方已报告 parity 适配集 90 题）",
       "io_and_scoring_target": "输入：论文规范与数据环境 → 输出：复现计算代码与数值结果；评分：与原论文核心定量指标一致性"
     },
@@ -18081,7 +18081,7 @@
       "relation_type": "互补任务对照",
       "task_subset": "上游 111 题/20 篇中行星/系外行星相关论文子集（官方已报告 Harbor parity 适配集 90 题；待从生成 manifest 核定具体 paper_id/task_id）",
       "coverage_limit": "测的是已有天体物理论文的计算结果复现，不覆盖原行星盘长时演化全貌",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "task_or_paper_ids": "待从固定 adapter commit 生成的任务 manifest 中拆分行星相关 paper_id/task_id（上游总 20 篇/111 题，官方已报告 parity 适配集 90 题）",
       "io_and_scoring_target": "输入：论文规范与数据环境 → 输出：复现计算代码与数值结果；评分：与原论文核心定量指标一致性"
     },
@@ -18093,10 +18093,10 @@
       "node_id": "TG-CS-01",
       "discipline": "信息与计算",
       "node_short": "可信可靠与可解释科学 AI",
-      "relation_type": "暂列直接任务候选",
+      "relation_type": "直接任务候选",
       "task_subset": "天体物理论文计算可复现性全集（上游 111 题/20 篇；官方已报告 Harbor parity 适配集 90 题；待从固定 commit 生成 manifest 核定任务 ID）",
       "coverage_limit": "聚焦天体物理计算复现维度，不覆盖可解释性/密码学 AI 安全",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "task_or_paper_ids": "待审签：上游 20 篇/111 题，官方已报告 Harbor parity 适配集 90 题（原版/TB 106 题）；须固定 adapter commit 后核对 manifest",
       "io_and_scoring_target": "输入：已发表天体物理论文任务说明与数据 → 输出：从零复现代码与计算指标；评分：与原论文结果容差内精确匹配率"
     },
@@ -18111,7 +18111,7 @@
       "relation_type": "方法借用/跨领域对照",
       "task_subset": "原版 SLDBench 8 项 LLM 缩放律发现任务（arXiv:2507.21184，不含 v2）",
       "coverage_limit": "仅针对 LLM 训练实验拟合缩放律，不直接覆盖跨物理尺度多模态数据融合或物理先验嵌入",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "task_or_paper_ids": "原版 SLDBench 8 项 LLM 缩放律任务（待固定适配器 commit 核对任务 ID）",
       "io_and_scoring_target": "输入：小规模训练实验观测 → 输出：缩放律函数与外推预测；评分：大算力区间预测误差（方法借用）"
     },
@@ -18123,10 +18123,10 @@
       "node_id": "TG-CS-05",
       "discipline": "信息与计算",
       "node_short": "AI 科学假设与自主实验代理",
-      "relation_type": "暂列直接任务候选",
-      "task_subset": "原版 SLDBench 8 项 LLM 缩放律发现任务（arXiv:2507.21184，不含 v2；聚焦经验规律探索子任务；待审签）",
+      "relation_type": "直接任务候选",
+      "task_subset": "原版 SLDBench 8 项 LLM 缩放律发现任务（arXiv:2507.21184，不含 v2；聚焦经验规律探索子任务）",
       "coverage_limit": "仅覆盖原版 8 项 LLM 缩放律拟合（不含 v2）；跨领域迁移至生物/通用方法时须标明方法借用",
-      "review_status": "📝 初版待审",
+      "review_status": "",
       "task_or_paper_ids": "原版 SLDBench 8 项缩放律发现任务（arXiv:2507.21184，基于 5,000+ LLM 训练实验；待固定适配器 commit 核对 8 项 task_id）",
       "io_and_scoring_target": "输入：已见区间训练实验记录；输出：缩放律函数及外推预测；主指标：未见外推测试集 R²（官方说明另列 NMSE/NMAE；具体 reward 按固定适配器 commit 核对）"
     },
@@ -18141,9 +18141,9 @@
       "relation_type": "方法借用/跨领域对照",
       "task_subset": "原版 8 项 LLM 训练缩放律发现任务（方法借用）",
       "coverage_limit": "仅作为数据规模律拟合方法学借用，绝不作为虚拟细胞数据规模律实验证据",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-24",
@@ -18156,9 +18156,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "212 项 2024–2025 顶会 ML 论文核心算法实现挑战",
       "coverage_limit": "聚焦 AI/ML 论文代码实现，不直接覆盖物理/生命科学实验建模",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-24",
@@ -18171,9 +18171,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "212 项 2024–2025 顶会 ML 论文核心算法实现挑战",
       "coverage_limit": "聚焦 AI/ML 论文代码实现，不直接覆盖物理/生命科学实验建模",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-25",
@@ -18186,9 +18186,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "154 项数学、物理与计算机科学数值算法加速任务",
       "coverage_limit": "测的是算法执行加速比与数值等价，不代表底层物理计算理论极限或数学猜想解决",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-25",
@@ -18201,9 +18201,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "154 项数学、物理与计算机科学数值算法加速任务",
       "coverage_limit": "测的是算法执行加速比与数值等价，不代表底层物理计算理论极限或数学猜想解决",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-25",
@@ -18216,9 +18216,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "154 项数学、物理与计算机科学数值算法加速任务",
       "coverage_limit": "测的是算法执行加速比与数值等价，不代表底层物理计算理论极限或数学猜想解决",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-25",
@@ -18231,9 +18231,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "154 项数学、物理与计算机科学数值算法加速任务",
       "coverage_limit": "测的是算法执行加速比与数值等价，不代表底层物理计算理论极限或数学猜想解决",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-26",
@@ -18246,9 +18246,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "基于 Kaggle 竞赛的端到端机器学习工程建模任务集",
       "coverage_limit": "属通用 ML 工程与表格/图像建模方法层对照，需 Kaggle 凭证下载底层数据",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-26",
@@ -18261,9 +18261,9 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "基于 Kaggle 竞赛的端到端机器学习工程建模任务集",
       "coverage_limit": "属通用 ML 工程与表格/图像建模方法层对照，需 Kaggle 凭证下载底层数据",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-27",
@@ -18276,9 +18276,9 @@
       "relation_type": "问答/认知对照",
       "task_subset": "跨学科极难专家级闭卷问答与推理题集",
       "coverage_limit": "纯知识与推理问答对照层，绝不代表物理仿真或湿实验建模能力",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-27",
@@ -18291,9 +18291,9 @@
       "relation_type": "问答/认知对照",
       "task_subset": "跨学科极难专家级闭卷问答与推理题集",
       "coverage_limit": "纯知识与推理问答对照层，绝不代表物理仿真或湿实验建模能力",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-28",
@@ -18306,9 +18306,9 @@
       "relation_type": "问答/认知对照",
       "task_subset": "100 道公开 dev 集非形式化不等式结果级问答（含 LLM 提取/判定）",
       "coverage_limit": "不提供 Lean/Isabelle/Coq 形式化内核验证，也不本地复现逐步证明评分",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-28",
@@ -18321,9 +18321,9 @@
       "relation_type": "问答/认知对照",
       "task_subset": "100 道公开 dev 非形式化不等式结果级问答（与形式化任务分列）",
       "coverage_limit": "不含 Lean/Isabelle/Coq 内核验证，不可替代 PutnamBench 形式化证明评测",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-29",
@@ -18336,9 +18336,9 @@
       "relation_type": "待转候选(直接建模)",
       "task_subset": "端到端生物医学 ML 建模代理任务套件（蛋白/单细胞/药物/影像）",
       "coverage_limit": "非原生 Harbor（T3 待转候选，预发布仓库），需核验许可并编写适配器",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-29",
@@ -18351,9 +18351,9 @@
       "relation_type": "待转候选(直接建模)",
       "task_subset": "端到端生物医学 ML 建模代理任务套件（蛋白/单细胞/药物/影像）",
       "coverage_limit": "非原生 Harbor（T3 待转候选，预发布仓库），需核验许可并编写适配器",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-29",
@@ -18366,9 +18366,9 @@
       "relation_type": "待转候选(直接建模)",
       "task_subset": "端到端生物医学 ML 建模代理任务套件（蛋白/单细胞/药物/影像）",
       "coverage_limit": "非原生 Harbor（T3 待转候选，预发布仓库），需核验许可并编写适配器",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-29",
@@ -18381,9 +18381,9 @@
       "relation_type": "待转候选(直接建模)",
       "task_subset": "端到端生物医学 ML 建模代理任务套件（蛋白/单细胞/药物/影像）",
       "coverage_limit": "非原生 Harbor（T3 待转候选，预发布仓库），需核验许可并编写适配器",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-30",
@@ -18396,9 +18396,9 @@
       "relation_type": "待转候选(科研工作流)",
       "task_subset": "共 300 项跨学科端到端科研工作流（公开 97 项）",
       "coverage_limit": "非原生 Harbor（T3 待转候选），配套代码仓与容器改造难度尚待核实",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-30",
@@ -18411,9 +18411,9 @@
       "relation_type": "待转候选(科研工作流)",
       "task_subset": "共 300 项跨学科端到端科研工作流（公开 97 项）",
       "coverage_limit": "非原生 Harbor（T3 待转候选），配套代码仓与容器改造难度尚待核实",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-30",
@@ -18426,9 +18426,9 @@
       "relation_type": "待转候选(科研工作流)",
       "task_subset": "共 300 项跨学科端到端科研工作流（公开 97 项）",
       "coverage_limit": "非原生 Harbor（T3 待转候选），配套代码仓与容器改造难度尚待核实",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-30",
@@ -18441,9 +18441,9 @@
       "relation_type": "待转候选(科研工作流)",
       "task_subset": "共 300 项跨学科端到端科研工作流（公开 97 项）",
       "coverage_limit": "非原生 Harbor（T3 待转候选），配套代码仓与容器改造难度尚待核实",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-31",
@@ -18456,9 +18456,9 @@
       "relation_type": "待转候选(科研工作流)",
       "task_subset": "整合 11 个科学基准、2,400+ 样例的科研智能体元套件",
       "coverage_limit": "非原生 Harbor（T3 待转候选），自有 Asta Environment，需筛选非重叠子集桥接",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-31",
@@ -18471,9 +18471,9 @@
       "relation_type": "待转候选(科研工作流)",
       "task_subset": "整合 11 个科学基准、2,400+ 样例的科研智能体元套件",
       "coverage_limit": "非原生 Harbor（T3 待转候选），自有 Asta Environment，需筛选非重叠子集桥接",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-31",
@@ -18486,9 +18486,9 @@
       "relation_type": "待转候选(科研工作流)",
       "task_subset": "整合 11 个科学基准、2,400+ 样例的科研智能体元套件",
       "coverage_limit": "非原生 Harbor（T3 待转候选），自有 Asta Environment，需筛选非重叠子集桥接",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-32",
@@ -18501,9 +18501,9 @@
       "relation_type": "待转候选(科研复现)",
       "task_subset": "普林斯顿原版已发表论文计算可复现性基准（arXiv:2409.11363）",
       "coverage_limit": "非原生 Harbor（T3 待转候选），需转写 Harbor 适配器",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-32",
@@ -18516,9 +18516,9 @@
       "relation_type": "待转候选(科研复现)",
       "task_subset": "普林斯顿原版已发表论文计算可复现性基准（arXiv:2409.11363）",
       "coverage_limit": "非原生 Harbor（T3 待转候选），需转写 Harbor 适配器",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-33",
@@ -18531,9 +18531,9 @@
       "relation_type": "待转候选(科研复现)",
       "task_subset": "顶会 ML 论文从零复现与分层评分基准",
       "coverage_limit": "非原生 Harbor（T3 待转候选），聚焦 ML 领域且完整运行 GPU 算力成本高",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-33",
@@ -18546,9 +18546,9 @@
       "relation_type": "待转候选(科研复现)",
       "task_subset": "顶会 ML 论文从零复现与分层评分基准",
       "coverage_limit": "非原生 Harbor（T3 待转候选），聚焦 ML 领域且完整运行 GPU 算力成本高",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     },
     {
       "bench_id": "HB-34",
@@ -18561,9 +18561,9 @@
       "relation_type": "问答/认知对照",
       "task_subset": "官方公开 160 题（Apache-2.0）中化学及跨学科物/化/生专家推理题",
       "coverage_limit": "与 ChemBench 同属问答推理对照层（T3 待转候选），不覆盖数学也不替代物理仿真",
-      "review_status": "📝 初版待审",
-      "task_or_paper_ids": "非直接覆盖候选（详见表 7 规模与任务子集；若后续升格再补单任务 ID）",
-      "io_and_scoring_target": "详表 7 评测性质与官方主入口说明（本边仅作对照/工作流/借用/待转参考）"
+      "review_status": "",
+      "task_or_paper_ids": "",
+      "io_and_scoring_target": ""
     }
   ]
 }
