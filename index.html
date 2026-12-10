@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SciModel — AI4Sci 科学星图与 OpenReview 基准审议平台</title>
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="brandHome" title="回到 AI4Sci 科学星图">
+      <div class="brand-mark">✦</div>
+      <div>
+        <div class="brand-name">SciModel <span class="badge-ver">v0.1 · V9.8底座</span></div>
+        <span class="brand-sub">AI4Sci 星图 · 模块化任务上传 · OpenReview 同行审议</span>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="主导航">
+      <button class="nav-tab active" data-tab="atlas">🌌 科学星图</button>
+      <button class="nav-tab" data-tab="reviews">🏛️ 任务审议台 <span class="nav-count" id="navReviewCount">2</span></button>
+      <button class="nav-tab" data-tab="submit">📦 上传任务包</button>
+      <button class="nav-tab" data-tab="guide">⚙️ 接入状态与规范</button>
+    </nav>
+
+    <div class="spacer"></div>
+
+    <div class="top-actions">
+      <a class="btn sm" href="./atlas.html" target="_blank" rel="noopener" title="在新标签页全屏打开独立星图">⛶ 独立星图</a>
+      <button class="btn sm" id="themeBtn">☀️ 浅色</button>
+    </div>
+  </header>
+
+  <!-- View 1: Full V9.8 AI4Sci Atlas Star Map -->
+  <section class="view-atlas" id="viewAtlas">
+    <iframe class="atlas-frame" src="./atlas.html" title="AI4Sci Atlas V9.8 全学科科学问题星图"></iframe>
+    <div class="atlas-float-bar">
+      <span>看到空白/待审节点？</span>
+      <button class="btn sm emerald" id="atlasQuickSubmit">📦 为节点提交任务包 →</button>
+    </div>
+  </section>
+
+  <!-- Views 2/3/4: OpenReview Hub, Task Detail + Step Replay, Modular Upload Wizard, Guide -->
+  <main id="viewMain" class="hidden"></main>
+
+  <script src="./config.js"></script>
+  <script src="./data/fallback_bundle.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>
