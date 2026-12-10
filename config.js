@@ -1,20 +1,20 @@
 // ============================================================================
-// SciModel 站点配置文件（已为你预填仓库 zzjw0611/SciModel.github.io）
+// SciModel 站点配置文件（已绑定组织仓库 SciModel/SciModel.github.io）
 // ============================================================================
 window.SCIMODEL_CONFIG = {
   siteName: "SciModel",
   siteSubtitle: "AI4Sci 开放科学基准星图与 OpenReview 同行审议平台",
 
-  // 1. GitHub 仓库信息（已按你的仓库预填）
-  repoOwner: "zzjw0611",
+  // 1. GitHub 仓库信息（已按 SciModel 组织站点配置）
+  repoOwner: "SciModel",
   repoName: "SciModel.github.io",
   defaultBranch: "main",
 
   // 2. 网页内嵌 OpenReview 评论区（Giscus，基于 GitHub Discussions）
-  // 已自动启用并填入仓库 repoId 与 General 分类 categoryId（如在 GitHub 网页端安装完 giscus App 即可直接发帖）
+  // 已自动启用并填入仓库 repoId 与 General 分类 categoryId（在 GitHub 网页端为 SciModel 组织安装完 giscus App 即可直接发帖）
   giscus: {
     enabled: true,
-    repo: "zzjw0611/SciModel.github.io",
+    repo: "SciModel/SciModel.github.io",
     repoId: "R_kgDOWNqp6A",
     category: "General",
     categoryId: "DIC_kwDOWNqp6M4DNGs7",
