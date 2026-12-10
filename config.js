@@ -11,13 +11,13 @@ window.SCIMODEL_CONFIG = {
   defaultBranch: "main",
 
   // 2. 网页内嵌 OpenReview 评论区（Giscus，基于 GitHub Discussions）
-  // 第 4 步开启 Discussions 并去 https://giscus.app/zh-CN 复制 repoId 和 categoryId 填入此处，然后把 enabled 改为 true
+  // 已自动启用并填入仓库 repoId 与 General 分类 categoryId（如在 GitHub 网页端安装完 giscus App 即可直接发帖）
   giscus: {
-    enabled: false,
+    enabled: true,
     repo: "zzjw0611/SciModel.github.io",
-    repoId: "",
-    category: "Task Reviews",
-    categoryId: "",
+    repoId: "R_kgDOWNqp6A",
+    category: "General",
+    categoryId: "DIC_kwDOWNqp6M4DNGs7",
     lang: "zh-CN"
   },
 
