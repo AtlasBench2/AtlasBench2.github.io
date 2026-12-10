@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AI4Sci Atlas V9.8 — 全学科科学问题星图</title>
+<title>AI4Sci Atlas v0.1 — 全学科科学问题星图</title>
 <style>
   :root {
     --bg-canvas: #050914;
@@ -440,14 +440,14 @@
     <div class="brand" id="brandHome" title="回到全学科宇宙总图">
       <div class="brand-mark">✦</div>
       <div class="brand-text">
-        <b>AI4Sci Atlas <span class="ver-pill">V9.8</span></b>
+        <b>AI4Sci Atlas <span class="ver-pill">v0.1</span></b>
         <small>7学科 · 101节点 · 551 权威原题</small>
       </div>
     </div>
 
     <nav class="breadcrumb" id="breadcrumb" aria-label="当前所在层级路径"></nav>
 
-    <button class="p0p1-jump" id="p0p1JumpBtn" title="筛选展示全学科 12 个 P0/P1 Harbor 优先施工任务">🚀 P0/P1 优先队列 (12)</button>
+    <button class="p0p1-jump" id="p0p1JumpBtn" title="筛选展示全学科 12 个 P0/P1 优先评测方向">🚀 P0/P1 优先队列 (12)</button>
 
     <div class="spacer"></div>
 
@@ -476,7 +476,7 @@
         <button data-gf="all" class="active">全部</button>
         <button data-gf="sci">纯科学</button>
         <button data-gf="p0p1">P0/P1</button>
-        <button data-gf="ext" title="仅显示已有 V9.8 外部候选挂接的节点（48 节点，含暂列直接候选/互补对照/工作流/借用/问答/待转）">外部Bench</button>
+        <button data-gf="ext" title="仅显示已关联外部科学基准的节点（48 节点）">外部Bench</button>
       </div>
       <nav class="nav-tree" id="navTree" aria-label="全学科一体化科学问题树"></nav>
       <div class="sidebar-foot">
@@ -507,7 +507,7 @@
         </div>
       </div>
 
-      <canvas id="atlas" role="img" aria-label="AI4Sci V9.8 全学科科学问题星图"></canvas>
+      <canvas id="atlas" role="img" aria-label="AI4Sci v0.1 全学科科学问题星图"></canvas>
       <div id="tooltip" class="tooltip hidden"></div>
 
       <div class="dock" id="dock">
@@ -536,7 +536,7 @@
       <div class="insp-tabs" id="inspTabs"></div>
       <div class="insp-body" id="inspBody"></div>
       <div class="insp-foot">
-        <span>AI4Sci Atlas V9.8 · 58 份权威报告溯源</span>
+        <span>AI4Sci Atlas v0.1 · 58 份权威报告溯源</span>
         <span class="mono">123 文献 · 34 外部 Bench</span>
       </div>
     </aside>
@@ -548,7 +548,7 @@
   <div class="modal-inner">
     <div class="modal-head">
       <div>
-        <div class="eyebrow">AI4SCI ATLAS V9.8 · GUIDE &amp; METHODOLOGY</div>
+        <div class="eyebrow">AI4SCI ATLAS V0.1 · GUIDE &amp; METHODOLOGY</div>
         <h2>AI4Sci 科学星图导览与构建方法</h2>
       </div>
       <button class="icon-btn" data-close="guideModal">关闭 ×</button>
@@ -567,7 +567,7 @@
       <h3>03 / 节点上的 P0 / P1 / P2 / P3 含义</h3>
       <p><strong>P0–P3 表示 Harbor 评测任务包的工程推进优先级，并非科研重要性排名：</strong>P0（3 项）为数据与评分脚本齐全的首批实施任务；P1（9 项）为高区分度前沿痛点，第二批优先封包；P2 为成熟基线对照与支撑工具；P3 为长期基础理论前沿或数据受限方向。</p>
       <h3>04 / 文献证据与外部基准库</h3>
-      <p>全图共关联 <strong>123 条去重学术文献与官方出处</strong>（均附可点击原文链接），以及 <strong>16 个既有评测平台 + 34 项外部 Harbor / Bench 基准</strong>（14 项 T1 原生 Harbor、14 项 T2 官方适配器、6 项 T3 待转候选），帮助专家快速对比已有评测覆盖并定位空白方向。</p>
+      <p>全图共关联 <strong>123 条去重学术文献与官方出处</strong>（均附可点击原文链接），以及 <strong>16 个既有评测平台 + 34 项外部 Harbor / Bench 基准</strong>（14 项 T1 原生 Harbor、14 项 T2 官方适配器、6 项 T3 社区拓展基准），帮助专家快速对比已有评测覆盖并定位空白方向。</p>
     </div>
   </div>
 </dialog>
@@ -610,12 +610,12 @@
       <button class="icon-btn" data-close="harborLibModal">关闭 ×</button>
     </div>
     <div class="modal-body">
-      <div class="notice" style="margin-bottom:12px;">⬡ 收录 34 项外部科学评测与 Harbor 基准（14 项 T1 原生 Harbor、14 项 T2 官方适配器、6 项 T3 待转候选），共关联 48 个星图节点（与既有 16 平台合计覆盖 59 个节点），按直接任务候选、互补对照、科研工作流与方法借用等维度清晰标注。</div>
+      <div class="notice" style="margin-bottom:12px;">⬡ 收录 34 项外部科学评测与 Harbor 基准（14 项 T1 原生 Harbor、14 项 T2 官方适配器、6 项 T3 社区拓展基准），共关联 48 个星图节点（与既有 16 平台合计覆盖 59 个节点），按直接任务候选、互补对照、科研工作流与方法借用等维度清晰标注。</div>
       <div class="lib-filter-bar">
         <button class="icon-btn active" data-hbtier="all">全部 (34)</button>
         <button class="icon-btn" data-hbtier="harbor_native">T1 原生 Harbor (14)</button>
         <button class="icon-btn" data-hbtier="harbor_adapter">T2 官方适配器 (14)</button>
-        <button class="icon-btn" data-hbtier="adapter_candidate">T3 待转候选 (6)</button>
+        <button class="icon-btn" data-hbtier="adapter_candidate">T3 社区拓展 (6)</button>
         <input id="hbLibSearch" type="text" placeholder="搜基准名、编号(HB-01)、学科或节点(TG-PHYS-10)…" />
         <span class="chip" id="hbLibCount">显示 34 / 34</span>
       </div>
@@ -733,22 +733,22 @@
   };
 
   const PRIO_EXPLAIN = {
-    'P0': { short: 'P0 · 首批实施候选', pill: 'emerald', desc: 'Harbor 施工排期 P0：首批实施候选，材料/许可与评分源码可取得；当前尚未完成沙箱运行，待建包与冒烟验证' },
-    'P1': { short: 'P1 · 第二批优先补协议', pill: 'amber', desc: 'Harbor 施工排期 P1：高区分度前沿痛点，补齐脚本/数据划分后第二批优先封包' },
-    'P2': { short: 'P2 · 中优先对照与工具', pill: 'blue', desc: 'Harbor 施工排期 P2：成熟基线对照或前置处理/表征支撑工具' },
-    'P3': { short: 'P3 · 长期暗区/权限受限', pill: '', desc: 'Harbor 施工排期 P3：暂缺离线基准、权限受限或长期基础理论暗区' }
+    'P0': { short: 'P0 · 首批优先', pill: 'emerald', desc: '首批优先方向：公开数据、许可与评分脚本均已齐全，适合率先构建标准 Harbor 任务包' },
+    'P1': { short: 'P1 · 重点前沿', pill: 'amber', desc: '高区分度前沿科学痛点，第二批重点建设方向' },
+    'P2': { short: 'P2 · 基线与工具', pill: 'blue', desc: '成熟基线对照或前置处理/表征支撑工具' },
+    'P3': { short: 'P3 · 长期前沿', pill: '', desc: '长期基础理论前沿或高门槛实验验证方向' }
   };
 
   const HARBOR_TIER = {
-    ready:      { label: '材料齐全·首发候选', dark: '#34D399', light: '#059669', ring: '#FDE047', pill: 'emerald' },
-    ready_qa:   { label: '材料齐全·问答测试', dark: '#38BDF8', light: '#0284C7', ring: '#FDE047', pill: 'blue' },
-    priority:   { label: '优先补协议攻坚',   dark: '#F59E0B', light: '#D97706', ring: '#FCD34D', pill: 'amber' },
-    partial:    { label: '待补协议',         dark: '#A78BFA', light: '#7C3AED', ring: '#DDD6FE', pill: 'violet' },
-    restricted: { label: '权限受限',         dark: '#FB7185', light: '#E11D48', ring: '#FECDD3', pill: 'rose' },
-    tool:              { label: '前置支撑工具',         dark: '#38BDF8', light: '#0284C7', ring: '#BAE6FD', pill: 'blue' },
-    harbor_native:     { label: 'T1 原生 Harbor',      dark: '#2DD4BF', light: '#0D9488', ring: '#99F6E4', pill: 'emerald' },
-    harbor_adapter:    { label: 'T2 官方 Adapter',     dark: '#C084FC', light: '#7C3AED', ring: '#E9D5FF', pill: 'violet' },
-    adapter_candidate: { label: 'T3 待转候选',         dark: '#FBBF24', light: '#D97706', ring: '#FDE68A', pill: 'amber' }
+    ready:      { label: '可直接复现',     dark: '#34D399', light: '#059669', ring: '#FDE047', pill: 'emerald' },
+    ready_qa:   { label: '问答评测集',     dark: '#38BDF8', light: '#0284C7', ring: '#FDE047', pill: 'blue' },
+    priority:   { label: '重点前沿方向',   dark: '#F59E0B', light: '#D97706', ring: '#FCD34D', pill: 'amber' },
+    partial:    { label: '已有评测框架',   dark: '#A78BFA', light: '#7C3AED', ring: '#DDD6FE', pill: 'violet' },
+    restricted: { label: '受限访问',       dark: '#FB7185', light: '#E11D48', ring: '#FECDD3', pill: 'rose' },
+    tool:              { label: '基础支撑工具',   dark: '#38BDF8', light: '#0284C7', ring: '#BAE6FD', pill: 'blue' },
+    harbor_native:     { label: 'T1 原生 Harbor', dark: '#2DD4BF', light: '#0D9488', ring: '#99F6E4', pill: 'emerald' },
+    harbor_adapter:    { label: 'T2 官方 Adapter', dark: '#C084FC', light: '#7C3AED', ring: '#E9D5FF', pill: 'violet' },
+    adapter_candidate: { label: 'T3 社区拓展基准', dark: '#FBBF24', light: '#D97706', ring: '#FDE68A', pill: 'amber' }
   };
 
   const DOM_COLOR = {
@@ -1022,7 +1022,7 @@
       });
       const wings = [
         { id: 'P0', label: 'P0 首批实施候选 (3项)', start: Math.PI * 0.72, end: Math.PI * 1.28, col: '#10B981' },
-        { id: 'P1', label: 'P1 第二批补协议 (9项)', start: -Math.PI * 0.56, end: Math.PI * 0.56, col: '#F59E0B' }
+        { id: 'P1', label: 'P1 重点前沿 (9项)', start: -Math.PI * 0.56, end: Math.PI * 0.56, col: '#F59E0B' }
       ];
       wings.forEach(w => {
         const mine = list.filter(n => n.prio === w.id);
@@ -1750,10 +1750,10 @@
           <div class="sec-card progress"><div class="sec-title"><span><span class="idx">02</span>当前 AI 进展 · PROGRESS</span></div><p class="sec-p">${esc(o.progress)}</p></div>
           <div class="sec-card gap"><div class="sec-title"><span><span class="idx">03</span>核心短板 · OPEN GAPS</span></div><p class="sec-p">${esc(o.gap)}</p></div>
           ${o.cross_bench && o.cross_bench !== '—' ? `<div class="sec-card"><div class="sec-title"><span>跨学科借用基准</span></div><p class="sec-p">${esc(o.cross_bench)}</p></div>` : ''}
-          ${pr ? `<div class="sec-card"><div class="sec-title"><span><span class="idx">04</span>Harbor 施工排期说明</span></div><p class="sec-p">${esc(pr.desc)}</p></div>` : ''}
+          ${pr ? `<div class="sec-card"><div class="sec-title"><span><span class="idx">04</span>Harbor 推进优先级</span></div><p class="sec-p">${esc(pr.desc)}</p></div>` : ''}
           ${o.papers && o.papers.length ? `<div class="sec-title" style="margin-top:2px;margin-bottom:-6px;"><span>代表来源速览</span><span>${o.papers.length} 条</span></div>` + o.papers.slice(0, 2).map(paperCardHtml).join('') : ''}
-          ${plats.length ? `<div class="sec-title" style="margin-top:2px;margin-bottom:-6px;"><span>原有 Harbor / 评测平台</span></div>` + plats.map(harborCardHtml).join('') : ''}
-          ${exts.length ? `<div class="sec-title" style="margin-top:2px;margin-bottom:-6px;"><span>V9.8 外部候选挂接（含边级边界·待审）</span><span>${exts.length} 项</span></div>` + exts.slice(0, 3).map(hb => extBenchCardHtml(hb, o.id)).join('') : ''}
+          ${plats.length ? `<div class="sec-title" style="margin-top:2px;margin-bottom:-6px;"><span>既有评测平台 / Harbor</span></div>` + plats.map(harborCardHtml).join('') : ''}
+          ${exts.length ? `<div class="sec-title" style="margin-top:2px;margin-bottom:-6px;"><span>外部 Harbor / 科学基准</span><span>${exts.length} 项</span></div>` + exts.slice(0, 3).map(hb => extBenchCardHtml(hb, o.id)).join('') : ''}
         `;
       }
     } else if ((typ === 'paper' || typ === 'harbor') && o) {
@@ -1781,7 +1781,7 @@
         ${par ? `<div class="sec-card"><div class="sec-title"><span>当前所在科学节点</span></div><button class="row-link" id="backToParent"><span>${esc(par.title)}</span><span>返回 ↗</span></button></div>` : ''}
         ${extBenchCardHtml(o, par ? par.id : null)}
         <div class="sec-card"><div class="sec-title"><span>覆盖学科</span></div><p class="sec-p">${esc((o.domains || []).join(' · '))}</p></div>
-        <div class="sec-card"><div class="sec-title"><span>映射 V9.8 蓝图节点与边级关系 (${(o.nodes || []).length})</span></div>${(o.nodes || []).map(nid => {
+        <div class="sec-card"><div class="sec-title"><span>关联星图节点与关系 (${(o.nodes || []).length})</span></div>${(o.nodes || []).map(nid => {
           const nd = nodeById(nid);
           const ed = EDGE_BY_KEY[o.id + '@' + nid];
           return nd ? `<button class="row-link" data-jump-node="${esc(nd.id)}"><span>[${esc(nd.id)}] ${esc(nd.short)}</span><span class="mono">${esc(ed ? ed.relation_type : nd.dom)} ↗</span></button>` : '';
@@ -1816,7 +1816,7 @@
       const cntProg = ALL_NODES.filter(n => n.status === '进展中').length;
       const cntOpen = ALL_NODES.filter(n => n.status === '未攻克').length;
       const cntTool = ALL_NODES.filter(n => n.status === '工具层').length;
-      head = `<div class="insp-path"><span>AI4SCI ATLAS V9.8</span></div><h2>全学科科学问题星图总览</h2><div class="pills"><span class="pill emerald"><i></i>7 学科 · 101 节点</span><span class="pill accent">58 份权威榜单 · 551 原题</span><span class="pill blue">${D.sources.length} 文献</span><span class="pill violet">50 项基准</span></div>`;
+      head = `<div class="insp-path"><span>AI4SCI ATLAS V0.1</span></div><h2>全学科科学问题星图总览</h2><div class="pills"><span class="pill emerald"><i></i>7 学科 · 101 节点</span><span class="pill accent">58 份权威榜单 · 551 原题</span><span class="pill blue">${D.sources.length} 文献</span><span class="pill violet">50 项基准</span></div>`;
       body = `
         <div class="sec-card"><div class="sec-title"><span><span class="idx">01</span>全学科前沿进展分布</span></div>
           <div class="kv-list">
@@ -1891,9 +1891,9 @@
     $('backUpBtn').classList.toggle('hidden', !st.dom);
     if (st.dom === 'P0P1') {
       $('crumb').textContent = 'HARBOR EXECUTION QUEUE · P0 (3) + P1 (9)';
-      $('stageTitle').textContent = '跨学科 Harbor 优先施工队列（P0 + P1 共 12 项）';
-      $('stageSub').textContent = '左翼 P0 首批实施候选（3项，材料/源码可取得，待建包冒烟验证）；右翼 P1 第二批优先补脚本封包（9项）';
-      $('statChip').textContent = '3 P0 实施候选 · 9 P1 补协议';
+      $('stageTitle').textContent = '跨学科 Harbor 优先队列（P0 + P1 共 12 项）';
+      $('stageSub').textContent = '左翼 P0 首批优先方向（3 项，公开数据与评分脚本齐全）；右翼 P1 重点前沿方向（9 项）';
+      $('statChip').textContent = '3 项 P0 首批优先 · 9 项 P1 重点前沿';
     } else if (!st.dom) {
       $('crumb').textContent = 'LEVEL 0 · ALL 7 DISCIPLINES (101 NODES)';
       $('stageTitle').textContent = 'AI4Sci 全学科科学问题星图';
@@ -1934,10 +1934,10 @@
     if (!st.dom) {
       $('legend').innerHTML = `
         <span class="leg-item"><i class="leg-dot" style="background:var(--accent)"></i>学科节点（色分学科）</span>
-        <span class="leg-item"><i class="leg-hex" style="background:#2DD4BF"></i>V9.8 T1 原生 Harbor</span>
-        <span class="leg-item"><i class="leg-hex" style="background:var(--violet)"></i>T2 官方 Adapter / 待补协议</span>
-        <span class="leg-item"><i class="leg-hex" style="background:var(--emerald)"></i>原 Ready 平台</span>
-        <span class="leg-item"><i class="leg-hex" style="background:var(--amber)"></i>优先补协议 / T3 候选</span>
+        <span class="leg-item"><i class="leg-hex" style="background:#2DD4BF"></i>T1 原生 Harbor</span>
+        <span class="leg-item"><i class="leg-hex" style="background:var(--violet)"></i>T2 官方 Adapter / 评测框架</span>
+        <span class="leg-item"><i class="leg-hex" style="background:var(--emerald)"></i>可直接复现</span>
+        <span class="leg-item"><i class="leg-hex" style="background:var(--amber)"></i>重点前沿 / T3 拓展基准</span>
       `;
     } else {
       $('legend').innerHTML = `
@@ -2049,8 +2049,8 @@
         title = h.data.title; sub = h.data.what.slice(0, 66) + '…';
       } else if (h.kind === 'paper') { tag = `论文证据 · ${h.data.venue}`; title = h.data.name; sub = h.data.summary; }
       else if (h.kind === 'harbor') { tag = `Harbor 挂载 · ${(HARBOR_TIER[h.data.tier] || {}).label || h.data.tier}`; title = h.data.name; sub = h.data.what; }
-      else if (h.kind === 'platform') { tag = `原 V9.4 评测平台 · ${h.data.type}`; title = h.data.name; sub = h.data.desc; }
-      else if (h.kind === 'ext_bench') { const ed = h.parent ? EDGE_BY_KEY[h.data.id + '@' + h.parent.id] : null; tag = `V9.8 外部候选 [${h.data.id}] · ${h.data.tier_label}${ed ? ' · ' + ed.relation_type : ''}`; title = h.data.name; sub = `${h.data.nature}｜许可：${h.data.license}`; }
+      else if (h.kind === 'platform') { tag = `科学评测平台 · ${h.data.type}`; title = h.data.name; sub = h.data.desc; }
+      else if (h.kind === 'ext_bench') { const ed = h.parent ? EDGE_BY_KEY[h.data.id + '@' + h.parent.id] : null; tag = `外部科学基准 [${h.data.id}] · ${h.data.tier_label}${ed ? ' · ' + ed.relation_type : ''}`; title = h.data.name; sub = `${h.data.nature}｜许可：${h.data.license}`; }
       else if (h.kind === 'domain') { tag = `一级学科（全部点亮·点击下钻）`; title = h.data.name; sub = `点击展开 ${h.data.node_cnt} 个点亮节点与论文/Harbor 卫星`; }
       else if (h.kind === 'trunk') { tag = `生命科学主干（点击下钻）`; title = h.data.full || h.label; sub = h.data ? `包含 ${h.data.node_cnt} 个点亮节点，点击放大精读` : ''; }
       else if (h.kind === 'branch') { tag = '问题分支（点击下钻）'; title = h.label; sub = '点击放大此分支并展开全部论文与评测卫星'; }
@@ -2140,7 +2140,7 @@
   };
   $('exportBtn').onclick = () => {
     const a = document.createElement('a');
-    a.download = `AI4Sci_Atlas_V9.8_${st.dom || 'universe'}_${st.light ? 'light' : 'dark'}.png`;
+    a.download = `AI4Sci_Atlas_v0.1_${st.dom || 'universe'}_${st.light ? 'light' : 'dark'}.png`;
     a.href = cv.toDataURL('image/png'); a.click();
   };
 

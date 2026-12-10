@@ -24,7 +24,7 @@ window.SCIMODEL_CONFIG = {
   // 3. 外网 IP 机提交中转接口（二期接入 FastAPI + HTTPS 后填写）
   submitApiUrl: "",
 
-  // 4. 星图底座信息（只读，随 V9.8 冻结）
-  atlasVersion: "V9.8",
+  // 4. 星图底座版本
+  atlasVersion: "v0.1",
   atlasDate: "2026-12-09"
 };

@@ -753,7 +753,7 @@
       schema_version: 'scimodel-task-v0.2',
       submitted_at: new Date().toISOString().slice(0, 10),
       submitter: f.submitter.trim() || 'Anonymous Expert',
-      target_atlas_version: CFG.atlasVersion || 'V9.8',
+      target_atlas_version: CFG.atlasVersion || 'v0.1',
       modules: {
         m1_science: {
           confirmed: Boolean(f.m1_ok),
@@ -850,7 +850,7 @@
             </select>
           </div>
           <div class="field">
-            <label>绑定 V9.8 星图节点（共 ${STATE.nodes.length} 节点）<span class="req">*</span></label>
+            <label>绑定星图节点（共 ${STATE.nodes.length} 节点）<span class="req">*</span></label>
             <select class="select" id="fNode">
               ${domNodes.map(n => `<option value="${esc(n.id)}" ${f.node_id === n.id ? 'selected' : ''}>${esc(n.id)} · ${esc(n.short)} [${esc(n.prio)}]</option>`).join('')}
             </select>
@@ -1287,7 +1287,7 @@
           <div>
             <div class="eyebrow">ARCHITECTURE &amp; DEPLOYMENT STATUS</div>
             <h1>SciModel 平台接入状态与审稿规范</h1>
-            <p>本站点完全运行在纯静态 GitHub Pages 上，所有配置集中在根目录 <code class="mono">config.js</code> 中；V9.8 星图底座采用单一数据源 <code class="mono">data/atlas_base.json</code>，支持与主门户双向联动。</p>
+            <p>本站点完全运行在纯静态 GitHub Pages 上，所有配置集中在根目录 <code class="mono">config.js</code> 中；星图底座采用单一数据源 <code class="mono">data/atlas_base.json</code>，支持与主门户双向联动。</p>
           </div>
         </div>
 
@@ -1295,7 +1295,7 @@
           <div class="section-title"><span>🚦 当前站点配置自检（读取自 config.js）</span></div>
           <div class="checklist">
             <div class="check-row">
-              <div><strong>1. V9.8 AI4Sci 星图底座（7 学科 · 101 节点 · 34 外部 Bench）</strong><div style="font-size:12px;color:var(--text-muted);">atlas.html 已改为按需读取单一数据源 data/atlas_base.json，并支持与主站主题/节点双向联动</div></div>
+              <div><strong>1. AI4Sci 星图底座（v0.1 · 7 学科 · 101 节点 · 34 外部 Bench）</strong><div style="font-size:12px;color:var(--text-muted);">atlas.html 已改为按需读取单一数据源 data/atlas_base.json，并支持与主站主题/节点双向联动</div></div>
               <span class="pill emerald">✅ 已就绪</span>
             </div>
             <div class="check-row">
