@@ -408,7 +408,7 @@
   .modal-body h3 { font-size: 14px; font-weight: 700; color: var(--accent); margin: 18px 0 8px; }
   .modal-body p { font-size: 13px; color: var(--text-2); line-height: 1.78; margin-bottom: 8px; }
   .lib-filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
-  .lib-filter-bar input { flex: 1; min-width: 200px; height: 36px; padding: 0 12px; border-radius: 9px; background: var(--card); border: 1px solid var(--border); color: var(--text); font-size: 12.5px; }
+  .lib-filter-bar input[type="text"] { flex: 1; min-width: 200px; height: 36px; padding: 0 12px; border-radius: 9px; background: var(--card); border: 1px solid var(--border); color: var(--text); font-size: 12.5px; }
   .lib-item { padding: 13px 14px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); margin-bottom: 9px; }
   .lib-item-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
   .lib-item b { font-size: 13.5px; color: var(--text); }
@@ -491,11 +491,11 @@
       <div class="sidebar-foot">
         <div class="eyebrow">AUTHORITY &amp; BENCHMARKS</div>
         <div class="kpi-row">
-          <div class="kpi-card" id="hbKpiCard" style="cursor:pointer;" title="点击浏览全部具体 Harbor 任务"><strong id="hbTotalKpi">402</strong><small>Harbor 任务</small></div>
+          <div class="kpi-card" id="hbKpiCard" style="cursor:pointer;" title="点击浏览全部模型训练 Harbor 任务"><strong id="hbTotalKpi">131</strong><small>模型训练任务</small></div>
           <div class="kpi-card" id="srcKpiCard" style="cursor:pointer;" title="点击浏览全学科文献总库"><strong id="srcTotalKpi">123</strong><small>去重文献来源</small></div>
         </div>
         <button class="lib-btn" id="authorityBtn" style="margin-bottom:6px;border-color:rgba(56,189,248,0.42);"><span>🏛️ 权威问题来源榜单</span><span class="mono" style="color:var(--accent);">57 份 ↗</span></button>
-        <button class="lib-btn" id="harborLibBtn" style="margin-bottom:6px;border-color:rgba(45,212,191,0.38);"><span>⬡ Harbor 任务与来源总库</span><span class="mono" id="hbBtnCnt" style="color:var(--emerald);">402 ↗</span></button>
+        <button class="lib-btn" id="harborLibBtn" style="margin-bottom:6px;border-color:rgba(45,212,191,0.38);"><span>⬡ 模型训练 Harbor 任务</span><span class="mono" id="hbBtnCnt" style="color:var(--emerald);">131 ↗</span></button>
         <button class="lib-btn" id="libraryBtn"><span>📚 全学科文献总库</span><span class="mono" id="libBtnCnt">123 ↗</span></button>
       </div>
     </aside>
@@ -612,27 +612,23 @@
   <div class="modal-inner">
     <div class="modal-head">
       <div>
-        <div class="eyebrow">HARBOR TASKS &amp; BENCHMARK REGISTRY</div>
-        <h2>Harbor 具体任务与来源 Benchmark 总库</h2>
+        <div class="eyebrow">MODEL-TRAINING HARBOR TASKS &amp; BENCHMARK REGISTRY</div>
+        <h2>模型训练 Harbor 任务与来源总库</h2>
       </div>
       <button class="icon-btn" data-close="harborLibModal">关闭 ×</button>
     </div>
     <div class="modal-body">
-      <div class="notice" style="margin-bottom:12px;">⬡ 集中收录挂载至星图的具体可执行 Harbor Task（每道任务均标明来源 Benchmark、是否涉及模型训练及直达源码链接），并同步索引 34 项外部 AI4Sci Benchmark 来源。</div>
+      <div class="notice" style="margin-bottom:12px;">🧠 聚焦展示挂载至星图的「模型训练 / 机器学习建模」具体 Harbor Task（每道任务均标明来源 Benchmark 与直达源码链接），并同步索引 34 项外部 AI4Sci Benchmark 来源。</div>
       <div class="lib-filter-bar" style="margin-bottom:10px;">
-        <button class="icon-btn active" id="hbModeTasksBtn">📋 具体 Harbor 任务</button>
+        <button class="icon-btn active" id="hbModeTasksBtn">🧠 模型训练任务</button>
         <button class="icon-btn" id="hbModeBenchBtn">🏛️ 来源 Benchmark 索引 (34)</button>
         <span class="chip" id="hbLibCount">—</span>
       </div>
       <div class="lib-filter-bar" id="hbTasksFilterBar">
         <input id="hbTaskSearch" type="text" placeholder="搜索 task_id、任务名、来源 Benchmark 或星图节点（如 LF-BIO-08）…" />
-        <select id="hbTaskSourceSel" class="icon-btn" style="padding:0 10px;max-width:220px;">
+        <select id="hbTaskSourceSel" class="icon-btn" style="padding:0 10px;max-width:240px;">
           <option value="all">全部来源 Benchmark</option>
         </select>
-        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-2);cursor:pointer;padding:0 6px;">
-          <input type="checkbox" id="hbTaskMlOnly" />
-          <span id="hbTaskMlLbl">🧠 仅看模型训练任务</span>
-        </label>
       </div>
       <div class="lib-filter-bar hidden" id="hbBenchFilterBar">
         <button class="icon-btn active" data-hbtier="all">全部来源 (34)</button>
@@ -2412,7 +2408,7 @@
       sel.appendChild(opt);
     });
     const mBtn = $('hbModeTasksBtn');
-    if (mBtn) mBtn.textContent = L(`📋 具体 Harbor 任务 (${HARBOR_TASKS.length})`, `📋 Harbor Tasks (${HARBOR_TASKS.length})`);
+    if (mBtn) mBtn.textContent = L(`🧠 模型训练任务 (${HARBOR_TASKS.length})`, `🧠 Model-Training Tasks (${HARBOR_TASKS.length})`);
   })();
 
   function renderHarborLib() {
@@ -2425,10 +2421,8 @@
     if (isTasks) {
       const kw = ($('hbTaskSearch')?.value || '').trim().toLowerCase();
       const srcFilter = $('hbTaskSourceSel')?.value || 'all';
-      const mlOnly = Boolean($('hbTaskMlOnly')?.checked);
       const list = HARBOR_TASKS.filter(t => {
         if (srcFilter !== 'all' && t.source_benchmark !== srcFilter) return false;
-        if (mlOnly && !t.involves_model_training) return false;
         if (!kw) return true;
         return (t.task_id + ' ' + t.title_zh + ' ' + t.title_en + ' ' + t.summary_zh + ' ' + t.summary_en + ' ' + t.source_benchmark + ' ' + t.discipline + ' ' + (t.node_ids || []).join(' ')).toLowerCase().includes(kw);
       });
@@ -2519,7 +2513,6 @@
   $('hbModeBenchBtn').onclick = () => { hbModalMode = 'benchmarks'; renderHarborLib(); };
   $('hbTaskSearch').addEventListener('input', () => { hbTaskPageLimit = 60; renderHarborLib(); });
   $('hbTaskSourceSel').addEventListener('change', () => { hbTaskPageLimit = 60; renderHarborLib(); });
-  $('hbTaskMlOnly').addEventListener('change', () => { hbTaskPageLimit = 60; renderHarborLib(); });
   $('hbLibSearch').addEventListener('input', renderHarborLib);
   document.querySelectorAll('[data-hbtier]').forEach(b => {
     b.onclick = () => {
@@ -2712,12 +2705,12 @@
     $('layerPaperBtn').textContent = '📄 Papers';
     $('layerHarborBtn').textContent = '⬡ Harbor / Bench';
     const kpiSmalls = document.querySelectorAll('.kpi-card small');
-    if (kpiSmalls[0]) kpiSmalls[0].textContent = 'Harbor Tasks';
+    if (kpiSmalls[0]) kpiSmalls[0].textContent = 'Model-Training Tasks';
     if (kpiSmalls[1]) kpiSmalls[1].textContent = 'Verified References';
     if ($('gfAllBtn')) $('gfAllBtn').textContent = 'All (101)';
     if ($('gfSciBtn')) $('gfSciBtn').textContent = 'Science Only (86)';
     $('authorityBtn').innerHTML = '<span>🏛️ Authoritative Sources</span><span class="mono" style="color:var(--accent);">57 ↗</span>';
-    $('harborLibBtn').innerHTML = `<span>⬡ Harbor Tasks &amp; Sources</span><span class="mono" id="hbBtnCnt" style="color:var(--emerald);">${HARBOR_TASKS.length || HB_LIST.length} ↗</span>`;
+    $('harborLibBtn').innerHTML = `<span>⬡ Harbor ML Tasks</span><span class="mono" id="hbBtnCnt" style="color:var(--emerald);">${HARBOR_TASKS.length || HB_LIST.length} ↗</span>`;
     $('libraryBtn').innerHTML = `<span>📚 Literature Library</span><span class="mono" id="libBtnCnt">${D.sources.length} ↗</span>`;
     const stHint = document.querySelector('.stage-hint');
     if (stHint) stHint.textContent = 'Click nodes to drill down · Drag to repel neighbors · Scroll to zoom · Press / to search';
@@ -2754,12 +2747,11 @@
     $('authSearch').placeholder = 'Search reports, institutions, or question keywords (e.g., prime, protein, climate)…';
 
     const hH2 = document.querySelector('#harborLibModal h2');
-    if (hH2) hH2.textContent = `Harbor Tasks (${HARBOR_TASKS.length}) & Source Benchmarks (${HB_LIST.length})`;
+    if (hH2) hH2.textContent = `Model-Training Harbor Tasks (${HARBOR_TASKS.length}) & Source Benchmarks (${HB_LIST.length})`;
     const hNot = document.querySelector('#harborLibModal .notice');
-    if (hNot) hNot.textContent = '⬡ Browse concrete executable Harbor Tasks mounted onto the Atlas (each labeled with its source Benchmark, model-training flag, and direct source link), plus the index of 34 external AI4Sci Benchmarks.';
+    if (hNot) hNot.textContent = '🧠 Curated model-training & ML modeling Harbor Tasks mounted onto the Atlas (each labeled with its source Benchmark and direct source link), plus the index of 34 external AI4Sci Benchmarks.';
     if ($('hbModeBenchBtn')) $('hbModeBenchBtn').textContent = `🏛️ Source Benchmarks (${HB_LIST.length})`;
     if ($('hbTaskSearch')) $('hbTaskSearch').placeholder = 'Search task_id, title, source Benchmark, or node ID (e.g., LF-BIO-08)…';
-    if ($('hbTaskMlLbl')) $('hbTaskMlLbl').textContent = '🧠 Model Training Only';
     if ($('hbTaskSourceSel') && $('hbTaskSourceSel').options[0]) $('hbTaskSourceSel').options[0].textContent = 'All Source Benchmarks';
     const hMap = { all: 'All Sources (34)', harbor_ready: 'Harbor Ready (28)', adapter_candidate: 'External Benchmarks (6)' };
     document.querySelectorAll('[data-hbtier]').forEach(b => { if (hMap[b.dataset.hbtier]) b.textContent = hMap[b.dataset.hbtier]; });

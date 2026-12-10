@@ -234,6 +234,8 @@ def main() -> int:
         harbor_ready: bool,
         url: str,
     ):
+        if not involves_model_training:
+            return
         key = (source_benchmark_id, task_id)
         if key in seen_keys:
             return
