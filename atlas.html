@@ -505,7 +505,7 @@
         <div class="stage-title-wrap">
           <div class="eyebrow" id="crumb">LEVEL 0 · ALL 7 DISCIPLINES (101 NODES LIT)</div>
           <h1 id="stageTitle">AI4Sci 全学科科学问题星图</h1>
-          <p id="stageSub">汇聚 57 份权威科学报告与问题清单（483 题 → 101 节点）· 点击学科下钻探索</p>
+          <p id="stageSub">汇聚 57 份权威科学报告与问题清单（483 题 → 101 节点）</p>
           <div class="stage-btn-row">
             <button class="back-btn hidden" id="backUpBtn">↑ 返回上一级</button>
           </div>
@@ -2007,7 +2007,7 @@
     } else if (!st.dom) {
       $('crumb').textContent = 'LEVEL 0 · ALL 7 DISCIPLINES (101 NODES)';
       $('stageTitle').textContent = L('AI4Sci 全学科科学问题星图', 'AI4Sci Scientific Problem Atlas');
-      $('stageSub').textContent = L('汇聚 57 份权威科学报告与问题清单（483 题 → 101 节点）· 点击学科下钻探索', '57 authoritative scientific reports & problem lists (483 questions → 101 nodes) · Click to explore');
+      $('stageSub').textContent = L('汇聚 57 份权威科学报告与问题清单（483 题 → 101 节点）', '57 authoritative scientific reports & problem lists (483 questions → 101 nodes)');
       $('statChip').textContent = L(`7 学科 · 101 节点 · ${HARBOR_TASKS.length} 模型训练任务`, `7 Disciplines · 101 Nodes · ${HARBOR_TASKS.length} ML Tasks`);
     } else if (st.dom !== 'DOM-BIO') {
       const d = domById(st.dom);
