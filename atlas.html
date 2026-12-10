@@ -494,7 +494,7 @@
           <div class="kpi-card" id="hbKpiCard" style="cursor:pointer;" title="点击浏览全部模型训练 Harbor 任务"><strong id="hbTotalKpi">131</strong><small>模型训练任务</small></div>
           <div class="kpi-card" id="srcKpiCard" style="cursor:pointer;" title="点击浏览全学科文献总库"><strong id="srcTotalKpi">123</strong><small>去重文献来源</small></div>
         </div>
-        <button class="lib-btn" id="authorityBtn" style="margin-bottom:6px;border-color:rgba(56,189,248,0.42);"><span>🏛️ 权威问题来源榜单</span><span class="mono" style="color:var(--accent);">57 份 ↗</span></button>
+        <button class="lib-btn" id="authorityBtn" style="margin-bottom:6px;border-color:rgba(56,189,248,0.42);"><span>🏛️ 权威科学报告与来源</span><span class="mono" style="color:var(--accent);">57 份 ↗</span></button>
         <button class="lib-btn" id="harborLibBtn" style="margin-bottom:6px;border-color:rgba(45,212,191,0.38);"><span>⬡ 模型训练 Harbor 任务</span><span class="mono" id="hbBtnCnt" style="color:var(--emerald);">131 ↗</span></button>
         <button class="lib-btn" id="libraryBtn"><span>📚 全学科文献总库</span><span class="mono" id="libBtnCnt">123 ↗</span></button>
       </div>
@@ -505,13 +505,13 @@
         <div class="stage-title-wrap">
           <div class="eyebrow" id="crumb">LEVEL 0 · ALL 7 DISCIPLINES (101 NODES LIT)</div>
           <h1 id="stageTitle">AI4Sci 全学科科学问题星图</h1>
-          <p id="stageSub">汇总全球 57 份权威科学榜单、战略规划与开源 Benchmark（483 条入图原题 → 101 节点）；点击任意学科逐层下钻探索</p>
+          <p id="stageSub">汇聚 57 份权威科学报告与问题清单（483 题 → 101 节点）· 点击学科下钻探索</p>
           <div class="stage-btn-row">
             <button class="back-btn hidden" id="backUpBtn">↑ 返回上一级</button>
           </div>
         </div>
         <div class="stage-chips">
-          <span class="chip" id="statChip">7 学科 · 101 节点 · 57 份权威来源 · 50 项 Benchmark</span>
+          <span class="chip" id="statChip">7 学科 · 101 节点 · 131 模型训练任务</span>
           <button class="chip chip-btn" id="toggleRightChip">侧栏 ⇄</button>
         </div>
       </div>
@@ -925,8 +925,11 @@
       if (n.y + m > maxY) maxY = n.y + m;
     });
     const bw = Math.max(380, maxX - minX), bh = Math.max(380, maxY - minY);
-    const z = Math.max(0.32, Math.min(1.06, Math.min((W - 92) / bw, (H - 160) / bh)));
-    st.tCam = { x: (minX + maxX) * 0.5, y: (minY + maxY) * 0.5 + 10 / z, z };
+    const padTop = 104, padBot = 92, padX = 96;
+    const availW = Math.max(260, W - padX), availH = Math.max(240, H - padTop - padBot);
+    const z = Math.max(0.30, Math.min(1.02, Math.min(availW / bw, availH / bh)));
+    const shiftScreenY = (padTop - padBot) * 0.5;
+    st.tCam = { x: (minX + maxX) * 0.5, y: (minY + maxY) * 0.5 - shiftScreenY / z, z };
     if (instant) st.cam = { ...st.tCam };
   }
 
@@ -2003,9 +2006,9 @@
       $('statChip').textContent = L('12 项重点前沿候选', '12 Priority Candidates');
     } else if (!st.dom) {
       $('crumb').textContent = 'LEVEL 0 · ALL 7 DISCIPLINES (101 NODES)';
-      $('stageTitle').textContent = L('AI4Sci 全学科科学问题星图', 'AI4Sci All-Discipline Scientific Problem Atlas');
-      $('stageSub').textContent = L('汇总全球 57 份权威科学榜单、十年规划与开源 Benchmark（483 入图原题 → 101 节点）；点击任意学科逐层下钻探索', 'Curated from 57 authoritative reports, decadal surveys & open Benchmarks (483 questions → 101 nodes); click any discipline to explore');
-      $('statChip').textContent = L('7 学科 · 101 节点 · 57 份权威来源 · 50 项 Benchmark', '7 Disciplines · 101 Nodes · 57 Sources · 50 Benchmarks');
+      $('stageTitle').textContent = L('AI4Sci 全学科科学问题星图', 'AI4Sci Scientific Problem Atlas');
+      $('stageSub').textContent = L('汇聚 57 份权威科学报告与问题清单（483 题 → 101 节点）· 点击学科下钻探索', '57 authoritative scientific reports & problem lists (483 questions → 101 nodes) · Click to explore');
+      $('statChip').textContent = L(`7 学科 · 101 节点 · ${HARBOR_TASKS.length} 模型训练任务`, `7 Disciplines · 101 Nodes · ${HARBOR_TASKS.length} ML Tasks`);
     } else if (st.dom !== 'DOM-BIO') {
       const d = domById(st.dom);
       $('crumb').textContent = `LEVEL 1 · ${d.name} (${d.node_cnt} NODES)`;
