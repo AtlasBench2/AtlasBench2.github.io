@@ -10,7 +10,7 @@
       "node_short": "蛋白突变适应度(DMS)",
       "discipline": "生命科学",
       "status": "sandbox_passed",
-      "status_label": "🧪 沙箱实跑通过 · 待同行审议",
+      "status_label": "🧪 沙箱验证通过 · 待同行审议",
       "submitted_by": "示范投稿（ProteinGym DMS）",
       "submitted_at": "2026-12-09",
       "pr_number": 1,
@@ -35,7 +35,7 @@
           "io_spec": "输入：野生型序列与单点突变列表 CSV → 输出：预测适应度得分 CSV",
           "primary_metric": "Spearman Rank Correlation (ρ)",
           "secondary_metrics": "NDCG@10%、Top-10% Recall、AUC",
-          "hardware": "CPU 8 核 / 内存 32GB（可选 1×GPU 用于神经模型基线）；超时 30 min；强制断网 --network=none"
+          "hardware": "CPU 8 核 / 内存 32GB（可选 1×GPU 用于神经模型Baseline）；超时 30 min；强制断网 --network=none"
         },
         "m4_artifacts": {
           "confirmed": true,
@@ -67,7 +67,7 @@
           "model": "ESM-2 650M Zero-shot (示例)",
           "score": "Spearman ρ = 0.441 / NDCG = 0.748"
         },
-        "conclusion": "【演示结论】该任务包在断网沙箱内完成 Oracle、No-op 与基线试跑，指标区分度正常且未发现数据泄露捷径；提请领域专家重点审议“单点切片抽样分布是否具有代表性”以及是否需要把高阶多点突变独立拆包。",
+        "conclusion": "【演示结论】该任务包在断网沙箱内完成 Oracle、No-op 与Baseline试跑，指标区分度正常且未发现数据泄露捷径；提请领域专家重点审议“单点切片抽样分布是否具有代表性”以及是否需要把高阶多点突变独立拆包。",
         "steps": [
           {
             "step": 1,
@@ -103,7 +103,7 @@
           },
           {
             "step": 5,
-            "name": "参考基线模型试跑与指标汇总",
+            "name": "参考Baseline模型试跑与指标汇总",
             "status": "passed",
             "duration": "94.4s",
             "cmd": "harbor eval --agent baseline-esm2-650m --task SM-DEMO-001",
@@ -120,12 +120,12 @@
       "node_short": "催化反应与原子间势能",
       "discipline": "化学与材料",
       "status": "pending_review",
-      "status_label": "📝 静态核验通过 · 待实跑与审议",
+      "status_label": "📝 静态核验通过 · 待验证与审议",
       "submitted_by": "示范投稿（T1 原生 Harbor 复用路线）",
       "submitted_at": "2026-12-09",
       "pr_number": 2,
       "commit_sha": "demo-placeholder-pending-freeze",
-      "summary": "基于 T1 原生 Harbor 复用路线整理的示范条目，严格区分基准仓代码（Apache-2.0）与配套 AtomisticSkills 工具库（MIT），并标明 v0.2 规范、Harbor >= 0.25.0 及部分任务对 CUDA GPU / Materials Project API key 的运行条件。",
+      "summary": "基于 T1 原生 Harbor 复用路线整理的示范条目，严格区分Benchmark 仓代码（Apache-2.0）与配套 AtomisticSkills 工具库（MIT），并标明 v0.2 规范、Harbor >= 0.25.0 及部分任务对 CUDA GPU / Materials Project API key 的运行条件。",
       "modules": {
         "m1_science": {
           "confirmed": true,
@@ -135,7 +135,7 @@
         },
         "m2_data_license": {
           "confirmed": true,
-          "code_license": "Apache-2.0（AtomisticSkillsBenchmark 基准仓代码）",
+          "code_license": "Apache-2.0（AtomisticSkillsBenchmark Benchmark 仓代码）",
           "data_license": "配套 AtomisticSkills 工具库 MIT；第三方数据许可须按单任务独立核对",
           "leakage_control": "任务提示与容器脚本公开；具体催化子集 task_id 列表待同行专家评审确认。",
           "manifest_sha256": "pending_commit_freeze"

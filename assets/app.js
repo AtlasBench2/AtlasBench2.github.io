@@ -206,7 +206,7 @@
       hint.innerHTML = `已选节点：<strong class="mono" style="color:var(--accent);">${esc(sel.id)}</strong> · ${esc(sel.short || sel.title || '')}`;
       btn.textContent = `📦 为 ${sel.id} 提交任务包 →`;
     } else {
-      hint.textContent = '看到空白/待审节点？';
+      hint.textContent = '发现待补充的科学问题节点？';
       btn.textContent = '📦 为节点提交任务包 →';
     }
   }
@@ -419,7 +419,7 @@
           <div>
             <div class="eyebrow">OPENREVIEW-STYLE PEER REVIEW HUB</div>
             <h1>SciModel 任务审议台</h1>
-            <p>集中展示各学科专家提交的 Harbor 任务包、内网沙箱自动实跑的关键 Step 与实验结论，供同行专家公开审议。PR 合并冻结后将自动点亮对应星图节点。</p>
+            <p>集中展示各学科专家提交的 Harbor 任务包、沙箱自动验证的关键 Step 与实验结论，供同行专家公开审议。PR 合并收录后将自动更新对应星图节点。</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn" id="btnBackAtlas">🌌 查看星图缺口</button>
@@ -429,8 +429,8 @@
 
         <div class="kpi-grid">
           <div class="kpi-box accent"><div class="k-val">${items.length}</div><div class="k-lbl">审议台任务包总数</div></div>
-          <div class="kpi-box emerald"><div class="k-val">${passedCnt}</div><div class="k-lbl">沙箱冒烟通过 · 待审议</div></div>
-          <div class="kpi-box amber"><div class="k-val">${pendingCnt}</div><div class="k-lbl">待实跑 / 异常待复核</div></div>
+          <div class="kpi-box emerald"><div class="k-val">${passedCnt}</div><div class="k-lbl">沙箱验证通过 · 待审议</div></div>
+          <div class="kpi-box amber"><div class="k-val">${pendingCnt}</div><div class="k-lbl">待验证 / 异常待复核</div></div>
           <div class="kpi-box"><div class="k-val">${frozenCnt}</div><div class="k-lbl">已冻结入库（点亮星图）</div></div>
         </div>
 
@@ -442,9 +442,9 @@
           </select>
           <select class="select" id="revStatus">
             <option value="all" ${STATE.filterStatus === 'all' ? 'selected' : ''}>全部状态</option>
-            <option value="sandbox_passed" ${STATE.filterStatus === 'sandbox_passed' ? 'selected' : ''}>🧪 沙箱实跑通过</option>
-            <option value="sandbox_failed" ${STATE.filterStatus === 'sandbox_failed' ? 'selected' : ''}>❌ 沙箱实跑异常</option>
-            <option value="pending_review" ${STATE.filterStatus === 'pending_review' ? 'selected' : ''}>📝 待实跑/初审</option>
+            <option value="sandbox_passed" ${STATE.filterStatus === 'sandbox_passed' ? 'selected' : ''}>🧪 沙箱验证通过</option>
+            <option value="sandbox_failed" ${STATE.filterStatus === 'sandbox_failed' ? 'selected' : ''}>❌ 沙箱验证异常</option>
+            <option value="pending_review" ${STATE.filterStatus === 'pending_review' ? 'selected' : ''}>📝 待验证 / 初审</option>
             <option value="frozen" ${STATE.filterStatus === 'frozen' ? 'selected' : ''}>🔒 已冻结入库</option>
           </select>
           <label class="toggle-chip">
@@ -481,7 +481,7 @@
       `   - `,
       `2. **数据与真值防泄露严谨性**（是否存在训练数据污染或刷分捷径）：`,
       `   - `,
-      `3. **评分指标与实跑步骤合理性**（Oracle/No-op 与关键 Step 是否可信）：`,
+      `3. **评分指标与验证步骤合理性**（Oracle / No-op 与关键 Step 是否可信）：`,
       `   - `,
       `4. **许可拆分与复现边界**（代码/数据许可是否清晰，硬件与离线条件是否明确）：`,
       `   - `,
@@ -544,7 +544,7 @@
         </div>
 
         ${task.is_demo ? `<div class="banner amber">🧪 <strong>演示样本（Demo）：</strong>用于预览任务包详情、沙箱 Step 回放与 OpenReview 评审界面；真实任务包提交并通过内网沙箱后将自动更新至 <code class="mono">data/submissions.json</code>。</div>` : ''}
-        ${hasFailedCheck ? `<div class="banner rose">🚨 <strong>沙箱实跑检测到异常项：</strong>Oracle / No-op 校验或关键执行步骤未通过，请重点核查下方红色报警步骤与日志输出。</div>` : ''}
+        ${hasFailedCheck ? `<div class="banner rose">🚨 <strong>沙箱验证检测到异常项：</strong>Oracle / No-op 校验或关键执行步骤未通过，请重点核查下方红色报警步骤与日志输出。</div>` : ''}
 
         <div class="detail-header">
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -586,7 +586,7 @@
                 <span class="pill ${m.m2_data_license?.confirmed ? 'emerald' : 'amber'}">${m.m2_data_license?.confirmed ? '✓ 已确认' : '待确认'}</span>
               </div>
               <div class="kv">
-                <div class="kv-item"><strong>基准代码许可</strong><span>${esc(m.m2_data_license?.code_license || '—')}</span></div>
+                <div class="kv-item"><strong>Benchmark 代码许可</strong><span>${esc(m.m2_data_license?.code_license || '—')}</span></div>
                 <div class="kv-item"><strong>配套工具/数据许可</strong><span>${esc(m2DataLic)}</span></div>
                 <div class="kv-item"><strong>防泄露隔离方案</strong><span>${esc(m.m2_data_license?.leakage_control || '—')}</span></div>
                 <div class="kv-item"><strong>Manifest SHA-256</strong><span class="mono">${esc(m.m2_data_license?.manifest_sha256 || '—')}</span></div>
@@ -621,7 +621,7 @@
         <!-- Server Auto-Run Report & Key Steps -->
         <section class="section-block">
           <div class="section-title">
-            <span>🧪 服务器自动实跑结论与关键 Step 回放</span>
+            <span>🧪 沙箱自动验证结论与关键 Step 回放</span>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <span class="pill mono">${esc(rep.runner_env || '待执行')} · 耗时 ${rep.total_duration_sec ? rep.total_duration_sec + 's' : '—'}</span>
               ${steps.length ? `<button class="btn sm" id="btnToggleSteps">展开全部 Step</button>` : ''}
@@ -647,7 +647,7 @@
           </div>
 
           <div class="banner ${hasFailedCheck ? 'rose' : 'accent'}" style="margin-bottom:14px;">
-            <strong>📌 实验结论摘要（供专家审议）：</strong>${esc(rep.conclusion || '尚无实跑结论。')}
+            <strong>📌 实验结论摘要（供专家审议）：</strong>${esc(rep.conclusion || '尚无验证结论。')}
           </div>
 
           <div class="step-list" id="stepList">
@@ -685,7 +685,7 @@
           <div class="rubric-grid">
             <div class="rubric-box"><b>1. 科学相关性</b>任务是否切中所绑星图节点的核心能力，适用范围与边界定义是否清晰？</div>
             <div class="rubric-box"><b>2. 防泄露严谨性</b>公开样例与留出真值是否分离，No-op 空跑是否归零，有无刷分捷径？</div>
-            <div class="rubric-box"><b>3. 指标与实跑可信度</b>主次指标是否符合学科公认标准，Oracle 轨迹与基线区分度是否合理？</div>
+            <div class="rubric-box"><b>3. 指标与验证可信度</b>主次指标是否符合学科公认标准，Oracle 轨迹与 Baseline 区分度是否合理？</div>
             <div class="rubric-box"><b>4. 许可与复现边界</b>代码/数据许可是否分列清楚，GPU/离线/API 条件是否明确标注？</div>
           </div>
 
@@ -809,7 +809,7 @@
       if (!f.scope.trim()) return '请填写覆盖边界声明（说明测什么、不测什么）';
       if (!f.m1_ok) return '请勾选确认模块 1 核验项';
     } else if (step === 2) {
-      if (!f.code_license.trim() || !f.data_license.trim()) return '请分别填写基准代码许可与数据/配套许可';
+      if (!f.code_license.trim() || !f.data_license.trim()) return '请分别填写 Benchmark 代码许可与数据/配套许可';
       if (!f.leakage_control.trim()) return '请说明公开样例与隐藏真值的防泄露划分';
       if (!f.m2_ok) return '请勾选确认模块 2 核验项';
     } else if (step === 3) {
@@ -899,7 +899,7 @@
       stepHtml = `
         <div class="form-grid">
           <div class="field">
-            <label>基准代码 / 评测脚本许可<span class="req">*</span></label>
+            <label>Benchmark 代码 / 评测脚本许可<span class="req">*</span></label>
             <input class="input" id="fCodeLic" value="${esc(f.code_license)}" placeholder="例如：Apache-2.0 / MIT" />
             <small>遵循双层许可规范：代码许可与数据/配套工具库许可须分开填写。</small>
           </div>
@@ -968,7 +968,7 @@
             <input class="input" id="fSub" value="${esc(f.submitter)}" placeholder="例如：张三（XX大学计算生物学实验室）" />
           </div>
           <div class="field">
-            <label>专家白名单邀请码（直投外网机自动实跑时必填）</label>
+            <label>专家白名单邀请码（在线提交并触发自动沙箱验证时必填）</label>
             <input class="input mono" id="fInvite" type="password" value="${esc(f.invite_code)}" placeholder="${hasApi ? '请输入专家邀请码' : '当前未接外网机 API，留空即可导出/跳转 GitHub'}" />
           </div>
           <div class="field full">
@@ -1003,7 +1003,7 @@
         </div>
         <label class="check-confirm">
           <input type="checkbox" id="fM4Ok" ${f.m4_ok ? 'checked' : ''} />
-          <span><strong>模块 4 最终确认：</strong>以上四个模块信息准确完整，同意将公开规范、沙箱实跑关键 Step 及实验结论展示于 SciModel OpenReview 审议台。</span>
+          <span><strong>模块 4 最终确认：</strong>以上四个模块信息准确完整，同意将公开规范、沙箱验证关键 Step 及实验结论展示于 SciModel OpenReview 审议台。</span>
         </label>
         <div id="submitFeedback" style="margin-top:12px;"></div>
       `;
@@ -1015,7 +1015,7 @@
           <div>
             <div class="eyebrow">MODULAR HARBOR TASK SUBMISSION · SCHEMA V0.2</div>
             <h1>专家模块化上传任务包</h1>
-            <p>将 Harbor 任务包拆分为 4 个清晰模块逐项确认（表单草稿自动本地保存）。校验通过后可导出标准任务包、跳转预填 GitHub 提交，或在外网机 API 接通后直投触发内网算力机自动实跑。</p>
+            <p>将 Harbor 任务包拆分为 4 个清晰模块逐项确认（表单草稿自动本地保存）。校验通过后可导出标准任务包、跳转预填 GitHub 提交，或在验证服务接通后在线提交并触发沙箱自动验证。</p>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <span class="pill ${hasApi ? 'emerald' : 'amber'}">${hasApi ? '🚀 已连接外网机自动提交通道' : '📦 静态校验 + 导出/GitHub 预填'}</span>
@@ -1049,7 +1049,7 @@
               ` : `
                 <button class="btn" id="btnDownloadJson">⬇ 下载 manifest.json</button>
                 <button class="btn emerald" id="btnGithubSubmit">${repoOk ? '去 GitHub 一键创建投稿 Issue ↗' : '去配置仓库名以开启 GitHub 提交'}</button>
-                <button class="btn primary" id="btnApiSubmit" ${hasApi ? '' : 'title="请先在 config.js 填入外网机 HTTPS submitApiUrl"'}>🚀 直投外网机自动实跑</button>
+                <button class="btn primary" id="btnApiSubmit" ${hasApi ? '' : 'title="请先在 config.js 填入外网机 HTTPS submitApiUrl"'}>🚀 在线提交并触发沙箱验证</button>
               `}
             </div>
           </div>
@@ -1252,12 +1252,12 @@
 
       $('btnApiSubmit').onclick = async () => {
         if (!hasApi) {
-          $('submitFeedback').innerHTML = `<div class="banner amber">ℹ️ 尚未配置有效的外网机 HTTPS 提交接口。二期部署好外网机 FastAPI（配 HTTPS）后，将接口地址填入 <code class="mono">config.js</code> 中的 <code>submitApiUrl</code>，即可一键直投自动建 PR 并触发内网算力机实跑。当前请先使用左侧两个按钮！</div>`;
+          $('submitFeedback').innerHTML = `<div class="banner amber">ℹ️ 尚未配置有效的外网机 HTTPS 提交接口。完成部署后将接口地址填入 <code class="mono">config.js</code> 中的 <code>submitApiUrl</code>，即可一键在线提交、自动建 PR 并触发沙箱验证。当前请先使用左侧两个按钮！</div>`;
           return;
         }
         if (!checkAll()) return;
         if (!f.invite_code.trim()) {
-          $('stepErr').textContent = '⚠️ 直投外网机自动实跑需填写专家邀请码';
+          $('stepErr').textContent = '⚠️ 在线提交并触发沙箱验证需填写专家邀请码';
           return;
         }
         $('submitFeedback').innerHTML = `<div class="banner accent">⏳ 正在加密提交至外网机网关并创建 GitHub PR…</div>`;
@@ -1275,7 +1275,7 @@
           const safePrLink = isSafeGithubUrl(data.pr_url)
             ? `<a href="${esc(data.pr_url)}" target="_blank" rel="noopener">${esc(data.pr_url)}</a>`
             : '';
-          $('submitFeedback').innerHTML = `<div class="banner emerald">✅ 提交成功！已自动创建 PR ${safePrLink}，内网算力机 Runner 将自动拉取并在断网容器内执行冒烟实跑，完成后推送飞书通知并刷新审议台。</div>`;
+          $('submitFeedback').innerHTML = `<div class="banner emerald">✅ 提交成功！已自动创建 PR ${safePrLink}，沙箱 Runner 将自动拉取并在断网容器内执行验证，完成后推送通知并刷新审议台。</div>`;
         } catch (err) {
           $('submitFeedback').innerHTML = `<div class="banner rose">❌ 提交失败：${esc(err.message)}（请确认外网机 HTTPS 证书与 CORS 白名单已放行本域名）。</div>`;
         }
@@ -1295,7 +1295,7 @@
           <div>
             <div class="eyebrow">ARCHITECTURE &amp; DEPLOYMENT STATUS</div>
             <h1>SciModel 平台接入状态与审稿规范</h1>
-            <p>本站点完全运行在纯静态 GitHub Pages 上，所有配置集中在根目录 <code class="mono">config.js</code> 中；星图底座采用单一数据源 <code class="mono">data/atlas_base.json</code>，支持与主门户双向联动。</p>
+            <p>本站点完全运行在纯静态 GitHub Pages 上，所有配置集中在根目录 <code class="mono">config.js</code> 中；星图采用单一数据源 <code class="mono">data/atlas_base.json</code>，支持与主门户双向联动。</p>
           </div>
         </div>
 
@@ -1303,7 +1303,7 @@
           <div class="section-title"><span>🚦 当前站点配置自检（读取自 config.js）</span></div>
           <div class="checklist">
             <div class="check-row">
-              <div><strong>1. AI4Sci 星图底座（v0.1 · 7 学科 · 101 节点 · 34 外部 Bench）</strong><div style="font-size:12px;color:var(--text-muted);">atlas.html 已改为按需读取单一数据源 data/atlas_base.json，并支持与主站主题/节点双向联动</div></div>
+              <div><strong>1. AI4Sci 科学星图（v0.1 · 7 学科 · 101 节点 · 34 项外部 Benchmark）</strong><div style="font-size:12px;color:var(--text-muted);">atlas.html 按需读取单一数据源 data/atlas_base.json，并支持与主站主题/节点双向联动</div></div>
               <span class="pill emerald">✅ 已就绪</span>
             </div>
             <div class="check-row">
@@ -1325,7 +1325,7 @@
           <div class="section-title"><span>🔄 任务包状态流转与星图自动挂载规则</span></div>
           <div class="rubric-grid">
             <div class="rubric-box"><b>① 模块化投稿</b>专家按 4 模块确认并生成 PR，仅提交规范、脚本与脱敏样例。</div>
-            <div class="rubric-box"><b>② 沙箱自动实跑</b>内网 Runner 断网执行 Oracle / No-op 与基线，回传关键 Step 至审议台。</div>
+            <div class="rubric-box"><b>② 沙箱自动验证</b>断网容器自动执行 Oracle / No-op 与 Baseline 验证，回传关键 Step 至审议台。</div>
             <div class="rubric-box"><b>③ 同行公开审议</b>飞书群推送卡片，专家在网页 Giscus 按四维 Rubric 公开评审。</div>
             <div class="rubric-box"><b>④ 合并冻结入库</b>PR 合并锁定 commit 与 manifest，自动更新星图节点覆盖徽章。</div>
           </div>

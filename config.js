@@ -3,7 +3,7 @@
 // ============================================================================
 window.SCIMODEL_CONFIG = {
   siteName: "SciModel",
-  siteSubtitle: "AI4Sci 开放科学基准星图与 OpenReview 同行审议平台",
+  siteSubtitle: "AI4Sci 开放科学问题星图与 OpenReview 同行审议平台",
 
   // 1. GitHub 仓库信息（已按 SciModel 组织站点配置）
   repoOwner: "SciModel",
