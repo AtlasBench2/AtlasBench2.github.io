@@ -1468,15 +1468,6 @@
         ctx.beginPath(); ctx.arc(p.x - r * 0.28, p.y - r * 0.28, Math.max(1.4, r * 0.30), 0, Math.PI * 2); ctx.fill();
       }
 
-      if (n.kind === 'node' && (n.data.prio === 'P0' || n.data.prio === 'P1') && z > 0.44 && st.dom) {
-        const bc = n.data.prio === 'P0' ? '#059669' : '#D97706';
-        ctx.fillStyle = bc;
-        ctx.beginPath(); ctx.roundRect(p.x - 12, p.y - r - 17, 24, 14, 4); ctx.fill();
-        ctx.fillStyle = '#FFFFFF'; ctx.font = '700 9.5px ui-monospace,monospace';
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(n.data.prio, p.x, p.y - r - 10);
-      }
-
       const showLabel = isSel || isHov || (st.labels === 'all') || (st.labels === 'smart' && n.always);
       if (showLabel && p.x > -140 && p.x < W + 140 && p.y > -60 && p.y < H + 60) {
         let lblText = n.label;

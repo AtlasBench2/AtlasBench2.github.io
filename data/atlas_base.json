@@ -715,7 +715,7 @@
             "B-033"
           ],
           "what": "包含替换变体（B-032，含单点/多点，按测定和突变阶数分层）与插删变体（B-033）两套完整实验适应度打分任务，官方提供 Spearman/NDCG 评分脚本。",
-          "next": "【P0 首批实施候选 1 号】数据链接、官方 Spearman/NDCG 评分源码与 MIT 许可均已核实可取得；当前尚未完成 Harbor 沙箱实际运行，下一步制作样例切片（若首个轻量包仅选单点，将明确标为 B-032 单点子集并在抽样协议中冻结）并完成建包与冒烟验证。"
+          "next": "数据链接、官方 Spearman/NDCG 评分源码与 MIT 许可均已核实可取得；当前尚未完成 Harbor 沙箱实际运行，下一步制作样例切片（若首个轻量包仅选单点，将明确标为 B-032 单点子集并在抽样协议中冻结）并完成建包与冒烟验证。"
         }
       ],
       "members": [
@@ -824,7 +824,7 @@
             "B-035"
           ],
           "what": "包含临床错义替换（B-034）与临床 Indels（B-035）二分类任务，临床 Indels 完整数据（2.15MB）已实测抽查。",
-          "next": "【P0 首批实施候选 2 号】临床错义与 Indels 数据（2.15MB 已抽查）、AUC 评分源码与 MIT 许可齐全；当前尚未完成沙箱运行，待建包并与 DMS 同步做冒烟验证。"
+          "next": "临床错义与 Indels 数据（2.15MB 已抽查）、AUC 评分源码与 MIT 许可齐全；当前尚未完成沙箱运行，待建包并与 DMS 同步做冒烟验证。"
         }
       ],
       "members": [
@@ -1731,7 +1731,7 @@
             "B-022"
           ],
           "what": "直接评测模型预测小分子化合物作用于不同细胞类型后的基因表达变化。",
-          "next": "【P1 细胞端 1 号攻坚候选】补齐小分子骨架/剂量/细胞系划分与校准基线后，将是极具含金量的 Harbor 任务包！"
+          "next": "补齐小分子骨架/剂量/细胞系划分与校准基线后，将是极具含金量的 Harbor 任务包！"
         }
       ],
       "members": [
@@ -15789,7 +15789,7 @@
         "BIO-T1",
         "BIO-T2"
       ],
-      "value": "82 项开箱即用的 Harbor 药物发现任务，直接与生命科学 P0/P1 蛋白配体/突变/扰动节点形成 Agent 端对照。",
+      "value": "82 项开箱即用的 Harbor 药物发现任务，直接与生命科学蛋白配体/突变/扰动节点形成 Agent 端对照。",
       "url": "https://github.com/scaleapi/DrugDiscoveryBench",
       "paper_url": "https://labs.scale.com/leaderboard/drugdiscoverybench",
       "evidence_note": "已核实 GitHub 开源仓库与 Scale Labs 官方榜单：全部 82 项任务固定绑定 `ghcr.io/scaleapi/drugdiscoverybench:1.0.2-lightweight` 镜像及 Harbor 格式（固定 harbor@0.13.1 复现）。注意区分 Agent 药物分析流程与分子对接物理真值评测。",
@@ -15862,7 +15862,7 @@
         "TG-CHEM-01A",
         "TG-CHEM-01B"
       ],
-      "value": "MIT 开源的 31 项原子尺度模拟 Harbor 任务，直接对应化学与材料 P1 节点（催化/晶体/原子模拟），支持有无领域技能包对比。",
+      "value": "MIT 开源的 31 项原子尺度模拟 Harbor 任务，直接对应化学与材料节点（催化/晶体/原子模拟），支持有无领域技能包对比。",
       "url": "https://github.com/learningmatter-mit/AtomisticSkillsBenchmark",
       "paper_url": "https://github.com/learningmatter-mit/AtomisticSkills",
       "evidence_note": "已核实 MIT learningmatter-mit/AtomisticSkillsBenchmark 仓库 README 与 LICENSE：基准代码许可为 Apache-2.0（当前公开规范 v0.2，含 31 项原子尺度研究任务；README 提醒历史榜单不是当前修订的测量结果）；配套 AtomisticSkills 工具库许可为 MIT；第三方数据沿用各自条款。运行要求 Harbor >= 0.25.0，部分任务需 CUDA GPU / Materials Project API key。",
@@ -16381,11 +16381,11 @@
       "l0_targets": [
         "TG-PHYS-09B"
       ],
-      "value": "直接命中物理 P1 节点 `TG-PHYS-09B`！从“AI 写 PDE 数值求解器”角度与 The Well/PDEBench（神经算子）形成双轨对照。",
+      "value": "直接对应物理节点 `TG-PHYS-09B`！从“AI 写 PDE 数值求解器”角度与 The Well/PDEBench（神经算子）形成双轨对照。",
       "url": "https://github.com/LithiumDA/CodePDE",
       "paper_url": "https://arxiv.org/html/2609.04298v1",
       "evidence_note": "已核实官方仓库 `LithiumDA/CodePDE`（TMLR J2C）及 Harbor Adapters 论文 arXiv:2609.04298v1 收录。测的是自动编写传统数值求解器代码的能力，与神经网络算子代理求解互补。",
-      "access": "开源 + 官方 Harbor Adapter，建议直接对接 P1 节点 `TG-PHYS-09B`",
+      "access": "开源 + 官方 Harbor Adapter，建议直接对接节点 `TG-PHYS-09B`",
       "review_status": "",
       "license": "见官方仓库 LICENSE",
       "gated": "待核实（主入口公开可访，未逐任务校验数据下载门控）",
@@ -16694,7 +16694,7 @@
         "LF-BIO-36"
       ],
       "l0_targets": [],
-      "value": "直接衔接我们生命科学 P0/P1 节点（如蛋白突变、单细胞）的端到端 ML 代理评测，极值得编写 Harbor Adapter。",
+      "value": "直接衔接我们生命科学节点（如蛋白突变、单细胞）的端到端 ML 代理评测，极值得编写 Harbor Adapter。",
       "url": "https://github.com/science-machine/biomlbench",
       "paper_url": "https://www.biorxiv.org/content/10.1101/2025.09.01.673319v3.full.pdf",
       "evidence_note": "已核实开源仓库 `science-machine/biomlbench` 与 bioRxiv 2025.09 论文（v3）。目前为独立开源预发布套件（受 MLE-bench 启发），尚未内置标准 Harbor 格式，建议作为生命科学高优 Adapter 转化候选。",

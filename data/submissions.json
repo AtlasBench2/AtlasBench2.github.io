@@ -11,11 +11,11 @@
       "discipline": "生命科学",
       "status": "sandbox_passed",
       "status_label": "🧪 沙箱实跑通过 · 待同行审议",
-      "submitted_by": "示范投稿（ProteinGym P0 路线）",
+      "submitted_by": "示范投稿（ProteinGym DMS）",
       "submitted_at": "2026-12-09",
       "pr_number": 1,
       "commit_sha": "demo-placeholder-pending-freeze",
-      "summary": "基于 P0 首批优先方向（ProteinGym DMS B-032）构建的单点替换轻量切片示范包，用于在网页端预演“模块化确认 + 服务器关键 Step 回放 + OpenReview 专家审议”完整流程。",
+      "summary": "基于 ProteinGym DMS（B-032）构建的单点替换轻量切片示范包，用于在网页端预演“模块化确认 + 服务器关键 Step 回放 + OpenReview 专家审议”完整流程。",
       "modules": {
         "m1_science": {
           "confirmed": true,
