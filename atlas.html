@@ -491,8 +491,8 @@
       <div class="sidebar-foot">
         <div class="eyebrow">AUTHORITY &amp; BENCHMARKS</div>
         <div class="kpi-row">
-          <div class="kpi-card"><strong id="hbTotalKpi">402</strong><small>Harbor 任务</small></div>
-          <div class="kpi-card"><strong id="srcTotalKpi">123</strong><small>去重文献来源</small></div>
+          <div class="kpi-card" id="hbKpiCard" style="cursor:pointer;" title="点击浏览全部具体 Harbor 任务"><strong id="hbTotalKpi">402</strong><small>Harbor 任务</small></div>
+          <div class="kpi-card" id="srcKpiCard" style="cursor:pointer;" title="点击浏览全学科文献总库"><strong id="srcTotalKpi">123</strong><small>去重文献来源</small></div>
         </div>
         <button class="lib-btn" id="authorityBtn" style="margin-bottom:6px;border-color:rgba(56,189,248,0.42);"><span>🏛️ 权威问题来源榜单</span><span class="mono" style="color:var(--accent);">57 份 ↗</span></button>
         <button class="lib-btn" id="harborLibBtn" style="margin-bottom:6px;border-color:rgba(45,212,191,0.38);"><span>⬡ Harbor 任务与来源总库</span><span class="mono" id="hbBtnCnt" style="color:var(--emerald);">402 ↗</span></button>
@@ -1749,7 +1749,7 @@
     const isNC = (hb.license || '').includes('NC') || (hb.license || '').includes('Noncommercial');
     const isGated = (hb.gated || '').startsWith('是') || (hb.gated || '').startsWith('部分门控') || /^yes\b|^partially gated/i.test(hb.gated || '');
     return `<article class="ev-card harbor" style="border-left-color:${themeCol(ht)};">
-      <div class="ev-meta"><span class="mono">[${esc(hb.id)}]</span><span class="pill ${ht.pill}" style="padding:1px 7px;font-size:10.5px;">${esc(hb.tier_label)}</span></div>
+      <div class="ev-meta"><span class="mono">[${esc(hb.id)}]</span><span class="pill ${ht.pill}" style="padding:1px 7px;font-size:10.5px;">${esc(ht.label)}</span></div>
       <b>${esc(hb.name)}</b>
       <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;">
         ${ed ? `<span class="pill ${relCls}" style="font-size:10px;padding:1px 7px;">${esc(ed.relation_type)}</span>` : ''}
@@ -1857,14 +1857,29 @@
     } else if (typ === 'ext_bench' && o) {
       const ht = HARBOR_TIER[o.tier] || HARBOR_TIER.harbor_native;
       const par = st.selParent;
+      const benchTasks = HARBOR_TASKS.filter(t => t.source_benchmark_id === o.id);
       head = `<div class="insp-path"><span>${L('外部 Benchmark / Harbor', 'External Benchmark / Harbor')}</span> · <span class="mono">${esc(o.id)}</span></div>
         <h2>${esc(o.name)}</h2>
         <div class="pills">
-          <span class="pill ${ht.pill}"><i></i>${esc(o.tier_label)}</span>
+          <span class="pill ${ht.pill}"><i></i>${esc(ht.label)}</span>
+          ${benchTasks.length ? `<span class="pill emerald">${L(`已收录 ${benchTasks.length} 道具体任务`, `${benchTasks.length} Harbor Tasks`)}</span>` : ''}
           <span class="pill blue">${esc(o.nature)}</span>
         </div>`;
       body = `
         ${par ? `<div class="sec-card"><div class="sec-title"><span>${L('当前所在科学节点', 'Current Scientific Node')}</span></div><button class="row-link" id="backToParent"><span>${esc(par.title)}</span><span>${L('返回 ↗', 'Back ↗')}</span></button></div>` : ''}
+        ${benchTasks.length ? `<div class="sec-card" style="border-color:rgba(52,211,153,0.38);">
+          <div class="sec-title"><span>${L(`⬡ 旗下具体 Harbor 任务 (${benchTasks.length})`, `⬡ Concrete Harbor Tasks (${benchTasks.length})`)}</span><button class="auth-toggle-btn" id="openBenchInLib" style="font-size:11px;">${L('在总库中筛选 ↗', 'Filter in Registry ↗')}</button></div>
+          <div class="auth-q-list" style="max-height:260px;">
+            ${benchTasks.map((t, ti) => {
+              const tu = safeUrl(t.url);
+              return `<div class="auth-q-row">
+                <span class="auth-q-idx">${ti + 1}.</span>
+                <span class="auth-q-text">${tu ? `<a href="${tu}" target="_blank" rel="noopener" style="font-weight:600;">${esc(t.task_id)}</a>` : esc(t.task_id)}${t.involves_model_training ? ` <span class="pill violet" style="font-size:9.5px;padding:0 5px;">${L('模型训练', 'ML Train')}</span>` : ''}</span>
+                ${t.node_ids && t.node_ids[0] ? `<button class="auth-q-node" data-jump-node="${esc(t.node_ids[0])}">${esc(t.node_ids[0])} ↗</button>` : ''}
+              </div>`;
+            }).join('')}
+          </div>
+        </div>` : ''}
         ${extBenchCardHtml(o, par ? par.id : null)}
         <div class="sec-card"><div class="sec-title"><span>${L('覆盖学科', 'Covered Disciplines')}</span></div><p class="sec-p">${esc((o.domains || []).join(' · '))}</p></div>
         <div class="sec-card"><div class="sec-title"><span>${L('关联星图节点与关系', 'Linked Atlas Nodes')} (${(o.nodes || []).length})</span></div>${(o.nodes || []).map(nid => {
@@ -1943,7 +1958,17 @@
     $('inspBody').querySelectorAll('[data-switch-tab]').forEach(b => { b.onclick = () => { st.tab = b.dataset.switchTab; renderInspector(); }; });
     const btp = $('backToParent'); if (btp) btp.onclick = () => selectItem(st.selParent, 'node', null, true);
     const qal = $('quickAuthLib'); if (qal) qal.onclick = () => { renderAuthorityLib(); $('authorityModal').showModal(); };
-    const qhl = $('quickHbLib'); if (qhl) qhl.onclick = () => { renderHarborLib(); $('harborLibModal').showModal(); };
+    const qhl = $('quickHbLib'); if (qhl) qhl.onclick = () => { hbModalMode = 'tasks'; hbTaskPageLimit = 60; renderHarborLib(); $('harborLibModal').showModal(); };
+    const obil = $('openBenchInLib'); if (obil && typ === 'ext_bench' && o) obil.onclick = () => {
+      hbModalMode = 'tasks'; hbTaskPageLimit = 60;
+      const sel = $('hbTaskSourceSel');
+      if (sel) {
+        const match = Array.from(sel.options).find(opt => opt.value === o.name || o.name.includes(opt.value) || opt.value.includes(o.name));
+        sel.value = match ? match.value : 'all';
+      }
+      renderHarborLib();
+      $('harborLibModal').showModal();
+    };
     const qp = $('quickP0P1'); if (qp) qp.onclick = goP0P1Queue;
     const qb = $('quickBio'); if (qb) qb.onclick = () => goDiscipline('DOM-BIO');
     const qc = $('quickChem'); if (qc) qc.onclick = () => goDiscipline('DOM-CHEM');
@@ -2487,7 +2512,9 @@
       };
     });
   }
-  $('harborLibBtn').onclick = () => { hbTaskPageLimit = 60; renderHarborLib(); $('harborLibModal').showModal(); };
+  $('harborLibBtn').onclick = () => { hbModalMode = 'tasks'; hbTaskPageLimit = 60; renderHarborLib(); $('harborLibModal').showModal(); };
+  if ($('hbKpiCard')) $('hbKpiCard').onclick = () => { hbModalMode = 'tasks'; hbTaskPageLimit = 60; renderHarborLib(); $('harborLibModal').showModal(); };
+  if ($('srcKpiCard')) $('srcKpiCard').onclick = () => { renderLibrary(''); $('libraryModal').showModal(); };
   $('hbModeTasksBtn').onclick = () => { hbModalMode = 'tasks'; hbTaskPageLimit = 60; renderHarborLib(); };
   $('hbModeBenchBtn').onclick = () => { hbModalMode = 'benchmarks'; renderHarborLib(); };
   $('hbTaskSearch').addEventListener('input', () => { hbTaskPageLimit = 60; renderHarborLib(); });
