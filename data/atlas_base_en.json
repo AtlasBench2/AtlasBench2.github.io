@@ -204,8 +204,8 @@
             "B-001",
             "B-002"
           ],
-          "what": "CASP16 single-chain domain (B-001) and multimeric complex (B-002) formal evaluation categories.",
-          "next": "The executable scoring script and structure truth mapping protocol need to be completed; additional note: B-008/B-012 belongs to the CASP17 Call for Targets historical collection and is not regarded as an executable scoring package."
+          "what": "Official CASP16 monomer domain (B-001) and multimeric complex (B-002) structure prediction tracks.",
+          "next": "Metrics: lDDT, TM-score, and DockQ for global fold and interface accuracy."
         },
         {
           "id": "H-CAPRI-R61",
@@ -214,8 +214,8 @@
           "bids": [
             "B-027"
           ],
-          "what": "CAPRI Round 61 Source of blind testing of independent protein complexes and antibody-antigen docking (separate from CASP16).",
-          "next": "The docking scoring script and the target true value are independently verified according to the CAPRI independent protocol and are not confused with CASP16."
+          "what": "CAPRI Round 61 blind assessment for protein–protein and antibody–antigen docking.",
+          "next": "Metrics: DockQ, interface RMSD (i-RMSD), and ligand RMSD (L-RMSD)."
         }
       ],
       "members": [
@@ -357,8 +357,8 @@
           "bids": [
             "B-003"
           ],
-          "what": "Global and local error prediction scores (Accuracy Estimation) are given for candidate three-dimensional structures.",
-          "next": "The official scoring script and truth value mapping protocol need to be completed."
+          "what": "Global and local accuracy estimation (EMA) for predicted 3D protein structures.",
+          "next": "Metrics: Global/local lDDT correlation and ROC-AUC."
         }
       ],
       "members": [
@@ -413,8 +413,8 @@
           "bids": [
             "B-007"
           ],
-          "what": "Assists in predicting very large complex structures given sparse experimental constraints (e.g. cross-linking, SAXS).",
-          "next": "It is highly dependent on the supply of experimental targets, the evaluation protocol is complex, and the priority is low."
+          "what": "Integrative modeling of large macromolecular complexes using sparse experimental restraints (XL-MS, SAXS).",
+          "next": "Metrics: Restraint satisfaction and complex interface accuracy."
         }
       ],
       "members": [
@@ -515,8 +515,8 @@
           "bids": [
             "B-004"
           ],
-          "what": "CASP16 Nucleic Acid and Nucleic Acid-Protein Complex Formal Evaluation Category (B-004); Note: The same node B-010 belongs to the CASP17 Call for Targets historical collection, which is only used for demand background and is not a runnable scoring package.",
-          "next": "The goal of the second batch of priority supplement agreement: to lock the public experimental true value PDB mapping and official lDDT/TM-score/ICS scoring script for B-004."
+          "what": "Official CASP16 nucleic acid and protein–nucleic acid complex structure prediction track (B-004).",
+          "next": "Metrics: lDDT, TM-score, and Interaction Network Fidelity / ICS."
         }
       ],
       "members": [
@@ -572,8 +572,8 @@
           "bids": [
             "B-005"
           ],
-          "what": "CASP16 protein-organic small molecule ligand complex formal evaluation category (B-005); additional note: the same node B-009 belongs to the CASP17 Call for Targets historical collection and is not a runnable scoring package.",
-          "next": "The goal of the second batch of priority supplement protocol: to force built-in PoseBusters physical and chemical plausibility checks for B-005 packets."
+          "what": "Official CASP16 protein–small-molecule ligand complex prediction track (B-005).",
+          "next": "Metrics: Ligand RMSD, binding-site lDDT-PLI, and PoseBusters physical validity checks."
         }
       ],
       "members": [
@@ -647,8 +647,8 @@
           "bids": [
             "B-006"
           ],
-          "what": "CASP16 Biological Macromolecular Polymorphic Conformation Ensemble Official Evaluation Category (B-006); Note: The same node B-011 belongs to the CASP17 Call for Targets historical collection and is not a runnable scoring package.",
-          "next": "The goal of the second batch of priority completion protocols is to complete the multi-conformation recall and conformation distribution error scoring scripts for B-006."
+          "what": "Official CASP16 macromolecular conformational ensemble prediction track (B-006).",
+          "next": "Metrics: Multi-state recall and conformational distribution coverage error."
         }
       ],
       "members": [
@@ -714,8 +714,8 @@
             "B-032",
             "B-033"
           ],
-          "what": "Contains two complete sets of experimental fitness scoring tasks for substitution variants (B-032, including single point/multiple points, stratified by measurement and mutation order) and insertion and deletion variants (B-033). The official Spearman/NDCG scoring script is provided.",
-          "next": "Data links, official Spearman/NDCG score source code and MIT license have all been verified and available; the actual operation of the Harbor sandbox has not yet been completed. The next step is to create sample slices (if the first lightweight package only selects single points, it will be clearly marked as the B-032 single point subset and frozen in the sampling protocol) and complete package construction and smoke verification."
+          "what": "Deep Mutational Scanning (DMS) fitness prediction for substitutions (B-032) and indels (B-033).",
+          "next": "Metrics: Spearman rank correlation (ρ), NDCG@10%, Top-10% Recall; MIT-licensed scripts."
         }
       ],
       "members": [
@@ -823,8 +823,8 @@
             "B-034",
             "B-035"
           ],
-          "what": "Contains clinical missense substitution (B-034) and clinical Indels (B-035) binary classification tasks. The complete clinical Indels data (2.15MB) has been tested and checked.",
-          "next": "Clinical missense and Indels data (2.15MB has been randomly checked), AUC score source code and MIT license are complete; the sandbox operation has not yet been completed, and the package needs to be built and smoke verification performed simultaneously with DMS."
+          "what": "Clinical pathogenicity classification for missense substitutions (B-034) and indels (B-035).",
+          "next": "Metrics: AUROC / AUPRC with standardized clinical datasets and MIT-licensed evaluation code."
         }
       ],
       "members": [
@@ -882,8 +882,8 @@
             "B-029",
             "B-030"
           ],
-          "what": "An international authoritative forward-looking blind test evaluates the weighted Fmax of three GO ontology labels: MF/BP/CC respectively.",
-          "next": "Hosted on Kaggle, the anonymous API returns 401 and has limited hidden truth values, so it is not suitable for the first batch of open source packages."
+          "what": "CAFA 6 prospective blind assessment for protein Gene Ontology (GO) function annotation.",
+          "next": "Metrics: Weighted Fmax across MF, BP, and CC ontologies (hosted on Kaggle)."
         }
       ],
       "members": [
@@ -940,8 +940,8 @@
           "bids": [
             "B-031"
           ],
-          "what": "CAFA 6 optional non-list track explores the use of natural language to describe protein function.",
-          "next": "Kaggle has limited permissions and is not included in the main list, and the scoring protocol is still being explored."
+          "what": "CAFA 6 free-text protein function description track.",
+          "next": "Evaluates natural-language generation of functional annotations from protein sequences."
         }
       ],
       "members": [
@@ -1092,8 +1092,8 @@
             "B-018",
             "B-020"
           ],
-          "what": "Batch integration, denoising, dimensionality reduction, label migration and basic model evaluation provide pre-support tools for cell identity research.",
-          "next": "Both need to complete the underlying data permission and indicator source code verification (note: the tool task score does not equal that the cell ontology definition has been resolved)."
+          "what": "OpenProblems single-cell batch integration, denoising, dimensionality reduction, and label transfer suite.",
+          "next": "Includes 6 standardized single-cell representation and analysis tasks."
         }
       ],
       "members": [
@@ -1250,8 +1250,8 @@
             "B-025",
             "B-026"
           ],
-          "what": "Provides four pre-support tools: spatial preprocessing, deconvolution, hypervariable genes and simulator.",
-          "next": "Only the static slicing tool layer is covered, and there is no 3D dynamic tumor evolution evaluation."
+          "what": "OpenProblems spatial transcriptomics deconvolution, spatially variable genes, and simulation suite.",
+          "next": "Includes 4 standardized spatial omics modeling tasks."
         }
       ],
       "members": [
@@ -1352,8 +1352,8 @@
           "bids": [
             "B-014"
           ],
-          "what": "Evaluate the algorithm's ability to infer communication links between ligands and target cells (using surrogate ground truth).",
-          "next": "The protocol needs to be completed and the agent's true value limits clearly marked, not to be confused with direct causal verification of wet experiments."
+          "what": "OpenProblems ligand–receptor cell–cell communication inference benchmark.",
+          "next": "Evaluates inference of intercellular signaling from single-cell expression profiles."
         }
       ],
       "members": [
@@ -1409,8 +1409,8 @@
             "B-021",
             "B-023"
           ],
-          "what": "Multi-omics matching and modality prediction support tasks within single cells.",
-          "next": "It only covers modal alignment within single cells and lacks cross-scale individual phenotype evaluation."
+          "what": "OpenProblems single-cell multimodal matching and cross-modality prediction suite.",
+          "next": "Evaluates cross-modal alignment (e.g., RNA ↔ ATAC / protein)."
         }
       ],
       "members": [
@@ -1513,8 +1513,8 @@
           "bids": [
             "B-022"
           ],
-          "what": "Direct evaluation models predict gene expression changes after small molecule compounds act on different cell types.",
-          "next": "After completing the small molecule backbone/dose/cell line division and calibration baseline, it will be a very valuable Harbor task package!"
+          "what": "OpenProblems small-molecule single-cell perturbation response prediction.",
+          "next": "Metrics: Differential gene expression prediction accuracy across cell types and scaffolds (MRRMSE / R²)."
         }
       ],
       "members": [

@@ -1741,7 +1741,7 @@
   }
   function harborCardHtml(h) {
     const ht = HARBOR_TIER[h.tier] || HARBOR_TIER.partial;
-    return `<article class="ev-card harbor"><div class="ev-meta"><span class="mono">${esc(h.id)}</span><span class="pill ${ht.pill}" style="padding:1px 7px;font-size:10.5px;">${esc(ht.label)}</span></div><b>${esc(h.name)}</b><p>${esc(h.what || h.desc || '')}</p>${h.bids && h.bids.length ? `<div class="ev-bids">${h.bids.map(b => `<span class="bid-tag">${esc(b)}</span>`).join('')}</div>` : ''}${h.next ? `<details class="fold"><summary>${L('查看封包 / 推进说明', 'View Packaging & Implementation Notes')}</summary><p>${esc(h.next)}</p></details>` : ''}</article>`;
+    return `<article class="ev-card harbor"><div class="ev-meta"><span class="mono">${esc(h.id)}</span><span class="pill ${ht.pill}" style="padding:1px 7px;font-size:10.5px;">${esc(ht.label)}</span></div><b>${esc(h.name)}</b><p>${esc(h.what || h.desc || '')}</p>${h.bids && h.bids.length ? `<div class="ev-bids">${h.bids.map(b => `<span class="bid-tag">${esc(b)}</span>`).join('')}</div>` : ''}${h.next ? `<details class="fold"><summary>${L('评测指标与协议', 'Evaluation Protocol')}</summary><p>${esc(h.next)}</p></details>` : ''}</article>`;
   }
   function extBenchCardHtml(hb, nodeId) {
     const ht = HARBOR_TIER[hb.tier] || HARBOR_TIER.harbor_native;
@@ -1764,15 +1764,11 @@
         ${u1 ? `<a class="ev-link" style="margin-top:0;" href="${u1}" target="_blank" rel="noopener">${L('官方主入口 ↗', 'Official Portal ↗')}</a>` : ''}
         ${u2 ? `<a class="ev-link" style="margin-top:0;color:var(--violet);" href="${u2}" target="_blank" rel="noopener">${L('论文 / 适配器 README ↗', 'Paper / Adapter README ↗')}</a>` : ''}
       </div>
-      <details class="fold"><summary>${L('查看版本、许可与复现说明', 'View Version, License & Reproducibility')}</summary><p>
+      <details class="fold"><summary>${L('规模、版本与许可信息', 'Scale, Version & License')}</summary><p>
         <strong>${L('规模：', 'Scale: ')}</strong>${esc(hb.scale)}<br>
-        <strong>${L('版本快照：', 'Version: ')}</strong>${esc(hb.benchmark_version)} | <strong>${L('数据修订：', 'Dataset Rev: ')}</strong>${esc(hb.dataset_revision)}<br>
-        <strong>${L('Harbor/适配器：', 'Harbor / Adapter: ')}</strong>${esc(hb.harbor_version)} | ${esc(hb.adapter_commit)}<br>
+        <strong>${L('版本：', 'Version: ')}</strong>${esc(hb.benchmark_version)}<br>
         <strong>${L('许可证：', 'License: ')}</strong>${esc(hb.license)}<br>
-        <strong>${L('门控状态：', 'Gated: ')}</strong>${esc(hb.gated)}<br>
-        ${hb.secondary_runner && hb.secondary_runner !== '—' ? `<strong>${L('辅助社区实现：', 'Secondary Runner: ')}</strong>${esc(hb.secondary_runner)}<br>` : ''}
-        ${hb.related_unadapted && hb.related_unadapted !== '—' ? `<strong>${L('相关延伸资源：', 'Related Resources: ')}</strong>${esc(hb.related_unadapted)}<br>` : ''}
-        <strong>${L('技术备注：', 'Technical Notes: ')}</strong>${esc(hb.evidence_note)}
+        <strong>${L('访问方式：', 'Access: ')}</strong>${esc(hb.gated)}
       </p></details>
     </article>`;
   }
