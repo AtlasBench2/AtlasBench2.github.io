@@ -15,7 +15,7 @@
       "submitted_at": "2026-12-09",
       "pr_number": 1,
       "commit_sha": "demo-placeholder-pending-freeze",
-      "summary": "基于 V9.8 P0 首批实施候选 1 号（ProteinGym DMS B-032）构建的单点替换轻量切片示范包，用于在网页端预演“模块化确认 + 服务器关键 Step 回放 + OpenReview 专家审议”完整流程。",
+      "summary": "基于 P0 首批优先方向（ProteinGym DMS B-032）构建的单点替换轻量切片示范包，用于在网页端预演“模块化确认 + 服务器关键 Step 回放 + OpenReview 专家审议”完整流程。",
       "modules": {
         "m1_science": {
           "confirmed": true,
@@ -125,7 +125,7 @@
       "submitted_at": "2026-12-09",
       "pr_number": 2,
       "commit_sha": "demo-placeholder-pending-freeze",
-      "summary": "依据 V9.8 V97-01 复审口径整理的 T1 原生 Harbor 复用示范条目，严格区分基准仓代码（Apache-2.0）与配套 AtomisticSkills 工具库（MIT），并标明 v0.2 规范、Harbor >= 0.25.0 及部分任务对 CUDA GPU / Materials Project API key 的运行条件。",
+      "summary": "基于 T1 原生 Harbor 复用路线整理的示范条目，严格区分基准仓代码（Apache-2.0）与配套 AtomisticSkills 工具库（MIT），并标明 v0.2 规范、Harbor >= 0.25.0 及部分任务对 CUDA GPU / Materials Project API key 的运行条件。",
       "modules": {
         "m1_science": {
           "confirmed": true,
@@ -137,7 +137,7 @@
           "confirmed": true,
           "code_license": "Apache-2.0（AtomisticSkillsBenchmark 基准仓代码）",
           "data_license": "配套 AtomisticSkills 工具库 MIT；第三方数据许可须按单任务独立核对",
-          "leakage_control": "任务提示与容器脚本公开；具体催化子集 task_id 列表待同行专家审签冻结。",
+          "leakage_control": "任务提示与容器脚本公开；具体催化子集 task_id 列表待同行专家评审确认。",
           "manifest_sha256": "pending_commit_freeze"
         },
         "m3_eval_env": {
@@ -175,7 +175,7 @@
           "model": "待配置",
           "score": "—"
         },
-        "conclusion": "【演示状态】静态字段与双层许可（Apache-2.0 vs MIT）核验已通过，当前处于“待专家审签具体 task_id 拆分并筛选离线无 API key 子集”阶段。",
+        "conclusion": "【演示状态】静态字段与双层许可（Apache-2.0 vs MIT）核验已通过，当前处于“待专家评审具体 task_id 拆分并筛选离线无 API key 子集”阶段。",
         "steps": [
           {
             "step": 1,
@@ -183,7 +183,7 @@
             "status": "passed",
             "duration": "2.1s",
             "cmd": "python scripts/validate_manifest.py --pr 2",
-            "output": "[OK] Node ID TG-CHEM-01A exists in V9.8 atlas_base.json.\n[OK] Separate code_license (Apache-2.0) and companion/data license verified.\n[INFO] Waiting for offline task_id subset freeze before sandbox run."
+            "output": "[OK] Node ID TG-CHEM-01A exists in atlas_base.json.\n[OK] Separate code_license (Apache-2.0) and companion/data license verified.\n[INFO] Waiting for offline task_id subset freeze before sandbox run."
           }
         ]
       }

@@ -31,7 +31,7 @@
   --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-body.light {
+html.light, body.light {
   --bg: #F3F6FB;
   --bg-2: #EBF0F7;
   --surface: rgba(255, 255, 255, 0.94);
@@ -59,8 +59,12 @@ body.light {
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body {
-  height: 100%;
+html {
+  min-height: 100%;
+  background: var(--bg);
+}
+body {
+  min-height: 100%;
   background: var(--bg);
   color: var(--text);
   font: 14px/1.65 var(--font-sans);

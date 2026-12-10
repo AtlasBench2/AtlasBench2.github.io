@@ -249,13 +249,22 @@
     }
   });
 
-  // Theme management
+  // Theme management (sync html + body + atlas iframe + giscus without losing draft text)
   function applyTheme(theme) {
-    document.body.classList.toggle('light', theme === 'light');
+    const isLight = theme === 'light';
+    document.documentElement.classList.toggle('light', isLight);
+    document.body.classList.toggle('light', isLight);
     try { localStorage.setItem('scimodel_theme', theme); } catch (_) {}
     const btn = $('themeBtn');
-    if (btn) btn.textContent = theme === 'light' ? '🌙 深色' : '☀️ 浅色';
+    if (btn) btn.textContent = isLight ? '🌙 深色' : '☀️ 浅色';
     postToAtlas({ type: 'scimodel:set-theme', theme });
+    const giscusFrame = document.querySelector('iframe.giscus-frame');
+    if (giscusFrame && giscusFrame.contentWindow) {
+      giscusFrame.contentWindow.postMessage(
+        { giscus: { setConfig: { theme: isLight ? 'light' : 'dark_dimmed' } } },
+        'https://giscus.app'
+      );
+    }
   }
 
   // Router via URL hash
@@ -1332,7 +1341,6 @@
     $('themeBtn').onclick = () => {
       const next = currentTheme() === 'light' ? 'dark' : 'light';
       applyTheme(next);
-      if (STATE.view === 'detail') renderTaskDetail(STATE.activeTaskId);
     };
     $('brandHome').onclick = () => navigate('#atlas');
     document.querySelectorAll('.nav-tab').forEach(btn => {

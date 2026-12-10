@@ -472,12 +472,6 @@
         <div class="eyebrow">COMPLETE 7-DOMAIN ATLAS</div>
         <h2 id="navTitle">全学科一体化目录 (101节点)</h2>
       </div>
-      <div class="scope-bar" id="globalFilterBar">
-        <button data-gf="all" class="active">全部</button>
-        <button data-gf="sci">纯科学</button>
-        <button data-gf="p0p1">P0/P1</button>
-        <button data-gf="ext" title="仅显示已关联外部科学基准的节点（48 节点）">外部Bench</button>
-      </div>
       <nav class="nav-tree" id="navTree" aria-label="全学科一体化科学问题树"></nav>
       <div class="sidebar-foot">
         <div class="eyebrow">AUTHORITY &amp; BENCHMARKS</div>
@@ -2454,17 +2448,21 @@
     }
   });
 
-  // Restore saved theme in standalone mode
-  if (!IS_EMBED) {
-    try {
-      const savedTheme = localStorage.getItem('scimodel_theme');
-      if (savedTheme === 'light') {
-        st.light = true;
-        document.body.classList.add('light');
-        $('themeBtn').textContent = '🌙 深色';
-      }
-    } catch (_) {}
-  }
+  // Restore saved theme immediately (prevents dark flash in light mode)
+  try {
+    const savedTheme = localStorage.getItem('scimodel_theme');
+    if (savedTheme === 'light') {
+      st.light = true;
+      document.documentElement.classList.add('light');
+      document.body.classList.add('light');
+      $('themeBtn').textContent = '🌙 深色';
+    }
+  } catch (_) {}
+
+  // Allow clicking backdrop to close any modal dialog
+  document.querySelectorAll('dialog.modal').forEach(dlg => {
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  });
 
   makeBgStars();
   new ResizeObserver(handleResize).observe($('stage'));
