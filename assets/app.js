@@ -31,14 +31,18 @@
       primary_metric: '',
       secondary_metrics: '',
       harbor_version: 'Harbor >= 0.25.0',
-      hardware: 'CPU 8核 / 内存 32GB（可选 1×GPU）',
-      timeout_budget: '30 min / 单次探针 ≤ 120K tokens',
-      network_policy: '正常执行 --network=none；漏洞复验全新无网容器',
-      oracle_expectation: '参考解应达到满分或已知理论上限',
-      noop_expectation: '空提交、常数/NaN、重复 ID、伪造 reward 均须归零或报错拦截',
+      hardware: I18N.getLang() === 'en' ? '8 vCPU / 32GB RAM (optional 1×GPU)' : 'CPU 8核 / 内存 32GB（可选 1×GPU）',
+      timeout_budget: I18N.getLang() === 'en' ? '30 min / ≤ 120K tokens per probe' : '30 min / 单次探针 ≤ 120K tokens',
+      network_policy: I18N.getLang() === 'en' ? 'Standard run --network=none; exploit audit in fresh offline container' : '正常执行 --network=none；漏洞复验全新无网容器',
+      oracle_expectation: I18N.getLang() === 'en' ? 'Reference Oracle solution should reach full score or theoretical ceiling' : '参考解应达到满分或已知理论上限',
+      noop_expectation: I18N.getLang() === 'en' ? 'Empty, constant/NaN, duplicate ID, or forged reward submissions must score 0 or fail' : '空提交、常数/NaN、重复 ID、伪造 reward 均须归零或报错拦截',
       m3_ok: false,
-      dockerfile: 'FROM python:3.11-slim\nWORKDIR /workspace\n# 安装确定性科学计算依赖\n',
-      eval_script: '#!/usr/bin/env bash\n# tests/test.sh — 读取产物并计算主次指标\n',
+      dockerfile: I18N.getLang() === 'en'
+        ? 'FROM python:3.11-slim\nWORKDIR /workspace\n# Install deterministic scientific computing dependencies\n'
+        : 'FROM python:3.11-slim\nWORKDIR /workspace\n# 安装确定性科学计算依赖\n',
+      eval_script: I18N.getLang() === 'en'
+        ? '#!/usr/bin/env bash\n# tests/test.sh — read submission artifacts and compute primary/secondary metrics\n'
+        : '#!/usr/bin/env bash\n# tests/test.sh — 读取产物并计算主次指标\n',
       data_url: '',
       submitter: '',
       invite_code: '',
@@ -1103,7 +1107,7 @@
             <div class="kpi-box accent">
               <div class="k-val">${tasks.length}</div>
               <div class="k-lbl">${esc(T('ovStep1'))}</div>
-              <div class="k-sub">AI Track ${aiCnt} · Science Track ${sciCnt} · ${coveredNodes}/${STATE.nodes.length || 93} nodes</div>
+              <div class="k-sub">AI Track ${aiCnt} · Science Track ${sciCnt} · ${coveredNodes}/${STATE.nodes.length || 93} ${I18N.getLang() === 'en' ? 'nodes' : '节点'}</div>
             </div>
             <div class="kpi-box violet">
               <div class="k-val">${realSelected}</div>
@@ -1326,11 +1330,11 @@
           <div class="field">
             <label>${esc(T('lblQuadrant'))}</label>
             <select class="select" id="fQuad" ${f.track === 'ai_track' ? '' : 'disabled'}>
-              <option value="pending" ${f.ai_quadrant === 'pending' ? 'selected' : ''}>Pending / 待评审确定</option>
-              <option value="Q1" ${f.ai_quadrant === 'Q1' ? 'selected' : ''}>Q1 · 固定数据 + 开放建模</option>
-              <option value="Q2" ${f.ai_quadrant === 'Q2' ? 'selected' : ''}>Q2 · 开放数据 + 固定建模</option>
-              <option value="Q3" ${f.ai_quadrant === 'Q3' ? 'selected' : ''}>Q3 · 开放数据 + 开放建模</option>
-              <option value="Q4" ${f.ai_quadrant === 'Q4' ? 'selected' : ''}>Q4 · 全自主端到端研发</option>
+              <option value="pending" ${f.ai_quadrant === 'pending' ? 'selected' : ''}>${I18N.getLang() === 'en' ? 'Pending (to be assigned in review)' : '待评审确定 (Pending)'}</option>
+              <option value="Q1" ${f.ai_quadrant === 'Q1' ? 'selected' : ''}>${I18N.getLang() === 'en' ? 'Q1 · Fixed Data + Open Modeling' : 'Q1 · 固定数据 + 开放建模'}</option>
+              <option value="Q2" ${f.ai_quadrant === 'Q2' ? 'selected' : ''}>${I18N.getLang() === 'en' ? 'Q2 · Open Data + Fixed Modeling' : 'Q2 · 开放数据 + 固定建模'}</option>
+              <option value="Q3" ${f.ai_quadrant === 'Q3' ? 'selected' : ''}>${I18N.getLang() === 'en' ? 'Q3 · Open Data + Open Modeling' : 'Q3 · 开放数据 + 开放建模'}</option>
+              <option value="Q4" ${f.ai_quadrant === 'Q4' ? 'selected' : ''}>${I18N.getLang() === 'en' ? 'Q4 · Autonomous End-to-End R&D' : 'Q4 · 全自主端到端研发'}</option>
             </select>
           </div>
           ${selNode ? `
@@ -1530,7 +1534,27 @@
     `;
 
     $('btnLoadDemo').onclick = () => {
-      Object.assign(STATE.form, {
+      const isEn = I18N.getLang() === 'en';
+      Object.assign(STATE.form, isEn ? {
+        discipline: '生命科学',
+        node_id: 'LF-BIO-08',
+        track: 'ai_track',
+        ai_quadrant: 'Q1',
+        title: 'ProteinGym DMS Zero-Shot Single-Substitution Fitness Prediction (Demo Slice)',
+        scope: 'Covers single amino-acid substitution assays (stratified by assay type & protein family); excludes multi-mutant epistasis and indels.',
+        scientific_value: 'Evaluates zero-shot ranking consistency of protein language and structure-aware models on real wet-lab DMS assays.',
+        m1_ok: true,
+        code_license: 'MIT (ProteinGym official scoring script)',
+        data_license: 'MIT / original DMS publication open licenses (verified per table)',
+        leakage_control: 'Public repo ships anonymized sample inputs only; held-out ground truth is isolated and mounted read-only at scoring time.',
+        m2_ok: true,
+        io_spec: 'Input: wild-type sequence & single-mutant CSV -> Output: predicted fitness score CSV',
+        primary_metric: 'Spearman Rank Correlation (ρ)',
+        secondary_metrics: 'NDCG@10%, Top-10% Recall, AUC',
+        m3_ok: true,
+        submitter: 'Demo Expert (AtlasBench² Working Group)',
+        m4_ok: false
+      } : {
         discipline: '生命科学',
         node_id: 'LF-BIO-08',
         track: 'ai_track',

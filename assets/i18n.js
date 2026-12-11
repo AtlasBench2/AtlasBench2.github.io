@@ -24,10 +24,16 @@
     '评测基准层': 'Benchmark Layer'
   };
 
+  const STATUS_ZH = {
+    '已突破': '已突破',
+    '进展中': '进展中',
+    '未攻克': '尚无突破'
+  };
+
   const STATUS_EN = {
     '已突破': 'Breakthrough',
     '进展中': 'In Progress',
-    '未攻克': 'Open Challenge'
+    '未攻克': 'No Breakthrough'
   };
 
   const DICT = {
@@ -211,7 +217,7 @@
       ovDesc: '坚持 Benchmark² 透明披露原则：将「任务池覆盖」「单题实跑取证与缺陷审计」「模型探针成绩」三者分开呈现。所有真实计数均直接由仓库数据动态计算，演示样例严格排除。',
       ovFunnelTitle: '📈 v0.1 真实任务流水线进展（本轮目标 20–30 精选题 · 排除 Demo）',
       ovStep1: '纯科学候选池',
-      ovStep1Sub: '5 个公开科学 Harbor 仓实时索引',
+      ovStep1Sub: '20 个公开科学 Harbor 来源实时索引',
       ovStep2: '本轮冻结入选',
       ovStep2Sub: '目标 20–30 道双轨精选题',
       ovStep3: '真实沙盒实跑完成',
@@ -513,7 +519,7 @@
       ovDesc: 'Transparent Benchmark² reporting: task pool coverage, single-task defect audit evidence, and probe scores are reported separately. Every real counter is computed live from repository data with Demo samples strictly excluded.',
       ovFunnelTitle: '📈 v0.1 Real Execution & Certification Funnel (Pilot Target: 20–30 Tasks · Excl. Demo)',
       ovStep1: 'Pure-Science Candidate Pool',
-      ovStep1Sub: 'Indexed live from 5 public science Harbor repos',
+      ovStep1Sub: 'Indexed live from 20 public science Harbor sources',
       ovStep2: 'Frozen Pilot Selection',
       ovStep2Sub: 'Target 20–30 dual-track pilot tasks',
       ovStep3: 'Full-Budget Sandbox Executed',
@@ -670,7 +676,7 @@
 
   function tStatus(status, lang) {
     const l = lang || getLang();
-    return l === 'en' ? (STATUS_EN[status] || status) : status;
+    return l === 'en' ? (STATUS_EN[status] || status) : (STATUS_ZH[status] || status);
   }
 
   window.SCIMODEL_I18N = {

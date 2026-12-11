@@ -505,11 +505,11 @@
       <div class="sidebar-foot">
         <div class="eyebrow">AUTHORITY &amp; BENCHMARKS</div>
         <div class="kpi-row">
-          <div class="kpi-card" id="hbKpiCard" style="cursor:pointer;" title="点击浏览全部已挂载的双轨科学 Harbor 任务"><strong id="hbTotalKpi">989</strong><small>Harbor 科学任务</small></div>
+          <div class="kpi-card" id="hbKpiCard" style="cursor:pointer;" title="点击浏览全部已挂载的双轨科学 Harbor 任务"><strong id="hbTotalKpi">890</strong><small>Harbor 科学任务</small></div>
           <div class="kpi-card" id="srcKpiCard" style="cursor:pointer;" title="点击浏览全学科文献总库"><strong id="srcTotalKpi">123</strong><small>去重文献来源</small></div>
         </div>
         <button class="lib-btn" id="authorityBtn" style="margin-bottom:6px;border-color:rgba(56,189,248,0.42);"><span>🏛️ 权威科学报告与来源</span><span class="mono" style="color:var(--accent);">57 份 ↗</span></button>
-        <button class="lib-btn" id="harborLibBtn" style="margin-bottom:6px;border-color:rgba(45,212,191,0.38);"><span>⬡ 双轨 Harbor 科学任务</span><span class="mono" id="hbBtnCnt" style="color:var(--emerald);">989 ↗</span></button>
+        <button class="lib-btn" id="harborLibBtn" style="margin-bottom:6px;border-color:rgba(45,212,191,0.38);"><span>⬡ 双轨 Harbor 科学任务</span><span class="mono" id="hbBtnCnt" style="color:var(--emerald);">890 ↗</span></button>
         <button class="lib-btn" id="libraryBtn"><span>📚 全学科文献总库</span><span class="mono" id="libBtnCnt">123 ↗</span></button>
       </div>
     </aside>
@@ -525,7 +525,7 @@
           </div>
         </div>
         <div class="stage-chips">
-          <span class="chip" id="statChip">7 学科 · 23 子领域 · 93 节点 · 989 挂载任务</span>
+          <span class="chip" id="statChip">7 学科 · 23 子领域 · 93 节点 · 890 挂载任务</span>
           <button class="chip chip-btn" id="toggleRightChip">侧栏 ⇄</button>
         </div>
       </div>
@@ -737,6 +737,9 @@
   }
 
   const taskPromise = fetch("./data/harbor_tasks.json").then(r => r.ok ? r.json() : []).catch(() => []);
+  const subsPromise = fetch(IS_EN ? "./data/submissions_en.json" : "./data/submissions.json", { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : { items: [] })
+    .catch(() => ({ items: [] }));
   let D;
   const DATA_URL = IS_EN ? './data/atlas_base_en.json' : './data/atlas_base.json';
   try {
@@ -2165,15 +2168,15 @@
     if (h) {
       let tag = '', title = h.label, sub = '';
       if (h.kind === 'node') {
-        tag = `${h.data.layer} · ${h.data.status}`;
-        title = h.data.title; sub = h.data.what.slice(0, 66) + '…';
-      } else if (h.kind === 'paper') { tag = `论文证据 · ${h.data.venue}`; title = h.data.name; sub = h.data.summary; }
-      else if (h.kind === 'harbor') { tag = `Harbor 挂载 · ${(HARBOR_TIER[h.data.tier] || {}).label || h.data.tier}`; title = h.data.name; sub = h.data.what; }
-      else if (h.kind === 'platform') { tag = `科学评测平台 · ${h.data.type}`; title = h.data.name; sub = h.data.desc; }
-      else if (h.kind === 'ext_bench') { const ed = h.parent ? EDGE_BY_KEY[h.data.id + '@' + h.parent.id] : null; tag = `外部 Benchmark [${h.data.id}] · ${h.data.tier_label}${ed ? ' · ' + ed.relation_type : ''}`; title = h.data.name; sub = `${h.data.nature}｜许可：${h.data.license}`; }
-      else if (h.kind === 'domain') { tag = `一级学科（全部点亮·点击下钻）`; title = h.data.name; sub = `点击展开 ${h.data.node_cnt} 个点亮节点与论文/Harbor 卫星`; }
-      else if (h.kind === 'trunk') { tag = `生命科学主干（点击下钻）`; title = h.data.full || h.label; sub = h.data ? `包含 ${h.data.node_cnt} 个点亮节点，点击放大精读` : ''; }
-      else if (h.kind === 'branch') { tag = '问题分支（点击下钻）'; title = h.label; sub = '点击放大此分支并展开全部论文与评测卫星'; }
+        tag = `${(LAYER_STYLE[h.data.layer] || {}).short || h.data.layer} · ${tStatus(h.data.status)}`;
+        title = h.data.title; sub = (h.data.what || '').slice(0, 66) + '…';
+      } else if (h.kind === 'paper') { tag = `${L('论文证据', 'Reference Paper')} · ${h.data.venue}`; title = h.data.name; sub = h.data.summary; }
+      else if (h.kind === 'harbor') { tag = `${L('Harbor 挂载', 'Harbor Mounted')} · ${(HARBOR_TIER[h.data.tier] || {}).label || h.data.tier}`; title = h.data.name; sub = h.data.what; }
+      else if (h.kind === 'platform') { tag = `${L('科学评测平台', 'Eval Platform')} · ${h.data.type}`; title = h.data.name; sub = h.data.desc; }
+      else if (h.kind === 'ext_bench') { const ed = h.parent ? EDGE_BY_KEY[h.data.id + '@' + h.parent.id] : null; tag = `${L('外部 Benchmark', 'External Benchmark')} [${h.data.id}] · ${h.data.tier_label}${ed ? ' · ' + ed.relation_type : ''}`; title = h.data.name; sub = `${h.data.nature}｜${L('许可：', 'License: ')}${h.data.license}`; }
+      else if (h.kind === 'domain') { tag = L('一级学科（点击下钻）', 'Discipline (Click to Drill Down)'); title = h.data.name; sub = L(`点击展开 ${h.data.node_cnt} 个节点与论文/Harbor 卫星`, `Click to expand ${h.data.node_cnt} nodes & Paper/Harbor satellites`); }
+      else if (h.kind === 'trunk') { tag = L('二级子领域（点击下钻）', 'Subfield (Click to Drill Down)'); title = h.data.full || h.label; sub = h.data ? L(`包含 ${h.data.node_cnt} 个科学节点，点击展开`, `Contains ${h.data.node_cnt} scientific nodes; click to expand`) : ''; }
+      else if (h.kind === 'branch') { tag = L('问题分支（点击下钻）', 'Sub-branch (Click to Drill Down)'); title = h.label; sub = L('点击放大此分支并展开全部卫星', 'Click to zoom in and expand satellites'); }
       tip.innerHTML = `<div class="tt-meta">${esc(tag)}</div><div class="tt-title">${esc(title)}</div>${sub ? `<div class="tt-sub">${esc(sub)}</div>` : ''}`;
       tip.style.left = Math.max(12, Math.min(W - 332, sx + 18)) + 'px';
       tip.style.top = Math.max(12, Math.min(H - 125, sy - 24)) + 'px';
@@ -2583,7 +2586,7 @@
       run: () => { st.dom = n.dom_id; st.trunk = n.trunk || null; st.branch = null; st.gFilter = 'all'; selectItem(n, 'node', null, true); }
     })),
     ...D.platforms16.map(pl => ({
-      title: pl.name, sub: `原评测平台 · ${pl.type}`, kw: `${pl.id} ${pl.name} ${pl.desc}`,
+      title: pl.name, sub: `${L('科学评测平台', 'Eval Platform')} · ${pl.type}`, kw: `${pl.id} ${pl.name} ${pl.desc}`,
       run: () => { st.dom = null; st.trunk = null; st.branch = null; st.showHarbor = true; selectItem(pl, 'platform', null, true); }
     })),
     ...HB_LIST.map(hb => ({
@@ -2682,6 +2685,22 @@
     if (!document.hidden && atlasVisible) { markDirty(); ensureLoop(); }
   });
 
+  function syncSubmissionsList(items) {
+    if (!Array.isArray(items)) return;
+    Object.keys(SUBMISSIONS_BY_NODE).forEach(k => delete SUBMISSIONS_BY_NODE[k]);
+    items.forEach(item => {
+      if (!item.node_id) return;
+      if (!SUBMISSIONS_BY_NODE[item.node_id]) SUBMISSIONS_BY_NODE[item.node_id] = [];
+      SUBMISSIONS_BY_NODE[item.node_id].push(item);
+    });
+    if (st.selType === 'node' && st.sel) renderInspector();
+  }
+  subsPromise.then(d => {
+    if (d && Array.isArray(d.items) && !Object.keys(SUBMISSIONS_BY_NODE).length) {
+      syncSubmissionsList(d.items);
+    }
+  });
+
   window.addEventListener('message', e => {
     if (window.location.origin !== 'null' && e.origin !== window.location.origin) return;
     const msg = e.data;
@@ -2700,13 +2719,7 @@
         selectItem(nd, 'node', null, true);
       }
     } else if (msg.type === 'scimodel:submissions-sync' && Array.isArray(msg.items)) {
-      Object.keys(SUBMISSIONS_BY_NODE).forEach(k => delete SUBMISSIONS_BY_NODE[k]);
-      msg.items.forEach(item => {
-        if (!item.node_id) return;
-        if (!SUBMISSIONS_BY_NODE[item.node_id]) SUBMISSIONS_BY_NODE[item.node_id] = [];
-        SUBMISSIONS_BY_NODE[item.node_id].push(item);
-      });
-      if (st.selType === 'node' && st.sel) renderInspector();
+      syncSubmissionsList(msg.items);
     }
   });
 
