@@ -3730,42 +3730,8 @@
       "paths": "公开评测基准",
       "rep": "Analytical Chemistry",
       "review_status": "📝 初版待审",
-      "ext_benches": [
-        "HB-27",
-        "HB-34"
-      ],
-      "ext_edges": [
-        {
-          "bench_id": "HB-27",
-          "bench_name": "HLE (Humanity's Last Exam) [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "已转为 Harbor 规范",
-          "node_id": "TG-CHEM-08",
-          "discipline": "化学与材料",
-          "node_short": "ChemBench 化学知识评测",
-          "relation_type": "问答/认知对照",
-          "task_subset": "跨学科极难专家级闭卷问答与推理题集",
-          "coverage_limit": "纯知识与推理问答对照层，绝不代表物理仿真或湿实验建模能力",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-34",
-          "bench_name": "FrontierScience",
-          "tier": "adapter_candidate",
-          "tier_label": "尚未转为 Harbor 规范",
-          "node_id": "TG-CHEM-08",
-          "discipline": "化学与材料",
-          "node_short": "ChemBench 化学知识评测",
-          "relation_type": "问答/认知对照",
-          "task_subset": "官方公开 160 题（Apache-2.0）中化学及跨学科物/化/生专家推理题",
-          "coverage_limit": "与 ChemBench 同属问答推理对照层（T3 待转候选），不覆盖数学也不替代物理仿真",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        }
-      ],
+      "ext_benches": [],
+      "ext_edges": [],
       "trunk": "CHEM-T1"
     },
     {
@@ -5080,8 +5046,7 @@
       "rep": "如何实现可控核聚变的稳态燃烧？",
       "review_status": "📝 初版待审",
       "ext_benches": [
-        "HB-03",
-        "HB-11"
+        "HB-03"
       ],
       "ext_edges": [
         {
@@ -5095,21 +5060,6 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "Hub 1.0.0 共 31 项科学软件性能优化任务（对应领域求解器子集）",
           "coverage_limit": "测的是科学软件工程加速与数值一致，不替代物理模型本身精度评测",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-11",
-          "bench_name": "ControlHarbor",
-          "tier": "adapter_candidate",
-          "tier_label": "尚未转为 Harbor 规范",
-          "node_id": "TG-ENG-01A",
-          "discipline": "能源与工程",
-          "node_short": "核聚变等离子体与实时控制",
-          "relation_type": "方法借用/跨领域对照",
-          "task_subset": "44 项跨 13 类通用动力被控对象控制器设计任务",
-          "coverage_limit": "属通用控制设计基准，不直接覆盖核聚变燃烧等离子体物理、真实电网潮流或轮轨流固耦合",
           "review_status": "",
           "task_or_paper_ids": "",
           "io_and_scoring_target": ""
@@ -5202,8 +5152,7 @@
       "rep": "How can we break the current limit of energy conversion efficiencies?",
       "review_status": "📝 初版待审",
       "ext_benches": [
-        "HB-01",
-        "HB-11"
+        "HB-01"
       ],
       "ext_edges": [
         {
@@ -5217,21 +5166,6 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "v0.1=70题 / main=97题科研终端任务中对应学科子集（待按单任务拆分）",
           "coverage_limit": "属科研终端工作流评测，不代表底层科学机理或物理真值建模突破",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-11",
-          "bench_name": "ControlHarbor",
-          "tier": "adapter_candidate",
-          "tier_label": "尚未转为 Harbor 规范",
-          "node_id": "TG-ENG-02",
-          "discipline": "能源与工程",
-          "node_short": "无化石能源与新型电力系统",
-          "relation_type": "方法借用/跨领域对照",
-          "task_subset": "44 项跨 13 类通用动力被控对象控制器设计任务",
-          "coverage_limit": "属通用控制设计基准，不直接覆盖核聚变燃烧等离子体物理、真实电网潮流或轮轨流固耦合",
           "review_status": "",
           "task_or_paper_ids": "",
           "io_and_scoring_target": ""
@@ -5276,8 +5210,7 @@
       "rep": "如何全方位精准评价城市综合交通系统及基础设施韧性？",
       "review_status": "📝 初版待审",
       "ext_benches": [
-        "HB-09",
-        "HB-11"
+        "HB-09"
       ],
       "ext_edges": [
         {
@@ -5291,21 +5224,6 @@
           "relation_type": "问答/认知对照",
           "task_subset": "250 项科学观察视觉推理任务（每领域 50 项）",
           "coverage_limit": "测的是科学图像观察与多模态视觉理解，不替代物理/病理定量预测建模",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-11",
-          "bench_name": "ControlHarbor",
-          "tier": "adapter_candidate",
-          "tier_label": "尚未转为 Harbor 规范",
-          "node_id": "TG-ENG-03",
-          "discipline": "能源与工程",
-          "node_short": "城市交通韧性与高速轮轨工程",
-          "relation_type": "方法借用/跨领域对照",
-          "task_subset": "44 项跨 13 类通用动力被控对象控制器设计任务",
-          "coverage_limit": "属通用控制设计基准，不直接覆盖核聚变燃烧等离子体物理、真实电网潮流或轮轨流固耦合",
           "review_status": "",
           "task_or_paper_ids": "",
           "io_and_scoring_target": ""
@@ -5542,26 +5460,8 @@
       "paths": "公开评测基准",
       "rep": "Tier 1",
       "review_status": "📝 初版待审",
-      "ext_benches": [
-        "HB-27"
-      ],
-      "ext_edges": [
-        {
-          "bench_id": "HB-27",
-          "bench_name": "HLE (Humanity's Last Exam) [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "已转为 Harbor 规范",
-          "node_id": "TG-MATH-05A",
-          "discipline": "数学",
-          "node_short": "FrontierMath 分级测试",
-          "relation_type": "问答/认知对照",
-          "task_subset": "跨学科极难专家级闭卷问答与推理题集",
-          "coverage_limit": "纯知识与推理问答对照层，绝不代表物理仿真或湿实验建模能力",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        }
-      ],
+      "ext_benches": [],
+      "ext_edges": [],
       "trunk": "MATH-T3"
     },
     {
@@ -6217,26 +6117,8 @@
       "paths": "综合榜单",
       "rep": "Will it be possible to create sentient robots?",
       "review_status": "📝 初版待审",
-      "ext_benches": [
-        "HB-11"
-      ],
-      "ext_edges": [
-        {
-          "bench_id": "HB-11",
-          "bench_name": "ControlHarbor",
-          "tier": "adapter_candidate",
-          "tier_label": "尚未转为 Harbor 规范",
-          "node_id": "TG-CS-07",
-          "discipline": "信息与计算",
-          "node_short": "具身、群体与类人智能边界",
-          "relation_type": "方法借用/跨领域对照",
-          "task_subset": "含 MuJoCo 机器人等动力被控对象控制设计子任务",
-          "coverage_limit": "仅覆盖低层动力控制设计，不涉及具身感知意识或群体智能涌现",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        }
-      ],
+      "ext_benches": [],
+      "ext_edges": [],
       "trunk": "CS-T2"
     }
   ],
@@ -14483,45 +14365,6 @@
       "audit_scope": "已读取公开仓库 README（75 任务，集成 Harbor）；未逐任务/容器验收"
     },
     {
-      "id": "HB-11",
-      "name": "ControlHarbor",
-      "tier": "adapter_candidate",
-      "tier_label": "尚未转为 Harbor 规范",
-      "nature": "动力系统与控制器设计（可验证标量奖励）",
-      "scale": "44 项控制设计任务，横跨 13 类动力被控对象",
-      "domains": [
-        "能源与工程",
-        "信息与计算"
-      ],
-      "nodes": [
-        "TG-ENG-01A",
-        "TG-ENG-02",
-        "TG-ENG-03",
-        "TG-CS-07"
-      ],
-      "l0_targets": [
-        "TG-ENG-01A",
-        "TG-ENG-03",
-        "TG-CS-07"
-      ],
-      "value": "提供 44 项跨 13 类通用动力被控对象的可验证控制设计工作流与方法对照（属通用控制基准，不可等同于核聚变燃烧等离子体物理或真实电网潮流直接终点评测）。",
-      "url": "https://arxiv.org/html/2611.16867v1",
-      "paper_url": "",
-      "evidence_note": "归类为“尚未转为 Harbor 规范（未发现公开可核验 Harbor 包）”：arXiv 论文声称采用原生 Harbor 架构，但论文所指 GitHub 仓库 jq-wei/hl-control 目前返回 404，公网尚无公开可核验的 Harbor 任务文件；本项仅作宏观生态参考（0 题）。",
-      "access": "论文已公开；原论文附仓库线索 https://github.com/jq-wei/hl-control（可运行性与许可待核）",
-      "review_status": "",
-      "license": "待核实（原论文已给出配套仓库 https://github.com/jq-wei/hl-control，需进一步核对仓库许可与可运行性）",
-      "gated": "待核实（论文公开，配套仓库可运行性本轮未验证）",
-      "secondary_runner": "https://arxiv.org/html/2612.06920v1（2026-12 引用文献佐证）",
-      "related_unadapted": "—",
-      "benchmark_version": "待冻结（见主入口当前版本）",
-      "dataset_revision": "44 项控制设计任务，横跨 13 类动力被控对象",
-      "adapter_commit": "未发现公开可核验 Harbor 包（论文声称原生，但公开代码仓 404）",
-      "harbor_version": "Harbor CLI（待固定版本）",
-      "verified_at": "2026-12-09（静态入口/README 核对，未运行容器）",
-      "audit_scope": "已对照原论文 HTML 确认规模与仓库线索；未验证仓库可运行性与许可"
-    },
-    {
       "id": "HB-13",
       "name": "SCI-AGENT-EXAM",
       "tier": "harbor_native",
@@ -14819,41 +14662,6 @@
       "audit_scope": "已读取公开仓库 README（154 项数学/物理/CS 加速问题）；未逐任务/容器验收"
     },
     {
-      "id": "HB-27",
-      "name": "HLE (Humanity's Last Exam) [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "已转为 Harbor 规范",
-      "nature": "跨学科极难专家问答推理（评测对照层）",
-      "scale": "跨数学、物理、生物、化学、计算机等多学科前沿专家级难题",
-      "domains": [
-        "数学",
-        "物理与天文",
-        "化学与材料",
-        "生命科学"
-      ],
-      "nodes": [
-        "TG-MATH-05A",
-        "TG-CHEM-08"
-      ],
-      "l0_targets": [],
-      "value": "高区分度跨学科闭卷知识与推理天花板对照（已归口评测基准层，与物理建模严格区分）。",
-      "url": "https://arxiv.org/abs/2501.14249",
-      "paper_url": "https://arxiv.org/html/2609.04298v1",
-      "evidence_note": "已核实原论文 arXiv:2501.14249 及 Harbor Adapters 收录。严格限定为“知识问答与推理测试对照”，绝不代表对应学科的实验或仿真建模突破。",
-      "access": "公开基准 + 官方 Harbor Adapter",
-      "review_status": "",
-      "license": "见官方仓库 LICENSE",
-      "gated": "否（公开仓库/入口可访）",
-      "secondary_runner": "—",
-      "related_unadapted": "—",
-      "benchmark_version": "待冻结（见主入口当前版本）",
-      "dataset_revision": "跨数学、物理、生物、化学、计算机等多学科前沿专家级难题",
-      "adapter_commit": "执行待办：harbor main 适配器（进入首批施工前须固定具体 commit hash）",
-      "harbor_version": "Harbor CLI（待固定版本）",
-      "verified_at": "2026-12-09（静态入口/README 核对，未运行容器）",
-      "audit_scope": "已完成本地字段、ID与挂接检查（未逐任务构建容器或运行验收）"
-    },
-    {
       "id": "HB-29",
       "name": "BioML-bench",
       "tier": "adapter_candidate",
@@ -14993,39 +14801,6 @@
       "harbor_version": "不适用（非原生 Harbor）",
       "verified_at": "2026-12-09（静态入口/README 核对，未运行容器）",
       "audit_scope": "已读取普林斯顿原版 CORE-Bench README（arXiv:2409.11363）；未运行容器"
-    },
-    {
-      "id": "HB-34",
-      "name": "FrontierScience",
-      "tier": "adapter_candidate",
-      "tier_label": "尚未转为 Harbor 规范",
-      "nature": "专家级物理/化学/生物深度问答推理（评测对照层，非数学题库）",
-      "scale": "官方 HF 公开 160 题（Apache-2.0），覆盖物理、化学、生物三科",
-      "domains": [
-        "物理与天文",
-        "化学与材料",
-        "生命科学"
-      ],
-      "nodes": [
-        "TG-CHEM-08"
-      ],
-      "l0_targets": [],
-      "value": "OpenAI 官方公开的 160 题物理/化学/生物专家推理基准（Apache-2.0），作为科学问答/推理对照层参考，不替代物理仿真或实验建模，且非数学题库。",
-      "url": "https://huggingface.co/datasets/openai/frontierscience",
-      "paper_url": "https://openai.com/index/frontierscience/",
-      "evidence_note": "主入口已切换为官方 HF 数据卡（openai/frontierscience）与 OpenAI 发布页：官方公开 160 题、Apache-2.0、仅覆盖物理/化学/生物三科（非数学题库，已删除原数学节点 TG-MATH-05A 挂接）。社区仓库 medicalsphere/FrontierScience 降为辅助 runner 独立列示。",
-      "access": "官方 HF 公开（Apache-2.0，160 题）；尚无官方 Harbor Adapter，待评估适配",
-      "review_status": "",
-      "license": "Apache-2.0（官方 HF 数据卡声明）",
-      "gated": "否（官方 HF 公开 160 题）",
-      "secondary_runner": "https://github.com/medicalsphere/FrontierScience（社区复现 runner，独立列示辅助参考）",
-      "related_unadapted": "—",
-      "benchmark_version": "官方公开版（160 题）",
-      "dataset_revision": "openai/frontierscience（160 题，Apache-2.0，物理/化学/生物）",
-      "adapter_commit": "不适用（待编写适配器）",
-      "harbor_version": "不适用（非原生 Harbor）",
-      "verified_at": "2026-12-09（静态入口/README 核对，未运行容器）",
-      "audit_scope": "已对照官方 HF 数据卡（160 题、Apache-2.0、物理/化学/生物）及 OpenAI 发布页，区分社区实现"
     },
     {
       "id": "HB-36",
@@ -15606,66 +15381,6 @@
       "io_and_scoring_target": ""
     },
     {
-      "bench_id": "HB-11",
-      "bench_name": "ControlHarbor",
-      "tier": "adapter_candidate",
-      "tier_label": "尚未转为 Harbor 规范",
-      "node_id": "TG-ENG-01A",
-      "discipline": "能源与工程",
-      "node_short": "核聚变等离子体与实时控制",
-      "relation_type": "方法借用/跨领域对照",
-      "task_subset": "44 项跨 13 类通用动力被控对象控制器设计任务",
-      "coverage_limit": "属通用控制设计基准，不直接覆盖核聚变燃烧等离子体物理、真实电网潮流或轮轨流固耦合",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-11",
-      "bench_name": "ControlHarbor",
-      "tier": "adapter_candidate",
-      "tier_label": "尚未转为 Harbor 规范",
-      "node_id": "TG-ENG-02",
-      "discipline": "能源与工程",
-      "node_short": "无化石能源与新型电力系统",
-      "relation_type": "方法借用/跨领域对照",
-      "task_subset": "44 项跨 13 类通用动力被控对象控制器设计任务",
-      "coverage_limit": "属通用控制设计基准，不直接覆盖核聚变燃烧等离子体物理、真实电网潮流或轮轨流固耦合",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-11",
-      "bench_name": "ControlHarbor",
-      "tier": "adapter_candidate",
-      "tier_label": "尚未转为 Harbor 规范",
-      "node_id": "TG-ENG-03",
-      "discipline": "能源与工程",
-      "node_short": "城市交通韧性与高速轮轨工程",
-      "relation_type": "方法借用/跨领域对照",
-      "task_subset": "44 项跨 13 类通用动力被控对象控制器设计任务",
-      "coverage_limit": "属通用控制设计基准，不直接覆盖核聚变燃烧等离子体物理、真实电网潮流或轮轨流固耦合",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-11",
-      "bench_name": "ControlHarbor",
-      "tier": "adapter_candidate",
-      "tier_label": "尚未转为 Harbor 规范",
-      "node_id": "TG-CS-07",
-      "discipline": "信息与计算",
-      "node_short": "具身、群体与类人智能边界",
-      "relation_type": "方法借用/跨领域对照",
-      "task_subset": "含 MuJoCo 机器人等动力被控对象控制设计子任务",
-      "coverage_limit": "仅覆盖低层动力控制设计，不涉及具身感知意识或群体智能涌现",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
       "bench_id": "HB-13",
       "bench_name": "SCI-AGENT-EXAM",
       "tier": "harbor_native",
@@ -16056,36 +15771,6 @@
       "io_and_scoring_target": ""
     },
     {
-      "bench_id": "HB-27",
-      "bench_name": "HLE (Humanity's Last Exam) [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "已转为 Harbor 规范",
-      "node_id": "TG-MATH-05A",
-      "discipline": "数学",
-      "node_short": "FrontierMath 分级测试",
-      "relation_type": "问答/认知对照",
-      "task_subset": "跨学科极难专家级闭卷问答与推理题集",
-      "coverage_limit": "纯知识与推理问答对照层，绝不代表物理仿真或湿实验建模能力",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-27",
-      "bench_name": "HLE (Humanity's Last Exam) [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "已转为 Harbor 规范",
-      "node_id": "TG-CHEM-08",
-      "discipline": "化学与材料",
-      "node_short": "ChemBench 化学知识评测",
-      "relation_type": "问答/认知对照",
-      "task_subset": "跨学科极难专家级闭卷问答与推理题集",
-      "coverage_limit": "纯知识与推理问答对照层，绝不代表物理仿真或湿实验建模能力",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
       "bench_id": "HB-29",
       "bench_name": "BioML-bench",
       "tier": "adapter_candidate",
@@ -16276,21 +15961,6 @@
       "relation_type": "待转候选(科研复现)",
       "task_subset": "普林斯顿原版已发表论文计算可复现性基准（arXiv:2409.11363）",
       "coverage_limit": "非原生 Harbor（T3 待转候选），需转写 Harbor 适配器",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-34",
-      "bench_name": "FrontierScience",
-      "tier": "adapter_candidate",
-      "tier_label": "尚未转为 Harbor 规范",
-      "node_id": "TG-CHEM-08",
-      "discipline": "化学与材料",
-      "node_short": "ChemBench 化学知识评测",
-      "relation_type": "问答/认知对照",
-      "task_subset": "官方公开 160 题（Apache-2.0）中化学及跨学科物/化/生专家推理题",
-      "coverage_limit": "与 ChemBench 同属问答推理对照层（T3 待转候选），不覆盖数学也不替代物理仿真",
       "review_status": "",
       "task_or_paper_ids": "",
       "io_and_scoring_target": ""

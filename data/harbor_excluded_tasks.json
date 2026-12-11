@@ -1,18 +1,18 @@
 {
   "policy": "Astra/Sol Round 2 converged single-primary-node weighted scorer (no BixBench blanket fallback; no TG-CHEM-08 catch-all)",
-  "excluded_count": 177,
+  "excluded_count": 218,
   "by_source": {
     "HB-01": 11,
     "HB-06": 3,
     "HB-02": 1,
-    "HB-03": 10,
+    "HB-03": 11,
     "HB-36": 1,
-    "HB-09": 3,
+    "HB-09": 4,
     "HB-13": 1,
-    "HB-16": 60,
-    "HB-15": 62,
+    "HB-16": 105,
+    "HB-15": 57,
     "HB-37": 4,
-    "HB-30": 20,
+    "HB-30": 19,
     "HB-14": 1
   },
   "records": [
@@ -227,6 +227,16 @@
       "summary_en": "Make the miniVite distributed community-detection program in `/app/minivite` run faster while preserving its full partition history. What you may change. The full source tree in `/app/minivite`, including its Makefile, graph I/O, MPI commun"
     },
     {
+      "task_uid": "HB-03::mrbayes-phylogenetics",
+      "source_benchmark_id": "HB-03",
+      "source_benchmark": "Accelerate Bench",
+      "task_id": "mrbayes-phylogenetics",
+      "revision_id": "db5ed25aed85",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Make the MrBayes phylogenetic-inference application in `/app/mrbayes` run faster with byte-identical outputs. What you may change. The entire source tree. The tree must keep a top-level `/app/mrbayes/configure`. `/app/mrbayes/build_applicat"
+    },
+    {
       "task_uid": "HB-03::nufft-imaging",
       "source_benchmark_id": "HB-03",
       "source_benchmark": "Accelerate Bench",
@@ -277,6 +287,16 @@
       "summary_en": "Develop a model that ranks a supplied set of candidate molecular structures for each experimental MS/MS spectrum of MassSpecGym v1.5. The same trained model must handle every test query and unseen conforming queries. Hit rate at 1 on the 17"
     },
     {
+      "task_uid": "HB-09::sv-medical-v2-0001",
+      "source_benchmark_id": "HB-09",
+      "source_benchmark": "ScienceVision",
+      "task_id": "sv-medical-v2-0001",
+      "revision_id": "42d99f68b9a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "At the specified axial or coronal slice, judge whether the target anatomical structure is fully inside the viewport or clipped by the displayed field of view."
+    },
+    {
       "task_uid": "HB-09::sv-pointcloud-v1-0001",
       "source_benchmark_id": "HB-09",
       "source_benchmark": "ScienceVision",
@@ -317,6 +337,136 @@
       "summary_en": "Implement the CPCW audit module for the local reviewer packet. The audit supports review of CPCW validity, optimality, and construction or exclusion evidence for parameter claims in the source article. Use the source paper `/home/agent/data"
     },
     {
+      "task_uid": "HB-16::bix-11-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-11-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the difference between median treeness values for fungi versus animals? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-11-q2",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-11-q2",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What percentage of fungal genes have treeness values above 0.06? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-11-q3",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-11-q3",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the maximum treeness value among animal genes? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-11-q4",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-11-q4",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the Mann-Whitney U statistic when comparing treeness values between animals and fungi? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-11-q5",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-11-q5",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the p-value from the Mann-Whitney U test comparing treeness values between animals and fungi? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-11-q6",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-11-q6",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the median treeness value for fungal genes? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-12-q2",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-12-q2",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the median percentage of parsimony informative sites across fungal gene alignments? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-12-q3",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-12-q3",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the ratio of the lowest parsimony informative site percentages between fungi and animals? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-12-q4",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-12-q4",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the Mann-Whitney U statistic when comparing parsimony informative site percentages between animals and fungi? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-12-q5",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-12-q5",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the maximum number of parsimony informative sites in any animal gene alignment? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-12-q6",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-12-q6",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the Mann-Whitney U statistic when comparing raw parsimony informative site counts between animals and fungi? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-14-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-14-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "In the BLM mutation carrier cohort, what fraction of variants with a variant allele frequency (VAF) below 0.3 are annotated as synonymous? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-14-q2",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-14-q2",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "When examining variants with a VAF < 0.3, what is the difference in missense variant frequency between the parental control group and the patients with a BLM mutation status marked as 'Affected', which is also referred to as the 'BSyn Proba"
+    },
+    {
       "task_uid": "HB-16::bix-14-q3",
       "source_benchmark_id": "HB-16",
       "source_benchmark": "BixBench",
@@ -325,6 +475,26 @@
       "track": "science_track",
       "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
       "summary_en": "After filtering out reference variant calls and variants located in intronic, intergenic, or UTR regions how many non-reference exonic variants remain in clonal hematopoiesis (CHIP) genes from the 86 samples analyzed? Submit the short answe"
+    },
+    {
+      "task_uid": "HB-16::bix-17-q2",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-17-q2",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Among patients classified as BLM mutation carriers, what is the median number of somatic CHIP variants - defined as variants with a Variant Allele Frequency (VAF) < 0.3? Prior to analysis, exclude all variants that are Intronic, Intergenic,"
+    },
+    {
+      "task_uid": "HB-16::bix-18-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-18-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "In a P. aeruginosa swarming analysis, what is the mean circularity measurement for the genotype showing the largest mean area? Submit the short answer with the provided submit_answer tool."
     },
     {
       "task_uid": "HB-16::bix-18-q2",
@@ -417,6 +587,26 @@
       "summary_en": "What minimum sample size per group would be required to detect a statistically significant difference in NeuN counts between KD and CTRL groups, given the observed effect size and desired power of 0.8? Submit the short answer with the provi"
     },
     {
+      "task_uid": "HB-16::bix-2-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-2-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "In individuals with a variant in the BLM gene, what proportion of Clonal Hematopoiesis of Indeterminate Potential (CHIP) variants are somatic - defined as having a Variant Allele Frequency (VAF) below 0.3? Submit the short answer with the p"
+    },
+    {
+      "task_uid": "HB-16::bix-2-q2",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-2-q2",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "In the Control Children cohort, what percentage of Clonal Hematopoiesis of Indeterminate Potential (CHIP) variants have a Variant Allele Frequency (VAF) between 0.3 and 0.7? Submit the short answer with the provided submit_answer tool."
+    },
+    {
       "task_uid": "HB-16::bix-21-q2",
       "source_benchmark_id": "HB-16",
       "source_benchmark": "BixBench",
@@ -425,6 +615,26 @@
       "track": "science_track",
       "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
       "summary_en": "What is the median saturation value for fungal genes? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-25-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-25-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the median treeness/RCV value for fungal genes? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-25-q4",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-25-q4",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the maximum treeness/RCV value in genes with >70% alignment gaps? Submit the short answer with the provided submit_answer tool."
     },
     {
       "task_uid": "HB-16::bix-27-q2",
@@ -465,6 +675,16 @@
       "track": "science_track",
       "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
       "summary_en": "What is the median of mean long branch scores for fungal genes? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-28-q3",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-28-q3",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the median long branch score for the fungal gene 996662at2759? Submit the short answer with the provided submit_answer tool."
     },
     {
       "task_uid": "HB-16::bix-28-q4",
@@ -527,6 +747,26 @@
       "summary_en": "What two cellular process pathways show consistent enrichment using KEGG over-representation analysis (adjusted p-value < 0.05) across all three quorum sensing mutant strains (97, 98, 99), relative to wildtype (strain 1) when looking at the"
     },
     {
+      "task_uid": "HB-16::bix-34-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-34-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the average mean patristic distance for fungal genes? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-34-q2",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-34-q2",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the median patristic distance for the fungal gene 981902at2759? Submit the short answer with the provided submit_answer tool."
+    },
+    {
       "task_uid": "HB-16::bix-34-q3",
       "source_benchmark_id": "HB-16",
       "source_benchmark": "BixBench",
@@ -557,6 +797,56 @@
       "summary_en": "What is the ratio of median mean patristic distances between fungi and animals? Submit the short answer with the provided submit_answer tool."
     },
     {
+      "task_uid": "HB-16::bix-34-q6",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-34-q6",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the average mean patristic distance for animal genes? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-35-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-35-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Calculate the evolutionary rate for the BUSCO gene 156083at2759 using PhyKIT's evoluionary_rate function. What is the gene's evolutionary rate in animals? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-35-q2",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-35-q2",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the Mann-Whitney U statistic value for the comparison of evolutionary rates between animals and fungi across all genes? Use PhyKIT's evo_rate function to calculate evolutionary rates. Submit the short answer with the provided submit"
+    },
+    {
+      "task_uid": "HB-16::bix-35-q3",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-35-q3",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the highest evolutionary rate observed among all fungal BUSCO genes in the dataset, as assessed using evo_rate from PhyKIT? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-35-q4",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-35-q4",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the difference in median evolutionary rate between fungi and animals? Report the difference to 3 decimal places. Use evo_rate from PhyKIT to calculate rates. Submit the short answer with the provided submit_answer tool."
+    },
+    {
       "task_uid": "HB-16::bix-36-q5",
       "source_benchmark_id": "HB-16",
       "source_benchmark": "BixBench",
@@ -565,6 +855,36 @@
       "track": "science_track",
       "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
       "summary_en": "What is the shape of the distribution of log2 fold changes across all cell type comparisons (excluding PBMCs)? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-38-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-38-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the fold-change in median tree length between fungi and animals after calculating tree lengths with PhyKIT? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-38-q2",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-38-q2",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the variance in tree length values among animal single-copy orthologs using PhyKIT's tree_length function? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-38-q3",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-38-q3",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What percentage of fungal single-copy orthologs have tree lengths exceeding 5.0 using PhyKIT's tree_length function? Submit the short answer with the provided submit_answer tool."
     },
     {
       "task_uid": "HB-16::bix-38-q5",
@@ -585,6 +905,86 @@
       "track": "science_track",
       "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
       "summary_en": "What is the median ratio of fungal to animal tree lengths across paired orthologs? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-39-q2",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-39-q2",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Focusing on non-reference exome variants only, what is the interquartile range of somatic (VAF < 0.3) CHIP variant counts in BLM mutation carriers? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-4-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-4-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What percentage of fungal genes have DVMC values below 0.3 using PhyKIT's DVMC function? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-4-q2",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-4-q2",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the median DVMC value for animal genes using PhyKIT's DVMC function? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-4-q3",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-4-q3",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the Mann-Whitney U statistic when comparing DVMC values between animals and fungi? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-4-q4",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-4-q4",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the standard deviation of animal DVMC (Degree of Violation of Molecular Clock) values across all trees? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-4-q5",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-4-q5",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the median fungal DVMC (Degree of Violation of Molecular Clock) value across all trees? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-4-q6",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-4-q6",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the highest animal DVMC value across all trees? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-4-q7",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-4-q7",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the DVMC value for the fungal ortholog 324863at2759? Submit the short answer with the provided submit_answer tool."
     },
     {
       "task_uid": "HB-16::bix-41-q1",
@@ -635,6 +1035,26 @@
       "track": "science_track",
       "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
       "summary_en": "What is the skewness of the distribution of RNA expression data (highly/minimally right or left skewed, or approximately normal)? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-45-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-45-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the p-value from a Mann-Whitney U test comparing RCV scores between animal and fungal orthologs using PhyKIT's rcv function? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-45-q2",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-45-q2",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the median RCV score for fungal orthologs using PhyKIT's rcv function? Submit the short answer with the provided submit_answer tool."
     },
     {
       "task_uid": "HB-16::bix-45-q5",
@@ -857,6 +1277,46 @@
       "summary_en": "What is the maximum colony area (in mm²) predicted at the optimal frequency ratio according to the best-fitting model among quadratic, cubic and natural spline models? Submit the short answer with the provided submit_answer tool."
     },
     {
+      "task_uid": "HB-16::bix-55-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-55-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "How many single-copy orthologs are complete and present in all four proteomes after BUSCO analysis with the eukaryota_odb10 lineage? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-56-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-56-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "How many total amino acids are present in all single-copy ortholog sequences? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-57-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-57-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the percentage of gap characters relative to total alignment positions across all alignments after aligning with MAFFT with the 'auto' parameter? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-58-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-58-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Which ortholog ID has the highest percentage reduction in length after trimming alignments with ClipKIT? Submit the short answer with the provided submit_answer tool."
+    },
+    {
       "task_uid": "HB-16::bix-6-q1",
       "source_benchmark_id": "HB-16",
       "source_benchmark": "BixBench",
@@ -875,6 +1335,16 @@
       "track": "science_track",
       "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
       "summary_en": "In chronic screen round 2, which pathway is the most significantly enriched pathway? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-60-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-60-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the average treeness value across all 5 trees using PhyKIT's treeness function, multiplied by 1000 and rounded to the nearest integer? Submit the short answer with the provided submit_answer tool."
     },
     {
       "task_uid": "HB-16::bix-61-q4",
@@ -1157,16 +1627,6 @@
       "summary_en": "Given the questionnaire data, compute perceived stress scale (PSS) score. The results should be stored as a csv file \"pred_results/questionnaire_pred.csv\", where the columns are subject of the data item, perceived helplessness, perceived se"
     },
     {
-      "task_uid": "HB-15::48",
-      "source_benchmark_id": "HB-15",
-      "source_benchmark": "ScienceAgentBench",
-      "task_id": "48",
-      "revision_id": "9c6e96c9e745",
-      "track": "science_track",
-      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
-      "summary_en": "Compute and plot the leading Empirical Orthogonal Function (EOF) of sea surface temperature in the central and northern Pacific during winter time. Save the figure as 'pred_results/sst_visualization_pred.png'."
-    },
-    {
       "task_uid": "HB-15::49",
       "source_benchmark_id": "HB-15",
       "source_benchmark": "ScienceAgentBench",
@@ -1175,16 +1635,6 @@
       "track": "science_track",
       "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
       "summary_en": "Compute and plot the leading EOF of geopotential height on the 500 hPa pressure surface over the European/Atlantic sector during winter time. Save the figure as 'pred_results/EOF_standard.png'."
-    },
-    {
-      "task_uid": "HB-15::50",
-      "source_benchmark_id": "HB-15",
-      "source_benchmark": "ScienceAgentBench",
-      "task_id": "50",
-      "revision_id": "9c6e96c9e745",
-      "track": "science_track",
-      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
-      "summary_en": "Compute and plot the leading Empirical Orthogonal Function (EOF) of sea surface temperature in the central and northern Pacific during winter time. The associated time series shows large peaks and troughs for well-known El Nino and La Nina "
     },
     {
       "task_uid": "HB-15::51",
@@ -1287,26 +1737,6 @@
       "summary_en": "Analyze longer periods of resting state data in 'bio_resting_5min_100hz.csv'. Process ECG and RSP signals and perform analysis. The results will contain mean signal rate, as well as variability metrices pertaining to heart rate variability "
     },
     {
-      "task_uid": "HB-15::64",
-      "source_benchmark_id": "HB-15",
-      "source_benchmark": "ScienceAgentBench",
-      "task_id": "64",
-      "revision_id": "9c6e96c9e745",
-      "track": "science_track",
-      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
-      "summary_en": "Show a plot comparing the flowline of region 'RGI60-11.00001' in year 2010 and 2005 with OGGM. The plot should show the mass-balance (MB, in mm w.e. per year) against elevation (in m a.s.i). Use the MultipleFlowlineMassBalance model. Save t"
-    },
-    {
-      "task_uid": "HB-15::65",
-      "source_benchmark_id": "HB-15",
-      "source_benchmark": "ScienceAgentBench",
-      "task_id": "65",
-      "revision_id": "9c6e96c9e745",
-      "track": "science_track",
-      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
-      "summary_en": "Show a time series plot for the mass-balance (MB) computed by OGGM for the region 'RGI60-11.00001' from 1960 to 2020. Use the MultipleFlowlineMassBalance model. Save the plot to 'pred_results/plotting_surface_mass_pred.png'."
-    },
-    {
       "task_uid": "HB-15::68",
       "source_benchmark_id": "HB-15",
       "source_benchmark": "ScienceAgentBench",
@@ -1395,16 +1825,6 @@
       "track": "science_track",
       "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
       "summary_en": "Your task is to analyze urban heat using Kriging interpolation techniques in Python. The analysis should focus on understanding spatial patterns of urban heat islands by using point temperature data and interpolating these values across a c"
-    },
-    {
-      "task_uid": "HB-15::84",
-      "source_benchmark_id": "HB-15",
-      "source_benchmark": "ScienceAgentBench",
-      "task_id": "84",
-      "revision_id": "9c6e96c9e745",
-      "track": "science_track",
-      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
-      "summary_en": "Assess burn scars using satellite imagery and perform spatial analysis to understand the impact of wildfires. The goal is to use the satellite imagery data from 2014 and 2015 on analyzing burn scars by determining the change in Normalized B"
     },
     {
       "task_uid": "HB-15::85",
@@ -1635,16 +2055,6 @@
       "track": "science_track",
       "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
       "summary_en": "A deuterium-charged CrN/304L steel specimen has undergone positive-ion ToF-SIMS depth profiling at three locations. The attachments provide H, nominal m/z 2, Cr, Fe, N, and matrix-reference ion counts as functions of sputtering time for eac"
-    },
-    {
-      "task_uid": "HB-30::task_033_itc_proton_coupling",
-      "source_benchmark_id": "HB-30",
-      "source_benchmark": "FrontierChallenge",
-      "task_id": "task_033_itc_proton_coupling",
-      "revision_id": "6306f5d07fcd",
-      "track": "science_track",
-      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
-      "summary_en": "The laboratory measured isothermal titration calorimetry data for the same ligand–receptor system in PIPES, MOPS, HEPES, and TRIS. Three independent titrations were performed in each buffer, and every binding experiment has a dilution blank"
     },
     {
       "task_uid": "HB-30::task_034_nrtl_vle_azeotrope",

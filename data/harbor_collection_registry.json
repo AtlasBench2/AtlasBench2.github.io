@@ -70,7 +70,7 @@
       "name": "Accelerate Bench",
       "source_id": "HB-03",
       "official_url": "https://hub.harborframework.com/datasets/accelerate-bench/accelerate-bench",
-      "extracted_task_count": 22,
+      "extracted_task_count": 21,
       "pinned_revision": [
         "db5ed25aed858fdf4fe95e5cfc685a2265888e18"
       ],
@@ -93,8 +93,8 @@
         }
       ],
       "raw_extracted_count": 32,
-      "mounted_task_count": 22,
-      "dropped_unmappable_count": 10
+      "mounted_task_count": 21,
+      "dropped_unmappable_count": 11
     },
     {
       "id": "HB-04",
@@ -256,7 +256,7 @@
       "name": "ScienceVision",
       "source_id": "HB-09",
       "official_url": "https://github.com/UniPat-AI/ScienceVision",
-      "extracted_task_count": 21,
+      "extracted_task_count": 20,
       "pinned_revision": [
         "42d99f68b9a4d64eea1a7e64ec76a01d0611d560"
       ],
@@ -279,8 +279,8 @@
         }
       ],
       "raw_extracted_count": 24,
-      "mounted_task_count": 21,
-      "dropped_unmappable_count": 3
+      "mounted_task_count": 20,
+      "dropped_unmappable_count": 4
     },
     {
       "id": "HB-10",
@@ -440,7 +440,7 @@
       "name": "ScienceAgentBench [Harbor Adapter]",
       "source_id": "HB-15",
       "official_url": "https://arxiv.org/abs/2410.05080",
-      "extracted_task_count": 40,
+      "extracted_task_count": 45,
       "pinned_revision": [
         "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
         "9c6e96c9e74572e979b0930ee735041cef528cb7"
@@ -470,15 +470,15 @@
         }
       ],
       "raw_extracted_count": 102,
-      "mounted_task_count": 40,
-      "dropped_unmappable_count": 62
+      "mounted_task_count": 45,
+      "dropped_unmappable_count": 57
     },
     {
       "id": "HB-16",
       "name": "BixBench [Harbor Adapter]",
       "source_id": "HB-16",
       "official_url": "https://github.com/Future-House/BixBench",
-      "extracted_task_count": 145,
+      "extracted_task_count": 100,
       "pinned_revision": [
         "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
         "37db108843a49bb31a592e37a75e2c40dc3f9749"
@@ -508,8 +508,8 @@
         }
       ],
       "raw_extracted_count": 205,
-      "mounted_task_count": 145,
-      "dropped_unmappable_count": 60
+      "mounted_task_count": 100,
+      "dropped_unmappable_count": 105
     },
     {
       "id": "HB-17",
@@ -959,7 +959,7 @@
       "name": "FrontierChallenge",
       "source_id": "HB-30",
       "official_url": "https://arxiv.org/abs/2608.24979",
-      "extracted_task_count": 77,
+      "extracted_task_count": 78,
       "pinned_revision": [
         "6306f5d07fcd23c911242a36c6c923e9b2ad19bf"
       ],
@@ -982,8 +982,8 @@
         }
       ],
       "raw_extracted_count": 97,
-      "mounted_task_count": 77,
-      "dropped_unmappable_count": 20
+      "mounted_task_count": 78,
+      "dropped_unmappable_count": 19
     },
     {
       "id": "HB-31",

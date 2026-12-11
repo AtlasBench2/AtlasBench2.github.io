@@ -3730,42 +3730,8 @@
       "paths": "Open Benchmark",
       "rep": "Analytical Chemistry",
       "review_status": "📝 初版待审",
-      "ext_benches": [
-        "HB-27",
-        "HB-34"
-      ],
-      "ext_edges": [
-        {
-          "bench_id": "HB-27",
-          "bench_name": "HLE (Humanity's Last Exam) [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "Converted to Harbor",
-          "node_id": "TG-CHEM-08",
-          "discipline": "Chemistry & Materials",
-          "node_short": "ChemBench chemical knowledge assessment",
-          "relation_type": "Q&A / Cognitive Reference",
-          "task_subset": "A collection of interdisciplinary and extremely difficult expert-level closed-book questions and answers and reasoning questions",
-          "coverage_limit": "Pure knowledge and reasoning Q&A comparison layer, in no way represents physical simulation or wet experiment modeling capabilities",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-34",
-          "bench_name": "FrontierScience",
-          "tier": "adapter_candidate",
-          "tier_label": "Not Yet Harbor",
-          "node_id": "TG-CHEM-08",
-          "discipline": "Chemistry & Materials",
-          "node_short": "ChemBench chemical knowledge assessment",
-          "relation_type": "Q&A / Cognitive Reference",
-          "task_subset": "Officially published 160 questions (Apache-2.0) for chemistry and interdisciplinary physics/chemistry/biology expert reasoning questions",
-          "coverage_limit": "It belongs to the same question-and-answer reasoning control layer as ChemBench (T3 candidate to be transferred), and does not cover mathematics nor replace physical simulation.",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        }
-      ],
+      "ext_benches": [],
+      "ext_edges": [],
       "trunk": "CHEM-T1"
     },
     {
@@ -5080,8 +5046,7 @@
       "rep": "How to achieve steady-state combustion of controllable nuclear fusion?",
       "review_status": "📝 初版待审",
       "ext_benches": [
-        "HB-03",
-        "HB-11"
+        "HB-03"
       ],
       "ext_edges": [
         {
@@ -5095,21 +5060,6 @@
           "relation_type": "Research Workflow / Engineering Acceleration",
           "task_subset": "Hub 1.0.0 contains a total of 31 scientific software performance optimization tasks (corresponding to a subset of domain solvers)",
           "coverage_limit": "What is measured is that scientific software engineering acceleration is consistent with numerical values ​​and does not replace the accuracy evaluation of the physical model itself.",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-11",
-          "bench_name": "ControlHarbor",
-          "tier": "adapter_candidate",
-          "tier_label": "Not Yet Harbor",
-          "node_id": "TG-ENG-01A",
-          "discipline": "Energy & Engineering",
-          "node_short": "Nuclear fusion plasma and real-time control",
-          "relation_type": "Cross-Domain Method Transfer",
-          "task_subset": "44 Controller Design Tasks Across 13 Categories of General Power Plants",
-          "coverage_limit": "It is a general control design benchmark and does not directly cover nuclear fusion combustion plasma physics, real power grid power flow or wheel-rail fluid-structure coupling.",
           "review_status": "",
           "task_or_paper_ids": "",
           "io_and_scoring_target": ""
@@ -5202,8 +5152,7 @@
       "rep": "How can we break the current limit of energy conversion efficiencies?",
       "review_status": "📝 初版待审",
       "ext_benches": [
-        "HB-01",
-        "HB-11"
+        "HB-01"
       ],
       "ext_edges": [
         {
@@ -5217,21 +5166,6 @@
           "relation_type": "Research Workflow / Engineering Acceleration",
           "task_subset": "v0.1=70 questions / main=97 questions corresponding to the subject subset in the scientific research terminal task (to be split by single task)",
           "coverage_limit": "It is a scientific research terminal workflow evaluation and does not represent a breakthrough in underlying scientific mechanisms or physical truth modeling.",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-11",
-          "bench_name": "ControlHarbor",
-          "tier": "adapter_candidate",
-          "tier_label": "Not Yet Harbor",
-          "node_id": "TG-ENG-02",
-          "discipline": "Energy & Engineering",
-          "node_short": "Fossil-free energy and new power systems",
-          "relation_type": "Cross-Domain Method Transfer",
-          "task_subset": "44 Controller Design Tasks Across 13 Categories of General Power Plants",
-          "coverage_limit": "It is a general control design benchmark and does not directly cover nuclear fusion combustion plasma physics, real power grid power flow or wheel-rail fluid-structure coupling.",
           "review_status": "",
           "task_or_paper_ids": "",
           "io_and_scoring_target": ""
@@ -5276,8 +5210,7 @@
       "rep": "How to comprehensively and accurately evaluate the resilience of urban comprehensive transportation systems and infrastructure?",
       "review_status": "📝 初版待审",
       "ext_benches": [
-        "HB-09",
-        "HB-11"
+        "HB-09"
       ],
       "ext_edges": [
         {
@@ -5291,21 +5224,6 @@
           "relation_type": "Q&A / Cognitive Reference",
           "task_subset": "250 scientific observation visual reasoning tasks (50 per domain)",
           "coverage_limit": "It measures scientific image observation and multi-modal visual understanding, and does not replace physical/pathological quantitative prediction modeling.",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-11",
-          "bench_name": "ControlHarbor",
-          "tier": "adapter_candidate",
-          "tier_label": "Not Yet Harbor",
-          "node_id": "TG-ENG-03",
-          "discipline": "Energy & Engineering",
-          "node_short": "Urban traffic resilience and high-speed wheel-rail engineering",
-          "relation_type": "Cross-Domain Method Transfer",
-          "task_subset": "44 Controller Design Tasks Across 13 Categories of General Power Plants",
-          "coverage_limit": "It is a general control design benchmark and does not directly cover nuclear fusion combustion plasma physics, real power grid power flow or wheel-rail fluid-structure coupling.",
           "review_status": "",
           "task_or_paper_ids": "",
           "io_and_scoring_target": ""
@@ -5542,26 +5460,8 @@
       "paths": "Open Benchmark",
       "rep": "Tier 1",
       "review_status": "📝 初版待审",
-      "ext_benches": [
-        "HB-27"
-      ],
-      "ext_edges": [
-        {
-          "bench_id": "HB-27",
-          "bench_name": "HLE (Humanity's Last Exam) [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "Converted to Harbor",
-          "node_id": "TG-MATH-05A",
-          "discipline": "Mathematics",
-          "node_short": "FrontierMath Placement Test",
-          "relation_type": "Q&A / Cognitive Reference",
-          "task_subset": "A collection of interdisciplinary and extremely difficult expert-level closed-book questions and answers and reasoning questions",
-          "coverage_limit": "Pure knowledge and reasoning Q&A comparison layer, in no way represents physical simulation or wet experiment modeling capabilities",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        }
-      ],
+      "ext_benches": [],
+      "ext_edges": [],
       "trunk": "MATH-T3"
     },
     {
@@ -6217,26 +6117,8 @@
       "paths": "Grand Challenges List",
       "rep": "Will it be possible to create sentient robots?",
       "review_status": "📝 初版待审",
-      "ext_benches": [
-        "HB-11"
-      ],
-      "ext_edges": [
-        {
-          "bench_id": "HB-11",
-          "bench_name": "ControlHarbor",
-          "tier": "adapter_candidate",
-          "tier_label": "Not Yet Harbor",
-          "node_id": "TG-CS-07",
-          "discipline": "CS & Computing",
-          "node_short": "Embodied, Swarm & Human-Level AI Frontiers",
-          "relation_type": "Cross-Domain Method Transfer",
-          "task_subset": "Contains control design subtasks for dynamic controlled objects such as MuJoCo robots",
-          "coverage_limit": "Only covers low-level dynamic control design and does not involve embodied perception or swarm intelligence emergence.",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        }
-      ],
+      "ext_benches": [],
+      "ext_edges": [],
       "trunk": "CS-T2"
     }
   ],
@@ -14483,45 +14365,6 @@
       "audit_scope": "The public warehouse README has been read (75 tasks, integrated with Harbor); has not been accepted on a task/container basis"
     },
     {
-      "id": "HB-11",
-      "name": "ControlHarbor",
-      "tier": "adapter_candidate",
-      "tier_label": "Not Yet Harbor",
-      "nature": "Dynamical Systems & Controller Design (Verifiable Scalar Rewards)",
-      "scale": "44 control design tasks, spanning 13 types of power controlled objects",
-      "domains": [
-        "Energy & Engineering",
-        "CS & Computing"
-      ],
-      "nodes": [
-        "TG-ENG-01A",
-        "TG-ENG-02",
-        "TG-ENG-03",
-        "TG-CS-07"
-      ],
-      "l0_targets": [
-        "TG-ENG-01A",
-        "TG-ENG-03",
-        "TG-CS-07"
-      ],
-      "value": "Provides 44 verifiable control design workflows and method comparisons across 13 types of general power controlled objects (it is a general control benchmark and cannot be equated to direct endpoint evaluation of nuclear fusion combustion plasma physics or real power grid power flow).",
-      "url": "https://arxiv.org/html/2611.16867v1",
-      "paper_url": "",
-      "evidence_note": "Classified as Not Yet Harbor (no publicly verifiable Harbor package found): arXiv paper describes a native Harbor design, but its cited GitHub repo jq-wei/hl-control currently returns 404; macro reference only (0 tasks).",
-      "access": "The paper has been made public; the original paper is attached with a warehouse clue https://github.com/jq-wei/hl-control (operability and permission to be verified)",
-      "review_status": "",
-      "license": "To be verified (the original paper has provided a supporting warehouse https://github.com/jq-wei/hl-control, the warehouse license and operability need to be further checked)",
-      "gated": "No (Public Repository & Portal)",
-      "secondary_runner": "https://arxiv.org/html/2612.06920v1 (2026-12 cited literature support)",
-      "related_unadapted": "—",
-      "benchmark_version": "To be frozen (see the current version of the main entrance)",
-      "dataset_revision": "44 control design tasks, spanning 13 types of power controlled objects",
-      "adapter_commit": "No publicly verifiable Harbor package (paper claims native; repo 404)",
-      "harbor_version": "Harbor CLI (version to be fixed)",
-      "verified_at": "2026-12-09 (static entry/README verification, container not running)",
-      "audit_scope": "The scale and warehouse clues have been confirmed against the HTML of the original paper; the warehouse operability and permission have not been verified."
-    },
-    {
       "id": "HB-13",
       "name": "SCI-AGENT-EXAM",
       "tier": "harbor_native",
@@ -14819,41 +14662,6 @@
       "audit_scope": "Read the public repository README (154 math/physics/CS acceleration questions); not accepted per task/container"
     },
     {
-      "id": "HB-27",
-      "name": "HLE (Humanity's Last Exam) [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "Converted to Harbor",
-      "nature": "Frontier Expert-Level Cross-Disciplinary Q&A Reasoning (Reference Layer)",
-      "scale": "Cutting-edge expert-level problems across mathematics, physics, biology, chemistry, computers and other disciplines",
-      "domains": [
-        "Mathematics",
-        "Physics & Astronomy",
-        "Chemistry & Materials",
-        "Life Sciences"
-      ],
-      "nodes": [
-        "TG-MATH-05A",
-        "TG-CHEM-08"
-      ],
-      "l0_targets": [],
-      "value": "Highly differentiated cross-disciplinary closed-book knowledge is compared with the reasoning ceiling (the benchmark layer has been centralized for evaluation and is strictly distinguished from physical modeling).",
-      "url": "https://arxiv.org/abs/2501.14249",
-      "paper_url": "https://arxiv.org/html/2609.04298v1",
-      "evidence_note": "The original paper has been verified to be included in arXiv:2501.14249 and Harbor Adapters. It is strictly limited to \"a comparison of knowledge questions and answers and reasoning tests\" and in no way represents a breakthrough in experiments or simulation modeling in the corresponding disciplines.",
-      "access": "Public benchmark + official Harbor Adapter",
-      "review_status": "",
-      "license": "See official repository LICENSE",
-      "gated": "No (Public Repository & Portal)",
-      "secondary_runner": "—",
-      "related_unadapted": "—",
-      "benchmark_version": "To be frozen (see the current version of the main entrance)",
-      "dataset_revision": "Cutting-edge expert-level problems across mathematics, physics, biology, chemistry, computers and other disciplines",
-      "adapter_commit": "Execution to-do: harbor main adapter (the specific commit hash must be fixed before entering the first batch of construction)",
-      "harbor_version": "Harbor CLI (version to be fixed)",
-      "verified_at": "2026-12-09 (static entry/README verification, container not running)",
-      "audit_scope": "Local field, ID and hook checks have been completed (containers have not been built on a task-by-task basis or acceptance has not been run)"
-    },
-    {
       "id": "HB-29",
       "name": "BioML-bench",
       "tier": "adapter_candidate",
@@ -14993,39 +14801,6 @@
       "harbor_version": "Not applicable (non-native Harbor)",
       "verified_at": "2026-12-09 (static entry/README verification, container not running)",
       "audit_scope": "Read Princeton original CORE-Bench README (arXiv:2409.11363); container not running"
-    },
-    {
-      "id": "HB-34",
-      "name": "FrontierScience",
-      "tier": "adapter_candidate",
-      "tier_label": "Not Yet Harbor",
-      "nature": "Expert-Level Physics/Chemistry/Biology Deep Reasoning Q&A (Reference Layer)",
-      "scale": "Official HF publishes 160 questions (Apache-2.0), covering the three subjects of physics, chemistry, and biology",
-      "domains": [
-        "Physics & Astronomy",
-        "Chemistry & Materials",
-        "Life Sciences"
-      ],
-      "nodes": [
-        "TG-CHEM-08"
-      ],
-      "l0_targets": [],
-      "value": "OpenAI's official 160-question physics/chemistry/biology expert reasoning benchmark (Apache-2.0) serves as a reference for the scientific question and answer/reasoning control layer. It does not replace physical simulation or experimental modeling, and is not a mathematical question bank.",
-      "url": "https://huggingface.co/datasets/openai/frontierscience",
-      "paper_url": "https://openai.com/index/frontierscience/",
-      "evidence_note": "The main entrance has been switched to the official HF data card (openai/frontierscience) and OpenAI release page: the official 160 questions, Apache-2.0, only cover the three subjects of physics/chemistry/biology (non-mathematical question bank, the original mathematics node TG-MATH-05A link has been deleted). The community repository medicalsphere/FrontierScience was downgraded to an auxiliary runner and listed independently.",
-      "access": "The official HF is public (Apache-2.0, 160 questions); there is no official Harbor Adapter yet, and it needs to be evaluated and adapted.",
-      "review_status": "",
-      "license": "Apache-2.0 (official HF data card announcement)",
-      "gated": "No (official HF public 160 questions)",
-      "secondary_runner": "https://github.com/medicalsphere/FrontierScience (community recurrence runner, independently listed auxiliary reference)",
-      "related_unadapted": "—",
-      "benchmark_version": "Official public version (160 questions)",
-      "dataset_revision": "openai/frontierscience (160 questions, Apache-2.0, physics/chemistry/biology)",
-      "adapter_commit": "Not applicable (adapter to be written)",
-      "harbor_version": "Not applicable (non-native Harbor)",
-      "verified_at": "2026-12-09 (static entry/README verification, container not running)",
-      "audit_scope": "The official HF data card (160 questions, Apache-2.0, physics/chemistry/biology) and the OpenAI release page have been compared to distinguish community implementations"
     },
     {
       "id": "HB-36",
@@ -15606,66 +15381,6 @@
       "io_and_scoring_target": ""
     },
     {
-      "bench_id": "HB-11",
-      "bench_name": "ControlHarbor",
-      "tier": "adapter_candidate",
-      "tier_label": "Not Yet Harbor",
-      "node_id": "TG-ENG-01A",
-      "discipline": "Energy & Engineering",
-      "node_short": "Nuclear fusion plasma and real-time control",
-      "relation_type": "Cross-Domain Method Transfer",
-      "task_subset": "44 Controller Design Tasks Across 13 Categories of General Power Plants",
-      "coverage_limit": "It is a general control design benchmark and does not directly cover nuclear fusion combustion plasma physics, real power grid power flow or wheel-rail fluid-structure coupling.",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-11",
-      "bench_name": "ControlHarbor",
-      "tier": "adapter_candidate",
-      "tier_label": "Not Yet Harbor",
-      "node_id": "TG-ENG-02",
-      "discipline": "Energy & Engineering",
-      "node_short": "Fossil-free energy and new power systems",
-      "relation_type": "Cross-Domain Method Transfer",
-      "task_subset": "44 Controller Design Tasks Across 13 Categories of General Power Plants",
-      "coverage_limit": "It is a general control design benchmark and does not directly cover nuclear fusion combustion plasma physics, real power grid power flow or wheel-rail fluid-structure coupling.",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-11",
-      "bench_name": "ControlHarbor",
-      "tier": "adapter_candidate",
-      "tier_label": "Not Yet Harbor",
-      "node_id": "TG-ENG-03",
-      "discipline": "Energy & Engineering",
-      "node_short": "Urban traffic resilience and high-speed wheel-rail engineering",
-      "relation_type": "Cross-Domain Method Transfer",
-      "task_subset": "44 Controller Design Tasks Across 13 Categories of General Power Plants",
-      "coverage_limit": "It is a general control design benchmark and does not directly cover nuclear fusion combustion plasma physics, real power grid power flow or wheel-rail fluid-structure coupling.",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-11",
-      "bench_name": "ControlHarbor",
-      "tier": "adapter_candidate",
-      "tier_label": "Not Yet Harbor",
-      "node_id": "TG-CS-07",
-      "discipline": "CS & Computing",
-      "node_short": "Embodied, Swarm & Human-Level AI Frontiers",
-      "relation_type": "Cross-Domain Method Transfer",
-      "task_subset": "Contains control design subtasks for dynamic controlled objects such as MuJoCo robots",
-      "coverage_limit": "Only covers low-level dynamic control design and does not involve embodied perception or swarm intelligence emergence.",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
       "bench_id": "HB-13",
       "bench_name": "SCI-AGENT-EXAM",
       "tier": "harbor_native",
@@ -16056,36 +15771,6 @@
       "io_and_scoring_target": ""
     },
     {
-      "bench_id": "HB-27",
-      "bench_name": "HLE (Humanity's Last Exam) [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "Converted to Harbor",
-      "node_id": "TG-MATH-05A",
-      "discipline": "Mathematics",
-      "node_short": "FrontierMath Placement Test",
-      "relation_type": "Q&A / Cognitive Reference",
-      "task_subset": "A collection of interdisciplinary and extremely difficult expert-level closed-book questions and answers and reasoning questions",
-      "coverage_limit": "Pure knowledge and reasoning Q&A comparison layer, in no way represents physical simulation or wet experiment modeling capabilities",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-27",
-      "bench_name": "HLE (Humanity's Last Exam) [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "Converted to Harbor",
-      "node_id": "TG-CHEM-08",
-      "discipline": "Chemistry & Materials",
-      "node_short": "ChemBench chemical knowledge assessment",
-      "relation_type": "Q&A / Cognitive Reference",
-      "task_subset": "A collection of interdisciplinary and extremely difficult expert-level closed-book questions and answers and reasoning questions",
-      "coverage_limit": "Pure knowledge and reasoning Q&A comparison layer, in no way represents physical simulation or wet experiment modeling capabilities",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
       "bench_id": "HB-29",
       "bench_name": "BioML-bench",
       "tier": "adapter_candidate",
@@ -16276,21 +15961,6 @@
       "relation_type": "Adapter Candidate (Research Reproduction)",
       "task_subset": "Princeton original published paper computational reproducibility benchmark (arXiv:2409.11363)",
       "coverage_limit": "Non-native Harbor (T3 candidate to be converted), need to convert Harbor Adapter",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-34",
-      "bench_name": "FrontierScience",
-      "tier": "adapter_candidate",
-      "tier_label": "Not Yet Harbor",
-      "node_id": "TG-CHEM-08",
-      "discipline": "Chemistry & Materials",
-      "node_short": "ChemBench chemical knowledge assessment",
-      "relation_type": "Q&A / Cognitive Reference",
-      "task_subset": "Officially published 160 questions (Apache-2.0) for chemistry and interdisciplinary physics/chemistry/biology expert reasoning questions",
-      "coverage_limit": "It belongs to the same question-and-answer reasoning control layer as ChemBench (T3 candidate to be transferred), and does not cover mathematics nor replace physical simulation.",
       "review_status": "",
       "task_or_paper_ids": "",
       "io_and_scoring_target": ""

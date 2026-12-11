@@ -247,17 +247,19 @@ python3 scripts/build_harbor_tasks.py --verify-links
   5. **取消 BixBench (`HB-16`) 兜底映射**：原 119 道兜底题按真实生信交付物重判（差分表达/甲基化/通路富集 → `LF-BIO-19`、PhyKIT/MAFFT/GATK → `LF-BIO-25`、良性体细胞变异判定 → `LF-BIO-09`），无可靠星图节点的 60 道纯统计/菌落形态/临床年龄逻辑回归题（如 `bix-18/19/41/51/54`）移出星图并离线留痕。
   6. **取消 `TG-CHEM-08` 兜底收容（49 → 0 题）**：ORCA/PySCF/NEVPT2/DFT/AIMD/TS/NEB 量子化学任务归位 `TG-CHEM-01A`，有机反应与分子逆向设计/属性预测归位 `TG-CHEM-02`，明确蛋白靶标归位 `LF-BIO-06`；无对应星图节点的质谱检索（`HB-36::mass-spectrometry-molecule-retrieval`，保留 FrontierAI4S AI Track 离线出处）与 qNMR 纯度质控（`HB-30::task_094_qnmr_purity_qc`）等明确剔除并写入 [harbor_excluded_tasks.json](../data/harbor_excluded_tasks.json)。
   7. **可选不计数 `secondary_nodes` 白名单**：仅对 7 道 `HB-07`（Autonomous Science Bench）闭环实验任务按 `(task_uid, revision_id)` 配置人工核验副节点与逐题闭环证据，主挂 `TG-CS-05`，副节点不参与任何节点计数。
-- **最终单题规模**：**931 道**端到端双轨科学任务（AI Track **133** · Science Track **798**），覆盖 **20 个活跃来源**、**57 / 93 个星图节点**，所有节点任务数之和严格等于 931；177 道无可靠匹配任务完整记录于 [harbor_excluded_tasks.json](../data/harbor_excluded_tasks.json)。
+- **最终单题规模（经 Sol 落地后独立复查补修）**：**890 道**端到端双轨科学任务（AI Track **133** · Science Track **757**），覆盖 **20 个活跃来源**、**56 / 93 个星图节点**，所有节点任务数之和严格等于 890；倒序 `RULES` 翻转数 = **0**，最高分同分静默字母序裁决数 = **0**（从 62 降至 0）；218 道无可靠匹配或纯统计题完整记录于 [harbor_excluded_tasks.json](../data/harbor_excluded_tasks.json)。
+  - Sol 落地后复查（`codex/gpt-6.1-sol`）共捕获并已 100% 补修：6 项误杀任务（`HB-15::48/50/64/65 → TG-EARTH-02`、`HB-15::84 → TG-EARTH-05`、`HB-30::task_033_itc_proton_coupling → LF-BIO-06`）、7 项 BixBench 交付物错配（`bix-37-q1/2/4 → LF-BIO-38`；`bix-55-q1`、`bix-14-q2` 及动物/真菌 PhyKIT 树形统计题移出星图）、以及 `cvd`（心血管 vs 气相沉积）、`coronal`（脑切片 vs 日冕）、`lean`（胺溶剂 vs Lean 4）、`lattice`（流体/量子格点 vs 无机晶体）等跨科同形词碰撞。
 
-### 2. 与 Sol 两轮思维碰撞定稿：宏观 Benchmark 生态索引清理与三层 Harbor 规范
+### 2. 与 Sol 两轮思维碰撞 + 用户定稿：宏观 Benchmark 生态索引清理与三层 Harbor 规范
 
-- **删除 11 项宏观卡片**（按用户指令：0 题的 B 组/暂缓参考卡一并清理，仅留离线收集台账）：
+- **删除 14 项宏观卡片**（按用户“纯问答、非科学、仓库 404 及 B 组 0 题均删除，仅留真实科学未转换候选”指令，全部仅留离线收集台账）：
   - C 组 5 项非科学/通用 ML/临床业务：`HB-18 MedAgentBench`、`HB-23 SLDBench`、`HB-24 ResearchCodeBench`、`HB-26 MLE-bench`、`HB-33 PaperBench`；
-  - B 组 6 项（均 0 题）：`HB-08 COMPOSITE-STEM`、`HB-12 AutoformBench`、`HB-17 LAB-Bench FigQA`、`HB-19 SciCode`、`HB-28 IneqMath`、`HB-38 LLM-SRBench`（且不新增 `HB-40 GPQA Diamond`）。
-- **保留与补全（最终共 27 项宏观卡片，ZH/EN 100% 同步）**：
-  - 全部 20 项 A 组活跃任务来源（含新增的 `HB-36 FrontierAI4S` 19 题、`HB-37 NatureBench-Harbor` 86 题、`HB-41 KramaBench 科学子集` 62 题，合计 931 道具体任务）；
-  - 保留 D 组全部 7 项（`HB-05, HB-11, HB-27, HB-29, HB-31, HB-32, HB-34`），主入口全部实测 HTTP 200（`HB-05` 技术说明链接切换为 HTTP 200 的 `phylo.bio` 官方技术说明）。
-- **明确三层 Harbor 规范分类（27 项 = 11 + 11 + 5）**：
+  - B 组 6 项（均 0 题）：`HB-08 COMPOSITE-STEM`、`HB-12 AutoformBench`、`HB-17 LAB-Bench FigQA`、`HB-19 SciCode`、`HB-28 IneqMath`、`HB-38 LLM-SRBench`（且不新增 `HB-40 GPQA Diamond`）；
+  - D 组中纯问答与死链 3 项：`HB-27 HLE`（纯问答）、`HB-34 FrontierScience`（纯问答）、`HB-11 ControlHarbor`（代码仓 404）。
+- **保留与补全（最终共 24 项宏观卡片，ZH/EN 100% 同步）**：
+  - 全部 20 项 A 组活跃任务来源（含新增的 `HB-36 FrontierAI4S` 19 题、`HB-37 NatureBench-Harbor` 86 题、`HB-41 KramaBench 科学子集` 62 题，合计 890 道具体任务）；
+  - 保留 D 组 4 项真实科学建模/复现类待接入来源（`HB-05 BiomniBench-DA`、`HB-29 BioML-bench`、`HB-31 AstaBench`、`HB-32 CORE-Bench`），主入口全部实测 HTTP 200。
+- **明确三层 Harbor 规范分类（24 项 = 11 + 10 + 3）**：
   - **原生 Harbor 规范（11 项）**：`HB-01, HB-02, HB-03, HB-04, HB-06, HB-07, HB-10, HB-13, HB-14, HB-30, HB-36`；
-  - **已转为 Harbor 规范（11 项）**：`HB-05, HB-09, HB-15, HB-16, HB-20, HB-21, HB-22, HB-25, HB-27, HB-37, HB-41`；
-  - **尚未转为 Harbor 规范（5 项）**：`HB-11`（明确标注“未发现公开可核验 Harbor 包：论文声称原生但代码仓 404”）、`HB-29, HB-31, HB-32, HB-34`。
+  - **已转为 Harbor 规范（10 项）**：`HB-05, HB-09, HB-15, HB-16, HB-20, HB-21, HB-22, HB-25, HB-37, HB-41`；
+  - **尚未转为 Harbor 规范（3 项）**：`HB-29 BioML-bench`、`HB-31 AstaBench`、`HB-32 CORE-Bench`。
