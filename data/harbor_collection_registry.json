@@ -1,0 +1,1485 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-11T08:46:58.930963+00:00",
+  "scope": "Natural science, mathematics and scientific engineering; general ML/SWE excluded. Registry-only means no verified Harbor task records in this snapshot, not proof that none exist upstream.",
+  "sources": [
+    {
+      "id": "HB-01",
+      "name": "Terminal-Bench-Science",
+      "source_id": "HB-01",
+      "official_url": "https://github.com/harbor-framework/terminal-bench-science",
+      "extracted_task_count": 100,
+      "pinned_revision": [
+        "e9196e0fd3c9c5db3815d2411bfffadbd97538d3"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "仅 tasks/ 的正式目录；排除 archive、ci_checks、lite、模板和讨论提案。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/harbor-framework/terminal-bench-science",
+          "status": 200,
+          "final_url": "https://github.com/harbor-framework/terminal-bench-science",
+          "checked_at": "2026-12-11T08:27:08.671533+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none; rev-parse HEAD; ls-tree; blob read",
+          "url": "https://github.com/harbor-framework/terminal-bench-science",
+          "revision": "e9196e0fd3c9c5db3815d2411bfffadbd97538d3",
+          "checked_at": "2026-12-11T08:29:26.930409+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-02",
+      "name": "AI4Sci-Bench (Scale Labs)",
+      "source_id": "HB-02",
+      "official_url": "https://github.com/scaleapi/ai4sci-benchmark-public",
+      "extracted_task_count": 33,
+      "pinned_revision": [
+        "21658b8b76941e7f934354b37cbad0b768f344bd"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "33 道公开题面；sealed evaluation/data 可能门控。公开题面不等于运行数据完整。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/scaleapi/ai4sci-benchmark-public",
+          "status": 200,
+          "final_url": "https://github.com/scaleapi/ai4sci-benchmark-public",
+          "checked_at": "2026-12-11T08:27:08.511192+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none; rev-parse HEAD; ls-tree; blob read",
+          "url": "https://github.com/scaleapi/ai4sci-benchmark-public",
+          "revision": "21658b8b76941e7f934354b37cbad0b768f344bd",
+          "checked_at": "2026-12-11T08:29:26.932254+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-03",
+      "name": "Accelerate Bench",
+      "source_id": "HB-03",
+      "official_url": "https://hub.harborframework.com/datasets/accelerate-bench/accelerate-bench",
+      "extracted_task_count": 32,
+      "pinned_revision": [
+        "db5ed25aed858fdf4fe95e5cfc685a2265888e18"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "官方 Hub 指向 AdAstraAbyssoque/accelerate-bench；32 道科学应用 CPU 优化任务，未将通用 SWE 来源混入。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://hub.harborframework.com/datasets/accelerate-bench/accelerate-bench",
+          "status": 200,
+          "final_url": "https://hub.harborframework.com/orgs/accelerate-bench/datasets/accelerate-bench",
+          "checked_at": "2026-12-11T08:27:09.653271+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none; rev-parse HEAD; ls-tree; blob read",
+          "url": "https://github.com/AdAstraAbyssoque/accelerate-bench",
+          "revision": "db5ed25aed858fdf4fe95e5cfc685a2265888e18",
+          "checked_at": "2026-12-11T08:29:26.934562+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-04",
+      "name": "DrugDiscoveryBench",
+      "source_id": "HB-04",
+      "official_url": "https://github.com/scaleapi/DrugDiscoveryBench",
+      "extracted_task_count": 82,
+      "pinned_revision": [
+        "dc2e398ae40fb47375c44450c42505d5ed319ef7"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "读取每题首段至 Biomni 通用工具说明前的全部科学提问；不按不透明十六进制 task_id 分类。多数是文献/数据库工作流；仅实际要求拟合与验证模型的题标 AI Track。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/scaleapi/DrugDiscoveryBench",
+          "status": 200,
+          "final_url": "https://github.com/scaleapi/DrugDiscoveryBench",
+          "checked_at": "2026-12-11T08:27:08.625350+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none; rev-parse HEAD; ls-tree; blob read",
+          "url": "https://github.com/scaleapi/DrugDiscoveryBench",
+          "revision": "dc2e398ae40fb47375c44450c42505d5ed319ef7",
+          "checked_at": "2026-12-11T08:29:26.932664+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-05",
+      "name": "BiomniBench-DA",
+      "source_id": "HB-05",
+      "official_url": "https://huggingface.co/datasets/phylobio/BiomniBench-DA",
+      "extracted_task_count": 0,
+      "pinned_revision": [
+        "60327a83ab8b5c8d41656c4160287379150be00d"
+      ],
+      "admission_conclusion": "registry_only_gated",
+      "expansion_status": "not_expanded",
+      "notes": "HF API 200、gated=auto；固定 revision 的 da-1-3/instruction.md 匿名 GET=401。目录公开不能替代题面读取，零单题收录。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://huggingface.co/datasets/phylobio/BiomniBench-DA",
+          "status": 200,
+          "final_url": "https://huggingface.co/datasets/phylobio/BiomniBench-DA",
+          "checked_at": "2026-12-11T08:27:07.599941+00:00"
+        },
+        {
+          "url": "https://huggingface.co/datasets/phylobio/BiomniBench-DA/resolve/60327a83ab8b5c8d41656c4160287379150be00d/da-1-3/instruction.md",
+          "status": 401,
+          "checked_at": "2026-12-11T08:48:44.888667+00:00",
+          "method": "HTTP GET"
+        }
+      ]
+    },
+    {
+      "id": "HB-06",
+      "name": "AtomisticSkillsBenchmark (MIT)",
+      "source_id": "HB-06",
+      "official_url": "https://github.com/learningmatter-mit/AtomisticSkillsBenchmark",
+      "extracted_task_count": 31,
+      "pinned_revision": [
+        "23e5f0a8c5da26ba0f7a550b0ad19827678937b6"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "固定commit的真实单题文件已读取；未执行容器或验证器。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/learningmatter-mit/AtomisticSkillsBenchmark",
+          "status": 200,
+          "final_url": "https://github.com/learningmatter-mit/AtomisticSkillsBenchmark",
+          "checked_at": "2026-12-11T08:27:08.543974+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none; rev-parse HEAD; ls-tree; blob read",
+          "url": "https://github.com/learningmatter-mit/AtomisticSkillsBenchmark",
+          "revision": "23e5f0a8c5da26ba0f7a550b0ad19827678937b6",
+          "checked_at": "2026-12-11T08:29:26.931900+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-07",
+      "name": "Autonomous Science Bench (ASB)",
+      "source_id": "HB-07",
+      "official_url": "https://asb.open-ssi.org/run",
+      "extracted_task_count": 7,
+      "pinned_revision": [
+        "357dbed4e81d959f9c2d415042ef910d5f1c78e4"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "从官网 run 页发现 Yibo-Wen/as-bench；仅 tasks/ 7项正式 campaign，排除 archive。 官网仍称6项，本轮固定commit实际有7项（新增repressor-offstate-screen），以真实目录为准。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://asb.open-ssi.org/run",
+          "status": 200,
+          "final_url": "https://asb.open-ssi.org/run",
+          "checked_at": "2026-12-11T08:27:07.752927+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none; rev-parse HEAD; ls-tree; blob read",
+          "url": "https://github.com/Yibo-Wen/as-bench",
+          "revision": "357dbed4e81d959f9c2d415042ef910d5f1c78e4",
+          "checked_at": "2026-12-11T08:39:12.898980+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-08",
+      "name": "COMPOSITE-STEM",
+      "source_id": "HB-08",
+      "official_url": "https://research.portexai.com/introducing-composite-stem/",
+      "extracted_task_count": 70,
+      "pinned_revision": [
+        "f2f003c278e984032582723dec3979c318e857d0"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "HF portex/COMPOSITE-STEM 固定 revision tasks.json 有 71 records；排除 set_missing_element 通用集合操作夹具，收录 70 道科学题。保留真实 task_id 与 reference_file 字段。未生成 Harbor 包。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://research.portexai.com/introducing-composite-stem/",
+          "status": 200,
+          "final_url": "https://research.portexai.com/introducing-composite-stem/",
+          "checked_at": "2026-12-11T08:27:25.728168+00:00"
+        },
+        {
+          "method": "pinned HF API/file GET",
+          "url": "https://huggingface.co/datasets/portex/COMPOSITE-STEM/resolve/f2f003c278e984032582723dec3979c318e857d0/tasks.json",
+          "revision": "f2f003c278e984032582723dec3979c318e857d0",
+          "checked_at": "2026-12-11T08:39:12.898980+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-09",
+      "name": "ScienceVision",
+      "source_id": "HB-09",
+      "official_url": "https://github.com/UniPat-AI/ScienceVision",
+      "extracted_task_count": 24,
+      "pinned_revision": [
+        "42d99f68b9a4d64eea1a7e64ec76a01d0611d560"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "仅仓库实际提供的 26 个示例包中的24项；剔除 2 个通用工业相机视角操作。非完整 ScienceVision 数据集规模。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/UniPat-AI/ScienceVision",
+          "status": 200,
+          "final_url": "https://github.com/UniPat-AI/ScienceVision",
+          "checked_at": "2026-12-11T08:27:08.826094+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none; rev-parse HEAD; ls-tree; blob read",
+          "url": "https://github.com/UniPat-AI/ScienceVision",
+          "revision": "42d99f68b9a4d64eea1a7e64ec76a01d0611d560",
+          "checked_at": "2026-12-11T08:29:26.935252+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-10",
+      "name": "HealthAgentBench (Microsoft)",
+      "source_id": "HB-10",
+      "official_url": "https://github.com/microsoft/HealthAgentBench",
+      "extracted_task_count": 75,
+      "pinned_revision": [
+        "2c8d764d8f410b5167bb3279af718ea10582a425"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "75 个公开 CT/MRI 包，多数为同一题型不同样本。泛胸部诊断不强挂肿瘤免疫节点；影像已有模型使用不等于训练模型。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/microsoft/HealthAgentBench",
+          "status": 200,
+          "final_url": "https://github.com/microsoft/HealthAgentBench",
+          "checked_at": "2026-12-11T08:27:08.475022+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none; rev-parse HEAD; ls-tree; blob read",
+          "url": "https://github.com/microsoft/HealthAgentBench",
+          "revision": "2c8d764d8f410b5167bb3279af718ea10582a425",
+          "checked_at": "2026-12-11T08:29:26.933759+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-11",
+      "name": "ControlHarbor",
+      "source_id": "HB-11",
+      "official_url": "https://arxiv.org/html/2611.16867v1",
+      "extracted_task_count": 0,
+      "pinned_revision": null,
+      "admission_conclusion": "registry_only_no_public_tasks",
+      "expansion_status": "not_expanded",
+      "notes": "论文/公开介绍可读；进一步核验所链接 jq-wei/hl-control 匿名 clone 失败（无法区分未公开/不存在/权限变更），不造单题。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://arxiv.org/html/2611.16867v1",
+          "status": 200,
+          "final_url": "https://arxiv.org/html/2611.16867v1",
+          "checked_at": "2026-12-11T08:27:08.883732+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none --no-checkout",
+          "url": "https://github.com/jq-wei/hl-control",
+          "result": "anonymous clone failed: could not read Username; unavailable/private/nonexistent not distinguished",
+          "checked_at": "2026-12-11T08:48:44.888667+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-12",
+      "name": "AutoformBench (Meta)",
+      "source_id": "HB-12",
+      "official_url": "https://github.com/facebookresearch/autoformbench",
+      "extracted_task_count": 341,
+      "pinned_revision": [
+        "af1aa38fd44e019e566bce0b5a168609a886d8e6"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "MANIFEST.csv 的341个真实问题ID与workspaces/<id>/Challenge.lean逐个核对；公开条件为 source-free，不含教材原文。Harbor目录需官方adapter生成，标upstream_only。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/facebookresearch/autoformbench",
+          "status": 200,
+          "final_url": "https://github.com/facebookresearch/autoformbench",
+          "checked_at": "2026-12-11T08:27:09.104326+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none; rev-parse HEAD; ls-tree; blob read",
+          "url": "https://github.com/facebookresearch/autoformbench",
+          "revision": "af1aa38fd44e019e566bce0b5a168609a886d8e6",
+          "checked_at": "2026-12-11T08:29:26.945400+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-13",
+      "name": "SCI-AGENT-EXAM",
+      "source_id": "HB-13",
+      "official_url": "https://github.com/SKYLENAGE-AI/Sci-Agent-Exam",
+      "extracted_task_count": 5,
+      "pinned_revision": [
+        "81f29be06ad155ce41ac4aa4f671594674ae6836"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "固定commit的真实单题文件已读取；未执行容器或验证器。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/SKYLENAGE-AI/Sci-Agent-Exam",
+          "status": 200,
+          "final_url": "https://github.com/SKYLENAGE-AI/Sci-Agent-Exam",
+          "checked_at": "2026-12-11T08:27:09.513009+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none; rev-parse HEAD; ls-tree; blob read",
+          "url": "https://github.com/SKYLENAGE-AI/Sci-Agent-Exam",
+          "revision": "81f29be06ad155ce41ac4aa4f671594674ae6836",
+          "checked_at": "2026-12-11T08:29:26.935483+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-14",
+      "name": "SkillsBench v1.1 (科学子集)",
+      "source_id": "HB-14",
+      "official_url": "https://hub.harborframework.com/datasets/benchflow/skillsbench",
+      "extracted_task_count": 5,
+      "pinned_revision": [
+        "37db108843a49bb31a592e37a75e2c40dc3f9749"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "从77条混合任务选择5条：蛋白表达、湖泊增温归因、化学相似性、晶体Wyckoff分析与临床检验单位统一；排除通用办公、公式抽取等。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://hub.harborframework.com/datasets/benchflow/skillsbench",
+          "status": 200,
+          "final_url": "https://hub.harborframework.com/orgs/benchflow/datasets/skillsbench",
+          "checked_at": "2026-12-11T08:27:09.469828+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none; rev-parse HEAD; ls-tree; blob read",
+          "url": "https://github.com/harbor-framework/harbor-datasets",
+          "revision": "37db108843a49bb31a592e37a75e2c40dc3f9749",
+          "checked_at": "2026-12-11T08:29:26.930409+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-15",
+      "name": "ScienceAgentBench [Harbor Adapter]",
+      "source_id": "HB-15",
+      "official_url": "https://arxiv.org/abs/2410.05080",
+      "extracted_task_count": 102,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+        "9c6e96c9e74572e979b0930ee735041cef528cb7"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "读取官方adapter及HF osunlp/ScienceAgentBench 固定CSV的102条task_inst；未生成包，标upstream_only；无猜测sab_*路径。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://arxiv.org/abs/2410.05080",
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2410.05080",
+          "checked_at": "2026-12-11T08:27:08.951796+00:00"
+        },
+        {
+          "method": "pinned HF API/file GET",
+          "url": "https://huggingface.co/datasets/osunlp/ScienceAgentBench/resolve/9c6e96c9e74572e979b0930ee735041cef528cb7/ScienceAgentBench.csv",
+          "revision": "9c6e96c9e74572e979b0930ee735041cef528cb7",
+          "checked_at": "2026-12-11T08:29:26.948292+00:00"
+        },
+        {
+          "method": "git pinned tree and adapter source read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/scienceagentbench",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:46:58.930963+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-16",
+      "name": "BixBench [Harbor Adapter]",
+      "source_id": "HB-16",
+      "official_url": "https://github.com/Future-House/BixBench",
+      "extracted_task_count": 205,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+        "37db108843a49bb31a592e37a75e2c40dc3f9749"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "固定commit的真实单题文件已读取；未执行容器或验证器。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/Future-House/BixBench",
+          "status": 200,
+          "final_url": "https://github.com/Future-House/BixBench",
+          "checked_at": "2026-12-11T08:27:09.581110+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none; rev-parse HEAD; ls-tree; blob read",
+          "url": "https://github.com/harbor-framework/harbor-datasets",
+          "revision": "37db108843a49bb31a592e37a75e2c40dc3f9749",
+          "checked_at": "2026-12-11T08:29:26.937270+00:00"
+        },
+        {
+          "method": "git pinned tree and adapter source read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/bixbench",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:46:58.930963+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-17",
+      "name": "LAB-Bench FigQA [Harbor Adapter]",
+      "source_id": "HB-17",
+      "official_url": "https://github.com/Future-House/LAB-Bench",
+      "extracted_task_count": 181,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+        "37db108843a49bb31a592e37a75e2c40dc3f9749"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "181道顶层instruction均为运行时占位；实际读取 environment/workspace/instruction_template.md，避免将占位符当题面。图像与选项需运行时环境。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/Future-House/LAB-Bench",
+          "status": 200,
+          "final_url": "https://github.com/Future-House/LAB-Bench",
+          "checked_at": "2026-12-11T08:27:09.589538+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none; rev-parse HEAD; ls-tree; blob read",
+          "url": "https://github.com/harbor-framework/harbor-datasets",
+          "revision": "37db108843a49bb31a592e37a75e2c40dc3f9749",
+          "checked_at": "2026-12-11T08:29:26.939660+00:00"
+        },
+        {
+          "method": "git pinned tree and adapter source read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/labbench",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:46:58.930963+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-18",
+      "name": "MedAgentBench [Harbor Adapter]",
+      "source_id": "HB-18",
+      "official_url": "https://arxiv.org/abs/2501.14654",
+      "extracted_task_count": 0,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6"
+      ],
+      "admission_conclusion": "excluded_non_science",
+      "expansion_status": "not_expanded",
+      "notes": "官方适配器与300条发布目录存在，内容以EHR工具操作与临床服务为主；本轮不把临床业务流程当科研工程。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://arxiv.org/abs/2501.14654",
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2501.14654",
+          "checked_at": "2026-12-11T08:27:09.039882+00:00"
+        },
+        {
+          "method": "git pinned tree and adapter source read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/medagentbench",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:46:58.930963+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-19",
+      "name": "SciCode [Harbor Adapter]",
+      "source_id": "HB-19",
+      "official_url": "https://github.com/scicode-bench/SciCode",
+      "extracted_task_count": 80,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+        "37db108843a49bb31a592e37a75e2c40dc3f9749"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "固定commit的真实单题文件已读取；未执行容器或验证器。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/scicode-bench/SciCode",
+          "status": 200,
+          "final_url": "https://github.com/scicode-bench/SciCode",
+          "checked_at": "2026-12-11T08:27:09.844111+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none; rev-parse HEAD; ls-tree; blob read",
+          "url": "https://github.com/harbor-framework/harbor-datasets",
+          "revision": "37db108843a49bb31a592e37a75e2c40dc3f9749",
+          "checked_at": "2026-12-11T08:29:26.935557+00:00"
+        },
+        {
+          "method": "git pinned tree and adapter source read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/scicode",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:46:58.930963+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-20",
+      "name": "CodePDE [Harbor Adapter]",
+      "source_id": "HB-20",
+      "official_url": "https://github.com/LithiumDA/CodePDE",
+      "extracted_task_count": 5,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+        "37db108843a49bb31a592e37a75e2c40dc3f9749"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "固定commit的真实单题文件已读取；未执行容器或验证器。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/LithiumDA/CodePDE",
+          "status": 200,
+          "final_url": "https://github.com/LithiumDA/CodePDE",
+          "checked_at": "2026-12-11T08:27:09.910084+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none; rev-parse HEAD; ls-tree; blob read",
+          "url": "https://github.com/harbor-framework/harbor-datasets",
+          "revision": "37db108843a49bb31a592e37a75e2c40dc3f9749",
+          "checked_at": "2026-12-11T08:29:26.936943+00:00"
+        },
+        {
+          "method": "git pinned tree and adapter source read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/codepde",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:46:58.930963+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-21",
+      "name": "QCircuitBench [Harbor Adapter]",
+      "source_id": "HB-21",
+      "official_url": "https://arxiv.org/abs/2410.07961",
+      "extracted_task_count": 28,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+        "37db108843a49bb31a592e37a75e2c40dc3f9749"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "固定commit的真实单题文件已读取；未执行容器或验证器。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://arxiv.org/abs/2410.07961",
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2410.07961",
+          "checked_at": "2026-12-11T08:27:09.174251+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none; rev-parse HEAD; ls-tree; blob read",
+          "url": "https://github.com/harbor-framework/harbor-datasets",
+          "revision": "37db108843a49bb31a592e37a75e2c40dc3f9749",
+          "checked_at": "2026-12-11T08:29:26.936991+00:00"
+        },
+        {
+          "method": "git pinned tree and adapter source read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/qcircuitbench",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:46:58.930963+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-22",
+      "name": "ReplicationBench [Harbor Adapter]",
+      "source_id": "HB-22",
+      "official_url": "https://github.com/Christine8888/replicationbench-release",
+      "extracted_task_count": 90,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+        "37db108843a49bb31a592e37a75e2c40dc3f9749"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "90 道公开 astrophysics 论文复现任务，不是通用 ML 论文实现。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/Christine8888/replicationbench-release",
+          "status": 200,
+          "final_url": "https://github.com/Christine8888/replicationbench-release",
+          "checked_at": "2026-12-11T08:27:09.905165+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none; rev-parse HEAD; ls-tree; blob read",
+          "url": "https://github.com/harbor-framework/harbor-datasets",
+          "revision": "37db108843a49bb31a592e37a75e2c40dc3f9749",
+          "checked_at": "2026-12-11T08:29:26.930409+00:00"
+        },
+        {
+          "method": "git pinned tree and adapter source read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/replicationbench",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:46:58.930963+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-23",
+      "name": "SLDBench [Harbor Adapter]",
+      "source_id": "HB-23",
+      "official_url": "https://arxiv.org/abs/2507.21184",
+      "extracted_task_count": 0,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6"
+      ],
+      "admission_conclusion": "excluded_non_science",
+      "expansion_status": "not_expanded",
+      "notes": "官方adapter README明确基于5000次LLM训练实验的8项尺度律；通用ML研究，排除。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://arxiv.org/abs/2507.21184",
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2507.21184",
+          "checked_at": "2026-12-11T08:27:09.310358+00:00"
+        },
+        {
+          "method": "git pinned tree and adapter source read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/sldbench",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:46:58.930963+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-24",
+      "name": "ResearchCodeBench [Harbor Adapter]",
+      "source_id": "HB-24",
+      "official_url": "https://arxiv.org/abs/2506.02314",
+      "extracted_task_count": 0,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6"
+      ],
+      "admission_conclusion": "excluded_non_science",
+      "expansion_status": "not_expanded",
+      "notes": "官方adapter README明确为20篇ML/视觉论文的212个代码片段；未证明自然科学用途，排除整库。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://arxiv.org/abs/2506.02314",
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2506.02314",
+          "checked_at": "2026-12-11T08:27:09.443369+00:00"
+        },
+        {
+          "method": "git pinned tree and adapter source read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/research-code-bench",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:46:58.930963+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-25",
+      "name": "AlgoTune [Harbor Adapter]",
+      "source_id": "HB-25",
+      "official_url": "https://github.com/oripress/AlgoTune",
+      "extracted_task_count": 15,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+        "37db108843a49bb31a592e37a75e2c40dc3f9749"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "154项优化任务仅收实际ODE/PDE、火箭、机翼、电池题；排除加密、图论、通用编码、投资组合与普通ML。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/oripress/AlgoTune",
+          "status": 200,
+          "final_url": "https://github.com/oripress/AlgoTune",
+          "checked_at": "2026-12-11T08:27:10.384708+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none; rev-parse HEAD; ls-tree; blob read",
+          "url": "https://github.com/harbor-framework/harbor-datasets",
+          "revision": "37db108843a49bb31a592e37a75e2c40dc3f9749",
+          "checked_at": "2026-12-11T08:29:26.930409+00:00"
+        },
+        {
+          "method": "git pinned tree and adapter source read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/algotune",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:46:58.930963+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-26",
+      "name": "MLE-bench [Harbor Adapter]",
+      "source_id": "HB-26",
+      "official_url": "https://github.com/openai/mle-bench",
+      "extracted_task_count": 0,
+      "pinned_revision": null,
+      "admission_conclusion": "excluded_non_science",
+      "expansion_status": "not_expanded",
+      "notes": "普通 Kaggle/通用ML基准按准入红线排除，无整体导入。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/openai/mle-bench",
+          "status": 200,
+          "final_url": "https://github.com/openai/mle-bench",
+          "checked_at": "2026-12-11T08:27:10.421046+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-27",
+      "name": "HLE (Humanity's Last Exam) [Harbor Adapter]",
+      "source_id": "HB-27",
+      "official_url": "https://arxiv.org/abs/2501.14249",
+      "extracted_task_count": 0,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "deferred_scientific_slice_review",
+      "notes": "HLE为混合领域；科学题切片仍需逐题审议，本轮未整体导入5000条题。 admission_conclusion=included_tasks仅表示科学切片准入方向；extracted_task_count=0与expansion_status明确本轮未展开，不能统计为已接入来源。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://arxiv.org/abs/2501.14249",
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2501.14249",
+          "checked_at": "2026-12-11T08:27:09.771034+00:00"
+        },
+        {
+          "method": "git pinned tree and adapter source read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/hle",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:46:58.930963+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-28",
+      "name": "IneqMath [Harbor Adapter]",
+      "source_id": "HB-28",
+      "official_url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/ineqmath",
+      "extracted_task_count": 100,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+        "37db108843a49bb31a592e37a75e2c40dc3f9749"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "固定commit的真实单题文件已读取；未执行容器或验证器。 原官网GET本轮超时；已用官方适配器与固定commit的真实数据文件独立核验，不将超时标为HTTP200。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "error": "HTTPSConnectionPool(host='ineqmath.github.io', port=443): Max retries exceeded with url: / (Caused by ProxyError('Cannot connect to proxy.', TimeoutError('_ssl.c:990: The handshake operation timed out')))",
+          "checked_at": "2026-12-11T08:27:54.746521+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none; rev-parse HEAD; ls-tree; blob read",
+          "url": "https://github.com/harbor-framework/harbor-datasets",
+          "revision": "37db108843a49bb31a592e37a75e2c40dc3f9749",
+          "checked_at": "2026-12-11T08:29:26.940841+00:00"
+        },
+        {
+          "method": "git pinned tree and adapter source read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/ineqmath",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:46:58.930963+00:00"
+        }
+      ],
+      "reported_homepage_url": "https://ineqmath.github.io/"
+    },
+    {
+      "id": "HB-29",
+      "name": "BioML-bench",
+      "source_id": "HB-29",
+      "official_url": "https://github.com/science-machine/biomlbench",
+      "extracted_task_count": 0,
+      "pinned_revision": [
+        "673f3d8d3462fc6cdcbbd9695fba612b9332ca65"
+      ],
+      "admission_conclusion": "registry_only_no_public_tasks",
+      "expansion_status": "not_expanded",
+      "notes": "官方仓库可读；没有 instruction.md/task.toml 的公开Harbor单题目录。保留上游非Harbor研发基准参考。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/science-machine/biomlbench",
+          "status": 200,
+          "final_url": "https://github.com/science-machine/biomlbench",
+          "checked_at": "2026-12-11T08:27:10.532882+00:00"
+        },
+        {
+          "method": "git clone + pinned tree + README/source read",
+          "url": "https://github.com/science-machine/biomlbench",
+          "revision": "673f3d8d3462fc6cdcbbd9695fba612b9332ca65",
+          "checked_at": "2026-12-11T08:57:52.775936+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-30",
+      "name": "FrontierChallenge",
+      "source_id": "HB-30",
+      "official_url": "https://arxiv.org/abs/2608.24979",
+      "extracted_task_count": 97,
+      "pinned_revision": [
+        "6306f5d07fcd23c911242a36c6c923e9b2ad19bf"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "官方代码登记97题，公开解题数据集apodex/FrontierChallenge有97条真实instruction.md，逐题HTTP200；reference是另外加密发布，不等于题面门控。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://arxiv.org/abs/2608.24979",
+          "status": 200,
+          "final_url": "https://arxiv.org/abs/2608.24979",
+          "checked_at": "2026-12-11T08:27:09.823235+00:00"
+        },
+        {
+          "method": "pinned HF API/file GET",
+          "url": "https://huggingface.co/datasets/apodex/FrontierChallenge/resolve/6306f5d07fcd23c911242a36c6c923e9b2ad19bf/tasks/task_005_xrd_duplex_phase_quant/instruction.md",
+          "revision": "6306f5d07fcd23c911242a36c6c923e9b2ad19bf",
+          "checked_at": "2026-12-11T08:39:12.898980+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-31",
+      "name": "AstaBench (AI2)",
+      "source_id": "HB-31",
+      "official_url": "https://github.com/allenai/asta-bench",
+      "extracted_task_count": 0,
+      "pinned_revision": [
+        "b0f436711e052cec1f216c296e804c70e4ec529b"
+      ],
+      "admission_conclusion": "registry_only_no_public_tasks",
+      "expansion_status": "not_expanded",
+      "notes": "官方仓库可读，无已展开的标准Harbor单题；保持上游套件参考，不生成伪Harbor任务。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/allenai/asta-bench",
+          "status": 200,
+          "final_url": "https://github.com/allenai/asta-bench",
+          "checked_at": "2026-12-11T08:27:10.803209+00:00"
+        },
+        {
+          "method": "git clone + pinned tree + README/source read",
+          "url": "https://github.com/allenai/asta-bench",
+          "revision": "b0f436711e052cec1f216c296e804c70e4ec529b",
+          "checked_at": "2026-12-11T08:57:52.775936+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-32",
+      "name": "CORE-Bench (Princeton)",
+      "source_id": "HB-32",
+      "official_url": "https://github.com/siegelz/core-bench",
+      "extracted_task_count": 0,
+      "pinned_revision": [
+        "e32a2980e72fe6eb04ee04eb749458f570625663"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "deferred_scientific_slice_review",
+      "notes": "CORE-Bench为混合论文复现与计算重现；本轮未完成逐题自然科学过滤，未整体导入。 admission_conclusion=included_tasks仅表示科学切片准入方向；extracted_task_count=0与expansion_status明确本轮未展开，不能统计为已接入来源。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/siegelz/core-bench",
+          "status": 200,
+          "final_url": "https://github.com/siegelz/core-bench",
+          "checked_at": "2026-12-11T08:27:10.628119+00:00"
+        },
+        {
+          "method": "git clone + pinned tree + README/source read",
+          "url": "https://github.com/siegelz/core-bench",
+          "revision": "e32a2980e72fe6eb04ee04eb749458f570625663",
+          "checked_at": "2026-12-11T08:57:52.775936+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-33",
+      "name": "PaperBench (OpenAI)",
+      "source_id": "HB-33",
+      "official_url": "https://github.com/openai/frontier-evals/blob/main/project/paperbench/README.md",
+      "extracted_task_count": 0,
+      "pinned_revision": null,
+      "admission_conclusion": "excluded_non_science",
+      "expansion_status": "not_expanded",
+      "notes": "PaperBench主攻普通机器学习论文复现；不整体纳入科学候选池。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/openai/frontier-evals/blob/main/project/paperbench/README.md",
+          "status": 200,
+          "final_url": "https://github.com/openai/frontier-evals/blob/main/project/paperbench/README.md",
+          "checked_at": "2026-12-11T08:27:10.673399+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-34",
+      "name": "FrontierScience",
+      "source_id": "HB-34",
+      "official_url": "https://huggingface.co/datasets/openai/frontierscience",
+      "extracted_task_count": 0,
+      "pinned_revision": null,
+      "admission_conclusion": "registry_only_no_public_tasks",
+      "expansion_status": "not_expanded",
+      "notes": "HF API匿名200，gated=false；存在科学推理数据，但本轮未核验对应Harbor转换包，不把非Harbor问答伪装为现成包。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://huggingface.co/datasets/openai/frontierscience",
+          "status": 200,
+          "final_url": "https://huggingface.co/datasets/openai/frontierscience",
+          "checked_at": "2026-12-11T08:27:10.403181+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-35",
+      "name": "AI4S-Bench",
+      "source_id": "HB-35",
+      "official_url": "https://github.com/AI4S-Bench/ai4s-benchmark",
+      "extracted_task_count": 0,
+      "pinned_revision": [
+        "4ab4647f5d37275685a334f2ec4c7c8a3e246d67"
+      ],
+      "admission_conclusion": "excluded_non_science",
+      "expansion_status": "not_expanded",
+      "notes": "当前唯一公开instruction/task.toml为AMR贡献布局fixture，实际只要求写固定字符串；非科学任务，零收录。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/AI4S-Bench/ai4s-benchmark",
+          "status": 200,
+          "final_url": "https://github.com/AI4S-Bench/ai4s-benchmark",
+          "checked_at": "2026-12-11T08:27:10.790954+00:00"
+        },
+        {
+          "method": "git clone + pinned tree + README/source read",
+          "url": "https://github.com/AI4S-Bench/ai4s-benchmark",
+          "revision": "4ab4647f5d37275685a334f2ec4c7c8a3e246d67",
+          "checked_at": "2026-12-11T08:57:52.775936+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-36",
+      "name": "FrontierAI4S",
+      "source_id": "HB-36",
+      "official_url": "https://github.com/openssi-dev/FrontierAI4S",
+      "extracted_task_count": 20,
+      "pinned_revision": [
+        "5de32a4bbb16a522bb1481f9e94aec9ac2a4d864"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "20个正式科学模型研发任务；排除runner/selftest与模板；全部AI Track依据任务目标。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/openssi-dev/FrontierAI4S",
+          "status": 200,
+          "final_url": "https://github.com/openssi-dev/FrontierAI4S",
+          "checked_at": "2026-12-11T08:27:11.353260+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none; rev-parse HEAD; ls-tree; blob read",
+          "url": "https://github.com/openssi-dev/FrontierAI4S",
+          "revision": "5de32a4bbb16a522bb1481f9e94aec9ac2a4d864",
+          "checked_at": "2026-12-11T08:29:26.934924+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-37",
+      "name": "NatureBench-Harbor",
+      "source_id": "HB-37",
+      "official_url": "https://huggingface.co/datasets/FrontisAI/NatureBench-Harbor",
+      "extracted_task_count": 90,
+      "pinned_revision": [
+        "f942d6baa044c33988d1a3e968bf9d7cabeaa5b8"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "HF manifest真实90条；18个小归档完整读取，72个大型归档以HTTP206 Range读取真实environment/input/README.md。归档总量约422GB，仅取题面证据，不下载全量数据。没有读取task.toml的72条保持upstream_only且资源为空。 科学ML任务的AI Track依据是归档问题README的模型研发/训练与预测协议，而非文件名。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://huggingface.co/datasets/FrontisAI/NatureBench-Harbor",
+          "status": 200,
+          "final_url": "https://huggingface.co/datasets/FrontisAI/NatureBench-Harbor",
+          "checked_at": "2026-12-11T08:27:10.960394+00:00"
+        },
+        {
+          "method": "pinned HF API/file GET",
+          "url": "https://huggingface.co/datasets/FrontisAI/NatureBench-Harbor/resolve/f942d6baa044c33988d1a3e968bf9d7cabeaa5b8/task_archives/s41592-025-02826-9/base.tar.gz",
+          "revision": "f942d6baa044c33988d1a3e968bf9d7cabeaa5b8",
+          "checked_at": "2026-12-11T08:39:12.898980+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-38",
+      "name": "LLM-SRBench",
+      "source_id": "HB-38",
+      "official_url": "https://github.com/harbor-framework/adapters/tree/main/src/llmsr_bench",
+      "extracted_task_count": 240,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+        "37db108843a49bb31a592e37a75e2c40dc3f9749"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "发现并展开240道公开科学方程发现任务。相同变量/题面可能对应不同实验数据实例，不虚构不同研究目标。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/harbor-framework/adapters/tree/main/src/llmsr_bench",
+          "status": 200,
+          "final_url": "https://github.com/harbor-framework/adapters/tree/main/src/llmsr_bench",
+          "checked_at": "2026-12-11T08:27:11.358434+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none; rev-parse HEAD; ls-tree; blob read",
+          "url": "https://github.com/harbor-framework/harbor-datasets",
+          "revision": "37db108843a49bb31a592e37a75e2c40dc3f9749",
+          "checked_at": "2026-12-11T08:29:26.941567+00:00"
+        },
+        {
+          "method": "git pinned tree and adapter source read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/llmsr_bench",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:46:58.930963+00:00"
+        },
+        {
+          "method": "git clone + pinned tree + README/source read",
+          "url": "https://github.com/harbor-framework/adapters",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:57:52.775936+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-39",
+      "name": "DiscoverPhysics",
+      "source_id": "HB-39",
+      "official_url": "https://github.com/harbor-framework/adapters/tree/main/src/discoverphysics",
+      "extracted_task_count": 0,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6"
+      ],
+      "admission_conclusion": "registry_only_no_public_tasks",
+      "expansion_status": "not_expanded",
+      "notes": "官方adapter README明确11个已支持世界×2seed=22；Harbor发布数据树中未找到discoverphysics实体目录，未执行adapter生成，因此不猜生成task_id。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/harbor-framework/adapters/tree/main/src/discoverphysics",
+          "status": 200,
+          "final_url": "https://github.com/harbor-framework/adapters/tree/main/src/discoverphysics",
+          "checked_at": "2026-12-11T08:27:11.594716+00:00"
+        },
+        {
+          "method": "git pinned tree and adapter source read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/discoverphysics",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:46:58.930963+00:00"
+        },
+        {
+          "method": "git clone + pinned tree + README/source read",
+          "url": "https://github.com/harbor-framework/adapters",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:57:52.775936+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-40",
+      "name": "GPQA Diamond",
+      "source_id": "HB-40",
+      "official_url": "https://github.com/harbor-framework/adapters/tree/main/src/gpqa-diamond",
+      "extracted_task_count": 198,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+        "37db108843a49bb31a592e37a75e2c40dc3f9749"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "198道GPQA Diamond物理/化学/生物单题；保留源问题与实际ID。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/harbor-framework/adapters/tree/main/src/gpqa-diamond",
+          "status": 200,
+          "final_url": "https://github.com/harbor-framework/adapters/tree/main/src/gpqa-diamond",
+          "checked_at": "2026-12-11T08:27:11.801611+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none; rev-parse HEAD; ls-tree; blob read",
+          "url": "https://github.com/harbor-framework/harbor-datasets",
+          "revision": "37db108843a49bb31a592e37a75e2c40dc3f9749",
+          "checked_at": "2026-12-11T08:29:26.943745+00:00"
+        },
+        {
+          "method": "git pinned tree and adapter source read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/gpqa-diamond",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:46:58.930963+00:00"
+        },
+        {
+          "method": "git clone + pinned tree + README/source read",
+          "url": "https://github.com/harbor-framework/adapters",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:57:52.775936+00:00"
+        }
+      ]
+    },
+    {
+      "id": "EX-01",
+      "name": "LiveCodeBench",
+      "source_id": "EX-01",
+      "official_url": "https://github.com/harbor-framework/adapters/tree/main/src/livecodebench",
+      "extracted_task_count": 0,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6"
+      ],
+      "admission_conclusion": "excluded_non_science",
+      "expansion_status": "not_expanded",
+      "notes": "普通竞赛编程题，无自然科学逐题准入证据。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/harbor-framework/adapters/tree/main/src/livecodebench",
+          "status": 200,
+          "final_url": "https://github.com/harbor-framework/adapters/tree/main/src/livecodebench",
+          "checked_at": "2026-12-11T08:27:11.570361+00:00"
+        },
+        {
+          "method": "git pinned tree and adapter source read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/livecodebench",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:46:58.930963+00:00"
+        },
+        {
+          "method": "git clone + pinned tree + README/source read",
+          "url": "https://github.com/harbor-framework/adapters",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:57:52.775936+00:00"
+        }
+      ]
+    },
+    {
+      "id": "EX-02",
+      "name": "SWE-bench",
+      "source_id": "EX-02",
+      "official_url": "https://github.com/harbor-framework/adapters/tree/main/src/swebench",
+      "extracted_task_count": 0,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6"
+      ],
+      "admission_conclusion": "excluded_non_science",
+      "expansion_status": "not_expanded",
+      "notes": "通用软件工程修复基准，排除。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/harbor-framework/adapters/tree/main/src/swebench",
+          "status": 200,
+          "final_url": "https://github.com/harbor-framework/adapters/tree/main/src/swebench",
+          "checked_at": "2026-12-11T08:27:11.713997+00:00"
+        },
+        {
+          "method": "git pinned tree and adapter source read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/swebench",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:46:58.930963+00:00"
+        },
+        {
+          "method": "git clone + pinned tree + README/source read",
+          "url": "https://github.com/harbor-framework/adapters",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:57:52.775936+00:00"
+        }
+      ]
+    },
+    {
+      "id": "EX-03",
+      "name": "Terminal-Bench (general)",
+      "source_id": "EX-03",
+      "official_url": "https://github.com/harbor-framework/terminal-bench",
+      "extracted_task_count": 0,
+      "pinned_revision": null,
+      "admission_conclusion": "excluded_non_science",
+      "expansion_status": "not_expanded",
+      "notes": "通用终端任务整体排除；科学原生Terminal-Bench-Science单独核验收录。",
+      "verification_evidence": [
+        {
+          "method": "HTTP GET",
+          "url": "https://github.com/harbor-framework/terminal-bench",
+          "status": 200,
+          "final_url": "https://github.com/harbor-framework/terminal-bench",
+          "checked_at": "2026-12-11T08:27:11.621211+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-41",
+      "name": "KramaBench (scientific subset)",
+      "source_id": "HB-41",
+      "official_url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/kramabench",
+      "extracted_task_count": 62,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+        "37db108843a49bb31a592e37a75e2c40dc3f9749"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "expanded",
+      "notes": "新增KramaBench科学切片62题：天文学12、生物医学9、环境20、野火21；排除法律30与考古12。全部读取固定Git commit的instruction与配置。",
+      "verification_evidence": [
+        {
+          "method": "git clone + pinned tree + adapter README read",
+          "status": "verified_git_blob",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:48:44.888667+00:00"
+        },
+        {
+          "method": "git clone --depth=1 --filter=blob:none; rev-parse HEAD; ls-tree; blob read",
+          "url": "https://github.com/harbor-framework/harbor-datasets",
+          "revision": "37db108843a49bb31a592e37a75e2c40dc3f9749",
+          "checked_at": "2026-12-11T08:29:26.930409+00:00"
+        },
+        {
+          "method": "git pinned tree and adapter source read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/kramabench",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:46:58.930963+00:00"
+        },
+        {
+          "method": "git clone + pinned tree + README/source read",
+          "url": "https://github.com/harbor-framework/adapters",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:57:52.775936+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-42",
+      "source_id": "HB-42",
+      "name": "OmniMath",
+      "official_url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/omnimath",
+      "extracted_task_count": 0,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "deferred_scientific_slice_review",
+      "notes": "官方科学/数学适配器与4428题目录已核验；竞赛数学任务本轮未展开，仅登记，不能计入实际接入数。",
+      "verification_evidence": [
+        {
+          "method": "git clone + pinned ls-tree + actual adapter README read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/omnimath",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:53:51.048687+00:00"
+        },
+        {
+          "method": "git clone + pinned tree + README/source read",
+          "url": "https://github.com/harbor-framework/adapters",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:57:52.775936+00:00"
+        }
+      ]
+    },
+    {
+      "id": "HB-43",
+      "source_id": "HB-43",
+      "name": "AIME",
+      "official_url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/aime",
+      "extracted_task_count": 0,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6"
+      ],
+      "admission_conclusion": "included_tasks",
+      "expansion_status": "deferred_scientific_slice_review",
+      "notes": "官方适配器有60项竞赛数学题；本轮未展开，保留后续数学切片审议，不能计入实际接入数。",
+      "verification_evidence": [
+        {
+          "method": "git clone + pinned ls-tree + actual adapter README read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/aime",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:53:51.048687+00:00"
+        },
+        {
+          "method": "git clone + pinned tree + README/source read",
+          "url": "https://github.com/harbor-framework/adapters",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:57:52.775936+00:00"
+        }
+      ]
+    },
+    {
+      "id": "EX-04",
+      "source_id": "EX-04",
+      "name": "SATBench",
+      "official_url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/satbench",
+      "extracted_task_count": 0,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6"
+      ],
+      "admission_conclusion": "excluded_non_science",
+      "expansion_status": "not_expanded",
+      "notes": "自动生成SAT逻辑谜题，未证明自然科学任务用途，不整体导入。",
+      "verification_evidence": [
+        {
+          "method": "git clone + pinned ls-tree + actual adapter README read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/satbench",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:53:51.048687+00:00"
+        },
+        {
+          "method": "git clone + pinned tree + README/source read",
+          "url": "https://github.com/harbor-framework/adapters",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:57:52.775936+00:00"
+        }
+      ]
+    },
+    {
+      "id": "EX-05",
+      "source_id": "EX-05",
+      "name": "ML-Dev-Bench",
+      "official_url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/ml_dev_bench",
+      "extracted_task_count": 0,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6"
+      ],
+      "admission_conclusion": "excluded_non_science",
+      "expansion_status": "not_expanded",
+      "notes": "普通机器学习开发、分类、对齐、API集成，不整体导入。",
+      "verification_evidence": [
+        {
+          "method": "git clone + pinned ls-tree + actual adapter README read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/ml_dev_bench",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:53:51.048687+00:00"
+        },
+        {
+          "method": "git clone + pinned tree + README/source read",
+          "url": "https://github.com/harbor-framework/adapters",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:57:52.775936+00:00"
+        }
+      ]
+    },
+    {
+      "id": "EX-06",
+      "source_id": "EX-06",
+      "name": "MLGym-Bench",
+      "official_url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/mlgym-bench",
+      "extracted_task_count": 0,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6"
+      ],
+      "admission_conclusion": "excluded_non_science",
+      "expansion_status": "not_expanded",
+      "notes": "公开适配任务主要为通用CV/RL、游戏与表格ML，未逐题证明科学用途，不整体导入。",
+      "verification_evidence": [
+        {
+          "method": "git clone + pinned ls-tree + actual adapter README read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/mlgym-bench",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:53:51.048687+00:00"
+        },
+        {
+          "method": "git clone + pinned tree + README/source read",
+          "url": "https://github.com/harbor-framework/adapters",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:57:52.775936+00:00"
+        }
+      ]
+    },
+    {
+      "id": "EX-07",
+      "source_id": "EX-07",
+      "name": "RExBench (public subset)",
+      "official_url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/rexbench",
+      "extracted_task_count": 0,
+      "pinned_revision": [
+        "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6"
+      ],
+      "admission_conclusion": "excluded_non_science",
+      "expansion_status": "not_expanded",
+      "notes": "官方README明确公开子集只有cogs与othello，两项为通用ML扩展；不把原论文其余非公开实验编为任务。",
+      "verification_evidence": [
+        {
+          "method": "git clone + pinned ls-tree + actual adapter README read",
+          "url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/rexbench",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:53:51.048687+00:00"
+        },
+        {
+          "method": "git clone + pinned tree + README/source read",
+          "url": "https://github.com/harbor-framework/adapters",
+          "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
+          "checked_at": "2026-12-11T08:57:52.775936+00:00"
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 """Static CI validator for AtlasBench² data files, Harbor candidate pool, and OpenReview audit records."""
 import argparse
 import json
+import hashlib
+from collections import Counter
 import sys
 from pathlib import Path
 
@@ -219,6 +221,54 @@ def main() -> int:
         )
 
     errors.extend(validate_harbor_tasks(harbor_tasks, valid_ids))
+
+    # Collection integrity: every published synopsis is tied to the exact public
+    # instruction that was read; registry counts must match expanded records.
+    registry_path = ROOT / "data" / "harbor_collection_registry.json"
+    if registry_path.exists():
+        registry = load_json(registry_path)
+        evidence = load_json(ROOT / "data" / "harbor_task_evidence.json")
+        editorial = load_json(ROOT / "data" / "harbor_task_editorial.json")
+        by_uid = {r["source_benchmark_id"] + "::" + r["task_id"]: r for r in evidence}
+        counts = Counter(t["source_benchmark_id"] for t in harbor_tasks)
+        if len(by_uid) != len(evidence) or set(by_uid) != {t["task_uid"] for t in harbor_tasks}:
+            errors.append("Collection evidence/task UID mismatch or duplicate evidence")
+        for task in harbor_tasks:
+            uid = task["task_uid"]
+            row = by_uid.get(uid)
+            ed = editorial.get(uid, {})
+            if not row:
+                continue
+            for field in ("instruction", "config"):
+                if hashlib.sha256(row[field].encode()).hexdigest() != row[field + "_sha256"]:
+                    errors.append(f"{uid}: {field} evidence hash mismatch")
+            if ed.get("instruction_sha256") != row["instruction_sha256"]:
+                errors.append(f"{uid}: stale editorial evidence")
+            for field in ("summary_en", "summary_zh"):
+                value = task.get(field, "")
+                if not value or value != ed.get(field) or "Harbor 任务（路径" in value or "Harbor task from" in value:
+                    errors.append(f"{uid}: missing, stale or source/path-template {field}")
+            if task.get("basic_validity") != "untested" or task.get("workflow_stage") != "candidate" or task.get("certification_decision") is not None:
+                errors.append(f"{uid}: collection must not claim execution/certification")
+            if not task["node_ids"] and task.get("discipline") != "待映射":
+                errors.append(f"{uid}: unmapped task must retain 待映射 discipline")
+        source_ids = set()
+        for source in registry["sources"]:
+            sid = source["source_id"]
+            if sid in source_ids:
+                errors.append(f"Registry duplicate source {sid}")
+            source_ids.add(sid)
+            if source["extracted_task_count"] != counts[sid]:
+                errors.append(f"Registry count mismatch: {sid}")
+            if source["admission_conclusion"] != "included_tasks" and counts[sid]:
+                errors.append(f"Registry non-admitted source contains tasks: {sid}")
+        if set(counts) - source_ids:
+            errors.append("Tasks reference sources missing from collection registry")
+        fallback = (ROOT / "data" / "fallback_bundle.js").read_text()
+        bundle = json.loads(fallback[fallback.index("{"):].strip().removesuffix(";"))
+        if bundle.get("harbor_tasks") != harbor_tasks:
+            errors.append("Offline Harbor fallback differs from harbor_tasks.json")
+
 
     for fname, data in [("submissions.json", subs), ("submissions_en.json", subs_en)]:
         for item in data.get("items", []):

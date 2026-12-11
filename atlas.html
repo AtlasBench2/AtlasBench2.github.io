@@ -492,11 +492,11 @@
       <div class="sidebar-foot">
         <div class="eyebrow">AUTHORITY &amp; BENCHMARKS</div>
         <div class="kpi-row">
-          <div class="kpi-card" id="hbKpiCard" style="cursor:pointer;" title="点击浏览全部双轨科学 Harbor 候选任务"><strong id="hbTotalKpi">321</strong><small>Harbor 科学任务</small></div>
+          <div class="kpi-card" id="hbKpiCard" style="cursor:pointer;" title="点击浏览全部双轨科学 Harbor 候选任务"><strong id="hbTotalKpi">2318</strong><small>Harbor 科学任务</small></div>
           <div class="kpi-card" id="srcKpiCard" style="cursor:pointer;" title="点击浏览全学科文献总库"><strong id="srcTotalKpi">123</strong><small>去重文献来源</small></div>
         </div>
         <button class="lib-btn" id="authorityBtn" style="margin-bottom:6px;border-color:rgba(56,189,248,0.42);"><span>🏛️ 权威科学报告与来源</span><span class="mono" style="color:var(--accent);">57 份 ↗</span></button>
-        <button class="lib-btn" id="harborLibBtn" style="margin-bottom:6px;border-color:rgba(45,212,191,0.38);"><span>⬡ 双轨 Harbor 科学任务</span><span class="mono" id="hbBtnCnt" style="color:var(--emerald);">321 ↗</span></button>
+        <button class="lib-btn" id="harborLibBtn" style="margin-bottom:6px;border-color:rgba(45,212,191,0.38);"><span>⬡ 双轨 Harbor 科学任务</span><span class="mono" id="hbBtnCnt" style="color:var(--emerald);">2318 ↗</span></button>
         <button class="lib-btn" id="libraryBtn"><span>📚 全学科文献总库</span><span class="mono" id="libBtnCnt">123 ↗</span></button>
       </div>
     </aside>
@@ -512,7 +512,7 @@
           </div>
         </div>
         <div class="stage-chips">
-          <span class="chip" id="statChip">7 学科 · 23 子领域 · 93 节点 · 321 候选任务</span>
+          <span class="chip" id="statChip">7 学科 · 23 子领域 · 93 节点 · 2318 候选任务</span>
           <button class="chip chip-btn" id="toggleRightChip">侧栏 ⇄</button>
         </div>
       </div>
@@ -616,7 +616,7 @@
       <button class="icon-btn" data-close="harborLibModal">关闭 ×</button>
     </div>
     <div class="modal-body">
-      <div class="notice" style="margin-bottom:12px;">🔬 按 AtlasBench² v0.1 准入底线，仅收录自然科学 Harbor 候选任务（分为 <strong>AI Track · 科学模型研发</strong> 与 <strong>Science Track · 科研工程与工作流</strong>），普通非科学类 MLE-bench 已排除；每道任务均绑定上游固定 commit 源码链接，尚未实跑验证的状态均如实标注。</div>
+      <div class="notice" style="margin-bottom:12px;">🔬 按 AtlasBench² v0.1 准入底线，仅收录自然科学 Harbor 候选任务（分为 <strong>AI Track · 科学模型研发</strong> 与 <strong>Science Track · 科研工程与工作流</strong>），普通非科学类 MLE-bench / SWE-bench 已排除；每道任务均读取真实上游题面并绑定固定 Commit / Revision（<a href="https://github.com/AtlasBench2/AtlasBench2.github.io/blob/main/docs/harbor_collection_audit_log.md" target="_blank" rel="noopener">查看 50 源完整收集与复审留痕报告 ↗</a>）。</div>
       <div class="lib-filter-bar" style="margin-bottom:10px;">
         <button class="icon-btn active" id="hbModeTasksBtn">⬡ 双轨科学候选任务</button>
         <button class="icon-btn" id="hbModeBenchBtn">🏛️ 来源 Benchmark 索引 (34)</button>
@@ -628,6 +628,11 @@
           <option value="all">全部轨道（双轨）</option>
           <option value="ai_track">🧠 AI Track（模型研发）</option>
           <option value="science_track">🔬 Science Track（科研工程）</option>
+        </select>
+        <select id="hbTaskMapSel" class="icon-btn" style="padding:0 10px;max-width:160px;">
+          <option value="all">全部映射状态</option>
+          <option value="mapped">已映射至星图节点</option>
+          <option value="unmapped">待映射池</option>
         </select>
         <select id="hbTaskSourceSel" class="icon-btn" style="padding:0 10px;max-width:240px;">
           <option value="all">全部来源 Benchmark</option>
@@ -753,6 +758,22 @@
   $('srcTotalKpi').textContent = D.sources.length;
   $('libBtnCnt').textContent = D.sources.length + ' ↗';
   const HARBOR_TASKS = await taskPromise;
+  function formatResourceHint(rh) {
+    if (!rh || typeof rh !== 'object') return '';
+    const parts = [];
+    const cpus = rh['environment.cpus'] ?? rh['verifier.environment.cpus'];
+    const mem = rh['environment.memory_mb'] ?? rh['environment.memory'] ?? rh['verifier.environment.memory_mb'];
+    const gpus = rh['environment.gpus'] ?? rh['environment.gpu_count'];
+    const tout = rh['agent.timeout_sec'];
+    if (cpus != null) parts.push(`${cpus} CPU`);
+    if (mem != null) parts.push(typeof mem === 'number' ? (mem >= 1024 ? `${Math.round(mem / 1024)}GB` : `${mem}MB`) : String(mem));
+    if (gpus != null && Number(gpus) > 0) parts.push(`${gpus} GPU`);
+    if (tout != null && Number(tout) > 0) {
+      const s = Number(tout);
+      parts.push(s >= 3600 ? `${(s / 3600).toFixed(s % 3600 === 0 ? 0 : 1)}h` : `${Math.round(s / 60)}m`);
+    }
+    return parts.join(' · ');
+  }
   function taskTrackPill(t) {
     return t.track === 'ai_track'
       ? `<span class="pill violet" style="font-size:10px;padding:1px 6px;">${L('🧠 AI Track', '🧠 AI Track')}</span>`
@@ -760,6 +781,7 @@
   }
   function taskCard(t) {
     const u = safeUrl(t.url);
+    const resStr = formatResourceHint(t.resource_hint);
     return `<article class="ev-card harbor" style="border-left-color:${t.track === 'ai_track' ? 'var(--violet)' : 'var(--emerald)'};">
       <div class="ev-meta">
         <span class="mono">${esc(t.task_id)}</span>
@@ -768,7 +790,8 @@
       <b>${esc(IS_EN ? t.title_en : t.title_zh)}</b>
       <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;">
         ${taskTrackPill(t)}
-        <span class="pill blue" style="font-size:10px;padding:1px 6px;">${L('候选池 · 待实跑', 'Candidate · Untested')}</span>
+        <span class="pill blue" style="font-size:10px;padding:1px 6px;">${t.package_status === 'harbor_ready' ? L('Harbor 包就绪 · 待实跑', 'Harbor Ready · Untested') : L('上游题面 · 待适配', 'Upstream Only')}</span>
+        ${resStr ? `<span class="pill mono" style="font-size:10px;padding:1px 6px;">⚙️ ${esc(resStr)}</span>` : ''}
       </div>
       <p style="margin-top:6px;">${esc(IS_EN ? t.summary_en : t.summary_zh)}</p>
       ${u ? `<a class="ev-link" href="${u}" target="_blank" rel="noopener">${L('查看固定 Commit 源码 ↗', 'View Pinned Source ↗')}</a>` : ''}
@@ -2373,9 +2396,12 @@
     if (isTasks) {
       const kw = ($('hbTaskSearch')?.value || '').trim().toLowerCase();
       const trackFilter = $('hbTaskTrackSel')?.value || 'all';
+      const mapFilter = $('hbTaskMapSel')?.value || 'all';
       const srcFilter = $('hbTaskSourceSel')?.value || 'all';
       const list = HARBOR_TASKS.filter(t => {
         if (trackFilter !== 'all' && t.track !== trackFilter) return false;
+        if (mapFilter === 'mapped' && t.mapping_status !== 'mapped') return false;
+        if (mapFilter === 'unmapped' && t.mapping_status !== 'unmapped') return false;
         if (srcFilter !== 'all' && t.source_benchmark !== srcFilter) return false;
         if (!kw) return true;
         return (t.task_id + ' ' + t.title_zh + ' ' + t.title_en + ' ' + t.summary_zh + ' ' + t.summary_en + ' ' + t.source_benchmark + ' ' + t.discipline + ' ' + (t.node_ids || []).join(' ')).toLowerCase().includes(kw);
@@ -2384,12 +2410,14 @@
       $('hbLibCount').textContent = L(`显示 ${shown.length} / ${list.length} 道任务`, `Showing ${shown.length} / ${list.length} tasks`);
       $('hbLibList').innerHTML = (shown.length ? shown.map(t => {
         const u = safeUrl(t.url);
+        const resStr = formatResourceHint(t.resource_hint);
         return `<article class="lib-item" style="border-left:3px solid ${t.track === 'ai_track' ? 'var(--violet)' : 'var(--emerald)'};">
           <div class="lib-item-top">
             <div><span class="mono" style="font-size:11px;color:var(--accent);margin-right:8px;">${esc(t.task_id)}</span><b>${u ? `<a href="${u}" target="_blank" rel="noopener">${esc(IS_EN ? t.title_en : t.title_zh)} ↗</a>` : esc(IS_EN ? t.title_en : t.title_zh)}</b></div>
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <span class="pill emerald" style="font-size:10.5px;padding:1.5px 7px;">${L('来源：', 'From: ')}${esc(t.source_benchmark)}</span>
               ${taskTrackPill(t)}
+              ${resStr ? `<span class="pill mono" style="font-size:10px;padding:1.5px 6px;">⚙️ ${esc(resStr)}</span>` : ''}
             </div>
           </div>
           <p style="margin:5px 0 6px;font-size:12px;color:var(--text-2);">${esc(IS_EN ? t.summary_en : t.summary_zh)}</p>
@@ -2467,6 +2495,7 @@
   $('hbModeBenchBtn').onclick = () => { hbModalMode = 'benchmarks'; renderHarborLib(); };
   $('hbTaskSearch').addEventListener('input', () => { hbTaskPageLimit = 60; renderHarborLib(); });
   if ($('hbTaskTrackSel')) $('hbTaskTrackSel').addEventListener('change', () => { hbTaskPageLimit = 60; renderHarborLib(); });
+  if ($('hbTaskMapSel')) $('hbTaskMapSel').addEventListener('change', () => { hbTaskPageLimit = 60; renderHarborLib(); });
   $('hbTaskSourceSel').addEventListener('change', () => { hbTaskPageLimit = 60; renderHarborLib(); });
   $('hbLibSearch').addEventListener('input', renderHarborLib);
   document.querySelectorAll('[data-hbtier]').forEach(b => {
@@ -2700,13 +2729,18 @@
     const hH2 = document.querySelector('#harborLibModal h2');
     if (hH2) hH2.textContent = `Dual-Track Scientific Harbor Candidates (${HARBOR_TASKS.length}) & Benchmarks (${HB_LIST.length})`;
     const hNot = document.querySelector('#harborLibModal .notice');
-    if (hNot) hNot.textContent = '🔬 Natural-science Harbor candidate tasks only (AI Track · Scientific Model R&D + Science Track · Research Workflows). Ordinary MLE-bench is excluded under v0.1 policy; every entry links to its pinned upstream commit.';
+    if (hNot) hNot.innerHTML = '🔬 Natural-science Harbor candidate tasks only (AI Track · Scientific Model R&amp;D + Science Track · Research Workflows). Ordinary MLE-bench / SWE-bench are excluded; every entry reads real upstream instructions pinned by commit/revision (<a href="https://github.com/AtlasBench2/AtlasBench2.github.io/blob/main/docs/harbor_collection_audit_log.md" target="_blank" rel="noopener">View 50-Source Audit Log ↗</a>).';
     if ($('hbModeBenchBtn')) $('hbModeBenchBtn').textContent = `🏛️ Source Benchmarks (${HB_LIST.length})`;
     if ($('hbTaskSearch')) $('hbTaskSearch').placeholder = 'Search task_id, title, source Benchmark, or node ID (e.g., LF-BIO-08)…';
     if ($('hbTaskTrackSel') && $('hbTaskTrackSel').options.length >= 3) {
       $('hbTaskTrackSel').options[0].textContent = 'All Tracks (Dual-Track)';
       $('hbTaskTrackSel').options[1].textContent = '🧠 AI Track (Model R&D)';
       $('hbTaskTrackSel').options[2].textContent = '🔬 Science Track (Workflows)';
+    }
+    if ($('hbTaskMapSel') && $('hbTaskMapSel').options.length >= 3) {
+      $('hbTaskMapSel').options[0].textContent = 'All Mapping States';
+      $('hbTaskMapSel').options[1].textContent = 'Mapped to Atlas Nodes';
+      $('hbTaskMapSel').options[2].textContent = 'Unmapped Pool';
     }
     if ($('hbTaskSourceSel') && $('hbTaskSourceSel').options[0]) $('hbTaskSourceSel').options[0].textContent = 'All Source Benchmarks';
     const hMap = { all: 'All Sources (34)', harbor_ready: 'Harbor Ready (28)', adapter_candidate: 'External Benchmarks (6)' };
