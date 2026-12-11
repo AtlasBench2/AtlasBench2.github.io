@@ -1,0 +1,1790 @@
+{
+  "policy": "Astra/Sol Round 2 converged single-primary-node weighted scorer (no BixBench blanket fallback; no TG-CHEM-08 catch-all)",
+  "excluded_count": 177,
+  "by_source": {
+    "HB-01": 11,
+    "HB-06": 3,
+    "HB-02": 1,
+    "HB-03": 10,
+    "HB-36": 1,
+    "HB-09": 3,
+    "HB-13": 1,
+    "HB-16": 60,
+    "HB-15": 62,
+    "HB-37": 4,
+    "HB-30": 20,
+    "HB-14": 1
+  },
+  "records": [
+    {
+      "task_uid": "HB-01::reactor-safety-control",
+      "source_benchmark_id": "HB-01",
+      "source_benchmark": "Terminal-Bench-Science",
+      "task_id": "reactor-safety-control",
+      "revision_id": "e9196e0fd3c9",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Create a deterministic sampled-data controller for a cooling-limited, exothermic semi-batch reactor. Pure A is dosed into an initial B charge while jacket cooling limits the safe reaction rate. Complete every batch as quickly as possible wi"
+    },
+    {
+      "task_uid": "HB-01::rolling-shutter-oma",
+      "source_benchmark_id": "HB-01",
+      "source_benchmark": "Terminal-Bench-Science",
+      "task_id": "rolling-shutter-oma",
+      "revision_id": "e9196e0fd3c9",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "A laboratory 8-storey shear frame has been filmed with a high-speed camera while it was excited only by ambient floor vibration. No forcing was measured. Your job is the standard structural-health-monitoring deliverable: identify the frame'"
+    },
+    {
+      "task_uid": "HB-01::nearfield-antenna-reduction",
+      "source_benchmark_id": "HB-01",
+      "source_benchmark": "Terminal-Bench-Science",
+      "task_id": "nearfield-antenna-reduction",
+      "revision_id": "e9196e0fd3c9",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Each session of a planar near-field range recorded two antennas under test (AUTs) and two standard gain horns (SGHs). `/app/data/public` is one session as the instruments delivered it; no truth for any AUT is supplied. `/app/data/README.md`"
+    },
+    {
+      "task_uid": "HB-01::industrial-valve-commissioning",
+      "source_benchmark_id": "HB-01",
+      "source_benchmark": "Terminal-Bench-Science",
+      "task_id": "industrial-valve-commissioning",
+      "revision_id": "e9196e0fd3c9",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Write `/app/controller.py` to control the pre-aligned Panda through `/app/API.md`. Use `/app/client.py` and `VALVE_SIM_URL` for calibration episodes. Implement a general controller, not a lookup table of calibration traces. Do not access si"
+    },
+    {
+      "task_uid": "HB-01::virtual-baseline-localization",
+      "source_benchmark_id": "HB-01",
+      "source_benchmark": "Terminal-Bench-Science",
+      "task_id": "virtual-baseline-localization",
+      "revision_id": "e9196e0fd3c9",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "A digital-twin model has been constructed in ABAQUS. Its finite-element (FE) response is provided in this task as the virtual baseline. Implement a numerical method that leverages the simulated FE response to localize a real crack in an exp"
+    },
+    {
+      "task_uid": "HB-01::localized-sspd-solver",
+      "source_benchmark_id": "HB-01",
+      "source_benchmark": "Terminal-Bench-Science",
+      "task_id": "localized-sspd-solver",
+      "revision_id": "e9196e0fd3c9",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Write a localized solver for a sparse symmetric positive-definite system at `/app/solver/solve.py`. After this session ends, the verifier runs that file against 24 instances on graphs that are not in this container, and grades what its own "
+    },
+    {
+      "task_uid": "HB-01::certified-sparse-regression",
+      "source_benchmark_id": "HB-01",
+      "source_benchmark": "Terminal-Bench-Science",
+      "task_id": "certified-sparse-regression",
+      "revision_id": "e9196e0fd3c9",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Given a design matrix X ∈ R^{n × p} (columns mean-centered, scaled to unit \\ell_2 norm) and response y ∈ R^n, consider the \\ell_0\\ell_2 objective under a box bound and let f^\\star = \\min f(β). Find an incumbent β and prove it is globally ε-"
+    },
+    {
+      "task_uid": "HB-01::latent-degradation-control",
+      "source_benchmark_id": "HB-01",
+      "source_benchmark": "Terminal-Bench-Science",
+      "task_id": "latent-degradation-control",
+      "revision_id": "e9196e0fd3c9",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "You are commissioning six process units of the same design, `A` to `F`. Each unit has three tanks, whose integer levels L1, L2, L3 lie between 0 and 7. Work out how the units behave by experimenting with them, then use what you learn to pre"
+    },
+    {
+      "task_uid": "HB-01::linked-cell-suppression",
+      "source_benchmark_id": "HB-01",
+      "source_benchmark": "Terminal-Bench-Science",
+      "task_id": "linked-cell-suppression",
+      "revision_id": "e9196e0fd3c9",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Build a reusable complementary cell-suppression solver whose sole submitted artifact is `/app/protect_tables.py`. A public invocation is: For verification the submitted bytes are copied to a randomized private path and run there with absolu"
+    },
+    {
+      "task_uid": "HB-01::noisy-blackbox-optimization",
+      "source_benchmark_id": "HB-01",
+      "source_benchmark": "Terminal-Bench-Science",
+      "task_id": "noisy-blackbox-optimization",
+      "revision_id": "e9196e0fd3c9",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Implement `/app/solver.py` with this callable: Only this file is evaluated. `x0` is a one-dimensional NumPy-compatible vector and `fun` returns only objective values. Query `fun` only at finite vectors and return a finite vector with the sa"
+    },
+    {
+      "task_uid": "HB-01::highdim-mediation-debiasing",
+      "source_benchmark_id": "HB-01",
+      "source_benchmark": "Terminal-Bench-Science",
+      "task_id": "highdim-mediation-debiasing",
+      "revision_id": "e9196e0fd3c9",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Repair `/root/project/starter_code.R` so that it estimates target-population causal-mediation functionals for unlabelled query studies. The no-intercept nuisance models are The evaluated `crossed_affine` studies use 110 covariates and 150 m"
+    },
+    {
+      "task_uid": "HB-06::ghs-hazard-summary",
+      "source_benchmark_id": "HB-06",
+      "source_benchmark": "AtomisticSkillsBenchmark (MIT)",
+      "task_id": "ghs-hazard-summary",
+      "revision_id": "23e5f0a8c5da",
+      "track": "science_track",
+      "reason": "PubChem GHS acute-hazard regulatory triage has no matching scientific mechanism node in the 93-node Atlas; excluded from star-map mounting.",
+      "summary_en": "Prepare an evidence-backed acute-hazard triage for the compounds in `/root/data/compounds.json` using their current PubChem PUG-VIEW records. Write the final triage report to `/root/results/result.json` with this schema: Sort `compound_prof"
+    },
+    {
+      "task_uid": "HB-06::ir-spectrum-match",
+      "source_benchmark_id": "HB-06",
+      "source_benchmark": "AtomisticSkillsBenchmark (MIT)",
+      "task_id": "ir-spectrum-match",
+      "revision_id": "23e5f0a8c5da",
+      "track": "science_track",
+      "reason": "Experimental IR spectrum compound matching has no dedicated analytical spectroscopy node in the 93-node Atlas; excluded from star-map mounting.",
+      "summary_en": "Objective: identify which candidate compound produced the query experimental infrared (IR) spectrum at `/root/data/query_spectrum.xy`, and rank all candidates by how well their IR spectra match the query. Write your final answer to `/root/r"
+    },
+    {
+      "task_uid": "HB-06::nist-janaf-query",
+      "source_benchmark_id": "HB-06",
+      "source_benchmark": "AtomisticSkillsBenchmark (MIT)",
+      "task_id": "nist-janaf-query",
+      "revision_id": "23e5f0a8c5da",
+      "track": "science_track",
+      "reason": "NIST Chemistry WebBook thermochemical database lookup has no dedicated node in the 93-node Atlas; excluded from star-map mounting.",
+      "summary_en": "Objective: Query standard thermochemical properties of a given chemical compound from the NIST Chemistry WebBook database. Read the chemical formula from `/root/data/input.json`. Query the NIST Chemistry WebBook (https://webbook.nist.gov/) "
+    },
+    {
+      "task_uid": "HB-02::coexist10-equation-recovery",
+      "source_benchmark_id": "HB-02",
+      "source_benchmark": "AI4Sci-Bench (Scale Labs)",
+      "task_id": "coexist10-equation-recovery",
+      "revision_id": "21658b8b7694",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "A synthetic community of 10 microbial species was grown in twenty batch experiments, each started from a planned inoculum: eight community mixtures (some with species left out, one with a species seeded rare), two invasion assays (one speci"
+    },
+    {
+      "task_uid": "HB-03::datalife-io-monitoring",
+      "source_benchmark_id": "HB-03",
+      "source_benchmark": "Accelerate Bench",
+      "task_id": "datalife-io-monitoring",
+      "revision_id": "db5ed25aed85",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Make the DataLife I/O monitor and analysis in `/app/datalife` faster without changing any recorded observation or analysis result. For each recipe (a `recipe.json` such as `{\"blocks\":32,\"seed\":197}`), four I/O stages run with the monitor li"
+    },
+    {
+      "task_uid": "HB-03::fegrass-graph-sparsification",
+      "source_benchmark_id": "HB-03",
+      "source_benchmark": "Accelerate Bench",
+      "task_id": "fegrass-graph-sparsification",
+      "revision_id": "db5ed25aed85",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Make the feGRASS-derived graph sparsification and PCG application in `/app/sparsify` faster without changing its interfaces or results. One case is one request that goes from an input graph through edge selection and a Cholesky factorizatio"
+    },
+    {
+      "task_uid": "HB-03::hpcg-multigrid-pcg",
+      "source_benchmark_id": "HB-03",
+      "source_benchmark": "Accelerate Bench",
+      "task_id": "hpcg-multigrid-pcg",
+      "revision_id": "db5ed25aed85",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Make the HPCG 3.1 CPU sparse-solve application in `/app/hpcg` run faster while preserving the mathematical result. Correctness. Each dimension is a multiple of 8 between 16 and 64. Solve the 3D 27-point Dirichlet stencil with diagonal 26 an"
+    },
+    {
+      "task_uid": "HB-03::hpl-dense-lu",
+      "source_benchmark_id": "HB-03",
+      "source_benchmark": "Accelerate Bench",
+      "task_id": "hpl-dense-lu",
+      "revision_id": "db5ed25aed85",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Make the HPL 2.3 MPI dense-solve application in `/app/hpl` run faster without changing its results. What you may change. Anything in `/app/hpl`, including factorization, pivoting, communication, BLAS calls, application input/output and Make"
+    },
+    {
+      "task_uid": "HB-03::io500-file-io",
+      "source_benchmark_id": "HB-03",
+      "source_benchmark": "Accelerate Bench",
+      "task_id": "io500-file-io",
+      "revision_id": "db5ed25aed85",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Make the IO500 SC20 benchmark in `/app/io500` finish faster with the same filesystem result. What you may change. Everything under `/app/io500`: the IOR, mdtest and pfind sources, the IO500 phase driver and the build scripts. `/app/io500/Ma"
+    },
+    {
+      "task_uid": "HB-03::minivite-louvain",
+      "source_benchmark_id": "HB-03",
+      "source_benchmark": "Accelerate Bench",
+      "task_id": "minivite-louvain",
+      "revision_id": "db5ed25aed85",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Make the miniVite distributed community-detection program in `/app/minivite` run faster while preserving its full partition history. What you may change. The full source tree in `/app/minivite`, including its Makefile, graph I/O, MPI commun"
+    },
+    {
+      "task_uid": "HB-03::nufft-imaging",
+      "source_benchmark_id": "HB-03",
+      "source_benchmark": "Accelerate Bench",
+      "task_id": "nufft-imaging",
+      "revision_id": "db5ed25aed85",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Make the FINUFFT-based nonuniform Fourier image reconstruction in `/app/nufft` run faster without changing its outputs. What you may change. Anything in `/app/nufft`, including the bundled FINUFFT source. The final verifier builds your tree"
+    },
+    {
+      "task_uid": "HB-03::paged-lm-generation",
+      "source_benchmark_id": "HB-03",
+      "source_benchmark": "Accelerate Bench",
+      "task_id": "paged-lm-generation",
+      "revision_id": "db5ed25aed85",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Make the paged-attention text generation application in `/app/mqa` run faster without changing its outputs. It uses the full pretrained SmolLM2-135M model in `/opt/model`: all 30 transformer layers, 576 hidden dimensions, 9 query heads, 3 K"
+    },
+    {
+      "task_uid": "HB-03::thundersvm-train-predict",
+      "source_benchmark_id": "HB-03",
+      "source_benchmark": "Accelerate Bench",
+      "task_id": "thundersvm-train-predict",
+      "revision_id": "db5ed25aed85",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Make the ThunderSVM CPU application in `/app` train, save, reload and predict faster without changing its models or predictions. The source is ThunderSVM upstream revision `e71013a88fb5027995a2f6dae1f1abaf13a0792e` (`v0.3.4`), and the bundl"
+    },
+    {
+      "task_uid": "HB-03::tucker-reconstruction",
+      "source_benchmark_id": "HB-03",
+      "source_benchmark": "Accelerate Bench",
+      "task_id": "tucker-reconstruction",
+      "revision_id": "db5ed25aed85",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Make the Tucker compression and reconstruction application under `/app` run faster without changing its results. It computes a HOSVD in NumPy and reconstructs every tensor value with three TAPP 0.5.0 contractions through a C bridge. What yo"
+    },
+    {
+      "task_uid": "HB-36::mass-spectrometry-molecule-retrieval",
+      "source_benchmark_id": "HB-36",
+      "source_benchmark": "FrontierAI4S",
+      "task_id": "mass-spectrometry-molecule-retrieval",
+      "revision_id": "5de32a4bbb16",
+      "track": "ai_track",
+      "reason": "MS/MS candidate structure retrieval (Hit@1 on MassSpecGym v1.5) has no dedicated analytical spectroscopy node in the 93-node Atlas; excluded from star-map mounting while preserving FrontierAI4S AI Track provenance offline.",
+      "summary_en": "Develop a model that ranks a supplied set of candidate molecular structures for each experimental MS/MS spectrum of MassSpecGym v1.5. The same trained model must handle every test query and unseen conforming queries. Hit rate at 1 on the 17"
+    },
+    {
+      "task_uid": "HB-09::sv-pointcloud-v1-0001",
+      "source_benchmark_id": "HB-09",
+      "source_benchmark": "ScienceVision",
+      "task_id": "sv-pointcloud-v1-0001",
+      "revision_id": "42d99f68b9a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Load the laspy_simple LAS point cloud and select either a top-down (nadir) or oblique view that best exposes the dominant long-axis orientation and spatial footprint of the point distribution. Capture and return the camera parameters (posit"
+    },
+    {
+      "task_uid": "HB-09::sv-pointcloud-v3-0001",
+      "source_benchmark_id": "HB-09",
+      "source_benchmark": "ScienceVision",
+      "task_id": "sv-pointcloud-v3-0001",
+      "revision_id": "42d99f68b9a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Load the laspy_simple.las point cloud and render it; annotate the requested ground or structure region cue by marking the visible extremal point (e.g., the highest-elevation point) and outlining the XY footprint boundary of the scanned regi"
+    },
+    {
+      "task_uid": "HB-09::sv-pointcloud-v6-0001",
+      "source_benchmark_id": "HB-09",
+      "source_benchmark": "ScienceVision",
+      "task_id": "sv-pointcloud-v6-0001",
+      "revision_id": "42d99f68b9a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Classify the scene component pattern of the point cloud in laspy_simple.las through visual inspection, without using clustering or connected-component APIs."
+    },
+    {
+      "task_uid": "HB-13::mathematics-code-generation-02",
+      "source_benchmark_id": "HB-13",
+      "source_benchmark": "SCI-AGENT-EXAM",
+      "task_id": "mathematics-code-generation-02",
+      "revision_id": "81f29be06ad1",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Implement the CPCW audit module for the local reviewer packet. The audit supports review of CPCW validity, optimality, and construction or exclusion evidence for parameter claims in the source article. Use the source paper `/home/agent/data"
+    },
+    {
+      "task_uid": "HB-16::bix-14-q3",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-14-q3",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "After filtering out reference variant calls and variants located in intronic, intergenic, or UTR regions how many non-reference exonic variants remain in clonal hematopoiesis (CHIP) genes from the 86 samples analyzed? Submit the short answe"
+    },
+    {
+      "task_uid": "HB-16::bix-18-q2",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-18-q2",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the mean swarming area of wildtype P. aeruginosa to the nearest thousand? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-18-q3",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-18-q3",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the approximate percent reduction in mean colony area for the ΔlasR mutant compared to wildtype? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-18-q4",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-18-q4",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the standard error of the mean (SEM) for circularity measurements in the rhlR- mutant? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-18-q5",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-18-q5",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the relative proportion of mean colony area of the ΔlasR mutant to the wildtype strain? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-19-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-19-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Using the NeuN count data, calculate the effect size (Cohen's d) for the difference between KD and CTRL conditions (using pooled standard deviation), then perform a power analysis for a two-sample t-test to determine how many samples per gr"
+    },
+    {
+      "task_uid": "HB-16::bix-19-q2",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-19-q2",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the Cohen's d effect size for the difference in NeuN counts between KD and CTRL conditions in the dataset? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-19-q3",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-19-q3",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Based on a Shapiro-Wilk test, what is the W statistic for evaluating whether the NeuN counts in the KD hemisphere group follow a normal distribution? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-19-q4",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-19-q4",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the F-statistic for the interaction between Hemisphere and Sex in a two-way ANOVA test on NeuN counts? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-19-q5",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-19-q5",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What minimum sample size per group would be required to detect a statistically significant difference in NeuN counts between KD and CTRL groups, given the observed effect size and desired power of 0.8? Submit the short answer with the provi"
+    },
+    {
+      "task_uid": "HB-16::bix-21-q2",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-21-q2",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the median saturation value for fungal genes? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-27-q2",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-27-q2",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Perform hierarchical clustering with 3 clusters using a bootstrap consensus approach (50 iterations, 70/30 train-test splits with logistic regression for label prediction) and determine how many samples are consistently classified into the "
+    },
+    {
+      "task_uid": "HB-16::bix-27-q4",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-27-q4",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Which Reactome pathway is most significantly enriched in genes specific to the cluster with the highest number of significantly enriched pathways? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-28-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-28-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the p-value from the Mann-Whitney U test comparing median long branch scores between fungi and animals? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-28-q2",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-28-q2",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the median of mean long branch scores for fungal genes? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-28-q4",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-28-q4",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the Mann-Whitney U statistic when comparing mean long branch scores between animals and fungi? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-28-q5",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-28-q5",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the average of median long branch scores for fungal genes? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-28-q6",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-28-q6",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the absolute difference in average mean long branch scores between animals and fungi? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-30-q6",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-30-q6",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "After log2 transformation and t-test, but before multiple testing correction, how many miRNAs show a significant difference between patients and controls? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-31-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-31-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the t-statistic value (rounded to 2 decimal places) from the two-sample t-test comparing log fold changes (M vs F) of protein-coding genes between CD4/CD8 cells versus other cell types, using genes that meet the criteria: p < 0.05, "
+    },
+    {
+      "task_uid": "HB-16::bix-32-q4",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-32-q4",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What two cellular process pathways show consistent enrichment using KEGG over-representation analysis (adjusted p-value < 0.05) across all three quorum sensing mutant strains (97, 98, 99), relative to wildtype (strain 1) when looking at the"
+    },
+    {
+      "task_uid": "HB-16::bix-34-q3",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-34-q3",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the Mann-Whitney U statistic when comparing mean patristic distances between animals and fungi? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-34-q4",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-34-q4",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the difference between the highest and lowest mean patristic distances among animal genes? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-34-q5",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-34-q5",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the ratio of median mean patristic distances between fungi and animals? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-36-q5",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-36-q5",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the shape of the distribution of log2 fold changes across all cell type comparisons (excluding PBMCs)? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-38-q5",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-38-q5",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What percentage of fungal orthologs have tree lengths exceeding the mean tree length of animal orthologs? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-38-q6",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-38-q6",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the median ratio of fungal to animal tree lengths across paired orthologs? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-41-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-41-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Using Dunnett's test to compare co-culture groups to the Strain 1, at the significance threshold of 0.05, how many co-culture conditions with two strains are statistically equivalent to Strain 1 in both area and circularity measurements? Su"
+    },
+    {
+      "task_uid": "HB-16::bix-41-q3",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-41-q3",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the raw difference in mean circularity between Strain 98 and Strain 1? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-41-q4",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-41-q4",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Using Dunnett's test to compare co-culture groups to Strain 1, at the significance threshold of 0.05, how many different co-culture ratios demonstrate significant differences from Strain 1 in both area and circularity measurements? Submit t"
+    },
+    {
+      "task_uid": "HB-16::bix-41-q5",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-41-q5",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "In a bacterial swarming assay compared mixed cultures of Strain 287 and Strain 98 at various ratios, which ratio produced colonies with a mean area and circularity value that is most similar to the mean area and circularity values observed "
+    },
+    {
+      "task_uid": "HB-16::bix-42-q2",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-42-q2",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the skewness of the distribution of RNA expression data (highly/minimally right or left skewed, or approximately normal)? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-45-q5",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-45-q5",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the median pairwise difference in RCV scores (fungi - animal) for matched orthologs? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-45-q6",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-45-q6",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the 75th percentile RCV value for fungal orthologs? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-46-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-46-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the log2 fold change value rounded to 2 decimal points for mexG expression in ΔrhlI (strain #97) compared to wt (strain #1)? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-46-q4",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-46-q4",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the log2 fold change value rounded to 2 decimal points for the phenazine pathway gene PA14_35160 in the ΔrhlI mutant? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-47-q2",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-47-q2",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the age of the affected or carrier patient with the highest number of non-reference variants called? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-47-q3",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-47-q3",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Which gene has the most non-reference variants in the oldest male carrier? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-5-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-5-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Which is statistically the most enriched GO biological process in samples from diseased patients compared to control? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-5-q4",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-5-q4",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Which is the most enriched process in the ASXL1-mutated fibroblasts? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-51-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-51-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Using a logistic regression model and age as the only predictor, what is the predicted probability of achieving efficacy PR with treatment in patients aged 65? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-51-q2",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-51-q2",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the Akaike Information Criterion (AIC) for the logistic regression model that uses BMI as the sole predictor of treatment response (efficacy PR)? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-51-q3",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-51-q3",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "In a combined logistic regression model combining BMI, age, and gender, what is the p-value for age as a predictor of treatment response (partial response, PR)? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-51-q4",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-51-q4",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the change in log-odds of remission for each year increase in patient age, when using a logistic regression model that includes age, BMI, and gender as predictors? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-51-q5",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-51-q5",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Using a logistic regression model, what is the p-value for evaluating the null hypothesis that BMI is not associated with treatment response? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-51-q6",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-51-q6",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the AIC value for the logistic regression model using only age as a predictor of treatment response? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-51-q8",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-51-q8",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "In a simple logistic regression model assessing age and camrelizumab treatment response, what is the coefficient estimate (change in log-odds) for age? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-54-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-54-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "At what frequency ratio of ΔrhlI to total population is the maximum swarming area predicted using a natural spline model? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-54-q2",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-54-q2",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the R-squared value for a cubic model fitted to predict swarming area with frequency of ΔrhlI to total population? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-54-q3",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-54-q3",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the lower bound of the 95% confidence interval for the peak swarming area when predicted with frequency of ΔrhlI to total population using a natural spline model? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-54-q4",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-54-q4",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "For the natural spline regression model lm(Area ~ ns(Frequency_rhlI, df = 4)) used to predict P. aeruginosa swarming colony area from ΔrhlI strain proportions in ΔrhlI:ΔlasI co-cultures , what is the p-value of the F-statistic testing overa"
+    },
+    {
+      "task_uid": "HB-16::bix-54-q5",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-54-q5",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "At what frequency ratio of ΔrhlI:ΔlasI does the bacterial colony achieve its maximum area when predicted with a natural spline model? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-54-q6",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-54-q6",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the R-squared value for a natural spline model fitted to predict swarming area with frequency of ΔrhlI to total population? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-54-q7",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-54-q7",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the maximum colony area (in mm²) predicted at the optimal frequency ratio according to the best-fitting model among quadratic, cubic and natural spline models? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-6-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-6-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Which condition showed the strongest evidence of pathway enrichment when using the minimum p-value across replicates in over-representation analysis? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-6-q7",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-6-q7",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "In chronic screen round 2, which pathway is the most significantly enriched pathway? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-61-q4",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-61-q4",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the total number of indel mutations (insertions + deletions) in the MDR sample (SRR35233585)? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-7-q1",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-7-q1",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Focusing on non-reference exome variants only, how many BLM mutation status groups have significantly different CHIP variant frequency compared to control? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-7-q2",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-7-q2",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "What is the average number of CHIP variants per sample after filtering out intronic, intergenic, and UTR variants? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-16::bix-7-q3",
+      "source_benchmark_id": "HB-16",
+      "source_benchmark": "BixBench",
+      "task_id": "bix-7-q3",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "How many CHIP variants remain after removing reference calls from the dataset? Submit the short answer with the provided submit_answer tool."
+    },
+    {
+      "task_uid": "HB-15::5",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "5",
+      "revision_id": "9c6e96c9e745",
+      "track": "ai_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Use the DKPES dataset to develop a Random Forest classifier predicting signal inhibition of chemicals while choosing appropriate threshold to assign binary labels based on signal inhibition values. Save the test set predictions, including t"
+    },
+    {
+      "task_uid": "HB-15::6",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "6",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Given the DKPES dataset, visualize the distribution of signal inhibition values and also visualize their relationship with the tanimoto similarity score. Save the figure as \"pred_results/dkpes_molecular_analysis_pred.png\"."
+    },
+    {
+      "task_uid": "HB-15::7",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "7",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Visualize the distribution of functional groups for the 10 most and 10 least active molecules in the DKPES dataset. Save the figure as \"pred_results/dkpes_molecular_activity_analysis_pred.png\"."
+    },
+    {
+      "task_uid": "HB-15::8",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "8",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Perform backward feature selection using logistic regression to identify the most relevant chemical features for predicting signal inhibition from the DKPES dataset. Binarize the signal inhibition values using appropriate threshold. Visuali"
+    },
+    {
+      "task_uid": "HB-15::9",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "9",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Compute the correlations of FACTORS tasks and save the results. Load the FACTORS dataset, compute the Pearson correlation coefficient between each task and every other task. Save the computed results as a histogram to \"./pred_results/Factor"
+    },
+    {
+      "task_uid": "HB-15::10",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "10",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Analyze Toronto fire stations and their service coverage. Visualize the results to identify coverage gaps. Save the figure as \"pred_results/Fire_Service_Analysis.png\"."
+    },
+    {
+      "task_uid": "HB-15::22",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "22",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Filter the papyrus dataset in 'papyrus_unfiltered.pkl' according to the follwing standards: 1. only keep the data with quality 'medium' or above. 2. Filter out any protein not belong to two classes: 'Ligand-gated ion channels' and 'SLC supe"
+    },
+    {
+      "task_uid": "HB-15::24",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "24",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Process and visualize the given ECG data by perform R peak detection and outlier correction. Plot an overview of the data and save the final figure as \"pred_results/ecg_processing_vis1_pred_result.png\"."
+    },
+    {
+      "task_uid": "HB-15::25",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "25",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Process the given ECG data and show heart rate variability (HRV) plot. After loading the ECG data, perform R peak detection and outlier correction. Then, you need to divide the data into two phases: the first phase is from 12:32 to 12:35, t"
+    },
+    {
+      "task_uid": "HB-15::26",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "26",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Generate the interaction fingerprints between a selected ligand and protein for the first 10 trajectory frames. Combine the ligand, protein, type of interactions, and frame index into a name in the output CSV file pred_results/ligand_finger"
+    },
+    {
+      "task_uid": "HB-15::27",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "27",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Use the given compound pairwise similarities in dili_visualization/tanimoto_similarities.txt and also the test split indices in dili_visualization/mcnc_ttsplits_te.pkl to plot the distribution of similarities of the test and train examples."
+    },
+    {
+      "task_uid": "HB-15::28",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "28",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Calculate the charge density difference between two constituent systems (A and B) and their combined system (AB). Generate a charge density difference file and plot the planar averaged charge density along the z-axis. Save the plot as pred_"
+    },
+    {
+      "task_uid": "HB-15::29",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "29",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Localize the events from the biosignals of one participant in \"ecg_1000hz.csv\". Analyze the event-related features (e.g., ECG Rate, SCR Peak, Respiratory Volume per Time). Save the results to \"pred_results/bio_eventrelated_100hz_analysis_pr"
+    },
+    {
+      "task_uid": "HB-15::32",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "32",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Perform raster analysis on the elevation and environmental factors influencing coral and sponge distribution at Catalina Island. Update the database with the slope and aspect analysis results. Use the updated database to visualize the mean "
+    },
+    {
+      "task_uid": "HB-15::33",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "33",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Perform analysis on public transit access in Hamilton County Tennessee. Map existing bus stops‘s service area with enriched map layers for different census blocks, including poverty, population density, and accessibility to a vehicle. Overl"
+    },
+    {
+      "task_uid": "HB-15::34",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "34",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Use the data in \"bio_eventrelated_100hz.csv\" and \"bio_resting_5min_100hz.csv\" to compute heart rate variability (HRV) indices in the time-, frequency-, and non-linear domain. Find the peaks of ECG signal and extract features from three doma"
+    },
+    {
+      "task_uid": "HB-15::35",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "35",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Perform RRV analysis on the given data. Clean the RSP signal and extract the inhalation peaks of the signal and the respiratory rate signal. Then use these features to analyze RRV, getting a variety of RRV indices including time domain, fre"
+    },
+    {
+      "task_uid": "HB-15::37",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "37",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Load the heart rate data in the sheet \"MIST3\" and calculate several CFT parameters. The required parameters include baseline heart rate, onset heart rate, and onset heart rate percentage. Save the parameters in a JSON file \"pred_results/cft"
+    },
+    {
+      "task_uid": "HB-15::38",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "38",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Plot the Tanimoto similarities of the fingerprint between the frames. Specifically, the interaction fingerprints between a selected ligand and protein for the first 10 trajectory frames. Save the png file into the pred_results/ligand_simila"
+    },
+    {
+      "task_uid": "HB-15::39",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "39",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Plot the Tanimoto similarities of the fingerprint between the frames. Specifically, the interaction fingerprints between a selected small protein and large protein for the first 10 trajectory frames. Save the png file into the pred_results/"
+    },
+    {
+      "task_uid": "HB-15::42",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "42",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Extract ECG-derived respiration (EDR) from ECG signals and visuaize them. Extract the R peaks of the signal and compute the heart period. Compute EDR with 4 different methods and plot them in one figure to compare. Save the figure to 'pred_"
+    },
+    {
+      "task_uid": "HB-15::43",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "43",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Analyze Electrooculography (EOG). Filter the EOG signal to remove some noise and trends. Run a peak detection algorithm to detect peaks location of eye blinks. Save the visualization of eye blinks to 'pred_results/EOG_analyze_pred.png'."
+    },
+    {
+      "task_uid": "HB-15::44",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "44",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Analyze the inertial measurement unit (IMU) data collected during sleep and compute sleep endpoints. Load the given data and compute the following sleep endpoints: time of falling asleep, time of awakening, and total duration spent sleeping"
+    },
+    {
+      "task_uid": "HB-15::45",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "45",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Given the questionnaire data, compute perceived stress scale (PSS) score. The results should be stored as a csv file \"pred_results/questionnaire_pred.csv\", where the columns are subject of the data item, perceived helplessness, perceived se"
+    },
+    {
+      "task_uid": "HB-15::48",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "48",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Compute and plot the leading Empirical Orthogonal Function (EOF) of sea surface temperature in the central and northern Pacific during winter time. Save the figure as 'pred_results/sst_visualization_pred.png'."
+    },
+    {
+      "task_uid": "HB-15::49",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "49",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Compute and plot the leading EOF of geopotential height on the 500 hPa pressure surface over the European/Atlantic sector during winter time. Save the figure as 'pred_results/EOF_standard.png'."
+    },
+    {
+      "task_uid": "HB-15::50",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "50",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Compute and plot the leading Empirical Orthogonal Function (EOF) of sea surface temperature in the central and northern Pacific during winter time. The associated time series shows large peaks and troughs for well-known El Nino and La Nina "
+    },
+    {
+      "task_uid": "HB-15::51",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "51",
+      "revision_id": "9c6e96c9e745",
+      "track": "ai_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Train a graph convolutional network on the given dataset to predict the blood-brain barrier permeability of compounds. Evaluate the model on the test set and save the predictions under the column \"label\" to \"pred_results/brain_blood_qsar.cs"
+    },
+    {
+      "task_uid": "HB-15::52",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "52",
+      "revision_id": "9c6e96c9e745",
+      "track": "ai_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Train a graph convolutional network on the given dataset to predict the aquatic toxicity of compounds. Use the resulting model to compute and visualize the atomic contributions to molecular activity of the given test example compound. Save "
+    },
+    {
+      "task_uid": "HB-15::56",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "56",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Use 240 years of annual average surface temperature data from North America to calculate and plot the number of occurrences where the temperature exceeds 280K for five consecutive years. Save the figure as 'pred_results/temperature_statisti"
+    },
+    {
+      "task_uid": "HB-15::57",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "57",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Generate a heatmap to visualize the number of persons associated with each model and rule using the data from ind_data_for_plot.csv. Save the resulting plot as indiv_table.png in the pred_results/ directory."
+    },
+    {
+      "task_uid": "HB-15::58",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "58",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Generate a CSV file 'individuals.csv' containing the number of persons whose best-fit model-rule combination aligns with the models and rules from a set of given predictions. Each row in the CSV should represent a model-rule combination wit"
+    },
+    {
+      "task_uid": "HB-15::59",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "59",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Create a heatmap visualization for the NVC (No Valid Conclusion) predictions from various models and the Most Frequent Answer (MFA) for syllogistic reasoning tasks. Save the resulting plot as 'nvc_heatmap.png' in the 'pred_results/' directo"
+    },
+    {
+      "task_uid": "HB-15::60",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "60",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Evaluate the predictions made by various syllogistic reasoning models and NVC (No Valid Conclusion) rules against the MFA (most frequent answer) benchmark. The program should output a CSV file named accuracies.csv saved to pred_results/, de"
+    },
+    {
+      "task_uid": "HB-15::61",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "61",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Create a stacked bar plot visualizing the error metrics (misses, false alarms, total errors) for different models using the plain_prediction data. The dataset is available in the accuracies_data_for_plot.csv file. Save the resulting plot as"
+    },
+    {
+      "task_uid": "HB-15::62",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "62",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Generate a stacked bar plot illustrating the error metrics (misses, false alarms, total errors) for different models using the prediction data. The data is available in the accuracies_data_for_plot.csv file. Save the resulting plot as stack"
+    },
+    {
+      "task_uid": "HB-15::63",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "63",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Analyze longer periods of resting state data in 'bio_resting_5min_100hz.csv'. Process ECG and RSP signals and perform analysis. The results will contain mean signal rate, as well as variability metrices pertaining to heart rate variability "
+    },
+    {
+      "task_uid": "HB-15::64",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "64",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Show a plot comparing the flowline of region 'RGI60-11.00001' in year 2010 and 2005 with OGGM. The plot should show the mass-balance (MB, in mm w.e. per year) against elevation (in m a.s.i). Use the MultipleFlowlineMassBalance model. Save t"
+    },
+    {
+      "task_uid": "HB-15::65",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "65",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Show a time series plot for the mass-balance (MB) computed by OGGM for the region 'RGI60-11.00001' from 1960 to 2020. Use the MultipleFlowlineMassBalance model. Save the plot to 'pred_results/plotting_surface_mass_pred.png'."
+    },
+    {
+      "task_uid": "HB-15::68",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "68",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Visualize conscientiousness patterns in syllogistic reasoning using heatmaps. Process pre-computed weight matrices for high and low conscientiousness groups. Extract and compute a common pattern from these matrices. Generate a figure with t"
+    },
+    {
+      "task_uid": "HB-15::69",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "69",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "For cell samples in the heart cell atlas dataset, filter out lowly expressed genes and plot UMAP results using the top 30 PCA components on the expression data. Save the UMAP visualization as 'pred_results/hca_cell_type_pca.png', with color"
+    },
+    {
+      "task_uid": "HB-15::75",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "75",
+      "revision_id": "9c6e96c9e745",
+      "track": "ai_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Train an amortized Latent Dirichlet Allocation (LDA) model with 10 topics on the PBMC 10K dataset. After training, compute topic proportions for each cell and visualize the topic proportions using UMAP. Save the plot as 'pred_results/topic_"
+    },
+    {
+      "task_uid": "HB-15::76",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "76",
+      "revision_id": "9c6e96c9e745",
+      "track": "ai_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Perform a random forest prospectivity analysis for tin-tungsten deposits in Tasmania. The analysis should focus on training and evaluating a model using Python tools on some mineral ocurrence point data and geo-related evidence raster leaye"
+    },
+    {
+      "task_uid": "HB-15::78",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "78",
+      "revision_id": "9c6e96c9e745",
+      "track": "ai_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Train a neural network model using the pucci dataset to predict the melting temperature (deltaTm) of proteins caused due to the point mutation of one amino acid at chain A. The dataset also contains the PDB files which need to be processed "
+    },
+    {
+      "task_uid": "HB-15::79",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "79",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Using the data provided, compute for each cell the number of genes found in the cell's expression counts. Plot the distribution of this computation using a violin plot. Overlay the violin plot with a strip plot showing the same data. Store "
+    },
+    {
+      "task_uid": "HB-15::80",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "80",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "For the data in provided, plot a scatter plot where the x-axis is the total number of counts per cell and the y-axis is number of genes found in the cell's expression counts. Color each point by the percentage of counts in that cell that ar"
+    },
+    {
+      "task_uid": "HB-15::82",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "82",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "For the given data in 'pbmc_umap/pbmc.h5ad', visualize the dendrogram of the 'bulk_labels' variable. Save the results to 'pred_results/dendrogram.png'"
+    },
+    {
+      "task_uid": "HB-15::83",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "83",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Your task is to analyze urban heat using Kriging interpolation techniques in Python. The analysis should focus on understanding spatial patterns of urban heat islands by using point temperature data and interpolating these values across a c"
+    },
+    {
+      "task_uid": "HB-15::84",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "84",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Assess burn scars using satellite imagery and perform spatial analysis to understand the impact of wildfires. The goal is to use the satellite imagery data from 2014 and 2015 on analyzing burn scars by determining the change in Normalized B"
+    },
+    {
+      "task_uid": "HB-15::85",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "85",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Analyze the given saliva data and compute features that represent sample statistics or distribution (e.g., mean, location of max/min value, skewness) for each subject. Save the computed features along with subject condition as a dictionary "
+    },
+    {
+      "task_uid": "HB-15::88",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "88",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Use data on the locations and related information of fatal car crashes in New York City, along with the GeoJSON data of NYC administrative regions, plot the geographical distribution of fatal crashes in 2016 on a map. Save the figure as 'pr"
+    },
+    {
+      "task_uid": "HB-15::89",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "89",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Use the GeoJSON data about San Francisco street trees and administrative regions, analyze the tree species NULL percentage in different regions, and visualize this analysis in a quadtree format map. Save the figure as 'pred_results/trees_co"
+    },
+    {
+      "task_uid": "HB-15::90",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "90",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Perform Non-negative matrix factorization for the matrices X1 and X2 given in jnmf_data. X1 should be factorized into two matrices W_high and H_high, where the product of W_high and H_high's transpose should be close to X1. Similarly, X2 sh"
+    },
+    {
+      "task_uid": "HB-15::91",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "91",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Use the given matrices W_high and W_low in the jnmf_visualization dataset to visualize the high/common/low consciousness patterns. The high consciousness patterns are those in the second column of W_high, the low consciousness patterns are "
+    },
+    {
+      "task_uid": "HB-15::92",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "92",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Compute a set of importance factors given the factor matrices W_high, W_low, H_high, H_low given in the jnmf_visualization dataset. The factors are the following: 1. common error: one minus the inner product of the first column of W_high an"
+    },
+    {
+      "task_uid": "HB-15::93",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "93",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Using the given matrix data in fit_result_conscientiousness_H_low.npy and fit_result_conscientiousness_H_high.npy, plot the data distributions. Specifically, you should have three plots: the \"high\" split is given by the values in the second"
+    },
+    {
+      "task_uid": "HB-15::94",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "94",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "Single-molecule RDKit graph visualization script has no matching scientific problem node in the 93-node Atlas; excluded from star-map mounting.",
+      "summary_en": "Visuzalize the molecule in the file 'molecule_ZINC001754572633.pkl' with a graph, which is a rdkit.Chem.rdchem.Mol object, using the rdkit and networkx library. You should use orange for Carbon (C) atoms, magenta for Oxygen (O) atoms, and c"
+    },
+    {
+      "task_uid": "HB-15::96",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "96",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Analyze the preprocessed PBMC dataset with precomputed UMAP components for 700 cells and 765 highly variable genes. Compute clusters using the Leiden method and visualize the clustering results with UMAP. Save the figure to \"pred_results/sc"
+    },
+    {
+      "task_uid": "HB-15::99",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "99",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "You should draw three UMAP figures of the data colored by total_counts, n_genes_by_counts, and clusters, respectively. You should put the three figures in one picture, and save it to pred_results/spatial_pred.png."
+    },
+    {
+      "task_uid": "HB-15::100",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "100",
+      "revision_id": "9c6e96c9e745",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "You should visualize the data in spatial coordinates in three figures colored by total_counts, n_genes_by_counts, and clusters, respectively. You should put the three figures in one picture, and save it to pred_results/spatial_2_pred.png."
+    },
+    {
+      "task_uid": "HB-15::101",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "101",
+      "revision_id": "9c6e96c9e745",
+      "track": "ai_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Train a MODNet model for predicting experimental band gap using the examples in the matbench_expt_gap_train dataset. The model could use 150 input features and has 256, 128, 16, 16 neurons in each layer. Use 'elu' as the activation function"
+    },
+    {
+      "task_uid": "HB-15::102",
+      "source_benchmark_id": "HB-15",
+      "source_benchmark": "ScienceAgentBench",
+      "task_id": "102",
+      "revision_id": "9c6e96c9e745",
+      "track": "ai_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Train a MODNet model for predicting the refractive index for materials using examples in the md_ref_index_train file. The MODNet model should use 300 input features and 128, 64, 32 neurons in each layer. Use 'elu' as the activation function"
+    },
+    {
+      "task_uid": "HB-37::s41592-025-02893-y",
+      "source_benchmark_id": "HB-37",
+      "source_benchmark": "NatureBench-Harbor",
+      "task_id": "s41592-025-02893-y",
+      "revision_id": "f942d6baa044",
+      "track": "ai_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Skeleton Keypoint Imputation. Given a training set of complete (no-missing) fixed-length skeleton sequences and a test set of sequences that have been artificially corrupted with gaps, build a model that predicts the missing coordinates. Me"
+    },
+    {
+      "task_uid": "HB-37::s42256-022-00556-7",
+      "source_benchmark_id": "HB-37",
+      "source_benchmark": "NatureBench-Harbor",
+      "task_id": "s42256-022-00556-7",
+      "revision_id": "f942d6baa044",
+      "track": "ai_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Temporal Sequence Modeling with Irregular Sampling. Develop models that process irregularly sampled temporal sequences and make accurate predictions across five diverse settings. * Input: Time-series sequences with irregular sampling interv"
+    },
+    {
+      "task_uid": "HB-37::s42256-023-00611-x",
+      "source_benchmark_id": "HB-37",
+      "source_benchmark": "NatureBench-Harbor",
+      "task_id": "s42256-023-00611-x",
+      "revision_id": "f942d6baa044",
+      "track": "ai_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Categorical Counterfactual Outcome Estimation. Given observational data consisting of treatment assignments, confounders, latent noise variables, and observed outcomes (both factual and counterfactual), train a model that can predict both t"
+    },
+    {
+      "task_uid": "HB-37::s42256-023-00630-8",
+      "source_benchmark_id": "HB-37",
+      "source_benchmark": "NatureBench-Harbor",
+      "task_id": "s42256-023-00630-8",
+      "revision_id": "f942d6baa044",
+      "track": "ai_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Visual Abstract Reasoning on Progressive Matrices. Given RPM test samples, predict the correct answer panel that completes each 3x3 visual matrix. * Input: For each test sample, a NumPy array of shape `(16, 160, 160)` containing 16 grayscal"
+    },
+    {
+      "task_uid": "HB-30::task_008_qpcr_primer_design",
+      "source_benchmark_id": "HB-30",
+      "source_benchmark": "FrontierChallenge",
+      "task_id": "task_008_qpcr_primer_design",
+      "revision_id": "6306f5d07fcd",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Using the local GeneX cDNA, exon-junction annotations, and 33 synthetic background sequences, design 1–3 primer pairs for SYBR Green RT-qPCR relative quantification of mRNA, and submit in-silico quality-control results that can be fully rec"
+    },
+    {
+      "task_uid": "HB-30::task_011_cell_migration_wound_healing",
+      "source_benchmark_id": "HB-30",
+      "source_benchmark": "FrontierChallenge",
+      "task_id": "task_011_cell_migration_wound_healing",
+      "revision_id": "6306f5d07fcd",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Using time-lapse images of cell migration (scratch/wound healing) acquired by bright-field microscopy, quantify the unmigrated area, calculate the cell migration rate, and compare differences between the control and experimental groups."
+    },
+    {
+      "task_uid": "HB-30::task_025_bone_scaffold_microct",
+      "source_benchmark_id": "HB-30",
+      "source_benchmark": "FrontierChallenge",
+      "task_id": "task_025_bone_scaffold_microct",
+      "revision_id": "6306f5d07fcd",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "A bone-repair project has fabricated three β-TCP/GelMA porous scaffold designs, with 3 micro-CT specimens and 3 compression specimens for each design. Read the three-dimensional segmented volumes, voxel/phase descriptions, compression curve"
+    },
+    {
+      "task_uid": "HB-30::task_028_photoredox_quantum_yield",
+      "source_benchmark_id": "HB-30",
+      "source_benchmark": "FrontierChallenge",
+      "task_id": "task_028_photoredox_quantum_yield",
+      "revision_id": "6306f5d07fcd",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Ferrioxalate actinometry, LED spectroscopy, reaction-solution absorption spectroscopy, and replicate quantitative experiments have been completed for a set of blue-light photoredox reactions. Read the raw data in /app/input, calculate the p"
+    },
+    {
+      "task_uid": "HB-30::task_029_extraction_crystallization_balance",
+      "source_benchmark_id": "HB-30",
+      "source_benchmark": "FrontierChallenge",
+      "task_id": "task_029_extraction_crystallization_balance",
+      "revision_id": "6306f5d07fcd",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "The process batch record for a chiral amine intermediate has completed post-reaction workup, liquid–liquid extraction, washing, solvent exchange, hydrochloride salt formation, crystallization, and drying. Read the batch basis, replicate str"
+    },
+    {
+      "task_uid": "HB-30::task_031_tofsims_deuterium_segregation",
+      "source_benchmark_id": "HB-30",
+      "source_benchmark": "FrontierChallenge",
+      "task_id": "task_031_tofsims_deuterium_segregation",
+      "revision_id": "6306f5d07fcd",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "A deuterium-charged CrN/304L steel specimen has undergone positive-ion ToF-SIMS depth profiling at three locations. The attachments provide H, nominal m/z 2, Cr, Fe, N, and matrix-reference ion counts as functions of sputtering time for eac"
+    },
+    {
+      "task_uid": "HB-30::task_033_itc_proton_coupling",
+      "source_benchmark_id": "HB-30",
+      "source_benchmark": "FrontierChallenge",
+      "task_id": "task_033_itc_proton_coupling",
+      "revision_id": "6306f5d07fcd",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "The laboratory measured isothermal titration calorimetry data for the same ligand–receptor system in PIPES, MOPS, HEPES, and TRIS. Three independent titrations were performed in each buffer, and every binding experiment has a dilution blank"
+    },
+    {
+      "task_uid": "HB-30::task_034_nrtl_vle_azeotrope",
+      "source_benchmark_id": "HB-30",
+      "source_benchmark": "FrontierChallenge",
+      "task_id": "task_034_nrtl_vle_azeotrope",
+      "revision_id": "6306f5d07fcd",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "A laboratory vapor–liquid equilibrium still was used to measure phase equilibria for the ethanol–water system near atmospheric pressure. Three independent experiments were conducted for each of 14 compositions. After equilibrium was reached"
+    },
+    {
+      "task_uid": "HB-30::task_036_pfg_nmr_self_association",
+      "source_benchmark_id": "HB-30",
+      "source_benchmark": "FrontierChallenge",
+      "task_id": "task_036_pfg_nmr_self_association",
+      "revision_id": "6306f5d07fcd",
+      "track": "science_track",
+      "reason": "Experimental PFG-NMR diffusion self-association analysis has no dedicated analytical NMR node in the 93-node Atlas; excluded from star-map mounting.",
+      "summary_en": "The research group is investigating whether aromatic urea U17 undergoes reversible self-association in CDCl3. The attachments contain a set of 19F PFG-NMR experimental records at 288.15, 298.15, and 308.15 K, covering three independent samp"
+    },
+    {
+      "task_uid": "HB-30::task_038_hzo_pund_polarization",
+      "source_benchmark_id": "HB-30",
+      "source_benchmark": "FrontierChallenge",
+      "task_id": "task_038_hzo_pund_polarization",
+      "revision_id": "6306f5d07fcd",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "A batch of TiN/Hf0.5Zr0.5O2/TiN ferroelectric capacitors underwent PUND measurements after 1, 10^3, and 10^5 bipolar cycles. The attachments contain the raw voltage-current waveforms for the P, U, N, and D pulses of three devices, independe"
+    },
+    {
+      "task_uid": "HB-30::task_039_epr_ros_pathway",
+      "source_benchmark_id": "HB-30",
+      "source_benchmark": "FrontierChallenge",
+      "task_id": "task_039_epr_ros_pathway",
+      "revision_id": "6306f5d07fcd",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "A photoreaction system was measured by time-resolved DMPO spin-trapping CW-EPR after short-duration irradiation. The attachments contain independent DMPO-OH and DMPO-OOH concentration standards, triplicate reaction spectra from 20–480 s, an"
+    },
+    {
+      "task_uid": "HB-30::task_040_mossbauer_spin_crossover",
+      "source_benchmark_id": "HB-30",
+      "source_benchmark": "FrontierChallenge",
+      "task_id": "task_040_mossbauer_spin_crossover",
+      "revision_id": "6306f5d07fcd",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "The research group performed variable-temperature 57Fe Mössbauer measurements on a batch of Fe(II) spin-crossover samples. The attachments contain three independently acquired transmission spectra at each of six temperatures, together with "
+    },
+    {
+      "task_uid": "HB-30::task_041_chromium_speciation_lcicpms",
+      "source_benchmark_id": "HB-30",
+      "source_benchmark": "FrontierChallenge",
+      "task_id": "task_041_chromium_speciation_lcicpms",
+      "revision_id": "6306f5d07fcd",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "The laboratory measured Cr(III) and Cr(VI) in four food matrices using species-specific isotope-dilution LC-ICP-MS. Before extraction, each sample was spiked separately with a 50Cr-enriched Cr(III) spike and a 53Cr-enriched Cr(VI) spike. Th"
+    },
+    {
+      "task_uid": "HB-30::task_044_asymmetric_reduction_characterization",
+      "source_benchmark_id": "HB-30",
+      "source_benchmark": "FrontierChallenge",
+      "task_id": "task_044_asymmetric_reduction_characterization",
+      "revision_id": "6306f5d07fcd",
+      "track": "science_track",
+      "reason": "Experimental NMR/chiral spectral structure elucidation has no dedicated analytical spectroscopy node in the 93-node Atlas; excluded from star-map mounting.",
+      "summary_en": "An asymmetric reduction experiment yielded a brominated methoxy aryl secondary alcohol. The attachments provide eight candidate structures with the same molecular formula, together with the product’s 1H/13C NMR peak tables, HSQC/COSY/HMBC c"
+    },
+    {
+      "task_uid": "HB-30::task_046_lpbf_meltpool_xct",
+      "source_benchmark_id": "HB-30",
+      "source_benchmark": "FrontierChallenge",
+      "task_id": "task_046_lpbf_meltpool_xct",
+      "revision_id": "6306f5d07fcd",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "An LPBF test coupon measuring 20 mm×20 mm×4 mm has completed 100 manufacturing layers. The attachments contain layer-by-layer segmented scan vectors, coaxial melt-pool samples, an XCT catalog of three-dimensional connected pores, and calibr"
+    },
+    {
+      "task_uid": "HB-30::task_094_qnmr_purity_qc",
+      "source_benchmark_id": "HB-30",
+      "source_benchmark": "FrontierChallenge",
+      "task_id": "task_094_qnmr_purity_qc",
+      "revision_id": "6306f5d07fcd",
+      "track": "science_track",
+      "reason": "Quantitative 1H NMR purity & batch QC workflow has no dedicated analytical QC node in the 93-node Atlas; excluded from star-map mounting.",
+      "summary_en": "Read the quantitative 1H NMR spectra, sample_metadata.csv, and configuration file in /app/input, and perform reference correction, baseline processing, product/internal-standard/impurity integration, purity calculation, and batch-level stat"
+    },
+    {
+      "task_uid": "HB-30::task_102_tlc_suzuki_endpoint",
+      "source_benchmark_id": "HB-30",
+      "source_benchmark": "FrontierChallenge",
+      "task_id": "task_102_tlc_suzuki_endpoint",
+      "revision_id": "6306f5d07fcd",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Read the TLC plate UV images, plate_layout.csv, compound_reference.csv, reaction_sampling.csv, and analysis_config.json in /app/input, and complete the TLC image analysis of the Suzuki coupling reaction. Output analysis.py, plate_qc.csv, tl"
+    },
+    {
+      "task_uid": "HB-30::task_106_kf_solvent_moisture",
+      "source_benchmark_id": "HB-30",
+      "source_benchmark": "FrontierChallenge",
+      "task_id": "task_106_kf_solvent_moisture",
+      "revision_id": "6306f5d07fcd",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Read the volumetric Karl Fischer titration traces, run metadata, standard material information, sample specifications, and analysis_config.json in /app/input, and complete the water determination and release assessment for the anhydrous sol"
+    },
+    {
+      "task_uid": "HB-30::task_108_ldh_purification",
+      "source_benchmark_id": "HB-30",
+      "source_benchmark": "FrontierChallenge",
+      "task_id": "task_108_ldh_purification",
+      "revision_id": "6306f5d07fcd",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Read the Bradford 595 nm endpoint readings, LDH 340 nm kinetic readings, well information, component volumes, candidate pooling schemes, and assay_config.json in /app/input, and evaluate the protein concentration, enzyme activity, and purif"
+    },
+    {
+      "task_uid": "HB-30::task_109_reaction_calorimetry_safety",
+      "source_benchmark_id": "HB-30",
+      "source_benchmark": "FrontierChallenge",
+      "task_id": "task_109_reaction_calorimetry_safety",
+      "revision_id": "6306f5d07fcd",
+      "track": "science_track",
+      "reason": "No reliable Atlas scientific node matched deliverable/title/summary/body rules",
+      "summary_en": "Read the reaction calorimetry time series, run metadata, electrical calibration pulses, process protocols, and analysis_config.json in /app/input, and complete the thermal safety assessment of the semibatch dosing reactions. Under /app/outp"
+    },
+    {
+      "task_uid": "HB-14::find-topk-similiar-chemicals",
+      "source_benchmark_id": "HB-14",
+      "source_benchmark": "SkillsBench (scientific subset)",
+      "task_id": "find-topk-similiar-chemicals",
+      "revision_id": "37db108843a4",
+      "track": "science_track",
+      "reason": "PDF chemical similarity lookup utility has no matching scientific problem node in the 93-node Atlas; excluded from star-map mounting.",
+      "summary_en": "Find the top k similar chemicals in `molecules.pdf` to any chemicals you are given. Write your solution to `/root/workspace/solution.py`. You also need to a Python function `topk_tanimoto_similarity_molecules(target_molecule_name, molecule_"
+    }
+  ]
+}

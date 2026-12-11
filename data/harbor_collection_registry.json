@@ -39,7 +39,7 @@
       "name": "AI4Sci-Bench (Scale Labs)",
       "source_id": "HB-02",
       "official_url": "https://github.com/scaleapi/ai4sci-benchmark-public",
-      "extracted_task_count": 33,
+      "extracted_task_count": 32,
       "pinned_revision": [
         "21658b8b76941e7f934354b37cbad0b768f344bd"
       ],
@@ -62,15 +62,15 @@
         }
       ],
       "raw_extracted_count": 33,
-      "mounted_task_count": 33,
-      "dropped_unmappable_count": 0
+      "mounted_task_count": 32,
+      "dropped_unmappable_count": 1
     },
     {
       "id": "HB-03",
       "name": "Accelerate Bench",
       "source_id": "HB-03",
       "official_url": "https://hub.harborframework.com/datasets/accelerate-bench/accelerate-bench",
-      "extracted_task_count": 20,
+      "extracted_task_count": 22,
       "pinned_revision": [
         "db5ed25aed858fdf4fe95e5cfc685a2265888e18"
       ],
@@ -93,8 +93,8 @@
         }
       ],
       "raw_extracted_count": 32,
-      "mounted_task_count": 20,
-      "dropped_unmappable_count": 12
+      "mounted_task_count": 22,
+      "dropped_unmappable_count": 10
     },
     {
       "id": "HB-04",
@@ -163,7 +163,7 @@
       "name": "AtomisticSkillsBenchmark (MIT)",
       "source_id": "HB-06",
       "official_url": "https://github.com/learningmatter-mit/AtomisticSkillsBenchmark",
-      "extracted_task_count": 31,
+      "extracted_task_count": 28,
       "pinned_revision": [
         "23e5f0a8c5da26ba0f7a550b0ad19827678937b6"
       ],
@@ -186,8 +186,8 @@
         }
       ],
       "raw_extracted_count": 31,
-      "mounted_task_count": 31,
-      "dropped_unmappable_count": 0
+      "mounted_task_count": 28,
+      "dropped_unmappable_count": 3
     },
     {
       "id": "HB-07",
@@ -409,7 +409,7 @@
       "name": "SkillsBench v1.1 (科学子集)",
       "source_id": "HB-14",
       "official_url": "https://hub.harborframework.com/datasets/benchflow/skillsbench",
-      "extracted_task_count": 5,
+      "extracted_task_count": 4,
       "pinned_revision": [
         "37db108843a49bb31a592e37a75e2c40dc3f9749"
       ],
@@ -432,8 +432,8 @@
         }
       ],
       "raw_extracted_count": 5,
-      "mounted_task_count": 5,
-      "dropped_unmappable_count": 0
+      "mounted_task_count": 4,
+      "dropped_unmappable_count": 1
     },
     {
       "id": "HB-15",
@@ -478,7 +478,7 @@
       "name": "BixBench [Harbor Adapter]",
       "source_id": "HB-16",
       "official_url": "https://github.com/Future-House/BixBench",
-      "extracted_task_count": 205,
+      "extracted_task_count": 145,
       "pinned_revision": [
         "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
         "37db108843a49bb31a592e37a75e2c40dc3f9749"
@@ -508,8 +508,8 @@
         }
       ],
       "raw_extracted_count": 205,
-      "mounted_task_count": 205,
-      "dropped_unmappable_count": 0
+      "mounted_task_count": 145,
+      "dropped_unmappable_count": 60
     },
     {
       "id": "HB-17",
@@ -959,7 +959,7 @@
       "name": "FrontierChallenge",
       "source_id": "HB-30",
       "official_url": "https://arxiv.org/abs/2608.24979",
-      "extracted_task_count": 71,
+      "extracted_task_count": 77,
       "pinned_revision": [
         "6306f5d07fcd23c911242a36c6c923e9b2ad19bf"
       ],
@@ -982,8 +982,8 @@
         }
       ],
       "raw_extracted_count": 97,
-      "mounted_task_count": 71,
-      "dropped_unmappable_count": 26
+      "mounted_task_count": 77,
+      "dropped_unmappable_count": 20
     },
     {
       "id": "HB-31",
@@ -1129,7 +1129,7 @@
       "name": "FrontierAI4S",
       "source_id": "HB-36",
       "official_url": "https://github.com/openssi-dev/FrontierAI4S",
-      "extracted_task_count": 20,
+      "extracted_task_count": 19,
       "pinned_revision": [
         "5de32a4bbb16a522bb1481f9e94aec9ac2a4d864"
       ],
@@ -1152,8 +1152,8 @@
         }
       ],
       "raw_extracted_count": 20,
-      "mounted_task_count": 20,
-      "dropped_unmappable_count": 0
+      "mounted_task_count": 19,
+      "dropped_unmappable_count": 1
     },
     {
       "id": "HB-37",
@@ -1632,5 +1632,5 @@
       "dropped_unmappable_count": 0
     }
   ],
-  "active_pool_policy": "Option 1: A-group end-to-end scientific tasks mounted to 93 Atlas nodes only (B-group static QA/formal/SR and unmappable tasks excluded)"
+  "active_pool_policy": "Option 1 (Astra+Sol Round 2 converged): A-group end-to-end scientific tasks mounted to strict single primary Atlas node via order-invariant weighted deliverable scorer; B-group, unmappable BixBench stats capsules, and out-of-atlas analytical QC tasks excluded offline."
 }

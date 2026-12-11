@@ -554,7 +554,7 @@
       <div class="insp-body" id="inspBody"></div>
       <div class="insp-foot">
         <span>AtlasBench² v0.1 · 57 份权威报告溯源</span>
-        <span class="mono">123 文献 · 34 Benchmark</span>
+        <span class="mono" id="inspFootMeta">123 文献 · 30 Benchmark</span>
       </div>
     </aside>
   </div>
@@ -577,7 +577,7 @@
       <h3>02 / 统一三层架构与双轨科学任务准入</h3>
       <p>全站 7 大学科严格统一为 <strong>L0 全学科宇宙 → L1 一级学科（7）→ L2 子领域（23）→ 终端节点（93）→ 双轨科学 Harbor 候选任务（AI Track / Science Track）</strong>。按 AtlasBench² v0.1 准入底线，仅收录自然科学任务，普通非科学类 Kaggle ML（如普通 MLE-bench）已整批排除。</p>
       <h3>03 / 文献证据与“收集 / 实跑 / 认证”三态分明</h3>
-      <p>全图共关联 <strong>123 条去重学术文献与官方出处</strong>、<strong>16 个既有评测平台</strong>与 <strong>34 项外部 Benchmark 索引</strong>；每个节点明确区分“已收集候选任务 / 已有真实沙盒实跑 / 联合 OpenReview 通过认证”三类状态，避免将候选池覆盖度误读为已认证通过率。</p>
+      <p>全图共关联 <strong>123 条去重学术文献与官方出处</strong>、<strong>16 个既有评测平台</strong>与 <strong><span id="guideHbCnt">30</span> 项外部 Benchmark 索引</strong>（严格区分“原生 Harbor 规范 / 已转为 Harbor 规范 / 尚未转为 Harbor 规范”三层）；每个节点明确区分“已收集候选任务 / 已有真实沙盒实跑 / 联合 OpenReview 通过认证”三类状态，避免将候选池覆盖度或宏观参考卡片误读为已认证通过率。</p>
     </div>
   </div>
 </dialog>
@@ -624,7 +624,7 @@
       <div class="notice" style="margin-bottom:12px;">🔬 聚焦收录<strong>端到端科研工作流与科学模型研发</strong> Harbor 任务（AI Track + Science Track），100% 精准挂载至 93 个星图节点；静态单选/读图/纯形式化/无法挂载的任务已归档留痕而不混入星图（<a href="https://github.com/AtlasBench2/AtlasBench2.github.io/blob/main/docs/harbor_collection_audit_log.md" target="_blank" rel="noopener">查看 50 源完整收集与复审留痕报告 ↗</a>）。</div>
       <div class="lib-filter-bar" style="margin-bottom:10px;">
         <button class="icon-btn active" id="hbModeTasksBtn">⬡ 双轨科学候选任务</button>
-        <button class="icon-btn" id="hbModeBenchBtn">🏛️ 来源 Benchmark 索引 (34)</button>
+        <button class="icon-btn" id="hbModeBenchBtn">🏛️ 来源 Benchmark 索引</button>
         <span class="chip" id="hbLibCount">—</span>
       </div>
       <div class="lib-filter-bar" id="hbTasksFilterBar">
@@ -639,9 +639,10 @@
         </select>
       </div>
       <div class="lib-filter-bar hidden" id="hbBenchFilterBar">
-        <button class="icon-btn active" data-hbtier="all">全部来源 (34)</button>
-        <button class="icon-btn" data-hbtier="harbor_ready">Harbor 可执行生态 (28)</button>
-        <button class="icon-btn" data-hbtier="adapter_candidate">外部扩展 Benchmark (6)</button>
+        <button class="icon-btn active" data-hbtier="all">全部来源</button>
+        <button class="icon-btn" data-hbtier="harbor_native">原生 Harbor 规范</button>
+        <button class="icon-btn" data-hbtier="harbor_adapter">已转为 Harbor 规范</button>
+        <button class="icon-btn" data-hbtier="adapter_candidate">尚未转为 Harbor 规范</button>
         <input id="hbLibSearch" type="text" placeholder="搜 Benchmark 名、编号(HB-01)、学科或节点(TG-PHYS-10)…" />
       </div>
       <div id="hbLibList"></div>
@@ -786,6 +787,9 @@
   function taskCard(t) {
     const u = safeUrl(t.url);
     const resStr = formatResourceHint(t.resource_hint);
+    const secHtml = (t.secondary_nodes && t.secondary_nodes.length)
+      ? `<div style="margin-top:5px;font-size:11px;color:var(--text-dim);">${L('跨学科关联参考（不重复计数）：', 'Cross-domain reference (non-counting): ')}${t.secondary_nodes.map(s => `<span class="bid-tag" title="${esc(s.reason || '')}">${esc(s.node_id)}</span>`).join(' ')}</div>`
+      : '';
     return `<article class="ev-card harbor" style="border-left-color:${t.track === 'ai_track' ? 'var(--violet)' : 'var(--emerald)'};">
       <div class="ev-meta">
         <span class="mono">${esc(t.task_id)}</span>
@@ -798,6 +802,7 @@
         ${resStr ? `<span class="pill mono" style="font-size:10px;padding:1px 6px;">⚙️ ${esc(resStr)}</span>` : ''}
       </div>
       <p style="margin-top:6px;">${renderSummaryHtml(IS_EN ? t.summary_en : t.summary_zh)}</p>
+      ${secHtml}
       ${u ? `<a class="ev-link" href="${u}" target="_blank" rel="noopener">${L('查看固定 Commit 源码 ↗', 'View Pinned Source ↗')}</a>` : ''}
     </article>`;
   }
@@ -851,9 +856,9 @@
     partial:    { label: L('已有评测框架', 'Eval Framework'),   dark: '#A78BFA', light: '#7C3AED', ring: '#DDD6FE', pill: 'violet' },
     restricted: { label: L('受限访问', 'Restricted Access'),       dark: '#FB7185', light: '#E11D48', ring: '#FECDD3', pill: 'rose' },
     tool:              { label: L('基础支撑工具', 'Core Tooling'),   dark: '#38BDF8', light: '#0284C7', ring: '#BAE6FD', pill: 'blue' },
-    harbor_native:     { label: L('Harbor 任务生态', 'Harbor Ecosystem'), dark: '#2DD4BF', light: '#0D9488', ring: '#99F6E4', pill: 'emerald' },
-    harbor_adapter:    { label: L('Harbor 任务生态', 'Harbor Ecosystem'), dark: '#C084FC', light: '#7C3AED', ring: '#E9D5FF', pill: 'violet' },
-    adapter_candidate: { label: L('外部扩展 Benchmark', 'External Benchmark'), dark: '#FBBF24', light: '#D97706', ring: '#FDE68A', pill: 'amber' }
+    harbor_native:     { label: L('原生 Harbor 规范', 'Native Harbor'), dark: '#2DD4BF', light: '#0D9488', ring: '#99F6E4', pill: 'emerald' },
+    harbor_adapter:    { label: L('已转为 Harbor 规范', 'Converted to Harbor'), dark: '#C084FC', light: '#7C3AED', ring: '#E9D5FF', pill: 'violet' },
+    adapter_candidate: { label: L('尚未转为 Harbor 规范', 'Not Yet Harbor'), dark: '#FBBF24', light: '#D97706', ring: '#FDE68A', pill: 'amber' }
   };
 
   const DOM_COLOR = {
@@ -1727,10 +1732,12 @@
     const relCls = ed ? (REL_PILL[ed.relation_type] || 'amber') : '';
     const isNC = (hb.license || '').includes('NC') || (hb.license || '').includes('Noncommercial');
     const isGated = (hb.gated || '').startsWith('是') || (hb.gated || '').startsWith('部分门控') || /^yes\b|^partially gated/i.test(hb.gated || '');
+    const taskCnt = HARBOR_TASKS.filter(t => t.source_benchmark_id === hb.id).length;
     return `<article class="ev-card harbor" style="border-left-color:${themeCol(ht)};">
       <div class="ev-meta"><span class="mono">[${esc(hb.id)}]</span><span class="pill ${ht.pill}" style="padding:1px 7px;font-size:10.5px;">${esc(ht.label)}</span></div>
       <b>${esc(hb.name)}</b>
       <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;">
+        <span class="pill ${taskCnt ? 'emerald' : ''} mono" style="font-size:10px;padding:1px 7px;">${taskCnt ? L(`已挂载 ${taskCnt} 道候选任务`, `${taskCnt} Mounted Tasks`) : L('宏观生态参考 · 0 题', 'Macro Reference · 0 Tasks')}</span>
         ${ed ? `<span class="pill ${relCls}" style="font-size:10px;padding:1px 7px;">${esc(ed.relation_type)}</span>` : ''}
         <span class="pill blue" style="font-size:10px;padding:1px 6px;">${esc(hb.nature)}</span>
         <span class="pill ${isNC ? 'rose' : ''}" style="font-size:10px;padding:1px 6px;">${L('许可：', 'License: ')}${esc((hb.license || '').slice(0, 34))}${(hb.license || '').length > 34 ? '…' : ''}</span>
@@ -1923,7 +1930,7 @@
           <button class="row-link" id="quickAuthLib" style="border-color:rgba(56,189,248,0.42);color:var(--accent);"><span>${L('🏛️ 查看全部 57 份权威来源完整榜单', '🏛️ Browse All 57 Authoritative Reports')}</span><span>${L('浏览 ↗', 'Open ↗')}</span></button>
         </div>
         <div class="sec-card"><div class="sec-title"><span><span class="idx">03</span>${L('一键直达核心视图', 'Quick Navigation')}</span></div>
-          <button class="row-link" id="quickHbLib"><span>${L('⬡ 打开 34 项外部 Benchmark / Harbor 生态库', '⬡ Open 34 External Benchmarks / Harbor Registry')}</span><span>${L('浏览 ↗', 'Open ↗')}</span></button>
+          <button class="row-link" id="quickHbLib"><span>${L(`⬡ 打开 ${HB_LIST.length} 项外部 Benchmark / Harbor 生态库`, `⬡ Open ${HB_LIST.length} External Benchmarks / Harbor Registry`)}</span><span>${L('浏览 ↗', 'Open ↗')}</span></button>
           <button class="row-link" id="quickBio"><span>${L(`🧬 下钻生命科学五大主干 (${D.lifesci55.length} 节点)`, `🧬 Explore Life Sciences (5 Trunks · ${D.lifesci55.length} Nodes)`)}</span><span>${L('进入 ↗', 'Enter ↗')}</span></button>
           <button class="row-link" id="quickChem"><span>${L('⚗️ 下钻化学与材料 (10 节点)', '⚗️ Explore Chemistry & Materials (10 Nodes)')}</span><span>${L('进入 ↗', 'Enter ↗')}</span></button>
           <button class="row-link" id="quickPhys"><span>${L('⚛️ 下钻物理与天文 (13 节点)', '⚛️ Explore Physics & Astronomy (13 Nodes)')}</span><span>${L('进入 ↗', 'Enter ↗')}</span></button>
@@ -2388,6 +2395,25 @@
     });
     const mBtn = $('hbModeTasksBtn');
     if (mBtn) mBtn.textContent = L(`⬡ 双轨科学候选任务 (${HARBOR_TASKS.length})`, `⬡ Dual-Track Scientific Tasks (${HARBOR_TASKS.length})`);
+    const bBtn = $('hbModeBenchBtn');
+    if (bBtn) bBtn.textContent = L(`🏛️ 来源 Benchmark 索引 (${HB_LIST.length})`, `🏛️ Source Benchmarks (${HB_LIST.length})`);
+    if ($('inspFootMeta')) $('inspFootMeta').textContent = L(`${D.sources.length} 文献 · ${HB_LIST.length} Benchmark`, `${D.sources.length} Refs · ${HB_LIST.length} Benchmarks`);
+    if ($('guideHbCnt')) $('guideHbCnt').textContent = String(HB_LIST.length);
+    const tCnt = {
+      all: HB_LIST.length,
+      harbor_native: HB_LIST.filter(h => h.tier === 'harbor_native').length,
+      harbor_adapter: HB_LIST.filter(h => h.tier === 'harbor_adapter').length,
+      adapter_candidate: HB_LIST.filter(h => h.tier === 'adapter_candidate').length
+    };
+    const tierLabelsBtn = {
+      all: L(`全部来源 (${tCnt.all})`, `All Sources (${tCnt.all})`),
+      harbor_native: L(`原生 Harbor 规范 (${tCnt.harbor_native})`, `Native Harbor (${tCnt.harbor_native})`),
+      harbor_adapter: L(`已转为 Harbor 规范 (${tCnt.harbor_adapter})`, `Converted to Harbor (${tCnt.harbor_adapter})`),
+      adapter_candidate: L(`尚未转为 Harbor 规范 (${tCnt.adapter_candidate})`, `Not Yet Harbor (${tCnt.adapter_candidate})`)
+    };
+    document.querySelectorAll('[data-hbtier]').forEach(b => {
+      if (tierLabelsBtn[b.dataset.hbtier]) b.textContent = tierLabelsBtn[b.dataset.hbtier];
+    });
   })();
 
   function renderHarborLib() {
@@ -2429,6 +2455,7 @@
               const nd = nodeById(nid);
               return `<button class="bid-tag" style="cursor:pointer;" data-hb-jump="${esc(nid)}">${esc(nid)}${nd ? ' · ' + esc(nd.short) : ''} ↗</button>`;
             }).join('') : `<span class="pill amber" style="font-size:10px;padding:1px 6px;">${L('待映射', 'Unmapped')}</span>`}
+            ${(t.secondary_nodes && t.secondary_nodes.length) ? `<span style="color:var(--text-dim);margin-left:6px;">${L('关联参考（不计数）：', 'Ref (non-counting): ')}</span>` + t.secondary_nodes.map(s => `<button class="bid-tag" style="cursor:pointer;opacity:.85;" data-hb-jump="${esc(s.node_id)}" title="${esc(s.reason || '')}">${esc(s.node_id)} ↗</button>`).join('') : ''}
           </div>
         </article>`;
       }).join('') : `<div class="notice">${L('没有符合筛选条件的 Harbor 任务。', 'No matching Harbor tasks found.')}</div>`)
@@ -2439,8 +2466,7 @@
     } else {
       const kw = ($('hbLibSearch')?.value || '').trim().toLowerCase();
       const list = HB_LIST.filter(h => {
-        if (hbTierFilter === 'harbor_ready' && !(h.tier === 'harbor_native' || h.tier === 'harbor_adapter')) return false;
-        if (hbTierFilter === 'adapter_candidate' && h.tier !== 'adapter_candidate') return false;
+        if (hbTierFilter !== 'all' && h.tier !== hbTierFilter) return false;
         if (!kw) return true;
         return (h.id + ' ' + h.name + ' ' + h.tier_label + ' ' + h.nature + ' ' + h.scale + ' ' + h.license + ' ' + h.gated + ' ' + h.benchmark_version + ' ' + h.domains.join(' ') + ' ' + h.nodes.join(' ') + ' ' + h.evidence_note).toLowerCase().includes(kw);
       });
@@ -2456,7 +2482,7 @@
             <div><span class="mono" style="font-size:11px;color:var(--accent);margin-right:8px;">${esc(h.id)}</span><b>${u1 ? `<a href="${u1}" target="_blank" rel="noopener">${esc(h.name)} ↗</a>` : esc(h.name)}</b></div>
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <span class="pill ${ht.pill}" style="font-size:10.5px;padding:1.5px 7px;">${esc(ht.label)}</span>
-              ${taskCnt ? `<span class="pill emerald mono" style="font-size:10.5px;padding:1.5px 7px;">${L(`已收录 ${taskCnt} 道具体任务`, `${taskCnt} Indexed Tasks`)}</span>` : ''}
+              <span class="pill ${taskCnt ? 'emerald' : ''} mono" style="font-size:10.5px;padding:1.5px 7px;">${taskCnt ? L(`已挂载 ${taskCnt} 道候选任务`, `${taskCnt} Mounted Tasks`) : L('仅宏观生态参考 · 0 题', 'Macro Reference · 0 Tasks')}</span>
               <span class="pill blue" style="font-size:10.5px;padding:1.5px 7px;">${esc(h.nature)}</span>
               ${isNC ? `<span class="pill rose" style="font-size:10.5px;padding:1.5px 7px;">${L('非商业许可', 'Non-Commercial')}</span>` : ''}
               ${isGated ? `<span class="pill amber" style="font-size:10.5px;padding:1.5px 7px;">${L('门控/条件访问', 'Gated Access')}</span>` : ''}
@@ -2738,7 +2764,12 @@
       $('hbTaskTrackSel').options[2].textContent = '🔬 Science Track (Workflows)';
     }
     if ($('hbTaskSourceSel') && $('hbTaskSourceSel').options[0]) $('hbTaskSourceSel').options[0].textContent = 'All Source Benchmarks';
-    const hMap = { all: 'All Sources (34)', harbor_ready: 'Harbor Ready (28)', adapter_candidate: 'External Benchmarks (6)' };
+    const hMap = {
+      all: `All Sources (${HB_LIST.length})`,
+      harbor_native: `Native Harbor (${HB_LIST.filter(h => h.tier === 'harbor_native').length})`,
+      harbor_adapter: `Converted to Harbor (${HB_LIST.filter(h => h.tier === 'harbor_adapter').length})`,
+      adapter_candidate: `Not Yet Harbor (${HB_LIST.filter(h => h.tier === 'adapter_candidate').length})`
+    };
     document.querySelectorAll('[data-hbtier]').forEach(b => { if (hMap[b.dataset.hbtier]) b.textContent = hMap[b.dataset.hbtier]; });
     $('hbLibSearch').placeholder = 'Search benchmark name, license, discipline, or node ID…';
 

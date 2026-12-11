@@ -228,3 +228,37 @@ python3 scripts/build_harbor_tasks.py --verify-links
 ### 3. LaTeX / Markdown 展示乱码清洗与前端安全渲染
 - 对全部简介执行 Unicode 数学符号规范化（`\tau→τ`、`\varepsilon→ε`、`\sum→∑`、`\le→≤`、`\ket{ψ}→|ψ⟩` 等），清除原始 `$` 定界符、未闭合 `$` 与裸 `**` Markdown 标记（实测 989 题中裸 LaTeX 命令 = **0**、裸 `**` = **0**、不匹配反引号 = **0**）。
 - [atlas.html](file:///home/zhujunwen/tb-science/SciModel.github.io/atlas.html) 新增 `renderSummaryHtml()`，先严格 HTML 转义防 XSS，再将行内 `` `code` `` 渲染为清爽等宽胶囊 `<code class="inline-code">`，彻底消除卡片展示乱码。
+
+
+---
+
+## 单主节点加权分类器升级、宏观生态索引清理与三层 Harbor 规范收敛留痕（2026-12-11）
+
+本轮围绕「单主节点挂载严谨性」与「宏观 Benchmark 生态索引去留及三层分类口径」，分别与 **Astra (`codex/gpt-6.2-astra`)**、**Sol (`codex/gpt-6.1-sol`)** 完成两轮独立审核与思维碰撞，并全量落地验证。
+
+### 1. 与 Astra 两轮思维碰撞定稿：顺序无关加权单主节点分类器
+
+- **彻底消除规则顺序偏置**：原线性 `hits[:1]` 倒序 `RULES` 会导致 272/987（27.6%）任务翻转。新版 [build_harbor_tasks.py](../scripts/build_harbor_tasks.py) 升级为**交付物优先的加权单主节点打分器**（标题+英文摘要去重合计最高 `+4`、白名单目录 `+3`、去重正文 `+1`、具体交付物/评分目标 `+2`，同分仅走显式已核验节点对优先级表），线上严格断言 `len(node_ids) == 1` 且倒序 `RULES` 翻转数 = **0 / 931**。
+- **7 项核心精度修复（17/17 验收用例全部 PASS）**：
+  1. 收紧无领域限定生物词：`coexist`（`tess-transit-vetting → TG-PHYS-08`、`xrd-multiphase-qpa → TG-CHEM-01B`）、`soil`（`hbv-calibration-1 → TG-EARTH-02`）、`differentiation`（`task_043_antisolvent_crystallization → TG-CHEM-06`）、`volcano (?!plot)`（防 RNA-seq 火山图误入地质）。
+  2. 保护疾病预测目标并释放非癌症交付物：`HB-37::s41551-024-01312-5` 与 `HB-10` 20 道肿瘤切片识别题稳守 `LF-BIO-38`；同时收紧 `immun*` 排除 `immunofluorescence`/`immunohistochem*`/`immunopeptidomics`，将 `KRAS G12C` 隐蔽口袋（`LF-BIO-06`）、空间域分割（`LF-BIO-16`）、单细胞转录组→表面蛋白预测（`LF-BIO-19`）、逆蛋白折叠（`LF-BIO-11`）等归位其真实交付节点。
+  3. 收紧结构/亲和力/电池词：有机过渡态 3D 生成 → `TG-CHEM-01A`、分子-沸石结合亲和力 → `TG-CHEM-01A`、`algotune-battery-scheduling` → `TG-ENG-02`。
+  4. 去除 KramaBench `STORM-AI/` 文件夹名误触：12/12 天文空间天气题归位 `TG-PHYS-07B`，21/21 野火题归位 `TG-EARTH-05`。
+  5. **取消 BixBench (`HB-16`) 兜底映射**：原 119 道兜底题按真实生信交付物重判（差分表达/甲基化/通路富集 → `LF-BIO-19`、PhyKIT/MAFFT/GATK → `LF-BIO-25`、良性体细胞变异判定 → `LF-BIO-09`），无可靠星图节点的 60 道纯统计/菌落形态/临床年龄逻辑回归题（如 `bix-18/19/41/51/54`）移出星图并离线留痕。
+  6. **取消 `TG-CHEM-08` 兜底收容（49 → 0 题）**：ORCA/PySCF/NEVPT2/DFT/AIMD/TS/NEB 量子化学任务归位 `TG-CHEM-01A`，有机反应与分子逆向设计/属性预测归位 `TG-CHEM-02`，明确蛋白靶标归位 `LF-BIO-06`；无对应星图节点的质谱检索（`HB-36::mass-spectrometry-molecule-retrieval`，保留 FrontierAI4S AI Track 离线出处）与 qNMR 纯度质控（`HB-30::task_094_qnmr_purity_qc`）等明确剔除并写入 [harbor_excluded_tasks.json](../data/harbor_excluded_tasks.json)。
+  7. **可选不计数 `secondary_nodes` 白名单**：仅对 7 道 `HB-07`（Autonomous Science Bench）闭环实验任务按 `(task_uid, revision_id)` 配置人工核验副节点与逐题闭环证据，主挂 `TG-CS-05`，副节点不参与任何节点计数。
+- **最终单题规模**：**931 道**端到端双轨科学任务（AI Track **133** · Science Track **798**），覆盖 **20 个活跃来源**、**57 / 93 个星图节点**，所有节点任务数之和严格等于 931；177 道无可靠匹配任务完整记录于 [harbor_excluded_tasks.json](../data/harbor_excluded_tasks.json)。
+
+### 2. 与 Sol 两轮思维碰撞定稿：宏观 Benchmark 生态索引清理与三层 Harbor 规范
+
+- **删除 8 项宏观卡片**（从 `atlas_base.json`、`atlas_base_en.json` 及各节点 `ext_benches`/`ext_edges` 彻底清除，仅留离线收集台账）：
+  - C 组 5 项非科学/通用 ML/临床业务：`HB-18 MedAgentBench`、`HB-23 SLDBench`、`HB-24 ResearchCodeBench`、`HB-26 MLE-bench`、`HB-33 PaperBench`；
+  - B 组 3 项静态问答/读图单选：`HB-08 COMPOSITE-STEM`、`HB-17 LAB-Bench FigQA`、`HB-28 IneqMath`（且不新增 `HB-40 GPQA Diamond`）。
+- **保留与补全（最终共 30 项宏观卡片，ZH/EN 100% 同步）**：
+  - 保留 B 组 2 项可执行/形式化参考卡片（明确标为“仅宏观生态参考 · 0 题”，绝不计入端到端任务覆盖）：`HB-19 SciCode`（80 个多步骤顺序科学计算编码对照）、`HB-12 AutoformBench`（仅 `TG-MATH-06` 形式化陈述参考，不宣称定理证明覆盖）；
+  - 保留 D 组全部 7 项（`HB-05, HB-11, HB-27, HB-29, HB-31, HB-32, HB-34`），全部主入口实测 HTTP 200（`HB-05` 论文/说明链接切换为 HTTP 200 的 `phylo.bio` 官方技术说明）；
+  - 补全 4 项新增宏观卡片：`HB-36 FrontierAI4S`（19 题）、`HB-37 NatureBench-Harbor`（86 题）、`HB-41 KramaBench 科学子集`（62 题）、`HB-38 LLM-SRBench`（0 题参考卡：审计发现上游固定版 adapter 将 train/test CSV 一同拷入 `/data/` 存在测试集泄露风险且 `R²≥0.95` 截断，暂缓入单题池待修复并精选抽样）。
+- **明确三层 Harbor 规范分类（30 项 = 11 + 14 + 5）**：
+  - **原生 Harbor 规范（11 项）**：`HB-01, HB-02, HB-03, HB-04, HB-06, HB-07, HB-10, HB-13, HB-14, HB-30, HB-36`；
+  - **已转为 Harbor 规范（14 项）**：`HB-05, HB-09, HB-12, HB-15, HB-16, HB-19, HB-20, HB-21, HB-22, HB-25, HB-27, HB-37, HB-38, HB-41`；
+  - **尚未转为 Harbor 规范（5 项）**：`HB-11`（明确标注“未发现公开可核验 Harbor 包：论文声称原生但代码仓 404”）、`HB-29, HB-31, HB-32, HB-34`。
