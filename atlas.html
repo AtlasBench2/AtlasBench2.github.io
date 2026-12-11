@@ -380,11 +380,19 @@
   .ev-bids { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
   .bid-tag { font-family: var(--font-mono); font-size: 10.5px; padding: 2px 7px; border-radius: 5px; background: var(--violet-soft); color: var(--violet); border: 1px solid rgba(192,132,252,0.28); }
 
-  .kv-list { display: flex; flex-direction: column; gap: 6px; }
-  .kv-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 5px 0; border-bottom: 1px dashed var(--border); font-size: 12.5px; }
+  .kv-list { display: flex; flex-direction: column; gap: 4px; }
+  .kv-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 12.5px; }
   .kv-row:last-child { border-bottom: none; }
-  .kv-row span { color: var(--text-muted); }
-  .kv-row strong { color: var(--text); font-weight: 600; text-align: right; }
+  .kv-row span { color: var(--text-muted); white-space: nowrap; flex-shrink: 0; }
+  .kv-row strong { color: var(--text); font-weight: 600; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .kv-sub { font-size: 11.5px; color: var(--text-dim); text-align: right; margin-top: -2px; padding-bottom: 4px; font-family: var(--font-mono); }
+  .src-list { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; }
+  .src-item { padding: 7px 0; border-bottom: 1px dashed var(--border); display: flex; flex-direction: column; gap: 3px; }
+  .src-item:last-child { border-bottom: none; }
+  .src-item-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .src-item-name { font-size: 12.5px; font-weight: 600; color: var(--text); white-space: nowrap; }
+  .src-item-cnt { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .src-item-desc { font-size: 11.5px; color: var(--text-muted); line-height: 1.45; }
 
   .notice { padding: 10px 12px; border-radius: 9px; font-size: 11.8px; line-height: 1.65; background: var(--amber-soft); border: 1px solid rgba(251,191,36,0.26); color: var(--text-2); }
   .row-link { width: 100%; text-align: left; padding: 9px 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--text-2); font-size: 12.5px; font-weight: 500; border-bottom: 1px solid var(--border); }
@@ -827,12 +835,15 @@
   if ($('hbBtnCnt')) $('hbBtnCnt').textContent = (HARBOR_TASKS.length || HB_LIST.length) + ' ↗';
 
   const STATUS_COLOR = {
-    '已突破': { dark: '#34D399', light: '#059669', pill: 'emerald', en: 'Breakthrough' },
-    '进展中': { dark: '#FBBF24', light: '#D97706', pill: 'amber', en: 'In Progress' },
-    '未攻克': { dark: '#94A3B8', light: '#475569', pill: '', ring: true, en: 'Open Challenge' },
-    '工具层': { dark: '#38BDF8', light: '#0284C7', pill: 'blue', diamond: true, en: 'Tooling Layer' }
+    '已突破': { dark: '#34D399', light: '#059669', pill: 'emerald', zh: '已突破', en: 'Breakthrough' },
+    '进展中': { dark: '#FBBF24', light: '#D97706', pill: 'amber', zh: '进展中', en: 'In Progress' },
+    '未攻克': { dark: '#94A3B8', light: '#475569', pill: '', ring: true, zh: '尚无突破', en: 'No Breakthrough' },
+    '工具层': { dark: '#38BDF8', light: '#0284C7', pill: 'blue', diamond: true, zh: '工具层', en: 'Tooling Layer' }
   };
-  const tStatus = s => IS_EN ? ((STATUS_COLOR[s] && STATUS_COLOR[s].en) || s) : s;
+  const tStatus = s => {
+    const m = STATUS_COLOR[s];
+    return m ? (IS_EN ? m.en : m.zh) : s;
+  };
 
   const LAYER_STYLE = {
     '科学问题':        { pill: 'emerald', short: L('科学问题', 'Scientific Problem') },
@@ -1908,32 +1919,49 @@
       const recTotal = Object.keys(D.records || {}).length;
       const aiTrackCnt = HARBOR_TASKS.filter(t => t.track === 'ai_track').length;
       const sciTrackCnt = HARBOR_TASKS.filter(t => t.track === 'science_track').length;
+      const catCnt = c => AUTH_LIST.filter(x => x.cat === c).reduce((s, x) => s + x.count, 0);
       head = `<div class="insp-path"><span>ATLASBENCH² V0.1</span></div><h2>${L('全学科科学问题星图总览', 'All-Discipline Scientific Problem Atlas')}</h2><div class="pills"><span class="pill emerald"><i></i>${L(`7 学科 · 23 子领域 · ${ALL_NODES.length} 节点`, `7 Disciplines · 23 Subfields · ${ALL_NODES.length} Nodes`)}</span><span class="pill accent">${L(`57 份权威报告 · ${recTotal} 原题`, `57 Reports · ${recTotal} Questions`)}</span><span class="pill blue">${L(`${D.sources.length} 文献`, `${D.sources.length} References`)}</span><span class="pill violet">${L(`${HARBOR_TASKS.length} 候选任务`, `${HARBOR_TASKS.length} Candidate Tasks`)}</span></div>`;
       body = `
         <div class="sec-card"><div class="sec-title"><span><span class="idx">01</span>${L('全学科前沿进展与双轨候选池', 'Frontier Progress & Dual-Track Pool')}</span></div>
           <div class="kv-list">
-            <div class="kv-row"><span>🟢 ${L('已突破', 'Breakthrough')}</span><strong>${L(`${cntLit} 项（蛋白三维静态结构）`, `${cntLit} (Static 3D Protein Structure)`)}</strong></div>
-            <div class="kv-row"><span>🟡 ${L('进展中', 'In Progress')}</span><strong>${L(`${cntProg} 项（含 3 综合 Benchmark + 4 方法层）`, `${cntProg} (incl. 3 Benchmarks + 4 Methods)`)}</strong></div>
-            <div class="kv-row"><span>⚫ ${L('未攻克', 'Open Challenge')}</span><strong>${L(`${cntOpen} 项（核心长期机理与基础理论）`, `${cntOpen} (Core Mechanisms & Theory)`)}</strong></div>
-            <div class="kv-row"><span>⬡ ${L('双轨科学候选池', 'Dual-Track Scientific Pool')}</span><strong>${L(`${HARBOR_TASKS.length} 道（AI Track ${aiTrackCnt} · Science Track ${sciTrackCnt}）`, `${HARBOR_TASKS.length} (AI Track ${aiTrackCnt} · Science Track ${sciTrackCnt})`)}</strong></div>
+            <div class="kv-row"><span>🟢 ${L('已突破', 'Breakthrough')}</span><strong>${L(`${cntLit} 项`, `${cntLit}`)}</strong></div>
+            <div class="kv-row"><span>🟡 ${L('进展中', 'In Progress')}</span><strong>${L(`${cntProg} 项`, `${cntProg}`)}</strong></div>
+            <div class="kv-row"><span>⚫ ${L('尚无突破', 'No Breakthrough')}</span><strong>${L(`${cntOpen} 项`, `${cntOpen}`)}</strong></div>
+            <div class="kv-row" style="border-bottom:none;padding-bottom:2px;"><span>⬡ ${L('双轨科学候选池', 'Dual-Track Scientific Pool')}</span><strong>${L(`${HARBOR_TASKS.length} 道`, `${HARBOR_TASKS.length}`)}</strong></div>
+            <div class="kv-sub">AI Track ${aiTrackCnt} · Science Track ${sciTrackCnt}</div>
           </div>
         </div>
         <div class="sec-card" style="border-color:rgba(56,189,248,0.34);">
-          <div class="sec-title"><span><span class="idx">02</span>${L(`权威问题来源（57 份报告 · ${recTotal} 原题）`, `Authoritative Sources (57 Reports · ${recTotal} Questions)`)}</span></div>
-          <div class="kv-list" style="margin-bottom:8px;">
-            <div class="kv-row"><span>🌍 ${L('全球综合难题榜单', 'Global Grand Challenges')}</span><strong>${L('Science 125 · NAE · 千禧年难题 (87)', 'Science 125 · NAE · Millennium Prize (87)')}</strong></div>
-            <div class="kv-row"><span>🇨🇳 ${L('中国权威科学清单', 'China National Priorities')}</span><strong>${L('中国科协 2021–2026 · NSFC 指南 (69)', 'CAST 2021–2026 · NSFC Guides (69)')}</strong></div>
-            <div class="kv-row"><span>🤖 ${L('AI4Sci 战略报告', 'AI4Sci Strategy Reports')}</span><strong>${L('DOE · Cell 虚拟细胞 · Nature · 皇家学会 (52)', 'DOE · Cell Virtual Cell · Nature · Royal Soc. (52)')}</strong></div>
-            <div class="kv-row"><span>🔭 ${L('学科十年规划', 'Decadal Surveys')}</span><strong>EMBL · NIH BRAIN · NASEM · IPCC (160)</strong></div>
-            <div class="kv-row"><span>🧪 ${L('国际开源 Benchmark', 'Open Scientific Benchmarks')}</span><strong>${L('The Well · OpenProblems · CASP16 等 (115)', 'The Well · OpenProblems · CASP16, etc. (115)')}</strong></div>
+          <div class="sec-title"><span><span class="idx">02</span>${L('权威问题来源', 'Authoritative Sources')}</span><span class="mono" style="font-size:11px;color:var(--text-dim);">${L(`57 份报告 · ${recTotal} 题`, `57 Reports · ${recTotal}`)}</span></div>
+          <div class="src-list">
+            <div class="src-item">
+              <div class="src-item-top"><span class="src-item-name">🌍 ${L('全球综合难题', 'Global Challenges')}</span><span class="src-item-cnt">${L(`${catCnt('global')} 题`, `${catCnt('global')}`)}</span></div>
+              <div class="src-item-desc">${L('Science 125 · NAE · 千禧年难题', 'Science 125 · NAE · Millennium Prize')}</div>
+            </div>
+            <div class="src-item">
+              <div class="src-item-top"><span class="src-item-name">🇨🇳 ${L('中国权威清单', 'China Priorities')}</span><span class="src-item-cnt">${L(`${catCnt('china')} 题`, `${catCnt('china')}`)}</span></div>
+              <div class="src-item-desc">${L('中国科协 2021–2026 · NSFC 指南', 'CAST 2021–2026 · NSFC Guides')}</div>
+            </div>
+            <div class="src-item">
+              <div class="src-item-top"><span class="src-item-name">🤖 ${L('AI4Sci 战略报告', 'AI4Sci Reports')}</span><span class="src-item-cnt">${L(`${catCnt('ai4sci')} 题`, `${catCnt('ai4sci')}`)}</span></div>
+              <div class="src-item-desc">${L('DOE · Cell 虚拟细胞 · Nature · 皇家学会', 'DOE · Cell Virtual Cell · Nature · Royal Soc.')}</div>
+            </div>
+            <div class="src-item">
+              <div class="src-item-top"><span class="src-item-name">🔭 ${L('学科十年规划', 'Decadal Surveys')}</span><span class="src-item-cnt">${L(`${catCnt('decadal')} 题`, `${catCnt('decadal')}`)}</span></div>
+              <div class="src-item-desc">EMBL · NIH BRAIN · NASEM · IPCC</div>
+            </div>
+            <div class="src-item">
+              <div class="src-item-top"><span class="src-item-name">🧪 ${L('国际开源 Benchmark', 'Open Benchmarks')}</span><span class="src-item-cnt">${L(`${catCnt('bench')} 题`, `${catCnt('bench')}`)}</span></div>
+              <div class="src-item-desc">${L('The Well · OpenProblems · CASP16 等', 'The Well · OpenProblems · CASP16, etc.')}</div>
+            </div>
           </div>
-          <button class="row-link" id="quickAuthLib" style="border-color:rgba(56,189,248,0.42);color:var(--accent);"><span>${L('🏛️ 查看全部 57 份权威来源完整榜单', '🏛️ Browse All 57 Authoritative Reports')}</span><span>${L('浏览 ↗', 'Open ↗')}</span></button>
+          <button class="row-link" id="quickAuthLib" style="border-color:rgba(56,189,248,0.42);color:var(--accent);"><span>${L('🏛️ 查看全部 57 份权威来源', '🏛️ Browse All 57 Authoritative Reports')}</span><span>${L('浏览 ↗', 'Open ↗')}</span></button>
         </div>
         <div class="sec-card"><div class="sec-title"><span><span class="idx">03</span>${L('一键直达核心视图', 'Quick Navigation')}</span></div>
-          <button class="row-link" id="quickHbLib"><span>${L(`⬡ 打开 ${HB_LIST.length} 项外部 Benchmark / Harbor 生态库`, `⬡ Open ${HB_LIST.length} External Benchmarks / Harbor Registry`)}</span><span>${L('浏览 ↗', 'Open ↗')}</span></button>
-          <button class="row-link" id="quickBio"><span>${L(`🧬 下钻生命科学五大主干 (${D.lifesci55.length} 节点)`, `🧬 Explore Life Sciences (5 Trunks · ${D.lifesci55.length} Nodes)`)}</span><span>${L('进入 ↗', 'Enter ↗')}</span></button>
-          <button class="row-link" id="quickChem"><span>${L('⚗️ 下钻化学与材料 (10 节点)', '⚗️ Explore Chemistry & Materials (10 Nodes)')}</span><span>${L('进入 ↗', 'Enter ↗')}</span></button>
-          <button class="row-link" id="quickPhys"><span>${L('⚛️ 下钻物理与天文 (13 节点)', '⚛️ Explore Physics & Astronomy (13 Nodes)')}</span><span>${L('进入 ↗', 'Enter ↗')}</span></button>
+          <button class="row-link" id="quickHbLib"><span>${L(`⬡ 打开 ${HB_LIST.length} 项 Benchmark / Harbor 生态库`, `⬡ Open ${HB_LIST.length} Benchmarks / Harbor Registry`)}</span><span>${L('浏览 ↗', 'Open ↗')}</span></button>
+          <button class="row-link" id="quickBio"><span>${L(`🧬 生命科学 · ${D.lifesci55.length} 节点`, `🧬 Life Sciences · ${D.lifesci55.length} Nodes`)}</span><span>${L('进入 ↗', 'Enter ↗')}</span></button>
+          <button class="row-link" id="quickChem"><span>${L('⚗️ 化学与材料 · 10 节点', '⚗️ Chemistry & Materials · 10 Nodes')}</span><span>${L('进入 ↗', 'Enter ↗')}</span></button>
+          <button class="row-link" id="quickPhys"><span>${L('⚛️ 物理与天文 · 13 节点', '⚛️ Physics & Astronomy · 13 Nodes')}</span><span>${L('进入 ↗', 'Enter ↗')}</span></button>
         </div>
       `;
     }
@@ -2027,17 +2055,17 @@
 
     if (!st.dom) {
       $('legend').innerHTML = `
-        <span class="leg-item"><i class="leg-dot" style="background:var(--accent)"></i>${L('学科节点（色分学科）', 'Discipline Nodes')}</span>
-        <span class="leg-item"><i class="leg-hex" style="background:#2DD4BF"></i>${L('Harbor 可执行生态', 'Harbor Ecosystem')}</span>
-        <span class="leg-item"><i class="leg-hex" style="background:var(--violet)"></i>${L('综合评测框架', 'Eval Framework')}</span>
+        <span class="leg-item"><i class="leg-dot" style="background:var(--accent)"></i>${L('学科节点', 'Discipline Nodes')}</span>
+        <span class="leg-item"><i class="leg-hex" style="background:#2DD4BF"></i>${L('原生 Harbor 规范', 'Native Harbor')}</span>
+        <span class="leg-item"><i class="leg-hex" style="background:var(--violet)"></i>${L('已转为 Harbor 规范', 'Converted to Harbor')}</span>
+        <span class="leg-item"><i class="leg-hex" style="background:var(--amber)"></i>${L('尚未转为 Harbor 规范', 'Not Yet Harbor')}</span>
         <span class="leg-item"><i class="leg-hex" style="background:var(--emerald)"></i>${L('可直接复现', 'Ready to Run')}</span>
-        <span class="leg-item"><i class="leg-hex" style="background:var(--amber)"></i>${L('外部扩展 Benchmark', 'External Benchmark')}</span>
       `;
     } else {
       $('legend').innerHTML = `
         <span class="leg-item"><i class="leg-dot" style="background:${statusHex('已突破')}"></i>${L('已突破', 'Breakthrough')}</span>
         <span class="leg-item"><i class="leg-dot" style="background:${statusHex('进展中')}"></i>${L('进展中', 'In Progress')}</span>
-        <span class="leg-item"><i class="leg-ring"></i>${L('未攻克', 'Open Challenge')}</span>
+        <span class="leg-item"><i class="leg-ring"></i>${L('尚无突破', 'No Breakthrough')}</span>
         <span class="leg-item"><i class="leg-sq" style="background:var(--blue)"></i>${L('论文', 'Paper')}</span>
         <span class="leg-item"><i class="leg-hex" style="background:var(--violet)"></i>${L('Harbor / 评测层', 'Harbor / Bench')}</span>
       `;
