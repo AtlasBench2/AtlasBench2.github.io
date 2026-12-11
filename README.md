@@ -1,47 +1,52 @@
-# SciModel — AI4Sci 科学星图与 OpenReview 任务审议平台（v0.1 初版）
+# AtlasBench² — Mapping, Executing, and Peer-Reviewing Scientific Agent Benchmarks (v0.1)
 
-零构建步骤、纯静态托管，直接推入你的 `xxx.github.io` 仓库即可上线运行。
+零构建步骤、纯静态托管，直接推入 GitHub Pages 仓库（或绑定自定义域名）即可上线运行。
+
+## 核心架构
+
+- **统一三层科学星图**：`L0 全学科宇宙 → L1 一级学科 (7) → L2 子领域 (23) → 终端科学节点 (93)`，汇聚 57 份权威科学报告与 457 条前沿原题。
+- **双轨科学 Harbor 候选池**：覆盖 **AI Track（科学模型研发）** 与 **Science Track（科研工程与工作流）**，按 v0.1 准入底线踢除普通非科学类 Kaggle ML（如普通 MLE-bench），全部绑定上游固定 Commit。
+- **沙盒实跑取证与联合 OpenReview**：支持冻结运行契约、DeepSeek 探针 + Oracle + 通用攻击包、5–10 步关键 Trajectory 锚点、AI 四项审稿（含两屏盲评防锚定与 CI 防泄漏校验）、人类领域专家 S/V/M/R（附录 C）评审与 Meta-Reviewer 四态终裁。
 
 ## 文件结构
 
 ```text
 .
-├── index.html                  # SciModel 主门户（星图 + OpenReview 审议台 + 4步上传向导 + 接入自检）
-├── atlas.html                  # AI4Sci Atlas V9.8 归档候选星图（异步读取 atlas_base.json，支持 ?embed=1 双向联动）
-├── config.js                   # 【唯一需要修改的配置文件】仓库名、Giscus 评论区与二期外网机接口
-├── .nojekyll                   # 关闭 GitHub Pages 默认 Jekyll 解析，加速静态发布
+├── index.html                           # AtlasBench² 主门户（4 导航：科学星图 / 任务审议台 / 审计总览与规范 / 补充提交）
+├── atlas.html                           # 统一三层科学星图（双轨候选任务、三态覆盖计数、中英双语联动）
+├── config.js                            # 站点配置文件（仓库名、Giscus、版本与二期接口）
+├── .nojekyll                            # 关闭 GitHub Pages 默认 Jekyll 解析
 ├── assets/
-│   ├── style.css               # 统一深色/浅色视觉主题
-│   └── app.js                  # 路由、postMessage 联动、OpenReview 审议与 Step 回放、4步模块化上传向导
+│   ├── style.css                        # 深色 / 浅色统一视觉主题
+│   ├── i18n.js                          # 中英双语词典
+│   └── app.js                           # 路由、OpenReview 证据链、盲评界面、Benchmark² 总览与 v0.3 投稿向导
 ├── schemas/
-│   └── task_manifest.schema.json # 统一任务包 Manifest Schema (v0.2)
+│   ├── task_manifest.schema.json        # 任务包 Manifest Schema (v0.3)
+│   └── audit_record.schema.json         # 任务审计与联合评审记录 Schema (v0.2)
 ├── scripts/
-│   ├── validate_repo.py        # 静态数据一致性、节点 ID、双层许可与大文件校验脚本
-│   └── build_nodes_index.py    # 从 atlas_base.json 重新生成 atlas_nodes_index.json
-├── .github/workflows/
-│   └── validate.yml            # Push / PR 自动校验工作流
+│   ├── build_harbor_tasks.py            # 从公开科学 Harbor 仓拉取固定 commit 双轨候选池（排除 MLE-bench）
+│   ├── build_nodes_index.py             # 从 atlas_base.json 生成轻量节点索引
+│   └── validate_repo.py                 # CI 静态校验（节点、准入底线、盲评防泄漏、AI 3 级证据与 Rating≥4 规则）
+├── .github/
+│   ├── workflows/validate.yml           # Push / PR 自动 CI 校验
+│   └── ISSUE_TEMPLATE/openreview_audit.md # 附录 C 人类专家结构化审稿模板
 └── data/
-    ├── atlas_base.json         # 单一真源：V9.8 底座主数据（7学科/101节点/123来源/34外部Bench）
-    ├── atlas_nodes_index.json  # 101 节点轻量索引（由 scripts/build_nodes_index.py 生成）
-    ├── submissions.json        # 任务审议台数据源（含 2 个示范样本；后续由内网 Runner 自动更新）
-    └── fallback_bundle.js      # 本地 file:// 降级兜底数据（线上按需不加载）
+    ├── atlas_base.json / _en.json       # 统一三层星图底座（7 学科 / 23 子领域 / 93 节点 / 457 原题）
+    ├── atlas_nodes_index.json / _en.json
+    ├── harbor_tasks.json                # 321 道纯科学双轨 Harbor 候选任务（固定上游 commit）
+    ├── submissions.json / _en.json      # 任务审议台审计证据库（含 2 条前端演示样例，与真实统计严格分离）
+    └── fallback_bundle.js               # 本地 file:// 降级兜底数据
 ```
 
-## 本地预览
-
-由于 `atlas.html` 已切换为单一数据源异步加载 `data/atlas_base.json`，本地预览请运行：
+## 本地预览与校验
 
 ```bash
+python3 scripts/validate_repo.py
 python3 -m http.server 8000
 ```
 
-然后访问 `http://localhost:8000`。
+## 仓库 / 域名迁移指南
 
-## 3 分钟上线步骤
-
-1. **修改 `config.js`**：把 `repoOwner` 和 `repoName` 改成你的 GitHub 用户名和仓库名（如 `alice` / `alice.github.io`）。
-2. **推送到你的 `github.io` 仓库**：把本目录全部文件放到仓库根目录并 `git push`（或网页端上传），在仓库 `Settings → Pages` 确认从 `main` 分支根目录部署。
-3. **开启 OpenReview 网页内嵌评论区（Giscus）**：
-   - 仓库 `Settings → General → Features` 勾选 **Discussions**；
-   - 在仓库 **Discussions** 新建分类 `Task Reviews`（推荐）；
-   - 打开 [https://giscus.app/zh-CN](https://giscus.app/zh-CN) 输入你的仓库名，复制 `data-repo-id` 和 `data-category-id` 填入 `config.js` 并将 `giscus.enabled` 改为 `true`，再推送一次即可。
+1. 修改 `config.js` 中的 `repoOwner`、`repoName` 与 `giscus` 配置；
+2. 若绑定自定义域名，在仓库根目录添加 `CNAME` 文件并在 DNS 配置 `CNAME` / `A` 记录；
+3. 在目标仓库启用 GitHub Pages（`main` 分支根目录）与 GitHub Discussions，并在 [giscus.app](https://giscus.app/zh-CN) 同步更新 `repoId` 和 `categoryId`。

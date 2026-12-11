@@ -1,4 +1,4 @@
-name: Validate SciModel Data & Manifests
+name: Validate AtlasBench² Data, Audit Rules & JS
 
 on:
   push:
@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run static data, node ID & size checks
+      - name: Run static data, blind-review, admission & audit rule checks
         run: python3 scripts/validate_repo.py
 
       - name: Check JS syntax (Node.js)
@@ -29,4 +29,6 @@ jobs:
       - name: Verify JS files parse cleanly
         run: |
           node --check config.js
+          node --check assets/i18n.js
           node --check assets/app.js
+          node --check data/fallback_bundle.js

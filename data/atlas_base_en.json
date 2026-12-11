@@ -15279,7 +15279,7 @@
       "value": "The benchmark for end-to-end machine learning engineering and heterogeneous table/image data modeling, the official Harbor Adapter has been incorporated.",
       "url": "https://github.com/openai/mle-bench",
       "paper_url": "https://arxiv.org/html/2609.04298v1",
-      "evidence_note": "Verified OpenAI GitHub repository `openai/mle-bench` and Harbor Adapters paper arXiv:2609.04298v1. It is a general ML engineering method layer benchmark (see also BioML-bench for the biomedical vertical version).",
+      "evidence_note": "Excluded from AtlasBench² v0.1 natural-science candidate pool (general Kaggle ML engineering benchmark). Individual scientific tasks require standalone scientific admission.",
       "access": "Open source code + official Harbor Adapter; the underlying Kaggle data requires account credentials to pull",
       "review_status": "",
       "license": "See official repository LICENSE",
@@ -15291,7 +15291,8 @@
       "adapter_commit": "Execution to-do: harbor main adapter (the specific commit hash must be fixed before entering the first batch of construction)",
       "harbor_version": "Harbor CLI (version to be fixed)",
       "verified_at": "2026-12-09 (static entry/README verification, container not running)",
-      "audit_scope": "The public repository README has been read; the container is not running"
+      "audit_scope": "The public repository README has been read; the container is not running",
+      "admission_policy": "excluded_v01"
     },
     {
       "id": "HB-27",

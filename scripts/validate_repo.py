@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static CI validator for SciModel data files and task manifests."""
+"""Static CI validator for AtlasBench² data files, Harbor candidate pool, and OpenReview audit records."""
 import argparse
 import json
 import sys
@@ -7,6 +7,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_FILE_BYTES = 50 * 1024 * 1024  # 50 MB guard against accidental large datasets
+
+VALID_TRACKS = {"ai_track", "science_track"}
+VALID_QUADRANTS = {"Q1", "Q2", "Q3", "Q4", "pending", None}
+VALID_PACKAGE_STATUS = {"upstream_only", "harbor_ready"}
+VALID_BASIC_VALIDITY = {"untested", "passed", "failed", "pending_evidence"}
+VALID_WORKFLOW_STAGE = {"candidate", "selected", "running", "in_review", "decided"}
+VALID_CERT_DECISION = {None, "certified", "revision", "pending_evidence", "rejected"}
+VALID_BLIND_STAGE = {"expert_review", "revealed"}
+VALID_FINDING_CAT = {"spec_test_alignment", "grader_exploit", "scientific_method", "trajectory_audit"}
 
 
 def load_json(path: Path):
@@ -52,6 +61,140 @@ def validate_modules(modules: dict, valid_ids: set[str], label: str) -> list[str
     return errs
 
 
+def validate_harbor_tasks(tasks: list, valid_ids: set[str]) -> list[str]:
+    errs = []
+    if not isinstance(tasks, list):
+        return ["harbor_tasks.json: root must be a JSON array"]
+    seen_uids = set()
+    for idx, t in enumerate(tasks):
+        lbl = f"harbor_tasks.json[{idx}:{t.get('task_id', '?')}]"
+        src_id = str(t.get("source_benchmark_id", ""))
+        src_name = str(t.get("source_benchmark", "")).lower()
+        if src_id == "HB-26" or "mle-bench" in src_name:
+            errs.append(f"{lbl}: ordinary MLE-bench is excluded under AtlasBench² v0.1 admission policy")
+        uid = t.get("task_uid")
+        if not uid:
+            errs.append(f"{lbl}: missing task_uid")
+        elif uid in seen_uids:
+            errs.append(f"{lbl}: duplicate task_uid '{uid}'")
+        seen_uids.add(uid)
+        if t.get("track") not in VALID_TRACKS:
+            errs.append(f"{lbl}: invalid track '{t.get('track')}'")
+        if t.get("ai_quadrant") not in VALID_QUADRANTS:
+            errs.append(f"{lbl}: invalid ai_quadrant '{t.get('ai_quadrant')}'")
+        if t.get("package_status") not in VALID_PACKAGE_STATUS:
+            errs.append(f"{lbl}: invalid package_status '{t.get('package_status')}'")
+        if t.get("basic_validity") not in VALID_BASIC_VALIDITY:
+            errs.append(f"{lbl}: invalid basic_validity '{t.get('basic_validity')}'")
+        if t.get("workflow_stage") not in VALID_WORKFLOW_STAGE:
+            errs.append(f"{lbl}: invalid workflow_stage '{t.get('workflow_stage')}'")
+        if t.get("certification_decision") not in VALID_CERT_DECISION:
+            errs.append(f"{lbl}: invalid certification_decision '{t.get('certification_decision')}'")
+        nids = t.get("node_ids", [])
+        if not isinstance(nids, list):
+            errs.append(f"{lbl}: node_ids must be a list")
+        else:
+            for nid in nids:
+                if nid not in valid_ids:
+                    errs.append(f"{lbl}: invalid node_id '{nid}'")
+            if t.get("mapping_status") == "unmapped" and len(nids) > 0:
+                errs.append(f"{lbl}: mapping_status is 'unmapped' but node_ids is non-empty")
+            if t.get("mapping_status") == "mapped" and len(nids) == 0:
+                errs.append(f"{lbl}: mapping_status is 'mapped' but node_ids is empty")
+        url = str(t.get("url", ""))
+        if not url.startswith("https://"):
+            errs.append(f"{lbl}: url must be https:// (got '{url}')")
+    return errs
+
+
+def validate_submission_record(item: dict, valid_ids: set[str], label: str) -> list[str]:
+    errs = []
+    if item.get("node_id") not in valid_ids:
+        errs.append(f"{label}: node_id '{item.get('node_id')}' not in atlas_base.json")
+    errs.extend(validate_modules(item.get("modules", {}), valid_ids, label))
+
+    # Dual-track & orthogonal statuses
+    if item.get("track") not in VALID_TRACKS:
+        errs.append(f"{label}: invalid track '{item.get('track')}'")
+    if item.get("ai_quadrant") not in VALID_QUADRANTS:
+        errs.append(f"{label}: invalid ai_quadrant '{item.get('ai_quadrant')}'")
+    if item.get("package_status") not in VALID_PACKAGE_STATUS:
+        errs.append(f"{label}: invalid package_status '{item.get('package_status')}'")
+    if item.get("basic_validity") not in VALID_BASIC_VALIDITY:
+        errs.append(f"{label}: invalid basic_validity '{item.get('basic_validity')}'")
+    if item.get("workflow_stage") not in VALID_WORKFLOW_STAGE:
+        errs.append(f"{label}: invalid workflow_stage '{item.get('workflow_stage')}'")
+    cert = item.get("certification_decision")
+    if cert not in VALID_CERT_DECISION:
+        errs.append(f"{label}: invalid certification_decision '{cert}'")
+
+    is_demo = bool(item.get("is_demo"))
+    if is_demo:
+        if cert is not None:
+            errs.append(f"{label}: demo records MUST NOT have a real certification_decision (got '{cert}')")
+        if item.get("verified_repro_cmd"):
+            errs.append(f"{label}: demo records MUST NOT claim a verified_repro_cmd")
+
+    # AI audit & blind-stage enforcement
+    ai = item.get("ai_audit") or {}
+    if ai:
+        bs = ai.get("blind_stage")
+        if bs not in VALID_BLIND_STAGE:
+            errs.append(f"{label}: invalid ai_audit.blind_stage '{bs}'")
+        if bs == "expert_review" and ai.get("ai_scores") is not None:
+            errs.append(f"{label}: BLIND LEAKAGE VIOLATION — ai_scores must be null during 'expert_review'")
+        for f in ai.get("findings", []):
+            fid = f.get("finding_id", "?")
+            if f.get("category") not in VALID_FINDING_CAT:
+                errs.append(f"{label}[{fid}]: invalid finding category '{f.get('category')}'")
+            sev = f.get("severity")
+            if not isinstance(sev, int) or sev < 0 or sev > 3:
+                errs.append(f"{label}[{fid}]: severity must be integer 0..3 (got {sev})")
+            if sev == 3:
+                if not f.get("anchor") or not f.get("validation_run_id"):
+                    errs.append(
+                        f"{label}[{fid}]: AI severity 3 requires both code/step anchor AND sandbox validation_run_id"
+                    )
+
+    # Human expert OpenReview consistency (Appendix C)
+    reviews = item.get("human_reviews", [])
+    unresolved_blocking = [
+        f for f in (ai.get("findings", []) if ai else [])
+        if f.get("blocking") and f.get("status") != "resolved"
+    ]
+    for idx, rev in enumerate(reviews):
+        rlbl = f"{label}.human_reviews[{idx}]"
+        scores = rev.get("scores", {})
+        rating = rev.get("rating")
+        conf = rev.get("confidence")
+        for dim in ("S", "V", "M", "R"):
+            v = scores.get(dim)
+            if not isinstance(v, int) or v < 1 or v > 5:
+                errs.append(f"{rlbl}: score {dim} must be integer 1..5 (got {v})")
+        if not isinstance(rating, int) or rating < 1 or rating > 5:
+            errs.append(f"{rlbl}: rating must be integer 1..5 (got {rating})")
+        if not isinstance(conf, int) or conf < 1 or conf > 5:
+            errs.append(f"{rlbl}: confidence must be integer 1..5 (got {conf})")
+        if isinstance(rating, int) and rating >= 4:
+            if any(isinstance(scores.get(d), int) and scores[d] < 3 for d in ("S", "V", "M", "R")):
+                errs.append(f"{rlbl}: Rating >= 4 requires all S/V/M/R scores >= 3")
+            if unresolved_blocking:
+                errs.append(f"{rlbl}: Rating >= 4 forbidden while unresolved blocking findings exist")
+
+    # Official certification gate
+    if cert == "certified":
+        if item.get("basic_validity") != "passed":
+            errs.append(f"{label}: certified task must have basic_validity == 'passed'")
+        if len(reviews) < 2:
+            errs.append(f"{label}: certified task requires at least 2 independent human expert reviews")
+        if not (item.get("decision") or {}).get("meta_reviewer"):
+            errs.append(f"{label}: certified task requires a Meta-Reviewer decision")
+        if unresolved_blocking:
+            errs.append(f"{label}: certified task cannot have unresolved blocking findings")
+
+    return errs
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--manifest", type=Path, help="Optional single manifest JSON to validate")
@@ -62,7 +205,10 @@ def main() -> int:
     base = load_json(ROOT / "data" / "atlas_base.json")
     index = load_json(ROOT / "data" / "atlas_nodes_index.json")
     subs = load_json(ROOT / "data" / "submissions.json")
+    subs_en = load_json(ROOT / "data" / "submissions_en.json")
+    harbor_tasks = load_json(ROOT / "data" / "harbor_tasks.json")
     load_json(ROOT / "schemas" / "task_manifest.schema.json")
+    load_json(ROOT / "schemas" / "audit_record.schema.json")
 
     valid_ids = collect_base_node_ids(base)
     index_ids = {n["id"] for n in index}
@@ -72,11 +218,12 @@ def main() -> int:
             f"extra={sorted(index_ids - valid_ids)}"
         )
 
-    for item in subs.get("items", []):
-        tid = item.get("id", "<unknown>")
-        if item.get("node_id") not in valid_ids:
-            errors.append(f"submissions.json[{tid}]: node_id '{item.get('node_id')}' not in atlas_base.json")
-        errors.extend(validate_modules(item.get("modules", {}), valid_ids, f"submissions.json[{tid}]"))
+    errors.extend(validate_harbor_tasks(harbor_tasks, valid_ids))
+
+    for fname, data in [("submissions.json", subs), ("submissions_en.json", subs_en)]:
+        for item in data.get("items", []):
+            tid = item.get("id", "<unknown>")
+            errors.extend(validate_submission_record(item, valid_ids, f"{fname}[{tid}]"))
 
     if args.manifest:
         m = load_json(args.manifest)
@@ -95,7 +242,12 @@ def main() -> int:
             print(f"[FAIL] {e}", file=sys.stderr)
         return 1
 
-    print(f"[OK] Validated {len(valid_ids)} atlas nodes, {len(subs.get('items', []))} submissions, schema & file sizes.")
+    real_subs = [x for x in subs.get("items", []) if not x.get("is_demo")]
+    demo_subs = [x for x in subs.get("items", []) if x.get("is_demo")]
+    print(
+        f"[OK] Validated {len(valid_ids)} atlas nodes, {len(harbor_tasks)} pure-science Harbor tasks, "
+        f"{len(real_subs)} real + {len(demo_subs)} demo audit records, schemas & CI rules."
+    )
     return 0
 
 

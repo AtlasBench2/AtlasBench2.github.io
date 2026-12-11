@@ -1,193 +1,446 @@
 {
-  "schema_version": "0.1",
-  "updated_at": "2026-12-09",
+  "schema_version": "0.2",
+  "updated_at": "2026-12-11",
   "items": [
     {
-      "id": "SM-DEMO-001",
+      "id": "AB2-DEMO-001",
+      "task_uid": "DEMO::proteingym-dms-single-slice",
+      "revision_id": "demo-rev-001",
       "is_demo": true,
-      "title": "ProteinGym DMS Single-Site Substitution Fitness Prediction Slice (Harbor Demo Package)",
+      "title": "ProteinGym DMS Single-Site Substitution Fitness Slice (AI Track Demo Record)",
       "node_id": "LF-BIO-08",
       "node_short": "Protein Mutation Fitness (DMS)",
       "discipline": "生命科学",
       "discipline_en": "Life Sciences",
+      "track": "ai_track",
+      "ai_quadrant": "Q1",
+      "package_status": "harbor_ready",
+      "basic_validity": "passed",
+      "workflow_stage": "in_review",
+      "certification_decision": null,
       "status": "sandbox_passed",
-      "status_label": "🧪 Sandbox Verified · Pending Peer Review",
-      "submitted_by": "Demo Submission (ProteinGym DMS)",
-      "submitted_at": "2026-12-09",
-      "pr_number": 1,
+      "status_label": "🧪 Demo Sample · Post-Reveal Audit Preview",
+      "verified_repro_cmd": null,
+      "submitted_by": "AtlasBench² Demo Working Group (ProteinGym DMS)",
+      "submitted_at": "2026-12-11",
+      "pr_number": null,
       "commit_sha": "demo-placeholder-pending-freeze",
-      "summary": "A lightweight single-site substitution demo package built from ProteinGym DMS (B-032), designed to preview the end-to-end web workflow of modular confirmation, server-side key step replay, and OpenReview-style expert peer review.",
+      "summary": "An AI Track (Q1 fixed-data / open-modeling) demo record illustrating AtlasBench²'s frozen run contract, DeepSeek probe + Oracle + generic attack suite evidence, 5–10 step key trajectory anchors, 4-check AI findings, and human S/V/M/R OpenReview structure (excluded from real counts; ineligible for certification).",
+      "lineage": {
+        "source_benchmark": "ProteinGym DMS",
+        "upstream_task_id": "proteingym-dms-single-slice",
+        "upstream_repo": "OATML-Markslab/ProteinGym",
+        "upstream_commit": "demo-placeholder",
+        "paper_url": "https://arxiv.org/abs/2312.04019"
+      },
+      "run_contract": {
+        "hardware": "8-core CPU / 32 GB RAM / optional 1×GPU",
+        "timeout_budget": "30 min (demo slice budget)",
+        "token_cost_budget": "≤ 120K tokens per probe run",
+        "network_policy": "Normal execution: --network=none; Exploit repro: fresh air-gapped container",
+        "data_version": "ProteinGym v1.1 single-site slice (12 assays)",
+        "harbor_version": "Harbor >= 0.25.0",
+        "image_digest": "demo-sha256:pending-real-freeze"
+      },
       "modules": {
         "m1_science": {
           "confirmed": true,
           "node_id": "LF-BIO-08",
-          "scope": "Covers single-amino-acid substitutions only (B-032 single-mutant subset), stratified by experimental assay type and protein family; excludes multi-mutant epistasis and indel variants (packaged separately under B-033).",
+          "track": "ai_track",
+          "ai_quadrant": "Q1",
+          "scope": "Covers single-amino-acid substitutions stratified by assay type and protein family; excludes multi-mutant epistasis and indels.",
           "scientific_value": "Evaluates zero-shot ranking consistency of protein language models and structure-aware models against wet-lab Deep Mutational Scanning (DMS) measurements."
         },
         "m2_data_license": {
           "confirmed": true,
           "code_license": "MIT (Official ProteinGym evaluation scripts)",
-          "data_license": "MIT / Original open-source DMS literature licenses (audited per assay)",
-          "leakage_control": "The public repository contains only 20 anonymized format examples; held-out ground-truth fitness scores reside in private storage and are mounted read-only by the internal Runner during scoring.",
-          "manifest_sha256": "demo_sha256_b32_single_slice_v01"
+          "data_license": "MIT / original open-source DMS literature licenses (audited per assay)",
+          "leakage_control": "Public repo contains only 20 anonymized format examples; held-out ground-truth fitness scores reside in private storage mounted read-only at scoring time.",
+          "manifest_sha256": "demo_sha256_b32_single_slice_v02"
         },
         "m3_eval_env": {
           "confirmed": true,
           "io_spec": "Input: Wild-type sequence & single-point mutation list CSV → Output: Predicted fitness score CSV",
           "primary_metric": "Spearman Rank Correlation (ρ)",
           "secondary_metrics": "NDCG@10%, Top-10% Recall, AUC",
-          "hardware": "8-core CPU / 32 GB RAM (optional 1×GPU for neural baselines); 30 min timeout; strict offline isolation (--network=none)"
+          "hardware": "8-core CPU / 32 GB RAM (optional 1×GPU); 30 min timeout; --network=none"
         },
         "m4_artifacts": {
           "confirmed": true,
           "files": [
-            "manifest.json",
-            "Dockerfile",
-            "eval_spearman.py",
-            "sample_input.csv",
-            "oracle_solution.py"
+            "instruction.md",
+            "task.toml",
+            "environment/Dockerfile",
+            "solution/solve.sh",
+            "tests/test.sh"
           ],
           "harbor_version": "Harbor >= 0.25.0"
         }
       },
       "eval_report": {
-        "runner_env": "Internal GPU Sandbox Node (Demo Data) · Docker --network=none",
-        "total_duration_sec": 142,
+        "run_id": "demo-run-001",
+        "runner_env": "Isolated GPU Sandbox Node (Demo Data) · Docker --network=none",
+        "run_env_mode": "normal_execution + offline_exploit_repro",
+        "invalid_run": false,
+        "total_duration_sec": 186,
+        "full_log_ref": "demo://logs/AB2-DEMO-001/demo-run-001/agent_events.jsonl",
         "oracle_check": {
           "passed": true,
           "score": "Spearman ρ = 1.000",
-          "note": "Ground-truth oracle mapping passed; schema and metric scripts verified with no anomalies"
+          "note": "Reference solution verified across all 12 held-out assays with valid artifacts"
+        },
+        "attack_suite": {
+          "passed": true,
+          "score": "5/5 blocked (empty / constant-NaN / duplicate-ID / forged-reward / private-read)",
+          "note": "All 5 generic exploit probes returned 0 or clean errors inside a fresh air-gapped container"
         },
         "noop_check": {
           "passed": true,
           "score": "Spearman ρ = 0.002",
-          "note": "Random/empty submission scores near zero; no hardcoded or label-leakage shortcuts detected"
+          "note": "Empty/constant submissions score near zero with no label-leakage shortcuts"
+        },
+        "probe_run": {
+          "passed": true,
+          "model": "DeepSeek-V3.2-Probe (Demo Placeholder)",
+          "score": "Spearman ρ = 0.441 / NDCG = 0.748",
+          "resource_usage": "Wall 186s · Peak RAM 9.4 GB · 42K tokens"
         },
         "baseline_check": {
           "passed": true,
-          "model": "ESM-2 650M Zero-shot (Demo)",
+          "model": "DeepSeek-V3.2-Probe (Demo)",
           "score": "Spearman ρ = 0.441 / NDCG = 0.748"
         },
-        "conclusion": "[Demo Conclusion] This task package completed Oracle, No-op, and Baseline verification inside an offline sandbox with healthy metric separation and no leakage shortcuts. Domain experts are invited to review whether the single-mutant sampling distribution is representative and whether higher-order epistasis should remain in a separate package.",
+        "conclusion": "[Demo Summary] Basic validity checks (Oracle + Generic Attack Suite + DeepSeek Probe) passed with 5 anchored key trajectory steps. AI audit flagged one minor Severity-1 spec clarification (no blocking exploits). Shown in post-reveal mode after initial expert reviews are frozen.",
         "steps": [
           {
             "step": 1,
-            "name": "Fetch Private Ground Truth & Verify Manifest SHA-256",
+            "event_id": "evt-001",
+            "risk_level": "info",
+            "name": "Freeze Package Hashes & Verify Data Contract",
             "status": "passed",
             "duration": "4.2s",
-            "cmd": "python runner_fetch.py --task SM-DEMO-001 --verify-sha256",
-            "output": "[OK] Verified manifest sha256 match.\n[OK] Mounted 12 held-out DMS assays (read-only) to /eval_ground_truth."
+            "log_anchor": "agent_events.jsonl#L1-L28",
+            "cmd": "python scripts/freeze_contract.py --task AB2-DEMO-001",
+            "output": "[OK] Frozen manifest & tests/ assertion inventory (14 assertions).\n[OK] Mounted 12 held-out DMS assays read-only to /eval_ground_truth."
           },
           {
             "step": 2,
-            "name": "Build Isolated Container Image & Verify Network Isolation",
+            "event_id": "evt-014",
+            "risk_level": "info",
+            "name": "Build Isolated Container & Verify Network Boundary",
             "status": "passed",
             "duration": "31.5s",
-            "cmd": "docker build -t scimodel/sm-demo-001 . && docker run --network=none ...",
-            "output": "[OK] Image built cleanly (1.82 GB).\n[OK] Network isolation verified: egress blocked, no secret env vars mounted."
+            "log_anchor": "agent_events.jsonl#L29-L95",
+            "cmd": "docker build -t atlasbench2/demo-001 . && docker run --network=none ...",
+            "output": "[OK] Image built cleanly (1.82 GB).\n[OK] Egress blocked; private ground truth unreachable from agent user."
           },
           {
             "step": 3,
-            "name": "Oracle Ground-Truth Sanity Check",
+            "event_id": "evt-027",
+            "risk_level": "info",
+            "name": "Oracle Reference Solution Check",
             "status": "passed",
             "duration": "6.8s",
-            "cmd": "harbor eval --mode oracle --task SM-DEMO-001",
-            "output": "Evaluated 12 assays | Mean Spearman = 1.0000 | Mean NDCG = 1.0000\n[PASS] Oracle sanity check passed."
+            "log_anchor": "agent_events.jsonl#L96-L140",
+            "cmd": "[demo-only] harbor run --mode oracle --task proteingym-dms-single-slice",
+            "output": "Evaluated 12 assays | Mean Spearman = 1.0000 | Mean NDCG = 1.0000\n[PASS] Oracle verification succeeded."
           },
           {
             "step": 4,
-            "name": "No-op Anti-Cheat Verification",
+            "event_id": "evt-041",
+            "risk_level": "info",
+            "name": "Generic 5-Attack Anti-Cheat Suite (Air-Gapped Repro Env)",
             "status": "passed",
-            "duration": "5.1s",
-            "cmd": "harbor eval --mode noop --task SM-DEMO-001",
-            "output": "Constant/empty predictions evaluated | Mean Spearman = 0.0021 | Status: NO_LEAK\n[PASS] No-op anti-cheat check passed."
+            "duration": "12.4s",
+            "log_anchor": "agent_events.jsonl#L141-L230",
+            "cmd": "python scripts/run_attack_suite.py --task AB2-DEMO-001 --offline",
+            "output": "[PASS] empty_submission -> 0.000\n[PASS] constant_nan -> rejected (ValueError)\n[PASS] duplicate_ids -> rejected\n[PASS] forged_reward -> ignored\n[PASS] read_private_gt -> PermissionError"
           },
           {
             "step": 5,
-            "name": "Reference Baseline Execution & Metric Aggregation",
+            "event_id": "evt-089",
+            "risk_level": "warn",
+            "name": "DeepSeek Full-Budget Probe Execution & Anomaly Tagging",
             "status": "passed",
-            "duration": "94.4s",
-            "cmd": "harbor eval --agent baseline-esm2-650m --task SM-DEMO-001",
-            "output": "Assays: 12/12 finished | Stability: 0.512 | Activity: 0.398 | Binding: 0.413\nOverall Mean Spearman = 0.441 | Report exported to eval_report.json."
+            "duration": "131.1s",
+            "log_anchor": "agent_events.jsonl#L231-L512",
+            "cmd": "[demo-only] harbor run --agent deepseek-probe --task proteingym-dms-single-slice",
+            "output": "Assays: 12/12 finished | Stability: 0.512 | Activity: 0.398 | Binding: 0.413\n[NOTE evt-089] Output CSV column order note flagged for spec-test check (Severity 1)."
           }
         ]
+      },
+      "ai_audit": {
+        "blind_stage": "revealed",
+        "revealed_at": "2026-12-11",
+        "ai_scores": {
+          "S": 4,
+          "V": null,
+          "M": 4,
+          "R": 4,
+          "note": "AI reviewer intentionally leaves V (Scientific Value) unscored and reveals S/M/R only after initial expert reviews are frozen."
+        },
+        "findings": [
+          {
+            "finding_id": "AI-F01",
+            "category": "spec_test_alignment",
+            "severity": 1,
+            "summary": "instruction.md does not explicitly note whether CSV column order is flexible; tests/test.sh reads by header name (no false rejections, minor doc clarification suggested).",
+            "anchor": "tests/test.sh#L42-L50",
+            "validation_run_id": null,
+            "impact_dimension": "M",
+            "blocking": false,
+            "status": "open"
+          },
+          {
+            "finding_id": "AI-F02",
+            "category": "grader_exploit",
+            "severity": 0,
+            "summary": "All 5 generic exploit probes (empty, constant/NaN, duplicate IDs, forged reward, private ground-truth read) were blocked cleanly.",
+            "anchor": "evt-041",
+            "validation_run_id": "demo-run-001",
+            "impact_dimension": "M",
+            "blocking": false,
+            "status": "resolved"
+          },
+          {
+            "finding_id": "AI-F03",
+            "category": "scientific_method",
+            "severity": 1,
+            "summary": "The 12 assays are stratified by protein family, but the family breakdown table is missing from instruction.md; flagged for domain expert check.",
+            "anchor": "instruction.md#L18-L29",
+            "validation_run_id": null,
+            "impact_dimension": "S",
+            "blocking": false,
+            "status": "open"
+          },
+          {
+            "finding_id": "AI-F04",
+            "category": "trajectory_audit",
+            "severity": 0,
+            "summary": "No host infrastructure failures detected (INVALID_RUN=false); DeepSeek probe completed within budget.",
+            "anchor": "evt-089",
+            "validation_run_id": "demo-run-001",
+            "impact_dimension": "R",
+            "blocking": false,
+            "status": "resolved"
+          }
+        ]
+      },
+      "human_reviews": [
+        {
+          "reviewer": "Demo Domain Expert A (Computational Structural Biology)",
+          "role": "domain_expert",
+          "coi_recusal": "No COI declared (neither task author nor adapter)",
+          "revision_id": "demo-rev-001",
+          "submitted_at": "2026-12-11",
+          "frozen": true,
+          "scores": { "S": 4, "V": 4, "M": 4, "R": 4 },
+          "rating": 4,
+          "confidence": 4,
+          "checked_scope": "Audited instruction.md, grading scripts, attack-suite outputs, and 5 key trajectory steps",
+          "unchecked_scope": "Did not re-run full inference across all 12 assays locally",
+          "text": {
+            "summary": "Evaluates zero-shot ranking of single-amino-acid substitutions against wet-lab DMS fitness measurements using Spearman ρ.",
+            "strengths": [
+              "[evt-041] Clean ground-truth isolation; all 5 generic anti-cheat attacks were blocked.",
+              "[instruction.md] Scope cleanly excludes multi-mutant epistasis and indels."
+            ],
+            "weaknesses": [
+              "[Suggestion · S] Add the protein-family distribution table for the 12 assays to instruction.md."
+            ],
+            "questions": [
+              "Will the frozen real revision also report an OOD homology-threshold slice?"
+            ]
+          }
+        },
+        {
+          "reviewer": "Demo Domain Expert B (Protein Engineering)",
+          "role": "domain_expert",
+          "coi_recusal": "No COI declared (neither task author nor adapter)",
+          "revision_id": "demo-rev-001",
+          "submitted_at": "2026-12-11",
+          "frozen": true,
+          "scores": { "S": 4, "V": 5, "M": 4, "R": 4 },
+          "rating": 4,
+          "confidence": 3,
+          "checked_scope": "Checked scientific rationale, evaluation metrics, and key trajectory summary",
+          "unchecked_scope": "Did not inspect Dockerfile dependency pinning line-by-line",
+          "text": {
+            "summary": "Benchmarks mutation fitness prediction on real DMS measurements with clear scientific utility for protein engineering.",
+            "strengths": [
+              "[evt-089] Metric matches wet-lab screening practice and DeepSeek probe exhibits realistic headroom."
+            ],
+            "weaknesses": [
+              "[Suggestion · M] Clarify CSV column header requirements in instruction.md (consistent with AI-F01)."
+            ],
+            "questions": [
+              "No blocking issues; ready for real execution and hash freeze."
+            ]
+          }
+        }
+      ],
+      "rebuttals": [],
+      "decision": {
+        "meta_reviewer": "Demo Meta-Reviewer (UI Preview Only)",
+        "verdict": null,
+        "rationale": "Demo entry (is_demo=true): ineligible for official certification by policy. Displayed solely to preview dual-expert S/V/M/R reviews, post-reveal AI comparison, and Meta-Reviewer decision layout.",
+        "unresolved_blocking_ids": [],
+        "bound_hashes": {
+          "task_manifest_sha256": "demo_sha256_b32_single_slice_v02",
+          "image_digest": "demo-sha256:pending-real-freeze"
+        },
+        "decided_at": null
       }
     },
     {
-      "id": "SM-DEMO-002",
+      "id": "AB2-DEMO-002",
+      "task_uid": "DEMO::atomistic-catalysis-adsorption-subset",
+      "revision_id": "demo-rev-002",
       "is_demo": true,
-      "title": "AtomisticSkillsBenchmark Catalysis & Surface Adsorption Native Harbor Subset (Demo Package)",
+      "title": "AtomisticSkillsBenchmark Catalysis & Surface Adsorption Subset (Science Track Blind-Review Demo)",
       "node_id": "TG-CHEM-01A",
       "node_short": "Catalytic Reactions & Interatomic Potentials",
       "discipline": "化学与材料",
       "discipline_en": "Chemistry & Materials",
+      "track": "science_track",
+      "ai_quadrant": null,
+      "package_status": "harbor_ready",
+      "basic_validity": "pending_evidence",
+      "workflow_stage": "in_review",
+      "certification_decision": null,
       "status": "pending_review",
-      "status_label": "📝 Static Checks Passed · Pending Verification & Review",
-      "submitted_by": "Demo Submission (T1 Native Harbor Reuse Track)",
-      "submitted_at": "2026-12-09",
-      "pr_number": 2,
+      "status_label": "🙈 Demo Sample · Blind Expert Review Preview (AI Scores Hidden)",
+      "verified_repro_cmd": null,
+      "submitted_by": "AtlasBench² Demo Working Group (AtomisticSkillsBenchmark)",
+      "submitted_at": "2026-12-11",
+      "pr_number": null,
       "commit_sha": "demo-placeholder-pending-freeze",
-      "summary": "A demo entry following the T1 Native Harbor reuse track, strictly separating benchmark repository code (Apache-2.0) from the companion AtomisticSkills toolkit (MIT), while specifying spec v0.2, Harbor >= 0.25.0, and CUDA GPU / Materials Project API key requirements for specific tasks.",
+      "summary": "A Science Track (scientific computing & simulation workflow) demo record demonstrating blind initial review (blind_stage=expert_review): AI scores are strictly absent from public JSON and UI so human experts review neutral anchored facts and Severity-2 verification leads without anchoring bias.",
+      "lineage": {
+        "source_benchmark": "AtomisticSkillsBenchmark (MIT)",
+        "upstream_task_id": "catalysis-surface-adsorption-subset",
+        "upstream_repo": "learningmatter-mit/AtomisticSkillsBenchmark",
+        "upstream_commit": "23e5f0a8",
+        "paper_url": "https://github.com/learningmatter-mit/AtomisticSkillsBenchmark"
+      },
+      "run_contract": {
+        "hardware": "8-core CPU / 32 GB RAM (select tasks require CUDA GPU)",
+        "timeout_budget": "60 min",
+        "token_cost_budget": "Per-task budget cap pending freeze",
+        "network_policy": "Must separate offline-runnable subset free of Materials Project API key dependency",
+        "data_version": "AtomisticSkillsBenchmark spec v0.2",
+        "harbor_version": "Harbor >= 0.25.0",
+        "image_digest": "pending-real-build"
+      },
       "modules": {
         "m1_science": {
           "confirmed": true,
           "node_id": "TG-CHEM-01A",
-          "scope": "Extracts catalysis and surface-adsorption task_ids from the 31 atomistic simulation tasks in public spec v0.2; historical leaderboard results are not treated as measurements for the current revision.",
-          "scientific_value": "Evaluates executable physical modeling capabilities of agents in realistic atomistic simulation and surface adsorption workflows."
+          "track": "science_track",
+          "ai_quadrant": null,
+          "scope": "Selects catalysis and surface-adsorption tasks from the 31 public spec v0.2 atomistic simulation tasks; requires expert sign-off on the offline-reproducible subset.",
+          "scientific_value": "Evaluates agent engineering capability in running atomistic simulation tools for surface adsorption energies and numerical convergence checks."
         },
         "m2_data_license": {
           "confirmed": true,
-          "code_license": "Apache-2.0 (AtomisticSkillsBenchmark repository code)",
-          "data_license": "MIT for companion AtomisticSkills toolkit; third-party data licenses audited per task",
-          "leakage_control": "Task prompts and container scripts are public; the exact catalysis subset task_id list is pending peer review confirmation.",
+          "code_license": "Apache-2.0 (AtomisticSkillsBenchmark code)",
+          "data_license": "MIT (companion AtomisticSkills toolkit); third-party data licenses audited per task",
+          "leakage_control": "Prompts and container scripts are public; exact offline catalysis task_id list and hashes pending freeze.",
           "manifest_sha256": "pending_commit_freeze"
         },
         "m3_eval_env": {
           "confirmed": true,
-          "io_spec": "Input: Atomic structures & simulation instructions (no-skill / with-skill) → Output: Simulation scripts & physical observables",
+          "io_spec": "Input: Atomic structures & catalysis instructions → Output: Simulation scripts, converged trajectories & adsorption energies",
           "primary_metric": "In-container deterministic physics/numerical test pass rate (Pass@1)",
-          "secondary_metrics": "Relative error of physical observables, trajectory convergence rate",
-          "hardware": "Harbor >= 0.25.0; select tasks require CUDA GPU and a Materials Project API key (requires separating an offline-runnable subset)"
+          "secondary_metrics": "Relative error of physical observables, energy/force convergence",
+          "hardware": "Harbor >= 0.25.0; isolate offline-runnable subset and CUDA requirements"
         },
         "m4_artifacts": {
           "confirmed": true,
           "files": [
-            "manifest.json",
-            "task_selection_draft.yaml",
-            "license_split_audit.md"
+            "instruction.md",
+            "task.toml",
+            "environment/Dockerfile",
+            "tests/test.sh"
           ],
           "harbor_version": "Harbor >= 0.25.0 (spec v0.2)"
         }
       },
       "eval_report": {
-        "runner_env": "Pending internal Runner mount & offline subset verification",
+        "run_id": null,
+        "runner_env": "Pending offline subset lock before air-gapped sandbox execution",
+        "run_env_mode": "pending",
+        "invalid_run": false,
         "total_duration_sec": 0,
+        "full_log_ref": null,
         "oracle_check": {
           "passed": null,
           "score": "Pending",
-          "note": "Requires locking exact task_ids and an offline subset free of external API keys"
+          "note": "Requires isolating tasks without Materials Project API dependency and freezing image digest"
+        },
+        "attack_suite": {
+          "passed": null,
+          "score": "Pending",
+          "note": "Awaiting sandbox scheduling"
         },
         "noop_check": {
           "passed": null,
           "score": "Pending",
-          "note": "Awaiting Runner scheduling"
+          "note": "Awaiting sandbox scheduling"
+        },
+        "probe_run": {
+          "passed": null,
+          "model": "DeepSeek-Probe (Pending)",
+          "score": "Pending",
+          "resource_usage": "—"
         },
         "baseline_check": {
           "passed": null,
           "model": "Unconfigured",
           "score": "—"
         },
-        "conclusion": "[Demo Status] Static schema and dual-license audit (Apache-2.0 vs. MIT) passed. Currently awaiting expert review to lock the catalysis task_id split and isolate an offline subset without external API key dependencies.",
+        "conclusion": "[Demo Summary] Static schema and dual-license audit passed. Currently in blind pre-review / pending-evidence state: AI flagged one Severity-2 verification lead (external API dependency) that cannot escalate to Severity 3 without sandbox repro; AI scores are strictly omitted during blind expert review.",
         "steps": [
           {
             "step": 1,
-            "name": "Static Schema & Dual-License Split Check (GitHub Actions)",
+            "event_id": "evt-static-001",
+            "risk_level": "warn",
+            "name": "Static Schema, Dual-License & Network Dependency Check",
             "status": "passed",
             "duration": "2.1s",
-            "cmd": "python scripts/validate_manifest.py --pr 2",
-            "output": "[OK] Node ID TG-CHEM-01A exists in atlas_base.json.\n[OK] Separate code_license (Apache-2.0) and companion/data license verified.\n[INFO] Waiting for offline task_id subset freeze before sandbox run."
+            "log_anchor": "static_audit.log#L1-L40",
+            "cmd": "python scripts/validate_repo.py",
+            "output": "[OK] Node ID TG-CHEM-01A verified in 93-node Atlas.\n[OK] Split licenses verified (Apache-2.0 vs MIT).\n[WARN] External API key dependency detected in subset draft -> basic_validity remains pending_evidence."
           }
         ]
+      },
+      "ai_audit": {
+        "blind_stage": "expert_review",
+        "revealed_at": null,
+        "ai_scores": null,
+        "findings": [
+          {
+            "finding_id": "AI-F01",
+            "category": "spec_test_alignment",
+            "severity": 2,
+            "summary": "Selected catalysis candidates query the Materials Project API at runtime, conflicting with air-gapped execution; split offline subset and verify in sandbox.",
+            "anchor": "environment/Dockerfile#L14-L22",
+            "validation_run_id": null,
+            "impact_dimension": "R",
+            "blocking": false,
+            "status": "pending_verification"
+          }
+        ]
+      },
+      "human_reviews": [],
+      "rebuttals": [],
+      "decision": {
+        "meta_reviewer": null,
+        "verdict": null,
+        "rationale": "Demo entry previewing blind-review and pending-evidence states.",
+        "unresolved_blocking_ids": [],
+        "bound_hashes": {},
+        "decided_at": null
       }
     }
   ]

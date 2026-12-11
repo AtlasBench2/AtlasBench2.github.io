@@ -15279,7 +15279,7 @@
       "value": "端到端机器学习工程与异构表格/图像数据建模标杆，官方 Harbor Adapter 已合入。",
       "url": "https://github.com/openai/mle-bench",
       "paper_url": "https://arxiv.org/html/2609.04298v1",
-      "evidence_note": "已核实 OpenAI GitHub 仓库 `openai/mle-bench` 及 Harbor Adapters 论文 arXiv:2609.04298v1。属通用 ML 工程方法层对照（生物医学垂直版另见 BioML-bench）。",
+      "evidence_note": "按 AtlasBench² v0.1 准入底线，普通 MLE-bench 属通用 Kaggle ML 工程基准，不纳入自然科学候选池；未来若引入单个科学竞赛题须独立准入核验。",
       "access": "代码开源 + 官方 Harbor Adapter；底层 Kaggle 数据需账号凭证拉取",
       "review_status": "",
       "license": "见官方仓库 LICENSE",
@@ -15291,7 +15291,8 @@
       "adapter_commit": "执行待办：harbor main 适配器（进入首批施工前须固定具体 commit hash）",
       "harbor_version": "Harbor CLI（待固定版本）",
       "verified_at": "2026-12-09（静态入口/README 核对，未运行容器）",
-      "audit_scope": "已读取公开仓库 README；未运行容器"
+      "audit_scope": "已读取公开仓库 README；未运行容器",
+      "admission_policy": "excluded_v01"
     },
     {
       "id": "HB-27",

@@ -3,29 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SciModel — AI4Sci 科学星图与 OpenReview Benchmark 审议平台</title>
-  <meta name="description" content="SciModel v0.1 是面向 AI4Sci 的全学科科学问题星图、Harbor 模块化任务投稿与 OpenReview 公开同行审议平台（覆盖 7 学科 101 节点）。" />
+  <title>AtlasBench² — AI4Sci 科学星图 · 沙盒实跑取证 · OpenReview 元基准</title>
+  <meta name="description" content="AtlasBench² v0.1：以统一三层科学星图（7 学科 / 23 子领域 / 93 节点）为索引，开展多来源科学 Harbor 任务的真实沙盒实跑取证与 AI + 领域科学家联合 OpenReview 认证。" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="SciModel — AI4Sci 科学星图与 OpenReview Benchmark 审议平台" />
-  <meta property="og:description" content="7 学科 · 101 科学问题节点 · 34 项外部 Benchmark / Harbor · 模块化任务上传与沙箱验证审议。" />
+  <meta property="og:title" content="AtlasBench² — Mapping, Executing, and Peer-Reviewing Scientific Agent Benchmarks" />
+  <meta property="og:description" content="7 学科 · 23 子领域 · 93 科学问题节点 · 双轨科学 Harbor 候选池 · 真实沙盒取证与 OpenReview 联合认证。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='30%25' cy='25%25' r='80%25'%3E%3Cstop offset='0%25' stop-color='%2334D399'/%3E%3Cstop offset='55%25' stop-color='%230EA5E9'/%3E%3Cstop offset='100%25' stop-color='%231E3A8A'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='%23fff'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./assets/style.css" />
 </head>
 <body>
   <header class="topbar">
-    <div class="brand" id="brandHome" title="回到 AI4Sci 科学星图">
+    <div class="brand" id="brandHome" title="回到 AtlasBench² 科学星图">
       <div class="brand-mark">✦</div>
       <div>
-        <div class="brand-name">SciModel <span class="badge-ver">v0.1</span></div>
-        <span class="brand-sub" id="brandSub">AI4Sci 星图 · 模块化任务上传 · OpenReview 同行审议</span>
+        <div class="brand-name">AtlasBench² <span class="badge-ver">v0.1</span></div>
+        <span class="brand-sub" id="brandSub">AI4Sci 科学星图 · 沙盒实跑取证 · OpenReview 元基准</span>
       </div>
     </div>
 
     <nav class="main-nav" aria-label="主导航">
       <button class="nav-tab active" data-tab="atlas" id="navTabAtlas">🌌 科学星图</button>
-      <button class="nav-tab" data-tab="reviews" id="navTabReviews"><span id="navReviewsLabel">🏛️ 任务审议台</span> <span class="nav-count" id="navReviewCount">2</span></button>
-      <button class="nav-tab" data-tab="submit" id="navTabSubmit">📦 上传任务包</button>
-      <button class="nav-tab" data-tab="guide" id="navTabGuide">⚙️ 接入状态与规范</button>
+      <button class="nav-tab" data-tab="reviews" id="navTabReviews"><span id="navReviewsLabel">🏛️ 任务审议台</span> <span class="nav-count" id="navReviewCount">0</span></button>
+      <button class="nav-tab" data-tab="overview" id="navTabOverview">📊 审计总览与规范</button>
+      <button class="nav-tab" data-tab="submit" id="navTabSubmit">📦 补充提交</button>
     </nav>
 
     <div class="spacer"></div>
@@ -39,14 +39,14 @@
 
   <!-- View 1: Full AI4Sci Atlas Star Map -->
   <section class="view-atlas" id="viewAtlas">
-    <iframe class="atlas-frame" id="atlasFrame" src="./atlas.html?embed=1" title="AI4Sci Atlas v0.1 全学科科学问题星图"></iframe>
+    <iframe class="atlas-frame" id="atlasFrame" src="./atlas.html?embed=1" title="AtlasBench² AI4Sci 科学问题星图"></iframe>
     <div class="atlas-float-bar" id="atlasFloatBar">
       <span id="atlasFloatHint">发现待补充的科学问题节点？</span>
-      <button class="btn sm emerald" id="atlasQuickSubmit">📦 为节点提交任务包 →</button>
+      <button class="btn sm emerald" id="atlasQuickSubmit">📦 补充科学任务 →</button>
     </div>
   </section>
 
-  <!-- Views 2/3/4: OpenReview Hub, Task Detail + Step Replay, Modular Upload Wizard, Guide -->
+  <!-- Views 2/3/4: OpenReview Hub, Task Detail, Benchmark² Overview & Guidelines, Supplement Submit -->
   <main id="viewMain" class="hidden"></main>
 
   <script src="./config.js"></script>

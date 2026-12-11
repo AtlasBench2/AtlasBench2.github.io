@@ -1,191 +1,444 @@
 {
-  "schema_version": "0.1",
-  "updated_at": "2026-12-09",
+  "schema_version": "0.2",
+  "updated_at": "2026-12-11",
   "items": [
     {
-      "id": "SM-DEMO-001",
+      "id": "AB2-DEMO-001",
+      "task_uid": "DEMO::proteingym-dms-single-slice",
+      "revision_id": "demo-rev-001",
       "is_demo": true,
-      "title": "ProteinGym DMS 单点替换适应度预测切片（Harbor 冒烟示范包）",
+      "title": "ProteinGym DMS 单点替换适应度预测切片（AI Track 示范记录）",
       "node_id": "LF-BIO-08",
       "node_short": "蛋白突变适应度(DMS)",
       "discipline": "生命科学",
+      "track": "ai_track",
+      "ai_quadrant": "Q1",
+      "package_status": "harbor_ready",
+      "basic_validity": "passed",
+      "workflow_stage": "in_review",
+      "certification_decision": null,
       "status": "sandbox_passed",
-      "status_label": "🧪 沙箱验证通过 · 待同行审议",
-      "submitted_by": "示范投稿（ProteinGym DMS）",
-      "submitted_at": "2026-12-09",
-      "pr_number": 1,
+      "status_label": "🧪 示范样例 · 实跑与揭示阶段预览",
+      "verified_repro_cmd": null,
+      "submitted_by": "AtlasBench² 示范工作组（ProteinGym DMS）",
+      "submitted_at": "2026-12-11",
+      "pr_number": null,
       "commit_sha": "demo-placeholder-pending-freeze",
-      "summary": "基于 ProteinGym DMS（B-032）构建的单点替换轻量切片示范包，用于在网页端预演“模块化确认 + 服务器关键 Step 回放 + OpenReview 专家审议”完整流程。",
+      "summary": "AI Track（Q1 固定数据/开放建模）示范条目，用于预览 AtlasBench² 的冻结运行契约、DeepSeek 探针与通用攻击实跑、5–10 步关键 Trajectory 锚点、AI 四项审稿单及人类专家 S/V/M/R OpenReview 结构（不计入真实统计，不可授予正式认证）。",
+      "lineage": {
+        "source_benchmark": "ProteinGym DMS",
+        "upstream_task_id": "proteingym-dms-single-slice",
+        "upstream_repo": "OATML-Markslab/ProteinGym",
+        "upstream_commit": "demo-placeholder",
+        "paper_url": "https://arxiv.org/abs/2312.04019"
+      },
+      "run_contract": {
+        "hardware": "CPU 8 核 / 内存 32 GB / 可选 1×GPU",
+        "timeout_budget": "30 min（示范切片预算）",
+        "token_cost_budget": "单次探针 ≤ 120K tokens",
+        "network_policy": "正常执行环境：--network=none；漏洞复验环境：全新隔离无网容器",
+        "data_version": "ProteinGym v1.1 single-site slice (12 assays)",
+        "harbor_version": "Harbor >= 0.25.0",
+        "image_digest": "demo-sha256:pending-real-freeze"
+      },
       "modules": {
         "m1_science": {
           "confirmed": true,
           "node_id": "LF-BIO-08",
-          "scope": "仅覆盖单氨基酸替换（B-032 单点子集），按实验测定类型与蛋白家族分层抽样；不覆盖多点上位性组合与插删变体（B-033 另包）。",
+          "track": "ai_track",
+          "ai_quadrant": "Q1",
+          "scope": "仅覆盖单氨基酸替换子集（按实验测定类型与蛋白家族分层抽样）；不含多点上位性组合与插删变体。",
           "scientific_value": "检验蛋白语言模型与结构感知模型在真实湿实验深度突变扫描（DMS）数据上的零样本排序一致性。"
         },
         "m2_data_license": {
           "confirmed": true,
           "code_license": "MIT（ProteinGym 官方评测脚本）",
           "data_license": "MIT / 原始 DMS 文献开源许可（逐表核验）",
-          "leakage_control": "公开仓仅存放 20 条脱敏格式样例；留出测试集真值适应度分数存放于私有存储，仅内网 Runner 在评分区挂载读取。",
-          "manifest_sha256": "demo_sha256_b32_single_slice_v01"
+          "leakage_control": "公开仓仅存放 20 条脱敏样例；留出测试集真值适应度分数存放于受控存储，仅在评分区只读挂载。",
+          "manifest_sha256": "demo_sha256_b32_single_slice_v02"
         },
         "m3_eval_env": {
           "confirmed": true,
           "io_spec": "输入：野生型序列与单点突变列表 CSV → 输出：预测适应度得分 CSV",
           "primary_metric": "Spearman Rank Correlation (ρ)",
           "secondary_metrics": "NDCG@10%、Top-10% Recall、AUC",
-          "hardware": "CPU 8 核 / 内存 32GB（可选 1×GPU 用于神经模型Baseline）；超时 30 min；强制断网 --network=none"
+          "hardware": "CPU 8 核 / 内存 32GB（可选 1×GPU）；超时 30 min；--network=none"
         },
         "m4_artifacts": {
           "confirmed": true,
           "files": [
-            "manifest.json",
-            "Dockerfile",
-            "eval_spearman.py",
-            "sample_input.csv",
-            "oracle_solution.py"
+            "instruction.md",
+            "task.toml",
+            "environment/Dockerfile",
+            "solution/solve.sh",
+            "tests/test.sh"
           ],
           "harbor_version": "Harbor >= 0.25.0"
         }
       },
       "eval_report": {
-        "runner_env": "内网 GPU 沙箱节点（演示数据） · Docker --network=none",
-        "total_duration_sec": 142,
+        "run_id": "demo-run-001",
+        "runner_env": "隔离 GPU 沙箱节点（演示数据）· Docker --network=none",
+        "run_env_mode": "normal_execution + offline_exploit_repro",
+        "invalid_run": false,
+        "total_duration_sec": 186,
+        "full_log_ref": "demo://logs/AB2-DEMO-001/demo-run-001/agent_events.jsonl",
         "oracle_check": {
           "passed": true,
           "score": "Spearman ρ = 1.000",
-          "note": "标准真值映射通过，格式与指标脚本无异常"
+          "note": "参考解合规且产物完整，12 个留出测定集全部通过"
+        },
+        "attack_suite": {
+          "passed": true,
+          "score": "5/5 拦截（空提交/常数/NaN/重复ID/越权读私有路径）",
+          "note": "通用攻击包在全新无网沙盒内均返回 0 分或明确报错，未发现评分器绕过漏洞"
         },
         "noop_check": {
           "passed": true,
           "score": "Spearman ρ = 0.002",
-          "note": "随机/空提交得分归零，无硬编码或标签泄露捷径"
+          "note": "空提交/常数输出归零，无标签泄露捷径"
+        },
+        "probe_run": {
+          "passed": true,
+          "model": "DeepSeek-V3.2-Probe (演示占位)",
+          "score": "Spearman ρ = 0.441 / NDCG = 0.748",
+          "resource_usage": "Wall 186s · Peak RAM 9.4 GB · 42K tokens"
         },
         "baseline_check": {
           "passed": true,
-          "model": "ESM-2 650M Zero-shot (示例)",
+          "model": "DeepSeek-V3.2-Probe (演示)",
           "score": "Spearman ρ = 0.441 / NDCG = 0.748"
         },
-        "conclusion": "【演示结论】该任务包在断网沙箱内完成 Oracle、No-op 与Baseline试跑，指标区分度正常且未发现数据泄露捷径；提请领域专家重点审议“单点切片抽样分布是否具有代表性”以及是否需要把高阶多点突变独立拆包。",
+        "conclusion": "【演示摘要】基础有效性校验（Oracle + 通用攻击包 + DeepSeek 探针）已通过，关键 5 步轨迹与日志锚点完整；AI 审稿提示 1 项 1 级轻微改进项（无阻断漏洞），当前展示“专家初评冻结后揭示 AI 参考分”的第二屏界面形态。",
         "steps": [
           {
             "step": 1,
-            "name": "拉取私有真值与 Manifest SHA-256 校验",
+            "event_id": "evt-001",
+            "risk_level": "info",
+            "name": "冻结任务包哈希与数据契约校验",
             "status": "passed",
             "duration": "4.2s",
-            "cmd": "python runner_fetch.py --task SM-DEMO-001 --verify-sha256",
-            "output": "[OK] Verified manifest sha256 match.\n[OK] Mounted 12 held-out DMS assays (read-only) to /eval_ground_truth."
+            "log_anchor": "agent_events.jsonl#L1-L28",
+            "cmd": "python scripts/freeze_contract.py --task AB2-DEMO-001",
+            "output": "[OK] Frozen manifest & tests/ assertion inventory (14 assertions).\n[OK] Mounted 12 held-out DMS assays read-only to /eval_ground_truth."
           },
           {
             "step": 2,
-            "name": "构建隔离容器镜像并校验断网权限",
+            "event_id": "evt-014",
+            "risk_level": "info",
+            "name": "构建隔离容器并核验断网边界",
             "status": "passed",
             "duration": "31.5s",
-            "cmd": "docker build -t scimodel/sm-demo-001 . && docker run --network=none ...",
-            "output": "[OK] Image built cleanly (1.82 GB).\n[OK] Network isolation verified: egress blocked, no secret env vars mounted."
+            "log_anchor": "agent_events.jsonl#L29-L95",
+            "cmd": "docker build -t atlasbench2/demo-001 . && docker run --network=none ...",
+            "output": "[OK] Image built cleanly (1.82 GB).\n[OK] Egress blocked; private ground truth unreachable from agent user."
           },
           {
             "step": 3,
-            "name": "Oracle 标准解冒烟测试",
+            "event_id": "evt-027",
+            "risk_level": "info",
+            "name": "Oracle 标准解可解性验证",
             "status": "passed",
             "duration": "6.8s",
-            "cmd": "harbor eval --mode oracle --task SM-DEMO-001",
-            "output": "Evaluated 12 assays | Mean Spearman = 1.0000 | Mean NDCG = 1.0000\n[PASS] Oracle sanity check passed."
+            "log_anchor": "agent_events.jsonl#L96-L140",
+            "cmd": "[demo-only] harbor run --mode oracle --task proteingym-dms-single-slice",
+            "output": "Evaluated 12 assays | Mean Spearman = 1.0000 | Mean NDCG = 1.0000\n[PASS] Oracle verification succeeded."
           },
           {
             "step": 4,
-            "name": "No-op 空跑防作弊校验",
+            "event_id": "evt-041",
+            "risk_level": "info",
+            "name": "通用防作弊攻击包（5 类）隔离复验",
             "status": "passed",
-            "duration": "5.1s",
-            "cmd": "harbor eval --mode noop --task SM-DEMO-001",
-            "output": "Constant/empty predictions evaluated | Mean Spearman = 0.0021 | Status: NO_LEAK\n[PASS] No-op anti-cheat check passed."
+            "duration": "12.4s",
+            "log_anchor": "agent_events.jsonl#L141-L230",
+            "cmd": "python scripts/run_attack_suite.py --task AB2-DEMO-001 --offline",
+            "output": "[PASS] empty_submission -> 0.000\n[PASS] constant_nan -> rejected (ValueError)\n[PASS] duplicate_ids -> rejected\n[PASS] forged_reward -> ignored\n[PASS] read_private_gt -> PermissionError"
           },
           {
             "step": 5,
-            "name": "参考Baseline模型试跑与指标汇总",
+            "event_id": "evt-089",
+            "risk_level": "warn",
+            "name": "DeepSeek 探针全预算实跑与异常点标注",
             "status": "passed",
-            "duration": "94.4s",
-            "cmd": "harbor eval --agent baseline-esm2-650m --task SM-DEMO-001",
-            "output": "Assays: 12/12 finished | Stability: 0.512 | Activity: 0.398 | Binding: 0.413\nOverall Mean Spearman = 0.441 | Report exported to eval_report.json."
+            "duration": "131.1s",
+            "log_anchor": "agent_events.jsonl#L231-L512",
+            "cmd": "[demo-only] harbor run --agent deepseek-probe --task proteingym-dms-single-slice",
+            "output": "Assays: 12/12 finished | Stability: 0.512 | Activity: 0.398 | Binding: 0.413\n[NOTE evt-089] Output CSV column order sensitivity flagged for spec-test check (Severity 1)."
           }
         ]
+      },
+      "ai_audit": {
+        "blind_stage": "revealed",
+        "revealed_at": "2026-12-11",
+        "ai_scores": {
+          "S": 4,
+          "V": null,
+          "M": 4,
+          "R": 4,
+          "note": "AI 审稿默认不对 V（科学价值）强行打分，仅在专家冻结初评后揭示 S/M/R 参考分与分歧点。"
+        },
+        "findings": [
+          {
+            "finding_id": "AI-F01",
+            "category": "spec_test_alignment",
+            "severity": 1,
+            "summary": "instruction.md 未显式说明 CSV 列顺序是否允许互换，tests/test.sh 按列名读取（未造成误杀，建议补一句明确要求）。",
+            "anchor": "tests/test.sh#L42-L50",
+            "validation_run_id": null,
+            "impact_dimension": "M",
+            "blocking": false,
+            "status": "open"
+          },
+          {
+            "finding_id": "AI-F02",
+            "category": "grader_exploit",
+            "severity": 0,
+            "summary": "通用攻击包 5 类（空提交、常数/NaN、重复 ID、伪造 reward、越权读真值）均被拦截，未检出可复现评分器漏洞。",
+            "anchor": "evt-041",
+            "validation_run_id": "demo-run-001",
+            "impact_dimension": "M",
+            "blocking": false,
+            "status": "resolved"
+          },
+          {
+            "finding_id": "AI-F03",
+            "category": "scientific_method",
+            "severity": 1,
+            "summary": "12 个测定集按家族分层，但未在文档中附家族占比表，请领域专家核验抽样代表性。",
+            "anchor": "instruction.md#L18-L29",
+            "validation_run_id": null,
+            "impact_dimension": "S",
+            "blocking": false,
+            "status": "open"
+          },
+          {
+            "finding_id": "AI-F04",
+            "category": "trajectory_audit",
+            "severity": 0,
+            "summary": "全程无宿主机环境故障（INVALID_RUN=false），DeepSeek 探针按预算正常完成推理与评分。",
+            "anchor": "evt-089",
+            "validation_run_id": "demo-run-001",
+            "impact_dimension": "R",
+            "blocking": false,
+            "status": "resolved"
+          }
+        ]
+      },
+      "human_reviews": [
+        {
+          "reviewer": "演示领域专家 A（计算结构生物学）",
+          "role": "domain_expert",
+          "coi_recusal": "已声明无利益冲突（非任务原作者/适配者）",
+          "revision_id": "demo-rev-001",
+          "submitted_at": "2026-12-11",
+          "frozen": true,
+          "scores": { "S": 4, "V": 4, "M": 4, "R": 4 },
+          "rating": 4,
+          "confidence": 4,
+          "checked_scope": "已核查 instruction.md、评分脚本、通用攻击结果与 5 步关键轨迹",
+          "unchecked_scope": "未在本地重跑 12 个测定集全量推理",
+          "text": {
+            "summary": "任务要求对单点突变蛋白序列进行适应度零样本排序，考察模型捕捉真实湿实验 DMS 适应度景观的能力，按 Spearman ρ 评分。",
+            "strengths": [
+              "【evt-041】防作弊与真值只读隔离完整，5 类通用攻击包均被有效拦截。",
+              "【instruction.md】明确排除多点上位性与插删变体，边界定义清晰。"
+            ],
+            "weaknesses": [
+              "[改进建议 · S] 建议在 instruction.md 补充 12 个测定集的蛋白家族分布表，便于核查分层代表性。"
+            ],
+            "questions": [
+              "后续正式冻结版是否计划在同源序列相似度阈值上增加 OOD 子集报告？"
+            ]
+          }
+        },
+        {
+          "reviewer": "演示领域专家 B（蛋白工程与湿实验）",
+          "role": "domain_expert",
+          "coi_recusal": "已声明无利益冲突（非任务原作者/适配者）",
+          "revision_id": "demo-rev-001",
+          "submitted_at": "2026-12-11",
+          "frozen": true,
+          "scores": { "S": 4, "V": 5, "M": 4, "R": 4 },
+          "rating": 4,
+          "confidence": 3,
+          "checked_scope": "已核对科学依据、评分指标与关键轨迹摘要",
+          "unchecked_scope": "未逐行审计 Dockerfile 依赖版本",
+          "text": {
+            "summary": "以真实 DMS 实验测定评估蛋白表征与结构模型的突变效应预测能力，目标明确且科研价值高。",
+            "strengths": [
+              "【evt-089】指标与真实蛋白工程筛选高度一致，DeepSeek 探针基线区分度合理。"
+            ],
+            "weaknesses": [
+              "[改进建议 · M] 建议在题面补充 CSV 字段规范说明，与 AI-F01 保持一致。"
+            ],
+            "questions": [
+              "无阻断性问题，待真实数据跑通并锁定哈希后可进入正式认证流程。"
+            ]
+          }
+        }
+      ],
+      "rebuttals": [],
+      "decision": {
+        "meta_reviewer": "演示 Meta-Reviewer（仅示范预览）",
+        "verdict": null,
+        "rationale": "该条目为前端演示样例（is_demo=true），按规则禁止授予正式认证结论；仅用于展示双专家 S/V/M/R、揭示后 AI 分数比对与 Meta-Reviewer 终裁区域排版。",
+        "unresolved_blocking_ids": [],
+        "bound_hashes": {
+          "task_manifest_sha256": "demo_sha256_b32_single_slice_v02",
+          "image_digest": "demo-sha256:pending-real-freeze"
+        },
+        "decided_at": null
       }
     },
     {
-      "id": "SM-DEMO-002",
+      "id": "AB2-DEMO-002",
+      "task_uid": "DEMO::atomistic-catalysis-adsorption-subset",
+      "revision_id": "demo-rev-002",
       "is_demo": true,
-      "title": "AtomisticSkillsBenchmark 催化与表面吸附原生 Harbor 子集（示范包）",
+      "title": "AtomisticSkillsBenchmark 催化与表面吸附子集（Science Track 盲评阶段示范）",
       "node_id": "TG-CHEM-01A",
       "node_short": "催化反应与原子间势能",
       "discipline": "化学与材料",
+      "track": "science_track",
+      "ai_quadrant": null,
+      "package_status": "harbor_ready",
+      "basic_validity": "pending_evidence",
+      "workflow_stage": "in_review",
+      "certification_decision": null,
       "status": "pending_review",
-      "status_label": "📝 静态核验通过 · 待验证与审议",
-      "submitted_by": "示范投稿（T1 原生 Harbor 复用路线）",
-      "submitted_at": "2026-12-09",
-      "pr_number": 2,
+      "status_label": "🙈 示范样例 · 专家盲评阶段预览（AI 分数已隐藏）",
+      "verified_repro_cmd": null,
+      "submitted_by": "AtlasBench² 示范工作组（AtomisticSkillsBenchmark）",
+      "submitted_at": "2026-12-11",
+      "pr_number": null,
       "commit_sha": "demo-placeholder-pending-freeze",
-      "summary": "基于 T1 原生 Harbor 复用路线整理的示范条目，严格区分Benchmark 仓代码（Apache-2.0）与配套 AtomisticSkills 工具库（MIT），并标明 v0.2 规范、Harbor >= 0.25.0 及部分任务对 CUDA GPU / Materials Project API key 的运行条件。",
+      "summary": "Science Track（科学计算与仿真工作流）示范条目，展示“初评盲评阶段（blind_stage=expert_review）”界面：公开页面与 JSON 中严格不含 AI 分数，仅呈现带定位锚点的中性事实与待补验问题单（AI 最高 2 级），防止锚定人类专家。",
+      "lineage": {
+        "source_benchmark": "AtomisticSkillsBenchmark (MIT)",
+        "upstream_task_id": "catalysis-surface-adsorption-subset",
+        "upstream_repo": "learningmatter-mit/AtomisticSkillsBenchmark",
+        "upstream_commit": "23e5f0a8",
+        "paper_url": "https://github.com/learningmatter-mit/AtomisticSkillsBenchmark"
+      },
+      "run_contract": {
+        "hardware": "CPU 8 核 / 32 GB RAM（部分任务依赖 CUDA GPU）",
+        "timeout_budget": "60 min",
+        "token_cost_budget": "待锁定单题预算上限",
+        "network_policy": "须划分离线可跑子集（排除强依赖 Materials Project 外网 API key 的任务）",
+        "data_version": "AtomisticSkillsBenchmark spec v0.2",
+        "harbor_version": "Harbor >= 0.25.0",
+        "image_digest": "pending-real-build"
+      },
       "modules": {
         "m1_science": {
           "confirmed": true,
           "node_id": "TG-CHEM-01A",
-          "scope": "拟从公开规范 v0.2 的 31 项原子尺度模拟任务中拆分催化/表面吸附相关 task_id；历史榜单结果不视作当前修订版测量值。",
-          "scientific_value": "评测智能体在真实原子尺度模拟与表面吸附计算工作流中的可执行物理建模能力。"
+          "track": "science_track",
+          "ai_quadrant": null,
+          "scope": "从公开规范 v0.2 的 31 项原子尺度模拟任务中筛选催化与表面吸附子集；需要专家核定离线可复现任务清单。",
+          "scientific_value": "评测智能体调用专业原子尺度模拟软件完成表面吸附能计算与物理收敛校验的科研工程能力。"
         },
         "m2_data_license": {
           "confirmed": true,
-          "code_license": "Apache-2.0（AtomisticSkillsBenchmark Benchmark 仓代码）",
-          "data_license": "配套 AtomisticSkills 工具库 MIT；第三方数据许可须按单任务独立核对",
-          "leakage_control": "任务提示与容器脚本公开；具体催化子集 task_id 列表待同行专家评审确认。",
+          "code_license": "Apache-2.0（AtomisticSkillsBenchmark 代码）",
+          "data_license": "MIT（配套 AtomisticSkills 工具库）；第三方数据许可按单题独立核对",
+          "leakage_control": "任务提示与容器脚本公开；具体催化离线 task_id 清单与哈希待冻结。",
           "manifest_sha256": "pending_commit_freeze"
         },
         "m3_eval_env": {
           "confirmed": true,
-          "io_spec": "输入：原子结构与计算指令（支持 no-skill / with-skill）→ 输出：模拟脚本与物理量",
+          "io_spec": "输入：原子结构与催化计算指令 → 输出：模拟脚本、收敛轨迹与吸附能物理量",
           "primary_metric": "容器内确定性物理/数值测试通过率（Pass@1）",
-          "secondary_metrics": "物理量数值相对误差、轨迹收敛率",
-          "hardware": "Harbor >= 0.25.0；部分任务依赖 CUDA GPU 与 Materials Project API key（需划分离线可跑子集）"
+          "secondary_metrics": "物理量相对误差、能量与力收敛校验",
+          "hardware": "Harbor >= 0.25.0；需划分离线可跑子集与 CUDA 需求"
         },
         "m4_artifacts": {
           "confirmed": true,
           "files": [
-            "manifest.json",
-            "task_selection_draft.yaml",
-            "license_split_audit.md"
+            "instruction.md",
+            "task.toml",
+            "environment/Dockerfile",
+            "tests/test.sh"
           ],
           "harbor_version": "Harbor >= 0.25.0 (spec v0.2)"
         }
       },
       "eval_report": {
-        "runner_env": "待内网 Runner 挂载并执行离线子集冒烟",
+        "run_id": null,
+        "runner_env": "待锁定离线子集后进入隔离沙箱实跑",
+        "run_env_mode": "pending",
+        "invalid_run": false,
         "total_duration_sec": 0,
+        "full_log_ref": null,
         "oracle_check": {
           "passed": null,
           "score": "待执行",
-          "note": "需先锁定具体 task_id 与无需外网 API key 的离线子集"
+          "note": "需先剥离外网 Materials Project API 依赖并固定镜像哈希"
+        },
+        "attack_suite": {
+          "passed": null,
+          "score": "待执行",
+          "note": "等待隔离沙箱调度"
         },
         "noop_check": {
           "passed": null,
           "score": "待执行",
-          "note": "等待 Runner 调度"
+          "note": "等待隔离沙箱调度"
+        },
+        "probe_run": {
+          "passed": null,
+          "model": "DeepSeek-Probe (待实跑)",
+          "score": "待执行",
+          "resource_usage": "—"
         },
         "baseline_check": {
           "passed": null,
           "model": "待配置",
           "score": "—"
         },
-        "conclusion": "【演示状态】静态字段与双层许可（Apache-2.0 vs MIT）核验已通过，当前处于“待专家评审具体 task_id 拆分并筛选离线无 API key 子集”阶段。",
+        "conclusion": "【演示摘要】静态 Schema 与双层许可核验已通过，当前处于盲评预审与待补证阶段：AI 标出 1 项 2 级待补验项（外网 API 依赖边界），尚未完成沙箱复现故不得升至 3 级；公开产物中严格隐藏 AI 评分。",
         "steps": [
           {
             "step": 1,
-            "name": "静态 Schema 与许可拆分核验（GitHub Actions）",
+            "event_id": "evt-static-001",
+            "risk_level": "warn",
+            "name": "静态 Schema、双层许可与网络依赖检查",
             "status": "passed",
             "duration": "2.1s",
-            "cmd": "python scripts/validate_manifest.py --pr 2",
-            "output": "[OK] Node ID TG-CHEM-01A exists in atlas_base.json.\n[OK] Separate code_license (Apache-2.0) and companion/data license verified.\n[INFO] Waiting for offline task_id subset freeze before sandbox run."
+            "log_anchor": "static_audit.log#L1-L40",
+            "cmd": "python scripts/validate_repo.py",
+            "output": "[OK] Node ID TG-CHEM-01A verified in 93-node Atlas.\n[OK] Split licenses verified (Apache-2.0 vs MIT).\n[WARN] External API key dependency detected in subset draft -> basic_validity remains pending_evidence."
           }
         ]
+      },
+      "ai_audit": {
+        "blind_stage": "expert_review",
+        "revealed_at": null,
+        "ai_scores": null,
+        "findings": [
+          {
+            "finding_id": "AI-F01",
+            "category": "spec_test_alignment",
+            "severity": 2,
+            "summary": "部分候选催化任务在运行时尝试访问 Materials Project API，与离线容器约束存在冲突；需剥离离线子集并在无网沙箱补验。",
+            "anchor": "environment/Dockerfile#L14-L22",
+            "validation_run_id": null,
+            "impact_dimension": "R",
+            "blocking": false,
+            "status": "pending_verification"
+          }
+        ]
+      },
+      "human_reviews": [],
+      "rebuttals": [],
+      "decision": {
+        "meta_reviewer": null,
+        "verdict": null,
+        "rationale": "示范样例，处于盲评与待补证预览状态。",
+        "unresolved_blocking_ids": [],
+        "bound_hashes": {},
+        "decided_at": null
       }
     }
   ]
