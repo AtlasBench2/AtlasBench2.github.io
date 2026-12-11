@@ -200,3 +200,31 @@ python3 scripts/build_harbor_tasks.py --verify-links
 - **保留诚实边界**：
   - 983 道 `unmapped` 任务（主要来自 `LAB-Bench FigQA`、`BixBench`、`GPQA Diamond`、`ScienceAgentBench` 等高粒度子题）保持显式「待映射」，后续进入精选实跑时由领域科学家逐题审定节点归属；
   - 2,318 道任务全部维持 `basic_validity = untested`、`workflow_stage = candidate`、`certification_decision = null`，不混淆候选收录与沙盒实跑认证。
+
+---
+
+## 方案 1 精简收口、93 节点精准挂载核验与乱码清洗留痕（2026-12-11）
+
+按用户决策执行**方案 1（对齐 Proposal §1.1 定位）**：只保留端到端科研工作流与科学模型研发任务（A 组 20 个来源），移出 B 组 7 个静态问答/读图单选/纯形式化/公式回归/局部代码源（1,210 题，在 `harbor_collection_registry.json` 与 `harbor_task_evidence.json` 完整留档），并剔除全部无法精准挂靠到 93 星图节点的任务（119 题，0 项 `待映射` 上线）。
+
+### 1. 规模与 93 节点覆盖对比
+
+| 指标 | 精简前（27 源） | 精简后（方案 1 · 20 源） |
+|---|---:|---:|
+| 线上挂载任务数 | 2,318 | **989**（AI Track **132** · Science Track **857**） |
+| 93 节点覆盖数 | 56 / 93 | **61 / 93**（生命 26/47 · 化材 8/10 · 物天 12/13 · 地气 5/5 · 能工 3/4 · 数学 3/7 · 信计 4/7） |
+| 待映射任务数 (`unmapped`) | 983 | **0**（100% 精准挂载至合法星图节点） |
+| 归档移出 B 组静态/局部源 | 0 | **1,210**（`AutoformBench` 341、`LLM-SRBench` 240、`GPQA` 198、`LAB-Bench FigQA` 181、`IneqMath` 100、`SciCode` 80、`COMPOSITE-STEM` 70） |
+| 剔除无合理对应节点任务 | — | **119**（如文件系统 I/O、土木 8 层框架、工业阀门、市政消防站 GIS 等） |
+| `harbor_tasks.json` 体积 | 7.5 MB | **3.8 MB**（紧凑 JSON，降幅 49%） |
+
+### 2. 星图分类与挂载抽检核验
+- **星图底座自洽检查**：7 学科、23 个 L2 子领域、93 个终端节点（86 核心科学问题 + 4 方法/规范 + 3 综合 Benchmark），`trunks` / `disciplines` / `nodes` 计数与引用 **0 结构错误**。
+- **典型修复与 20 源随机抽检**：
+  - `HB-01::sparse-network-assimilation` 已准确挂载至 `TG-EARTH-01`（极端天气与大气动力学）+ `TG-CS-04`（复杂系统逆问题与失配校准），并彻底消除 `$ \tau_s $`、`$\sum_s$` 与生硬直译；
+  - `HB-22::mars_clouds__dbscan_optimization` 修复下划线分词后精准归入 `TG-PHYS-07A`（行星与太阳系形成演化）；
+  - 其余 20 源随机抽检（如 `tokamak-magnetic-control → TG-ENG-01A`、`openmc-multigroup-transport → TG-PHYS-05B`、`xrd-mixture-phase-fit → TG-CHEM-01B`、`swap_test-n8 → TG-PHYS-10`、`sv-astronomy-v1-0001 → TG-PHYS-07A`、`xray_report_correction → LF-BIO-36`）全部准确无误。
+
+### 3. LaTeX / Markdown 展示乱码清洗与前端安全渲染
+- 对全部简介执行 Unicode 数学符号规范化（`\tau→τ`、`\varepsilon→ε`、`\sum→∑`、`\le→≤`、`\ket{ψ}→|ψ⟩` 等），清除原始 `$` 定界符、未闭合 `$` 与裸 `**` Markdown 标记（实测 989 题中裸 LaTeX 命令 = **0**、裸 `**` = **0**、不匹配反引号 = **0**）。
+- [atlas.html](file:///home/zhujunwen/tb-science/SciModel.github.io/atlas.html) 新增 `renderSummaryHtml()`，先严格 HTML 转义防 XSS，再将行内 `` `code` `` 渲染为清爽等宽胶囊 `<code class="inline-code">`，彻底消除卡片展示乱码。

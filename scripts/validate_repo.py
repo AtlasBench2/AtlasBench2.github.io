@@ -231,10 +231,15 @@ def main() -> int:
         editorial = load_json(ROOT / "data" / "harbor_task_editorial.json")
         by_uid = {r["source_benchmark_id"] + "::" + r["task_id"]: r for r in evidence}
         counts = Counter(t["source_benchmark_id"] for t in harbor_tasks)
-        if len(by_uid) != len(evidence) or set(by_uid) != {t["task_uid"] for t in harbor_tasks}:
+        if len(by_uid) != len(evidence) or not ({t["task_uid"] for t in harbor_tasks} <= set(by_uid)):
             errors.append("Collection evidence/task UID mismatch or duplicate evidence")
+        b_group_ids = {"HB-08", "HB-12", "HB-17", "HB-19", "HB-28", "HB-38", "HB-40"}
         for task in harbor_tasks:
             uid = task["task_uid"]
+            if task.get("source_benchmark_id") in b_group_ids:
+                errors.append(f"{uid}: B-group static QA/formal/SR source excluded under Option 1")
+            if not task.get("node_ids") or task.get("mapping_status") != "mapped":
+                errors.append(f"{uid}: active pool must only contain tasks mounted to 93 Atlas nodes")
             row = by_uid.get(uid)
             ed = editorial.get(uid, {})
             if not row:
@@ -248,10 +253,10 @@ def main() -> int:
                 value = task.get(field, "")
                 if not value or value != ed.get(field) or "Harbor 任务（路径" in value or "Harbor task from" in value:
                     errors.append(f"{uid}: missing, stale or source/path-template {field}")
+                if "**" in value or value.count("`") % 2 == 1:
+                    errors.append(f"{uid}: raw markdown artifact in {field}")
             if task.get("basic_validity") != "untested" or task.get("workflow_stage") != "candidate" or task.get("certification_decision") is not None:
                 errors.append(f"{uid}: collection must not claim execution/certification")
-            if not task["node_ids"] and task.get("discipline") != "待映射":
-                errors.append(f"{uid}: unmapped task must retain 待映射 discipline")
         source_ids = set()
         for source in registry["sources"]:
             sid = source["source_id"]

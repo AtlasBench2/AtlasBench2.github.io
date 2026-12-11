@@ -8,7 +8,7 @@
       "name": "Terminal-Bench-Science",
       "source_id": "HB-01",
       "official_url": "https://github.com/harbor-framework/terminal-bench-science",
-      "extracted_task_count": 100,
+      "extracted_task_count": 89,
       "pinned_revision": [
         "e9196e0fd3c9c5db3815d2411bfffadbd97538d3"
       ],
@@ -29,7 +29,10 @@
           "revision": "e9196e0fd3c9c5db3815d2411bfffadbd97538d3",
           "checked_at": "2026-12-11T08:29:26.930409+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 100,
+      "mounted_task_count": 89,
+      "dropped_unmappable_count": 11
     },
     {
       "id": "HB-02",
@@ -57,14 +60,17 @@
           "revision": "21658b8b76941e7f934354b37cbad0b768f344bd",
           "checked_at": "2026-12-11T08:29:26.932254+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 33,
+      "mounted_task_count": 33,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-03",
       "name": "Accelerate Bench",
       "source_id": "HB-03",
       "official_url": "https://hub.harborframework.com/datasets/accelerate-bench/accelerate-bench",
-      "extracted_task_count": 32,
+      "extracted_task_count": 20,
       "pinned_revision": [
         "db5ed25aed858fdf4fe95e5cfc685a2265888e18"
       ],
@@ -85,7 +91,10 @@
           "revision": "db5ed25aed858fdf4fe95e5cfc685a2265888e18",
           "checked_at": "2026-12-11T08:29:26.934562+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 32,
+      "mounted_task_count": 20,
+      "dropped_unmappable_count": 12
     },
     {
       "id": "HB-04",
@@ -113,7 +122,10 @@
           "revision": "dc2e398ae40fb47375c44450c42505d5ed319ef7",
           "checked_at": "2026-12-11T08:29:26.932664+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 82,
+      "mounted_task_count": 82,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-05",
@@ -141,7 +153,10 @@
           "checked_at": "2026-12-11T08:48:44.888667+00:00",
           "method": "HTTP GET"
         }
-      ]
+      ],
+      "raw_extracted_count": 0,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-06",
@@ -169,7 +184,10 @@
           "revision": "23e5f0a8c5da26ba0f7a550b0ad19827678937b6",
           "checked_at": "2026-12-11T08:29:26.931900+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 31,
+      "mounted_task_count": 31,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-07",
@@ -197,19 +215,22 @@
           "revision": "357dbed4e81d959f9c2d415042ef910d5f1c78e4",
           "checked_at": "2026-12-11T08:39:12.898980+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 7,
+      "mounted_task_count": 7,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-08",
       "name": "COMPOSITE-STEM",
       "source_id": "HB-08",
       "official_url": "https://research.portexai.com/introducing-composite-stem/",
-      "extracted_task_count": 70,
+      "extracted_task_count": 0,
       "pinned_revision": [
         "f2f003c278e984032582723dec3979c318e857d0"
       ],
-      "admission_conclusion": "included_tasks",
-      "expansion_status": "expanded",
+      "admission_conclusion": "excluded_static_qa_or_partial",
+      "expansion_status": "archived_excluded_option1",
       "notes": "HF portex/COMPOSITE-STEM 固定 revision tasks.json 有 71 records；排除 set_missing_element 通用集合操作夹具，收录 70 道科学题。保留真实 task_id 与 reference_file 字段。未生成 Harbor 包。",
       "verification_evidence": [
         {
@@ -225,14 +246,17 @@
           "revision": "f2f003c278e984032582723dec3979c318e857d0",
           "checked_at": "2026-12-11T08:39:12.898980+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 70,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-09",
       "name": "ScienceVision",
       "source_id": "HB-09",
       "official_url": "https://github.com/UniPat-AI/ScienceVision",
-      "extracted_task_count": 24,
+      "extracted_task_count": 21,
       "pinned_revision": [
         "42d99f68b9a4d64eea1a7e64ec76a01d0611d560"
       ],
@@ -253,7 +277,10 @@
           "revision": "42d99f68b9a4d64eea1a7e64ec76a01d0611d560",
           "checked_at": "2026-12-11T08:29:26.935252+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 24,
+      "mounted_task_count": 21,
+      "dropped_unmappable_count": 3
     },
     {
       "id": "HB-10",
@@ -281,7 +308,10 @@
           "revision": "2c8d764d8f410b5167bb3279af718ea10582a425",
           "checked_at": "2026-12-11T08:29:26.933759+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 75,
+      "mounted_task_count": 75,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-11",
@@ -307,19 +337,22 @@
           "result": "anonymous clone failed: could not read Username; unavailable/private/nonexistent not distinguished",
           "checked_at": "2026-12-11T08:48:44.888667+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 0,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-12",
       "name": "AutoformBench (Meta)",
       "source_id": "HB-12",
       "official_url": "https://github.com/facebookresearch/autoformbench",
-      "extracted_task_count": 341,
+      "extracted_task_count": 0,
       "pinned_revision": [
         "af1aa38fd44e019e566bce0b5a168609a886d8e6"
       ],
-      "admission_conclusion": "included_tasks",
-      "expansion_status": "expanded",
+      "admission_conclusion": "excluded_static_qa_or_partial",
+      "expansion_status": "archived_excluded_option1",
       "notes": "MANIFEST.csv 的341个真实问题ID与workspaces/<id>/Challenge.lean逐个核对；公开条件为 source-free，不含教材原文。Harbor目录需官方adapter生成，标upstream_only。",
       "verification_evidence": [
         {
@@ -335,14 +368,17 @@
           "revision": "af1aa38fd44e019e566bce0b5a168609a886d8e6",
           "checked_at": "2026-12-11T08:29:26.945400+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 341,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-13",
       "name": "SCI-AGENT-EXAM",
       "source_id": "HB-13",
       "official_url": "https://github.com/SKYLENAGE-AI/Sci-Agent-Exam",
-      "extracted_task_count": 5,
+      "extracted_task_count": 4,
       "pinned_revision": [
         "81f29be06ad155ce41ac4aa4f671594674ae6836"
       ],
@@ -363,7 +399,10 @@
           "revision": "81f29be06ad155ce41ac4aa4f671594674ae6836",
           "checked_at": "2026-12-11T08:29:26.935483+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 5,
+      "mounted_task_count": 4,
+      "dropped_unmappable_count": 1
     },
     {
       "id": "HB-14",
@@ -391,14 +430,17 @@
           "revision": "37db108843a49bb31a592e37a75e2c40dc3f9749",
           "checked_at": "2026-12-11T08:29:26.930409+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 5,
+      "mounted_task_count": 5,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-15",
       "name": "ScienceAgentBench [Harbor Adapter]",
       "source_id": "HB-15",
       "official_url": "https://arxiv.org/abs/2410.05080",
-      "extracted_task_count": 102,
+      "extracted_task_count": 40,
       "pinned_revision": [
         "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
         "9c6e96c9e74572e979b0930ee735041cef528cb7"
@@ -426,7 +468,10 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:46:58.930963+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 102,
+      "mounted_task_count": 40,
+      "dropped_unmappable_count": 62
     },
     {
       "id": "HB-16",
@@ -461,20 +506,23 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:46:58.930963+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 205,
+      "mounted_task_count": 205,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-17",
       "name": "LAB-Bench FigQA [Harbor Adapter]",
       "source_id": "HB-17",
       "official_url": "https://github.com/Future-House/LAB-Bench",
-      "extracted_task_count": 181,
+      "extracted_task_count": 0,
       "pinned_revision": [
         "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
         "37db108843a49bb31a592e37a75e2c40dc3f9749"
       ],
-      "admission_conclusion": "included_tasks",
-      "expansion_status": "expanded",
+      "admission_conclusion": "excluded_static_qa_or_partial",
+      "expansion_status": "archived_excluded_option1",
       "notes": "181道顶层instruction均为运行时占位；实际读取 environment/workspace/instruction_template.md，避免将占位符当题面。图像与选项需运行时环境。",
       "verification_evidence": [
         {
@@ -496,7 +544,10 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:46:58.930963+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 181,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-18",
@@ -524,20 +575,23 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:46:58.930963+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 0,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-19",
       "name": "SciCode [Harbor Adapter]",
       "source_id": "HB-19",
       "official_url": "https://github.com/scicode-bench/SciCode",
-      "extracted_task_count": 80,
+      "extracted_task_count": 0,
       "pinned_revision": [
         "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
         "37db108843a49bb31a592e37a75e2c40dc3f9749"
       ],
-      "admission_conclusion": "included_tasks",
-      "expansion_status": "expanded",
+      "admission_conclusion": "excluded_static_qa_or_partial",
+      "expansion_status": "archived_excluded_option1",
       "notes": "固定commit的真实单题文件已读取；未执行容器或验证器。",
       "verification_evidence": [
         {
@@ -559,7 +613,10 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:46:58.930963+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 80,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-20",
@@ -594,7 +651,10 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:46:58.930963+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 5,
+      "mounted_task_count": 5,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-21",
@@ -629,7 +689,10 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:46:58.930963+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 28,
+      "mounted_task_count": 28,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-22",
@@ -664,7 +727,10 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:46:58.930963+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 90,
+      "mounted_task_count": 90,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-23",
@@ -692,7 +758,10 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:46:58.930963+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 0,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-24",
@@ -720,7 +789,10 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:46:58.930963+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 0,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-25",
@@ -755,7 +827,10 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:46:58.930963+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 15,
+      "mounted_task_count": 15,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-26",
@@ -775,7 +850,10 @@
           "final_url": "https://github.com/openai/mle-bench",
           "checked_at": "2026-12-11T08:27:10.421046+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 0,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-27",
@@ -803,20 +881,23 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:46:58.930963+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 0,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-28",
       "name": "IneqMath [Harbor Adapter]",
       "source_id": "HB-28",
       "official_url": "https://github.com/harbor-framework/adapters/tree/1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6/src/ineqmath",
-      "extracted_task_count": 100,
+      "extracted_task_count": 0,
       "pinned_revision": [
         "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
         "37db108843a49bb31a592e37a75e2c40dc3f9749"
       ],
-      "admission_conclusion": "included_tasks",
-      "expansion_status": "expanded",
+      "admission_conclusion": "excluded_static_qa_or_partial",
+      "expansion_status": "archived_excluded_option1",
       "notes": "固定commit的真实单题文件已读取；未执行容器或验证器。 原官网GET本轮超时；已用官方适配器与固定commit的真实数据文件独立核验，不将超时标为HTTP200。",
       "verification_evidence": [
         {
@@ -837,7 +918,10 @@
           "checked_at": "2026-12-11T08:46:58.930963+00:00"
         }
       ],
-      "reported_homepage_url": "https://ineqmath.github.io/"
+      "reported_homepage_url": "https://ineqmath.github.io/",
+      "raw_extracted_count": 100,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-29",
@@ -865,14 +949,17 @@
           "revision": "673f3d8d3462fc6cdcbbd9695fba612b9332ca65",
           "checked_at": "2026-12-11T08:57:52.775936+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 0,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-30",
       "name": "FrontierChallenge",
       "source_id": "HB-30",
       "official_url": "https://arxiv.org/abs/2608.24979",
-      "extracted_task_count": 97,
+      "extracted_task_count": 71,
       "pinned_revision": [
         "6306f5d07fcd23c911242a36c6c923e9b2ad19bf"
       ],
@@ -893,7 +980,10 @@
           "revision": "6306f5d07fcd23c911242a36c6c923e9b2ad19bf",
           "checked_at": "2026-12-11T08:39:12.898980+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 97,
+      "mounted_task_count": 71,
+      "dropped_unmappable_count": 26
     },
     {
       "id": "HB-31",
@@ -921,7 +1011,10 @@
           "revision": "b0f436711e052cec1f216c296e804c70e4ec529b",
           "checked_at": "2026-12-11T08:57:52.775936+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 0,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-32",
@@ -949,7 +1042,10 @@
           "revision": "e32a2980e72fe6eb04ee04eb749458f570625663",
           "checked_at": "2026-12-11T08:57:52.775936+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 0,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-33",
@@ -969,7 +1065,10 @@
           "final_url": "https://github.com/openai/frontier-evals/blob/main/project/paperbench/README.md",
           "checked_at": "2026-12-11T08:27:10.673399+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 0,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-34",
@@ -989,7 +1088,10 @@
           "final_url": "https://huggingface.co/datasets/openai/frontierscience",
           "checked_at": "2026-12-11T08:27:10.403181+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 0,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-35",
@@ -1017,7 +1119,10 @@
           "revision": "4ab4647f5d37275685a334f2ec4c7c8a3e246d67",
           "checked_at": "2026-12-11T08:57:52.775936+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 0,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-36",
@@ -1045,14 +1150,17 @@
           "revision": "5de32a4bbb16a522bb1481f9e94aec9ac2a4d864",
           "checked_at": "2026-12-11T08:29:26.934924+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 20,
+      "mounted_task_count": 20,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-37",
       "name": "NatureBench-Harbor",
       "source_id": "HB-37",
       "official_url": "https://huggingface.co/datasets/FrontisAI/NatureBench-Harbor",
-      "extracted_task_count": 90,
+      "extracted_task_count": 86,
       "pinned_revision": [
         "f942d6baa044c33988d1a3e968bf9d7cabeaa5b8"
       ],
@@ -1073,20 +1181,23 @@
           "revision": "f942d6baa044c33988d1a3e968bf9d7cabeaa5b8",
           "checked_at": "2026-12-11T08:39:12.898980+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 90,
+      "mounted_task_count": 86,
+      "dropped_unmappable_count": 4
     },
     {
       "id": "HB-38",
       "name": "LLM-SRBench",
       "source_id": "HB-38",
       "official_url": "https://github.com/harbor-framework/adapters/tree/main/src/llmsr_bench",
-      "extracted_task_count": 240,
+      "extracted_task_count": 0,
       "pinned_revision": [
         "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
         "37db108843a49bb31a592e37a75e2c40dc3f9749"
       ],
-      "admission_conclusion": "included_tasks",
-      "expansion_status": "expanded",
+      "admission_conclusion": "excluded_static_qa_or_partial",
+      "expansion_status": "archived_excluded_option1",
       "notes": "发现并展开240道公开科学方程发现任务。相同变量/题面可能对应不同实验数据实例，不虚构不同研究目标。",
       "verification_evidence": [
         {
@@ -1114,7 +1225,10 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:57:52.775936+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 240,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-39",
@@ -1148,20 +1262,23 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:57:52.775936+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 0,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-40",
       "name": "GPQA Diamond",
       "source_id": "HB-40",
       "official_url": "https://github.com/harbor-framework/adapters/tree/main/src/gpqa-diamond",
-      "extracted_task_count": 198,
+      "extracted_task_count": 0,
       "pinned_revision": [
         "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
         "37db108843a49bb31a592e37a75e2c40dc3f9749"
       ],
-      "admission_conclusion": "included_tasks",
-      "expansion_status": "expanded",
+      "admission_conclusion": "excluded_static_qa_or_partial",
+      "expansion_status": "archived_excluded_option1",
       "notes": "198道GPQA Diamond物理/化学/生物单题；保留源问题与实际ID。",
       "verification_evidence": [
         {
@@ -1189,7 +1306,10 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:57:52.775936+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 198,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "EX-01",
@@ -1223,7 +1343,10 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:57:52.775936+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 0,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "EX-02",
@@ -1257,7 +1380,10 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:57:52.775936+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 0,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "EX-03",
@@ -1277,7 +1403,10 @@
           "final_url": "https://github.com/harbor-framework/terminal-bench",
           "checked_at": "2026-12-11T08:27:11.621211+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 0,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-41",
@@ -1317,7 +1446,10 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:57:52.775936+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 62,
+      "mounted_task_count": 62,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-42",
@@ -1344,7 +1476,10 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:57:52.775936+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 0,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "HB-43",
@@ -1371,7 +1506,10 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:57:52.775936+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 0,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "EX-04",
@@ -1398,7 +1536,10 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:57:52.775936+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 0,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "EX-05",
@@ -1425,7 +1566,10 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:57:52.775936+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 0,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "EX-06",
@@ -1452,7 +1596,10 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:57:52.775936+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 0,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     },
     {
       "id": "EX-07",
@@ -1479,7 +1626,11 @@
           "revision": "1e2b71eabe9c9edd811835b9e2a821dbf29e6fb6",
           "checked_at": "2026-12-11T08:57:52.775936+00:00"
         }
-      ]
+      ],
+      "raw_extracted_count": 0,
+      "mounted_task_count": 0,
+      "dropped_unmappable_count": 0
     }
-  ]
+  ],
+  "active_pool_policy": "Option 1: A-group end-to-end scientific tasks mounted to 93 Atlas nodes only (B-group static QA/formal/SR and unmappable tasks excluded)"
 }
