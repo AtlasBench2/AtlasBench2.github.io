@@ -508,26 +508,8 @@
       "layer": "科学问题",
       "is_lit": true,
       "review_status": "✅ 建议通过",
-      "ext_benches": [
-        "HB-19"
-      ],
-      "ext_edges": [
-        {
-          "bench_id": "HB-19",
-          "bench_name": "SciCode [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "已转为 Harbor 规范",
-          "node_id": "LF-BIO-01B",
-          "discipline": "生命科学",
-          "node_short": "物理折叠动力学原理",
-          "relation_type": "科研工作流/工程加速",
-          "task_subset": "80 主问题 / 338 子问题跨学科科学计算算法编程",
-          "coverage_limit": "仅作科学算法编程对照（0 道端到端单题），不计入端到端科研工作流覆盖",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        }
-      ]
+      "ext_benches": [],
+      "ext_edges": []
     },
     {
       "id": "LF-BIO-02",
@@ -2244,26 +2226,8 @@
       "layer": "科学问题",
       "is_lit": true,
       "review_status": "📝 初版待审",
-      "ext_benches": [
-        "HB-38"
-      ],
-      "ext_edges": [
-        {
-          "bench_id": "HB-38",
-          "bench_name": "LLM-SRBench [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "已转为 Harbor 规范",
-          "node_id": "LF-BIO-32",
-          "discipline": "生命科学",
-          "node_short": "生物复杂性、跨尺度鲁棒性…",
-          "relation_type": "AI Track 符号回归参考（暂缓）",
-          "task_subset": "240 道方程发现实例离线留痕（v0.1 线上 0 题）",
-          "coverage_limit": "上游 adapter 存在 /data 测试集隔离缺陷与 R²≥0.95 截断，待修复并抽样后再入单题池",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        }
-      ]
+      "ext_benches": [],
+      "ext_edges": []
     },
     {
       "id": "LF-BIO-33",
@@ -3085,8 +3049,7 @@
         "HB-06",
         "HB-07",
         "HB-36",
-        "HB-37",
-        "HB-38"
+        "HB-37"
       ],
       "ext_edges": [
         {
@@ -3163,21 +3126,6 @@
           "review_status": "",
           "task_or_paper_ids": "",
           "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-38",
-          "bench_name": "LLM-SRBench [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "已转为 Harbor 规范",
-          "node_id": "TG-CHEM-01A",
-          "discipline": "化学与材料",
-          "node_short": "催化反应与原子间势能",
-          "relation_type": "AI Track 符号回归参考（暂缓）",
-          "task_subset": "240 道方程发现实例离线留痕（v0.1 线上 0 题）",
-          "coverage_limit": "上游 adapter 存在 /data 测试集隔离缺陷与 R²≥0.95 截断，待修复并抽样后再入单题池",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
         }
       ],
       "trunk": "CHEM-T1"
@@ -3233,8 +3181,7 @@
       "review_status": "📝 初版待审",
       "ext_benches": [
         "HB-03",
-        "HB-06",
-        "HB-19"
+        "HB-06"
       ],
       "ext_edges": [
         {
@@ -3266,21 +3213,6 @@
           "review_status": "",
           "task_or_paper_ids": "待审签：从 learningmatter-mit/AtomisticSkillsBenchmark 31 项任务清单拆分晶体/MD task_id",
           "io_and_scoring_target": "输入：晶体结构/模拟要求 → 输出：原子模拟计算结果；评分：容器内确定性物理/数值校验脚本"
-        },
-        {
-          "bench_id": "HB-19",
-          "bench_name": "SciCode [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "已转为 Harbor 规范",
-          "node_id": "TG-CHEM-01B",
-          "discipline": "化学与材料",
-          "node_short": "无机晶体稳定性与原子模拟",
-          "relation_type": "科研工作流/工程加速",
-          "task_subset": "80 主问题 / 338 子问题跨学科科学计算算法编程",
-          "coverage_limit": "仅作科学算法编程对照（0 道端到端单题），不计入端到端科研工作流覆盖",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
         }
       ],
       "trunk": "CHEM-T1"
@@ -4524,10 +4456,8 @@
         "HB-01",
         "HB-03",
         "HB-13",
-        "HB-19",
         "HB-20",
-        "HB-25",
-        "HB-38"
+        "HB-25"
       ],
       "ext_edges": [
         {
@@ -4576,21 +4506,6 @@
           "io_and_scoring_target": ""
         },
         {
-          "bench_id": "HB-19",
-          "bench_name": "SciCode [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "已转为 Harbor 规范",
-          "node_id": "TG-PHYS-09B",
-          "discipline": "物理与天文",
-          "node_short": "多物理 PDE 神经算子仿真",
-          "relation_type": "科研工作流/工程加速",
-          "task_subset": "80 主问题 / 338 子问题跨学科科学计算算法编程",
-          "coverage_limit": "仅作科学算法编程对照（0 道端到端单题），不计入端到端科研工作流覆盖",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
           "bench_id": "HB-20",
           "bench_name": "CodePDE [Harbor Adapter]",
           "tier": "harbor_adapter",
@@ -4616,21 +4531,6 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "154 项数学、物理与计算机科学数值算法加速任务",
           "coverage_limit": "测的是算法执行加速比与数值等价，不代表底层物理计算理论极限或数学猜想解决",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-38",
-          "bench_name": "LLM-SRBench [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "已转为 Harbor 规范",
-          "node_id": "TG-PHYS-09B",
-          "discipline": "物理与天文",
-          "node_short": "多物理 PDE 神经算子仿真",
-          "relation_type": "AI Track 符号回归参考（暂缓）",
-          "task_subset": "240 道方程发现实例离线留痕（v0.1 线上 0 题）",
-          "coverage_limit": "上游 adapter 存在 /data 测试集隔离缺陷与 R²≥0.95 截断，待修复并抽样后再入单题池",
           "review_status": "",
           "task_or_paper_ids": "",
           "io_and_scoring_target": ""
@@ -4688,7 +4588,6 @@
       "ext_benches": [
         "HB-03",
         "HB-14",
-        "HB-19",
         "HB-21"
       ],
       "ext_edges": [
@@ -4718,21 +4617,6 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "v1.1 共 87 项任务中筛选出的气候/水文/量子科学子任务",
           "coverage_limit": "仅可抽取其中科学子集使用，不把非科学技能任务混入，也不替代专业气候/量子物理基准",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-19",
-          "bench_name": "SciCode [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "已转为 Harbor 规范",
-          "node_id": "TG-PHYS-10",
-          "discipline": "物理与天文",
-          "node_short": "凝聚态量子物态与量子计算",
-          "relation_type": "科研工作流/工程加速",
-          "task_subset": "80 主问题 / 338 子问题跨学科科学计算算法编程",
-          "coverage_limit": "仅作科学算法编程对照（0 道端到端单题），不计入端到端科研工作流覆盖",
           "review_status": "",
           "task_or_paper_ids": "",
           "io_and_scoring_target": ""
@@ -5504,26 +5388,10 @@
       "rep": "Will the Navier–Stokes problem ever be solved?",
       "review_status": "📝 初版待审",
       "ext_benches": [
-        "HB-19",
         "HB-20",
         "HB-25"
       ],
       "ext_edges": [
-        {
-          "bench_id": "HB-19",
-          "bench_name": "SciCode [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "已转为 Harbor 规范",
-          "node_id": "TG-MATH-02",
-          "discipline": "数学",
-          "node_short": "Navier–Stokes 光滑性",
-          "relation_type": "科研工作流/工程加速",
-          "task_subset": "80 主问题 / 338 子问题跨学科科学计算算法编程",
-          "coverage_limit": "仅作科学算法编程对照（0 道端到端单题），不计入端到端科研工作流覆盖",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
         {
           "bench_id": "HB-20",
           "bench_name": "CodePDE [Harbor Adapter]",
@@ -5631,26 +5499,8 @@
       "paths": "官方路线图、综合榜单",
       "rep": "流形的拓扑和几何分类",
       "review_status": "📝 初版待审",
-      "ext_benches": [
-        "HB-12"
-      ],
-      "ext_edges": [
-        {
-          "bench_id": "HB-12",
-          "bench_name": "AutoformBench (Meta)",
-          "tier": "harbor_adapter",
-          "tier_label": "已转为 Harbor 规范",
-          "node_id": "TG-MATH-04",
-          "discipline": "数学",
-          "node_short": "流形分类与庞加莱猜想",
-          "relation_type": "方法借用/跨领域对照",
-          "task_subset": "341 项教材陈述中涉及几何/拓扑方向的 Lean 4 形式化子集",
-          "coverage_limit": "仅作形式化陈述宏观参考（0 道端到端单题），不宣称定理证明覆盖",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        }
-      ],
+      "ext_benches": [],
+      "ext_edges": [],
       "trunk": "MATH-T1"
     },
     {
@@ -5812,8 +5662,7 @@
       "rep": "Lean 4",
       "review_status": "📝 初版待审",
       "ext_benches": [
-        "HB-01",
-        "HB-12"
+        "HB-01"
       ],
       "ext_edges": [
         {
@@ -5830,21 +5679,6 @@
           "review_status": "",
           "task_or_paper_ids": "",
           "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-12",
-          "bench_name": "AutoformBench (Meta)",
-          "tier": "harbor_adapter",
-          "tier_label": "已转为 Harbor 规范",
-          "node_id": "TG-MATH-06",
-          "discipline": "数学",
-          "node_short": "PutnamBench 形式化证明",
-          "relation_type": "互补任务对照",
-          "task_subset": "341 项 Lean 4 数学陈述形式化任务（源自 24 部教材/专著，公开仓 source-free）",
-          "coverage_limit": "仅作形式化陈述宏观参考（0 道端到端单题），不宣称定理证明覆盖",
-          "review_status": "",
-          "task_or_paper_ids": "MANIFEST.csv（341 项教材陈述，source-free）；非竞赛证明题",
-          "io_and_scoring_target": "输入：自然语言数学陈述（无源文本）→ 输出：Lean 4 形式化陈述；评分：等价性比较器 + Lean 4 独立内核类型检查"
         }
       ],
       "trunk": "MATH-T3"
@@ -6105,8 +5939,7 @@
       "rep": "How can we better exploit and preserve the structure inherent in emerging complex systems?",
       "review_status": "📝 初版待审",
       "ext_benches": [
-        "HB-25",
-        "HB-38"
+        "HB-25"
       ],
       "ext_edges": [
         {
@@ -6120,21 +5953,6 @@
           "relation_type": "科研工作流/工程加速",
           "task_subset": "154 项数学、物理与计算机科学数值算法加速任务",
           "coverage_limit": "测的是算法执行加速比与数值等价，不代表底层物理计算理论极限或数学猜想解决",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-38",
-          "bench_name": "LLM-SRBench [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "已转为 Harbor 规范",
-          "node_id": "TG-CS-04",
-          "discipline": "信息与计算",
-          "node_short": "复杂系统逆问题与失配校准",
-          "relation_type": "AI Track 符号回归参考（暂缓）",
-          "task_subset": "240 道方程发现实例离线留痕（v0.1 线上 0 题）",
-          "coverage_limit": "上游 adapter 存在 /data 测试集隔离缺陷与 R²≥0.95 截断，待修复并抽样后再入单题池",
           "review_status": "",
           "task_or_paper_ids": "",
           "io_and_scoring_target": ""
@@ -14704,40 +14522,6 @@
       "audit_scope": "已对照原论文 HTML 确认规模与仓库线索；未验证仓库可运行性与许可"
     },
     {
-      "id": "HB-12",
-      "name": "AutoformBench (Meta)",
-      "tier": "harbor_adapter",
-      "tier_label": "已转为 Harbor 规范",
-      "nature": "高等数学 Lean 4 陈述形式化（含比较器/独立内核检查）",
-      "scale": "341 项经审计的 Lean 4 数学陈述形式化任务（源自 24 部教材/专著；公开仓为 source-free）",
-      "domains": [
-        "数学"
-      ],
-      "nodes": [
-        "TG-MATH-06",
-        "TG-MATH-04"
-      ],
-      "l0_targets": [
-        "TG-MATH-06"
-      ],
-      "value": "Meta 发布的 341 项原生 Harbor Lean 4 数学陈述形式化任务（含比较器/独立内核检查，CC BY-NC 4.0，公开仓 source-free），与 PutnamBench 竞赛定理证明属“互补任务对照”（目标不同构，不可混同为同一评测目标）。",
-      "url": "https://github.com/facebookresearch/autoformbench",
-      "paper_url": "https://arxiv.org/html/2611.33165v1",
-      "evidence_note": "归类为“已转为 Harbor 规范”（Meta 官方说明将 Lean workspaces 视为规范源，Harbor 任务由确定性 exporter 导出）。本项仅作为 TG-MATH-06 邻近的“形式化陈述参考”宏观卡片（0 道端到端单题），严禁宣称覆盖定理证明。",
-      "access": "GitHub 公开，许可为 CC BY-NC 4.0（非商业）；公开仓为 source-free，原生 Harbor 封包",
-      "review_status": "",
-      "license": "CC BY-NC 4.0（非商业许可，不可视作允许任意商业复用）",
-      "gated": "否（GitHub 公开，但为 source-free；README 榜单含 source-present 设定）",
-      "secondary_runner": "—",
-      "related_unadapted": "—",
-      "benchmark_version": "公开仓 source-free（341 项任务，MANIFEST.csv）",
-      "dataset_revision": "341 项经审计任务（公开仓 source-free；区别于榜单 source-present）",
-      "adapter_commit": "facebookresearch/autoformbench 官方确定性 Harbor exporter",
-      "harbor_version": "Harbor CLI（待固定版本）",
-      "verified_at": "2026-12-09（静态入口/README 核对，未运行容器）",
-      "audit_scope": "已读取官方 README 核实 CC BY-NC 4.0 与 source-free/source-present 区分；未运行容器"
-    },
-    {
       "id": "HB-13",
       "name": "SCI-AGENT-EXAM",
       "tier": "harbor_native",
@@ -14887,46 +14671,6 @@
       "harbor_version": "Harbor CLI（待固定版本）",
       "verified_at": "2026-12-09（静态入口/README 核对，未运行容器）",
       "audit_scope": "已读取公开仓库 README；未完成逐任务/许可证审计与容器运行"
-    },
-    {
-      "id": "HB-19",
-      "name": "SciCode [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "已转为 Harbor 规范",
-      "nature": "跨学科科学计算核心算法编程",
-      "scale": "80 主问题 / 338 子问题，覆盖物理、数学、材料、生物、化学",
-      "domains": [
-        "物理与天文",
-        "数学",
-        "化学与材料",
-        "生命科学"
-      ],
-      "nodes": [
-        "TG-PHYS-09B",
-        "TG-PHYS-10",
-        "TG-CHEM-01B",
-        "TG-MATH-02",
-        "LF-BIO-01B"
-      ],
-      "l0_targets": [
-        "TG-PHYS-09B"
-      ],
-      "value": "极高质量的专家编写科学计算编程基准，官方 `adapters/scicode` 已就绪，可直接做多学科代码能力基线。",
-      "url": "https://github.com/scicode-bench/SciCode",
-      "paper_url": "https://github.com/harbor-framework/harbor/blob/main/adapters/scicode/README.md",
-      "evidence_note": "归类为“已转为 Harbor 规范”（官方 harbor-framework/adapters 提供 scicode 适配器，覆盖 80 个多步骤顺序科学计算主问题）。由于评测契约偏指定函数数值单测，本轮仅保留为“科学算法编程对照”宏观卡片（0 道端到端单题），不计入端到端科研工作流覆盖。",
-      "access": "开源 + 官方 Harbor Adapter，确定性单元测试，适合高优复用",
-      "review_status": "",
-      "license": "见官方仓库 LICENSE",
-      "gated": "否（公开仓库/入口可访）",
-      "secondary_runner": "—",
-      "related_unadapted": "—",
-      "benchmark_version": "待冻结（见主入口当前版本）",
-      "dataset_revision": "80 主问题 / 338 子问题，覆盖物理、数学、材料、生物、化学",
-      "adapter_commit": "执行待办：harbor main 适配器（进入首批施工前须固定具体 commit hash）",
-      "harbor_version": "Harbor CLI（待固定版本）",
-      "verified_at": "2026-12-09（静态入口/README 核对，未运行容器）",
-      "audit_scope": "已读取公开仓库与适配器 README（80 主/338 子问题）；未逐任务/容器运行验收"
     },
     {
       "id": "HB-20",
@@ -15368,46 +15112,6 @@
       "harbor_version": "Harbor CLI",
       "verified_at": "2026-12-11（HF manifest + Range 题面静态核验）",
       "audit_scope": "已逐题核验 README 题面证据；72 条大归档未下载全量数据与 task.toml，未实跑"
-    },
-    {
-      "id": "HB-38",
-      "name": "LLM-SRBench [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "已转为 Harbor 规范",
-      "nature": "科学符号回归与物理方程发现（AI Track 候选 · 暂缓单题接入）",
-      "scale": "官方 adapter 含 240 道方程发现实例（v0.1 线上活跃单题池保持 0 题）",
-      "domains": [
-        "信息与计算",
-        "物理与天文",
-        "生命科学",
-        "化学与材料"
-      ],
-      "nodes": [
-        "TG-CS-04",
-        "TG-PHYS-09B",
-        "LF-BIO-32",
-        "TG-CHEM-01A"
-      ],
-      "l0_targets": [
-        "TG-CS-04"
-      ],
-      "value": "面向科学方程发现与符号回归的 AI Track 参考基准：输入数值观测数据，产出可执行符号方程模型并在测试集评估泛化精度。",
-      "url": "https://github.com/harbor-framework/adapters/tree/main/src/llmsr_bench",
-      "paper_url": "https://arxiv.org/abs/2504.10415",
-      "hub_url": "",
-      "evidence_note": "归类为“已转为 Harbor 规范”。审计发现固定版上游 adapter 将 train/test CSV 一同复制进 agent 可见的 /data/ 目录（仅靠 prompt 软约束），且 verifier 将 R²≥0.95 统一置 1；叠加 240 题同模板冗余，按 Sol/主审双人收敛决议，v0.1 仅保留宏观卡片并标出泄露风险，待修复隔离并抽样后再准入单题池。",
-      "access": "开源（harbor-framework/adapters 官方适配器 + arXiv 论文）",
-      "review_status": "",
-      "license": "见官方仓库与适配器 LICENSE",
-      "gated": "否（公开仓库）",
-      "secondary_runner": "—",
-      "related_unadapted": "—",
-      "benchmark_version": "harbor-framework/adapters pinned commit 1e2b71ea",
-      "dataset_revision": "240 题已离线留痕；v0.1 活跃单题池 0 题（待修测试集隔离缺陷）",
-      "adapter_commit": "harbor-framework/adapters@1e2b71ea (src/llmsr_bench)",
-      "harbor_version": "Harbor CLI",
-      "verified_at": "2026-12-11（源码级适配器泄露审计完成）",
-      "audit_scope": "已完成 adapter 源码与测试集隔离审查，确认存在 /data 测试集可读风险"
     },
     {
       "id": "HB-41",
@@ -15962,36 +15666,6 @@
       "io_and_scoring_target": ""
     },
     {
-      "bench_id": "HB-12",
-      "bench_name": "AutoformBench (Meta)",
-      "tier": "harbor_adapter",
-      "tier_label": "已转为 Harbor 规范",
-      "node_id": "TG-MATH-06",
-      "discipline": "数学",
-      "node_short": "PutnamBench 形式化证明",
-      "relation_type": "互补任务对照",
-      "task_subset": "341 项 Lean 4 数学陈述形式化任务（源自 24 部教材/专著，公开仓 source-free）",
-      "coverage_limit": "仅作形式化陈述宏观参考（0 道端到端单题），不宣称定理证明覆盖",
-      "review_status": "",
-      "task_or_paper_ids": "MANIFEST.csv（341 项教材陈述，source-free）；非竞赛证明题",
-      "io_and_scoring_target": "输入：自然语言数学陈述（无源文本）→ 输出：Lean 4 形式化陈述；评分：等价性比较器 + Lean 4 独立内核类型检查"
-    },
-    {
-      "bench_id": "HB-12",
-      "bench_name": "AutoformBench (Meta)",
-      "tier": "harbor_adapter",
-      "tier_label": "已转为 Harbor 规范",
-      "node_id": "TG-MATH-04",
-      "discipline": "数学",
-      "node_short": "流形分类与庞加莱猜想",
-      "relation_type": "方法借用/跨领域对照",
-      "task_subset": "341 项教材陈述中涉及几何/拓扑方向的 Lean 4 形式化子集",
-      "coverage_limit": "仅作形式化陈述宏观参考（0 道端到端单题），不宣称定理证明覆盖",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
       "bench_id": "HB-13",
       "bench_name": "SCI-AGENT-EXAM",
       "tier": "harbor_native",
@@ -16197,81 +15871,6 @@
       "relation_type": "科研工作流/工程加速",
       "task_subset": "真实生物信息学端到端代码与数据分析任务集",
       "coverage_limit": "属生信数据处理分析流水线评测，不替代生物学机理或因果建模",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-19",
-      "bench_name": "SciCode [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "已转为 Harbor 规范",
-      "node_id": "TG-PHYS-09B",
-      "discipline": "物理与天文",
-      "node_short": "多物理 PDE 神经算子仿真",
-      "relation_type": "科研工作流/工程加速",
-      "task_subset": "80 主问题 / 338 子问题跨学科科学计算算法编程",
-      "coverage_limit": "仅作科学算法编程对照（0 道端到端单题），不计入端到端科研工作流覆盖",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-19",
-      "bench_name": "SciCode [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "已转为 Harbor 规范",
-      "node_id": "TG-PHYS-10",
-      "discipline": "物理与天文",
-      "node_short": "凝聚态量子物态与量子计算",
-      "relation_type": "科研工作流/工程加速",
-      "task_subset": "80 主问题 / 338 子问题跨学科科学计算算法编程",
-      "coverage_limit": "仅作科学算法编程对照（0 道端到端单题），不计入端到端科研工作流覆盖",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-19",
-      "bench_name": "SciCode [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "已转为 Harbor 规范",
-      "node_id": "TG-CHEM-01B",
-      "discipline": "化学与材料",
-      "node_short": "无机晶体稳定性与原子模拟",
-      "relation_type": "科研工作流/工程加速",
-      "task_subset": "80 主问题 / 338 子问题跨学科科学计算算法编程",
-      "coverage_limit": "仅作科学算法编程对照（0 道端到端单题），不计入端到端科研工作流覆盖",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-19",
-      "bench_name": "SciCode [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "已转为 Harbor 规范",
-      "node_id": "TG-MATH-02",
-      "discipline": "数学",
-      "node_short": "Navier–Stokes 光滑性",
-      "relation_type": "科研工作流/工程加速",
-      "task_subset": "80 主问题 / 338 子问题跨学科科学计算算法编程",
-      "coverage_limit": "仅作科学算法编程对照（0 道端到端单题），不计入端到端科研工作流覆盖",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-19",
-      "bench_name": "SciCode [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "已转为 Harbor 规范",
-      "node_id": "LF-BIO-01B",
-      "discipline": "生命科学",
-      "node_short": "物理折叠动力学原理",
-      "relation_type": "科研工作流/工程加速",
-      "task_subset": "80 主问题 / 338 子问题跨学科科学计算算法编程",
-      "coverage_limit": "仅作科学算法编程对照（0 道端到端单题），不计入端到端科研工作流覆盖",
       "review_status": "",
       "task_or_paper_ids": "",
       "io_and_scoring_target": ""
@@ -16842,66 +16441,6 @@
       "relation_type": "AI Track 科学模型研发",
       "task_subset": "HF 清单 90 个科学模型任务（本站挂载 86 题；4 题通用表征/推理任务离线排除）",
       "coverage_limit": "已完成固定版本题面与格式核验，尚未在本站沙箱完成实跑认证",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-38",
-      "bench_name": "LLM-SRBench [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "已转为 Harbor 规范",
-      "node_id": "TG-CS-04",
-      "discipline": "信息与计算",
-      "node_short": "复杂系统逆问题与失配校准",
-      "relation_type": "AI Track 符号回归参考（暂缓）",
-      "task_subset": "240 道方程发现实例离线留痕（v0.1 线上 0 题）",
-      "coverage_limit": "上游 adapter 存在 /data 测试集隔离缺陷与 R²≥0.95 截断，待修复并抽样后再入单题池",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-38",
-      "bench_name": "LLM-SRBench [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "已转为 Harbor 规范",
-      "node_id": "TG-PHYS-09B",
-      "discipline": "物理与天文",
-      "node_short": "多物理 PDE 神经算子仿真",
-      "relation_type": "AI Track 符号回归参考（暂缓）",
-      "task_subset": "240 道方程发现实例离线留痕（v0.1 线上 0 题）",
-      "coverage_limit": "上游 adapter 存在 /data 测试集隔离缺陷与 R²≥0.95 截断，待修复并抽样后再入单题池",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-38",
-      "bench_name": "LLM-SRBench [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "已转为 Harbor 规范",
-      "node_id": "LF-BIO-32",
-      "discipline": "生命科学",
-      "node_short": "生物复杂性、跨尺度鲁棒性…",
-      "relation_type": "AI Track 符号回归参考（暂缓）",
-      "task_subset": "240 道方程发现实例离线留痕（v0.1 线上 0 题）",
-      "coverage_limit": "上游 adapter 存在 /data 测试集隔离缺陷与 R²≥0.95 截断，待修复并抽样后再入单题池",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-38",
-      "bench_name": "LLM-SRBench [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "已转为 Harbor 规范",
-      "node_id": "TG-CHEM-01A",
-      "discipline": "化学与材料",
-      "node_short": "催化反应与原子间势能",
-      "relation_type": "AI Track 符号回归参考（暂缓）",
-      "task_subset": "240 道方程发现实例离线留痕（v0.1 线上 0 题）",
-      "coverage_limit": "上游 adapter 存在 /data 测试集隔离缺陷与 R²≥0.95 截断，待修复并抽样后再入单题池",
       "review_status": "",
       "task_or_paper_ids": "",
       "io_and_scoring_target": ""

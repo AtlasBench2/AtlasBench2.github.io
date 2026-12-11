@@ -251,14 +251,13 @@ python3 scripts/build_harbor_tasks.py --verify-links
 
 ### 2. 与 Sol 两轮思维碰撞定稿：宏观 Benchmark 生态索引清理与三层 Harbor 规范
 
-- **删除 8 项宏观卡片**（从 `atlas_base.json`、`atlas_base_en.json` 及各节点 `ext_benches`/`ext_edges` 彻底清除，仅留离线收集台账）：
+- **删除 11 项宏观卡片**（按用户指令：0 题的 B 组/暂缓参考卡一并清理，仅留离线收集台账）：
   - C 组 5 项非科学/通用 ML/临床业务：`HB-18 MedAgentBench`、`HB-23 SLDBench`、`HB-24 ResearchCodeBench`、`HB-26 MLE-bench`、`HB-33 PaperBench`；
-  - B 组 3 项静态问答/读图单选：`HB-08 COMPOSITE-STEM`、`HB-17 LAB-Bench FigQA`、`HB-28 IneqMath`（且不新增 `HB-40 GPQA Diamond`）。
-- **保留与补全（最终共 30 项宏观卡片，ZH/EN 100% 同步）**：
-  - 保留 B 组 2 项可执行/形式化参考卡片（明确标为“仅宏观生态参考 · 0 题”，绝不计入端到端任务覆盖）：`HB-19 SciCode`（80 个多步骤顺序科学计算编码对照）、`HB-12 AutoformBench`（仅 `TG-MATH-06` 形式化陈述参考，不宣称定理证明覆盖）；
-  - 保留 D 组全部 7 项（`HB-05, HB-11, HB-27, HB-29, HB-31, HB-32, HB-34`），全部主入口实测 HTTP 200（`HB-05` 论文/说明链接切换为 HTTP 200 的 `phylo.bio` 官方技术说明）；
-  - 补全 4 项新增宏观卡片：`HB-36 FrontierAI4S`（19 题）、`HB-37 NatureBench-Harbor`（86 题）、`HB-41 KramaBench 科学子集`（62 题）、`HB-38 LLM-SRBench`（0 题参考卡：审计发现上游固定版 adapter 将 train/test CSV 一同拷入 `/data/` 存在测试集泄露风险且 `R²≥0.95` 截断，暂缓入单题池待修复并精选抽样）。
-- **明确三层 Harbor 规范分类（30 项 = 11 + 14 + 5）**：
+  - B 组 6 项（均 0 题）：`HB-08 COMPOSITE-STEM`、`HB-12 AutoformBench`、`HB-17 LAB-Bench FigQA`、`HB-19 SciCode`、`HB-28 IneqMath`、`HB-38 LLM-SRBench`（且不新增 `HB-40 GPQA Diamond`）。
+- **保留与补全（最终共 27 项宏观卡片，ZH/EN 100% 同步）**：
+  - 全部 20 项 A 组活跃任务来源（含新增的 `HB-36 FrontierAI4S` 19 题、`HB-37 NatureBench-Harbor` 86 题、`HB-41 KramaBench 科学子集` 62 题，合计 931 道具体任务）；
+  - 保留 D 组全部 7 项（`HB-05, HB-11, HB-27, HB-29, HB-31, HB-32, HB-34`），主入口全部实测 HTTP 200（`HB-05` 技术说明链接切换为 HTTP 200 的 `phylo.bio` 官方技术说明）。
+- **明确三层 Harbor 规范分类（27 项 = 11 + 11 + 5）**：
   - **原生 Harbor 规范（11 项）**：`HB-01, HB-02, HB-03, HB-04, HB-06, HB-07, HB-10, HB-13, HB-14, HB-30, HB-36`；
-  - **已转为 Harbor 规范（14 项）**：`HB-05, HB-09, HB-12, HB-15, HB-16, HB-19, HB-20, HB-21, HB-22, HB-25, HB-27, HB-37, HB-38, HB-41`；
+  - **已转为 Harbor 规范（11 项）**：`HB-05, HB-09, HB-15, HB-16, HB-20, HB-21, HB-22, HB-25, HB-27, HB-37, HB-41`；
   - **尚未转为 Harbor 规范（5 项）**：`HB-11`（明确标注“未发现公开可核验 Harbor 包：论文声称原生但代码仓 404”）、`HB-29, HB-31, HB-32, HB-34`。

@@ -508,26 +508,8 @@
       "layer": "科学问题",
       "is_lit": true,
       "review_status": "✅ 建议通过",
-      "ext_benches": [
-        "HB-19"
-      ],
-      "ext_edges": [
-        {
-          "bench_id": "HB-19",
-          "bench_name": "SciCode [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "Converted to Harbor",
-          "node_id": "LF-BIO-01B",
-          "discipline": "Life Sciences",
-          "node_short": "Principles of physical folding dynamics",
-          "relation_type": "Research Workflow / Engineering Acceleration",
-          "task_subset": "80 main questions / 338 sub-questions Interdisciplinary scientific computing algorithm programming",
-          "coverage_limit": "Sequential scientific algorithm coding reference only (0 mounted end-to-end tasks)",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        }
-      ]
+      "ext_benches": [],
+      "ext_edges": []
     },
     {
       "id": "LF-BIO-02",
@@ -2244,26 +2226,8 @@
       "layer": "科学问题",
       "is_lit": true,
       "review_status": "📝 初版待审",
-      "ext_benches": [
-        "HB-38"
-      ],
-      "ext_edges": [
-        {
-          "bench_id": "HB-38",
-          "bench_name": "LLM-SRBench [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "Converted to Harbor",
-          "node_id": "LF-BIO-32",
-          "discipline": "Life Sciences",
-          "node_short": "Biological Complexity & Cross-Scale Robustness",
-          "relation_type": "AI Track Reference (Hold)",
-          "task_subset": "240 symbolic regression instances archived offline (0 mounted in v0.1)",
-          "coverage_limit": "Upstream /data test-set isolation defect & R²≥0.95 reward clipping; held out pending fix & curated sampling",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        }
-      ]
+      "ext_benches": [],
+      "ext_edges": []
     },
     {
       "id": "LF-BIO-33",
@@ -3085,8 +3049,7 @@
         "HB-06",
         "HB-07",
         "HB-36",
-        "HB-37",
-        "HB-38"
+        "HB-37"
       ],
       "ext_edges": [
         {
@@ -3163,21 +3126,6 @@
           "review_status": "",
           "task_or_paper_ids": "",
           "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-38",
-          "bench_name": "LLM-SRBench [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "Converted to Harbor",
-          "node_id": "TG-CHEM-01A",
-          "discipline": "Chemistry & Materials",
-          "node_short": "Catalysis & Interatomic Potentials",
-          "relation_type": "AI Track Reference (Hold)",
-          "task_subset": "240 symbolic regression instances archived offline (0 mounted in v0.1)",
-          "coverage_limit": "Upstream /data test-set isolation defect & R²≥0.95 reward clipping; held out pending fix & curated sampling",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
         }
       ],
       "trunk": "CHEM-T1"
@@ -3233,8 +3181,7 @@
       "review_status": "📝 初版待审",
       "ext_benches": [
         "HB-03",
-        "HB-06",
-        "HB-19"
+        "HB-06"
       ],
       "ext_edges": [
         {
@@ -3266,21 +3213,6 @@
           "review_status": "",
           "task_or_paper_ids": "Pending review: Split crystal/MD task_id from learningmatter-mit/AtomisticSkillsBenchmark 31 task list",
           "io_and_scoring_target": "Input: Crystal structure/simulation requirements → Output: Atomic simulation calculation results; Scoring: Deterministic physics/numerical verification script within the container"
-        },
-        {
-          "bench_id": "HB-19",
-          "bench_name": "SciCode [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "Converted to Harbor",
-          "node_id": "TG-CHEM-01B",
-          "discipline": "Chemistry & Materials",
-          "node_short": "Inorganic crystal stability and atomic simulation",
-          "relation_type": "Research Workflow / Engineering Acceleration",
-          "task_subset": "80 main questions / 338 sub-questions Interdisciplinary scientific computing algorithm programming",
-          "coverage_limit": "Sequential scientific algorithm coding reference only (0 mounted end-to-end tasks)",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
         }
       ],
       "trunk": "CHEM-T1"
@@ -4524,10 +4456,8 @@
         "HB-01",
         "HB-03",
         "HB-13",
-        "HB-19",
         "HB-20",
-        "HB-25",
-        "HB-38"
+        "HB-25"
       ],
       "ext_edges": [
         {
@@ -4576,21 +4506,6 @@
           "io_and_scoring_target": ""
         },
         {
-          "bench_id": "HB-19",
-          "bench_name": "SciCode [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "Converted to Harbor",
-          "node_id": "TG-PHYS-09B",
-          "discipline": "Physics & Astronomy",
-          "node_short": "Multiphysics PDE Neural Operator Simulation",
-          "relation_type": "Research Workflow / Engineering Acceleration",
-          "task_subset": "80 main questions / 338 sub-questions Interdisciplinary scientific computing algorithm programming",
-          "coverage_limit": "Sequential scientific algorithm coding reference only (0 mounted end-to-end tasks)",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
           "bench_id": "HB-20",
           "bench_name": "CodePDE [Harbor Adapter]",
           "tier": "harbor_adapter",
@@ -4616,21 +4531,6 @@
           "relation_type": "Research Workflow / Engineering Acceleration",
           "task_subset": "154 numerical algorithm acceleration tasks in mathematics, physics and computer science",
           "coverage_limit": "What is measured is the algorithm execution speed-up ratio and numerical equivalence, which does not represent the theoretical limit of underlying physical calculations or the solution of mathematical conjectures.",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-38",
-          "bench_name": "LLM-SRBench [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "Converted to Harbor",
-          "node_id": "TG-PHYS-09B",
-          "discipline": "Physics & Astronomy",
-          "node_short": "Multiphysics PDE Neural Operator Simulation",
-          "relation_type": "AI Track Reference (Hold)",
-          "task_subset": "240 symbolic regression instances archived offline (0 mounted in v0.1)",
-          "coverage_limit": "Upstream /data test-set isolation defect & R²≥0.95 reward clipping; held out pending fix & curated sampling",
           "review_status": "",
           "task_or_paper_ids": "",
           "io_and_scoring_target": ""
@@ -4688,7 +4588,6 @@
       "ext_benches": [
         "HB-03",
         "HB-14",
-        "HB-19",
         "HB-21"
       ],
       "ext_edges": [
@@ -4718,21 +4617,6 @@
           "relation_type": "Research Workflow / Engineering Acceleration",
           "task_subset": "Climate/hydrology/quantum science subtasks selected from a total of 87 tasks in v1.1",
           "coverage_limit": "Only the scientific subset can be extracted and used, non-scientific skill tasks are not mixed in, and it does not replace professional climate/quantum physics benchmarks.",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-19",
-          "bench_name": "SciCode [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "Converted to Harbor",
-          "node_id": "TG-PHYS-10",
-          "discipline": "Physics & Astronomy",
-          "node_short": "Condensed quantum state of matter and quantum computing",
-          "relation_type": "Research Workflow / Engineering Acceleration",
-          "task_subset": "80 main questions / 338 sub-questions Interdisciplinary scientific computing algorithm programming",
-          "coverage_limit": "Sequential scientific algorithm coding reference only (0 mounted end-to-end tasks)",
           "review_status": "",
           "task_or_paper_ids": "",
           "io_and_scoring_target": ""
@@ -5504,26 +5388,10 @@
       "rep": "Will the Navier–Stokes problem ever be solved?",
       "review_status": "📝 初版待审",
       "ext_benches": [
-        "HB-19",
         "HB-20",
         "HB-25"
       ],
       "ext_edges": [
-        {
-          "bench_id": "HB-19",
-          "bench_name": "SciCode [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "Converted to Harbor",
-          "node_id": "TG-MATH-02",
-          "discipline": "Mathematics",
-          "node_short": "Navier–Stokes Smoothness",
-          "relation_type": "Research Workflow / Engineering Acceleration",
-          "task_subset": "80 main questions / 338 sub-questions Interdisciplinary scientific computing algorithm programming",
-          "coverage_limit": "Sequential scientific algorithm coding reference only (0 mounted end-to-end tasks)",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
         {
           "bench_id": "HB-20",
           "bench_name": "CodePDE [Harbor Adapter]",
@@ -5631,26 +5499,8 @@
       "paths": "Official roadmap, comprehensive list",
       "rep": "Topological and geometric classification of manifolds",
       "review_status": "📝 初版待审",
-      "ext_benches": [
-        "HB-12"
-      ],
-      "ext_edges": [
-        {
-          "bench_id": "HB-12",
-          "bench_name": "AutoformBench (Meta)",
-          "tier": "harbor_adapter",
-          "tier_label": "Converted to Harbor",
-          "node_id": "TG-MATH-04",
-          "discipline": "Mathematics",
-          "node_short": "Manifold classification and Poincaré conjecture",
-          "relation_type": "Cross-Domain Method Transfer",
-          "task_subset": "Lean 4 formalized subset of 341 textbook statements involving geometric/topological directions",
-          "coverage_limit": "Statement formalization reference only (0 mounted end-to-end tasks); does not claim theorem-proving coverage",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        }
-      ],
+      "ext_benches": [],
+      "ext_edges": [],
       "trunk": "MATH-T1"
     },
     {
@@ -5812,8 +5662,7 @@
       "rep": "Lean 4",
       "review_status": "📝 初版待审",
       "ext_benches": [
-        "HB-01",
-        "HB-12"
+        "HB-01"
       ],
       "ext_edges": [
         {
@@ -5830,21 +5679,6 @@
           "review_status": "",
           "task_or_paper_ids": "",
           "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-12",
-          "bench_name": "AutoformBench (Meta)",
-          "tier": "harbor_adapter",
-          "tier_label": "Converted to Harbor",
-          "node_id": "TG-MATH-06",
-          "discipline": "Mathematics",
-          "node_short": "PutnamBench Formal Proofs",
-          "relation_type": "Complementary Task Reference",
-          "task_subset": "341 Lean 4 mathematical statement formalization tasks (from 24 textbooks/monographs, public repository source-free)",
-          "coverage_limit": "Statement formalization reference only (0 mounted end-to-end tasks); does not claim theorem-proving coverage",
-          "review_status": "",
-          "task_or_paper_ids": "MANIFEST.csv (341 teaching material statements, source-free); non-competition proof questions",
-          "io_and_scoring_target": "Input: Natural language mathematical statement (unsourced text) → Output: Lean 4 formal statement; Scoring: Equivalence comparator + Lean 4 independent kernel type check"
         }
       ],
       "trunk": "MATH-T3"
@@ -6105,8 +5939,7 @@
       "rep": "How can we better exploit and preserve the structure inherent in emerging complex systems?",
       "review_status": "📝 初版待审",
       "ext_benches": [
-        "HB-25",
-        "HB-38"
+        "HB-25"
       ],
       "ext_edges": [
         {
@@ -6120,21 +5953,6 @@
           "relation_type": "Research Workflow / Engineering Acceleration",
           "task_subset": "154 numerical algorithm acceleration tasks in mathematics, physics and computer science",
           "coverage_limit": "What is measured is the algorithm execution speed-up ratio and numerical equivalence, which does not represent the theoretical limit of underlying physical calculations or the solution of mathematical conjectures.",
-          "review_status": "",
-          "task_or_paper_ids": "",
-          "io_and_scoring_target": ""
-        },
-        {
-          "bench_id": "HB-38",
-          "bench_name": "LLM-SRBench [Harbor Adapter]",
-          "tier": "harbor_adapter",
-          "tier_label": "Converted to Harbor",
-          "node_id": "TG-CS-04",
-          "discipline": "CS & Computing",
-          "node_short": "Inverse problem of complex systems and mismatch calibration",
-          "relation_type": "AI Track Reference (Hold)",
-          "task_subset": "240 symbolic regression instances archived offline (0 mounted in v0.1)",
-          "coverage_limit": "Upstream /data test-set isolation defect & R²≥0.95 reward clipping; held out pending fix & curated sampling",
           "review_status": "",
           "task_or_paper_ids": "",
           "io_and_scoring_target": ""
@@ -14704,40 +14522,6 @@
       "audit_scope": "The scale and warehouse clues have been confirmed against the HTML of the original paper; the warehouse operability and permission have not been verified."
     },
     {
-      "id": "HB-12",
-      "name": "AutoformBench (Meta)",
-      "tier": "harbor_adapter",
-      "tier_label": "Converted to Harbor",
-      "nature": "Advanced Math Lean 4 Statement Formalization (Independent Kernel Verification)",
-      "scale": "341 audited Lean 4 mathematical statement formalization tasks (derived from 24 textbooks/monographs; the public repository is source-free)",
-      "domains": [
-        "Mathematics"
-      ],
-      "nodes": [
-        "TG-MATH-06",
-        "TG-MATH-04"
-      ],
-      "l0_targets": [
-        "TG-MATH-06"
-      ],
-      "value": "The 341 native Harbor Lean 4 mathematical statement formalization tasks released by Meta (including comparators/independent kernel checks, CC BY-NC 4.0, public repository source-free) are \"complementary task comparisons\" with the PutnamBench competition theorem proof (the goals are not homogeneous and cannot be confused with the same evaluation goal).",
-      "url": "https://github.com/facebookresearch/autoformbench",
-      "paper_url": "https://arxiv.org/html/2611.33165v1",
-      "evidence_note": "Classified as Converted to Harbor (Meta official docs treat Lean workspaces as canonical and generate Harbor tasks via deterministic exporter). Retained strictly as a statement-formalization macro reference near TG-MATH-06 (0 end-to-end tasks); does NOT claim theorem-proving coverage.",
-      "access": "GitHub is public, the license is CC BY-NC 4.0 (non-commercial); the public repository is source-free, native Harbor package",
-      "review_status": "",
-      "license": "CC BY-NC 4.0 (non-commercial license, cannot be regarded as allowing any commercial reuse)",
-      "gated": "No (public on GitHub, but source-free; README list includes source-present setting)",
-      "secondary_runner": "—",
-      "related_unadapted": "—",
-      "benchmark_version": "Public repository source-free (341 tasks, MANIFEST.csv)",
-      "dataset_revision": "341 audited tasks (public repository source-free; different from list source-present)",
-      "adapter_commit": "facebookresearch/autoformbench official deterministic Harbor exporter",
-      "harbor_version": "Harbor CLI (version to be fixed)",
-      "verified_at": "2026-12-09 (static entry/README verification, container not running)",
-      "audit_scope": "Read the official README to verify CC BY-NC 4.0 and source-free/source-present distinction; the container is not running"
-    },
-    {
       "id": "HB-13",
       "name": "SCI-AGENT-EXAM",
       "tier": "harbor_native",
@@ -14887,46 +14671,6 @@
       "harbor_version": "Harbor CLI (version to be fixed)",
       "verified_at": "2026-12-09 (static entry/README verification, container not running)",
       "audit_scope": "The public warehouse README has been read; task-by-task/license audit and container operation have not been completed."
-    },
-    {
-      "id": "HB-19",
-      "name": "SciCode [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "Converted to Harbor",
-      "nature": "Cross-Disciplinary Scientific Computing Core Algorithm Programming",
-      "scale": "80 main questions / 338 sub-questions, covering physics, mathematics, materials, biology, chemistry",
-      "domains": [
-        "Physics & Astronomy",
-        "Mathematics",
-        "Chemistry & Materials",
-        "Life Sciences"
-      ],
-      "nodes": [
-        "TG-PHYS-09B",
-        "TG-PHYS-10",
-        "TG-CHEM-01B",
-        "TG-MATH-02",
-        "LF-BIO-01B"
-      ],
-      "l0_targets": [
-        "TG-PHYS-09B"
-      ],
-      "value": "Extremely high-quality experts write scientific computing programming benchmarks. The official `adapters/scicode` is ready and can be directly used as a baseline for multi-disciplinary coding capabilities.",
-      "url": "https://github.com/scicode-bench/SciCode",
-      "paper_url": "https://github.com/harbor-framework/harbor/blob/main/adapters/scicode/README.md",
-      "evidence_note": "Classified as Converted to Harbor (official harbor-framework/adapters scicode adapter covering 80 multi-step sequential scientific computing main problems). Retained as a scientific algorithm coding reference card only (0 end-to-end tasks).",
-      "access": "Open source + official Harbor Adapter, deterministic unit testing, suitable for high-quality reuse",
-      "review_status": "",
-      "license": "See official repository LICENSE",
-      "gated": "No (Public Repository & Portal)",
-      "secondary_runner": "—",
-      "related_unadapted": "—",
-      "benchmark_version": "To be frozen (see the current version of the main entrance)",
-      "dataset_revision": "80 main questions / 338 sub-questions, covering physics, mathematics, materials, biology, chemistry",
-      "adapter_commit": "Execution to-do: harbor main adapter (the specific commit hash must be fixed before entering the first batch of construction)",
-      "harbor_version": "Harbor CLI (version to be fixed)",
-      "verified_at": "2026-12-09 (static entry/README verification, container not running)",
-      "audit_scope": "The public repository and adapter README has been read (80 main/338 sub-issues); no per-task/container run acceptance"
     },
     {
       "id": "HB-20",
@@ -15368,46 +15112,6 @@
       "harbor_version": "Harbor CLI",
       "verified_at": "2026-12-11 (HF manifest + HTTP Range static audit)",
       "audit_scope": "Problem READMEs verified per task; full 422GB data download and sandbox runs pending"
-    },
-    {
-      "id": "HB-38",
-      "name": "LLM-SRBench [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "Converted to Harbor",
-      "nature": "Scientific Symbolic Regression & Equation Discovery (AI Track Reference · Hold)",
-      "scale": "240 upstream adapter instances (0 active mounted tasks in v0.1)",
-      "domains": [
-        "Information & Computing",
-        "Physics & Astronomy",
-        "Life Sciences",
-        "Chemistry & Materials"
-      ],
-      "nodes": [
-        "TG-CS-04",
-        "TG-PHYS-09B",
-        "LF-BIO-32",
-        "TG-CHEM-01A"
-      ],
-      "l0_targets": [
-        "TG-CS-04"
-      ],
-      "value": "AI Track symbolic regression reference benchmark evaluating executable equation discovery from numerical scientific observations.",
-      "url": "https://github.com/harbor-framework/adapters/tree/main/src/llmsr_bench",
-      "paper_url": "https://arxiv.org/abs/2504.10415",
-      "hub_url": "",
-      "evidence_note": "Classified as Converted to Harbor. Source audit found the pinned adapter copies both train and test CSVs into agent-readable /data/ (relying only on a prompt instruction) and clips verifier reward to 1 for R²≥0.95. Retained as a macro reference card (0 active tasks in v0.1) pending upstream isolation fix and curated sampling.",
-      "access": "Open source (harbor-framework/adapters + arXiv)",
-      "review_status": "",
-      "license": "See official repository & adapter LICENSE",
-      "gated": "No (Public repository)",
-      "secondary_runner": "—",
-      "related_unadapted": "—",
-      "benchmark_version": "harbor-framework/adapters pinned commit 1e2b71ea",
-      "dataset_revision": "240 instances archived offline; 0 mounted in v0.1 pending leakage fix",
-      "adapter_commit": "harbor-framework/adapters@1e2b71ea (src/llmsr_bench)",
-      "harbor_version": "Harbor CLI",
-      "verified_at": "2026-12-11 (Adapter source leakage audit)",
-      "audit_scope": "Verified upstream adapter /data test-set isolation defect; held out of active v0.1 pool"
     },
     {
       "id": "HB-41",
@@ -15962,36 +15666,6 @@
       "io_and_scoring_target": ""
     },
     {
-      "bench_id": "HB-12",
-      "bench_name": "AutoformBench (Meta)",
-      "tier": "harbor_adapter",
-      "tier_label": "Converted to Harbor",
-      "node_id": "TG-MATH-06",
-      "discipline": "Mathematics",
-      "node_short": "PutnamBench Formal Proofs",
-      "relation_type": "Complementary Task Reference",
-      "task_subset": "341 Lean 4 mathematical statement formalization tasks (from 24 textbooks/monographs, public repository source-free)",
-      "coverage_limit": "Statement formalization reference only (0 mounted end-to-end tasks); does not claim theorem-proving coverage",
-      "review_status": "",
-      "task_or_paper_ids": "MANIFEST.csv (341 teaching material statements, source-free); non-competition proof questions",
-      "io_and_scoring_target": "Input: Natural language mathematical statement (unsourced text) → Output: Lean 4 formal statement; Scoring: Equivalence comparator + Lean 4 independent kernel type check"
-    },
-    {
-      "bench_id": "HB-12",
-      "bench_name": "AutoformBench (Meta)",
-      "tier": "harbor_adapter",
-      "tier_label": "Converted to Harbor",
-      "node_id": "TG-MATH-04",
-      "discipline": "Mathematics",
-      "node_short": "Manifold classification and Poincaré conjecture",
-      "relation_type": "Cross-Domain Method Transfer",
-      "task_subset": "Lean 4 formalized subset of 341 textbook statements involving geometric/topological directions",
-      "coverage_limit": "Statement formalization reference only (0 mounted end-to-end tasks); does not claim theorem-proving coverage",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
       "bench_id": "HB-13",
       "bench_name": "SCI-AGENT-EXAM",
       "tier": "harbor_native",
@@ -16197,81 +15871,6 @@
       "relation_type": "Research Workflow / Engineering Acceleration",
       "task_subset": "Real bioinformatics end-to-end code and data analysis task set",
       "coverage_limit": "Bioinformatics data processing and analysis pipeline evaluation, does not replace biological mechanism or causal modeling",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-19",
-      "bench_name": "SciCode [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "Converted to Harbor",
-      "node_id": "TG-PHYS-09B",
-      "discipline": "Physics & Astronomy",
-      "node_short": "Multiphysics PDE Neural Operator Simulation",
-      "relation_type": "Research Workflow / Engineering Acceleration",
-      "task_subset": "80 main questions / 338 sub-questions Interdisciplinary scientific computing algorithm programming",
-      "coverage_limit": "Sequential scientific algorithm coding reference only (0 mounted end-to-end tasks)",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-19",
-      "bench_name": "SciCode [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "Converted to Harbor",
-      "node_id": "TG-PHYS-10",
-      "discipline": "Physics & Astronomy",
-      "node_short": "Condensed quantum state of matter and quantum computing",
-      "relation_type": "Research Workflow / Engineering Acceleration",
-      "task_subset": "80 main questions / 338 sub-questions Interdisciplinary scientific computing algorithm programming",
-      "coverage_limit": "Sequential scientific algorithm coding reference only (0 mounted end-to-end tasks)",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-19",
-      "bench_name": "SciCode [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "Converted to Harbor",
-      "node_id": "TG-CHEM-01B",
-      "discipline": "Chemistry & Materials",
-      "node_short": "Inorganic crystal stability and atomic simulation",
-      "relation_type": "Research Workflow / Engineering Acceleration",
-      "task_subset": "80 main questions / 338 sub-questions Interdisciplinary scientific computing algorithm programming",
-      "coverage_limit": "Sequential scientific algorithm coding reference only (0 mounted end-to-end tasks)",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-19",
-      "bench_name": "SciCode [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "Converted to Harbor",
-      "node_id": "TG-MATH-02",
-      "discipline": "Mathematics",
-      "node_short": "Navier–Stokes Smoothness",
-      "relation_type": "Research Workflow / Engineering Acceleration",
-      "task_subset": "80 main questions / 338 sub-questions Interdisciplinary scientific computing algorithm programming",
-      "coverage_limit": "Sequential scientific algorithm coding reference only (0 mounted end-to-end tasks)",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-19",
-      "bench_name": "SciCode [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "Converted to Harbor",
-      "node_id": "LF-BIO-01B",
-      "discipline": "Life Sciences",
-      "node_short": "Principles of physical folding dynamics",
-      "relation_type": "Research Workflow / Engineering Acceleration",
-      "task_subset": "80 main questions / 338 sub-questions Interdisciplinary scientific computing algorithm programming",
-      "coverage_limit": "Sequential scientific algorithm coding reference only (0 mounted end-to-end tasks)",
       "review_status": "",
       "task_or_paper_ids": "",
       "io_and_scoring_target": ""
@@ -16842,66 +16441,6 @@
       "relation_type": "AI Track Model R&D",
       "task_subset": "90 HF manifest tasks (86 mounted; 4 non-domain generic tasks excluded offline)",
       "coverage_limit": "Static instruction & schema verified; runtime sandbox verification & certification pending",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-38",
-      "bench_name": "LLM-SRBench [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "Converted to Harbor",
-      "node_id": "TG-CS-04",
-      "discipline": "CS & Computing",
-      "node_short": "Inverse problem of complex systems and mismatch calibration",
-      "relation_type": "AI Track Reference (Hold)",
-      "task_subset": "240 symbolic regression instances archived offline (0 mounted in v0.1)",
-      "coverage_limit": "Upstream /data test-set isolation defect & R²≥0.95 reward clipping; held out pending fix & curated sampling",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-38",
-      "bench_name": "LLM-SRBench [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "Converted to Harbor",
-      "node_id": "TG-PHYS-09B",
-      "discipline": "Physics & Astronomy",
-      "node_short": "Multiphysics PDE Neural Operator Simulation",
-      "relation_type": "AI Track Reference (Hold)",
-      "task_subset": "240 symbolic regression instances archived offline (0 mounted in v0.1)",
-      "coverage_limit": "Upstream /data test-set isolation defect & R²≥0.95 reward clipping; held out pending fix & curated sampling",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-38",
-      "bench_name": "LLM-SRBench [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "Converted to Harbor",
-      "node_id": "LF-BIO-32",
-      "discipline": "Life Sciences",
-      "node_short": "Biological Complexity & Cross-Scale Robustness",
-      "relation_type": "AI Track Reference (Hold)",
-      "task_subset": "240 symbolic regression instances archived offline (0 mounted in v0.1)",
-      "coverage_limit": "Upstream /data test-set isolation defect & R²≥0.95 reward clipping; held out pending fix & curated sampling",
-      "review_status": "",
-      "task_or_paper_ids": "",
-      "io_and_scoring_target": ""
-    },
-    {
-      "bench_id": "HB-38",
-      "bench_name": "LLM-SRBench [Harbor Adapter]",
-      "tier": "harbor_adapter",
-      "tier_label": "Converted to Harbor",
-      "node_id": "TG-CHEM-01A",
-      "discipline": "Chemistry & Materials",
-      "node_short": "Catalysis & Interatomic Potentials",
-      "relation_type": "AI Track Reference (Hold)",
-      "task_subset": "240 symbolic regression instances archived offline (0 mounted in v0.1)",
-      "coverage_limit": "Upstream /data test-set isolation defect & R²≥0.95 reward clipping; held out pending fix & curated sampling",
       "review_status": "",
       "task_or_paper_ids": "",
       "io_and_scoring_target": ""
