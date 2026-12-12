@@ -30,6 +30,7 @@
         "upstream_task_id": { "type": "string" },
         "upstream_repo": { "type": "string" },
         "upstream_commit": { "type": "string" },
+        "task_path": { "type": "string" },
         "paper_url": { "type": "string" }
       }
     },
@@ -97,6 +98,7 @@
             "confirmed": { "type": "boolean" },
             "harbor_version": { "type": "string", "minLength": 1 },
             "files": { "type": "array", "items": { "type": "string" } },
+            "package_url": { "type": "string", "format": "uri", "pattern": "^https://github[.]com/[^/]+/[^/]+/tree/[0-9a-fA-F]{40}(/[^?#]*)?$" },
             "external_dataset_url": { "type": "string" },
             "dockerfile_inline": { "type": "string" },
             "eval_script_inline": { "type": "string" }

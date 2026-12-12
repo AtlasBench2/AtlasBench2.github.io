@@ -4,6 +4,7 @@ import argparse
 import json
 import hashlib
 from collections import Counter
+import re
 import sys
 from pathlib import Path
 
@@ -63,6 +64,44 @@ def validate_modules(modules: dict, valid_ids: set[str], label: str) -> list[str
     return errs
 
 
+def validate_manifest(manifest: dict, valid_ids: set[str], label: str) -> list[str]:
+    modules = manifest.get("modules", {})
+    errs = validate_modules(modules, valid_ids, label)
+    if errs or manifest.get("schema_version") != "atlasbench2-task-v0.3":
+        return errs
+    if not identity(manifest.get("submitter")) or manifest.get("track") not in VALID_TRACKS:
+        errs.append(f"{label}: submitter and track are required")
+    for key in ("m1_science", "m2_data_license", "m3_eval_env", "m4_artifacts"):
+        if modules[key].get("confirmed") is not True:
+            errs.append(f"{label}: unconfirmed {key}")
+    if not identity(modules["m1_science"].get("task_title")):
+        errs.append(f"{label}: missing title")
+    sha = modules["m2_data_license"].get("manifest_sha256")
+    if sha and not re.fullmatch("[0-9a-fA-F]{64}", str(sha)):
+        errs.append(f"{label}: invalid dataset manifest SHA-256")
+    artifacts = modules["m4_artifacts"]
+    for key in ("hardware", "timeout_budget", "network_policy", "harbor_version"):
+        module = artifacts if key == "harbor_version" else modules["m3_eval_env"]
+        value = module.get(key)
+        if not identity(value) or value != manifest.get("run_contract", {}).get(key):
+            errs.append(f"{label}: missing or inconsistent {key}")
+    required = {"instruction.md", "task.toml", "environment/Dockerfile", "tests/test.sh"}
+    if not required.issubset(artifacts.get("files", [])):
+        errs.append(f"{label}: incomplete Harbor file list")
+    lineage = manifest.get("lineage", {})
+    repo = lineage.get("upstream_repo", "")
+    commit = lineage.get("upstream_commit", "")
+    path = lineage.get("task_path", "")
+    expected = f"{repo}/tree/{commit}" + (f"/{path}" if path else "")
+    if (not re.fullmatch(r"https://github[.]com/[\w.-]+/[\w.-]+", repo)
+            or not re.fullmatch("[a-fA-F0-9]{40}", commit)
+            or re.search(r"[?#\s]", path) or artifacts.get("package_url", "").rstrip("/") != expected):
+        errs.append(f"{label}: package URL must match the pinned GitHub directory")
+    if artifacts.get("external_dataset_url"):
+        errs.append(f"{label}: omit private dataset URLs from the public manifest")
+    return errs
+
+
 def validate_harbor_tasks(tasks: list, valid_ids: set[str]) -> list[str]:
     errs = []
     if not isinstance(tasks, list):
@@ -109,6 +148,10 @@ def validate_harbor_tasks(tasks: list, valid_ids: set[str]) -> list[str]:
     return errs
 
 
+def identity(value) -> str:
+    return " ".join(value.split()).casefold() if isinstance(value, str) else ""
+
+
 def validate_submission_record(item: dict, valid_ids: set[str], label: str) -> list[str]:
     errs = []
     if item.get("node_id") not in valid_ids:
@@ -130,7 +173,16 @@ def validate_submission_record(item: dict, valid_ids: set[str], label: str) -> l
     if cert not in VALID_CERT_DECISION:
         errs.append(f"{label}: invalid certification_decision '{cert}'")
 
-    is_demo = bool(item.get("is_demo"))
+    is_demo = item.get("is_demo")
+    if type(is_demo) is not bool:
+        errs.append(f"{label}: is_demo must be a boolean")
+    decision = item.get("decision") or {}
+    if decision.get("verdict") != cert:
+        errs.append(f"{label}: decision.verdict must match certification_decision")
+    if (item.get("workflow_stage") == "decided") != (cert is not None):
+        errs.append(f"{label}: only decided records may have a final decision")
+    if not cert and decision.get("decided_at"):
+        errs.append(f"{label}: undecided record has a decision date")
     if is_demo:
         if cert is not None:
             errs.append(f"{label}: demo records MUST NOT have a real certification_decision (got '{cert}')")
@@ -160,12 +212,34 @@ def validate_submission_record(item: dict, valid_ids: set[str], label: str) -> l
 
     # Human expert OpenReview consistency (Appendix C)
     reviews = item.get("human_reviews", [])
+    revealed = ai.get("blind_stage") == "revealed"
+    if not revealed:
+        if reviews or ai.get("revealed_at") or item.get("rebuttals") or cert:
+            errs.append(f"{label}: unpublished reviews, rebuttals and decisions must remain private")
+        if not is_demo and any(decision.get(k) for k in ("meta_reviewer", "rationale")):
+            errs.append(f"{label}: no public initial reviewer or rationale before reveal")
+    elif len(reviews) < 2 or not ai.get("revealed_at"):
+        errs.append(f"{label}: reveal requires two frozen reviews and a reveal date")
+    if item.get("workflow_stage") in {"in_review", "decided"} and not ai.get("blind_stage"):
+        errs.append(f"{label}: review stage requires explicit blind_stage")
+    reviewer_ids = set()
+    names = set()
     unresolved_blocking = [
         f for f in (ai.get("findings", []) if ai else [])
         if f.get("blocking") and f.get("status") != "resolved"
     ]
     for idx, rev in enumerate(reviews):
         rlbl = f"{label}.human_reviews[{idx}]"
+        name = identity(rev.get("reviewer"))
+        rid = name if is_demo else identity(rev.get("reviewer_id"))
+        if not name or not rid or rid in reviewer_ids or name in names:
+            errs.append(f"{rlbl}: missing or duplicate reviewer identity")
+        reviewer_ids.add(rid)
+        names.add(name)
+        if not is_demo and rev.get("coi_clear") is not True:
+            errs.append(f"{rlbl}: explicit no-conflict declaration required")
+        if rev.get("frozen") is not True or not item.get("revision_id") or rev.get("revision_id") != item["revision_id"]:
+            errs.append(f"{rlbl}: review must be frozen for this revision")
         scores = rev.get("scores", {})
         rating = rev.get("rating")
         conf = rev.get("confidence")
@@ -183,15 +257,21 @@ def validate_submission_record(item: dict, valid_ids: set[str], label: str) -> l
             if unresolved_blocking:
                 errs.append(f"{rlbl}: Rating >= 4 forbidden while unresolved blocking findings exist")
 
+    if cert:
+        meta = identity(decision.get("meta_reviewer"))
+        meta_id = identity(decision.get("meta_reviewer_id"))
+        if not meta or not meta_id or meta_id in reviewer_ids or meta in names:
+            errs.append(f"{label}: an independent Meta-Reviewer is required")
+        if not decision.get("decided_at") or not identity(decision.get("rationale")):
+            errs.append(f"{label}: decision date and rationale required")
     # Official certification gate
     if cert == "certified":
         if item.get("basic_validity") != "passed":
             errs.append(f"{label}: certified task must have basic_validity == 'passed'")
-        if len(reviews) < 2:
-            errs.append(f"{label}: certified task requires at least 2 independent human expert reviews")
-        if not (item.get("decision") or {}).get("meta_reviewer"):
-            errs.append(f"{label}: certified task requires a Meta-Reviewer decision")
-        if unresolved_blocking:
+        report = item.get("eval_report") or {}
+        if report.get("invalid_run") is not False or not report.get("run_id"):
+            errs.append(f"{label}: certification requires a valid sandbox run")
+        if unresolved_blocking or decision.get("unresolved_blocking_ids"):
             errs.append(f"{label}: certified task cannot have unresolved blocking findings")
 
     return errs
@@ -269,20 +349,36 @@ def main() -> int:
                 errors.append(f"Registry non-admitted source contains tasks: {sid}")
         if set(counts) - source_ids:
             errors.append("Tasks reference sources missing from collection registry")
-        fallback = (ROOT / "data" / "fallback_bundle.js").read_text()
-        bundle = json.loads(fallback[fallback.index("{"):].strip().removesuffix(";"))
-        if bundle.get("harbor_tasks") != harbor_tasks:
-            errors.append("Offline Harbor fallback differs from harbor_tasks.json")
+    fallback = (ROOT / "data" / "fallback_bundle.js").read_text()
+    bundle = json.loads(fallback[fallback.index("{"):].strip().removesuffix(";"))
+    if bundle.get("harbor_tasks") != harbor_tasks:
+        errors.append("Offline Harbor fallback differs from harbor_tasks.json")
 
-
+    public_states = []
     for fname, data in [("submissions.json", subs), ("submissions_en.json", subs_en)]:
+        if bundle.get(Path(fname).stem) != data:
+            errors.append(f"Offline review data differs from {fname}")
+        states = {}
+        seen_tasks = set()
         for item in data.get("items", []):
-            tid = item.get("id", "<unknown>")
+            tid = item.get("id")
+            uid = item.get("task_uid")
+            if not tid or tid in states or not uid or uid in seen_tasks:
+                errors.append(f"{fname}: missing or duplicate record ID or task_uid: {tid}")
+            seen_tasks.add(uid)
             errors.extend(validate_submission_record(item, valid_ids, f"{fname}[{tid}]"))
+            ai = item.get("ai_audit") or {}
+            states[tid] = (uid, item.get("is_demo"), item.get("revision_id"), item.get("node_id"),
+                           item.get("basic_validity"), item.get("workflow_stage"), item.get("certification_decision"),
+                           ai.get("blind_stage"), [(ai.get("ai_scores") or {}).get(k) for k in "SVMR"],
+                           {r.get("reviewer_id") for r in item.get("human_reviews", [])})
+        public_states.append(states)
+    if public_states[0] != public_states[1]:
+        errors.append("Chinese and English public review states differ")
 
     if args.manifest:
         m = load_json(args.manifest)
-        errors.extend(validate_modules(m.get("modules", {}), valid_ids, str(args.manifest)))
+        errors.extend(validate_manifest(m, valid_ids, str(args.manifest)))
 
     # Guard against accidental large binary/dataset commits (>50MB)
     for f in ROOT.rglob("*"):

@@ -12,7 +12,7 @@
     return I18N.getLang();
   }
 
-  function defaultForm() {
+  function defaultForm(lang = currentLang()) {
     return {
       discipline: '生命科学',
       node_id: 'LF-BIO-08',
@@ -25,50 +25,59 @@
       code_license: 'Apache-2.0',
       data_license: '',
       leakage_control: '',
-      manifest_sha256: '',
+      dataset_sha256: '',
       m2_ok: false,
       io_spec: '',
       primary_metric: '',
       secondary_metrics: '',
       harbor_version: 'Harbor >= 0.25.0',
-      hardware: I18N.getLang() === 'en' ? '8 vCPU / 32GB RAM (optional 1×GPU)' : 'CPU 8核 / 内存 32GB（可选 1×GPU）',
-      timeout_budget: I18N.getLang() === 'en' ? '30 min / ≤ 120K tokens per probe' : '30 min / 单次探针 ≤ 120K tokens',
-      network_policy: I18N.getLang() === 'en' ? 'Standard run --network=none; exploit audit in fresh offline container' : '正常执行 --network=none；漏洞复验全新无网容器',
-      oracle_expectation: I18N.getLang() === 'en' ? 'Reference Oracle solution should reach full score or theoretical ceiling' : '参考解应达到满分或已知理论上限',
-      noop_expectation: I18N.getLang() === 'en' ? 'Empty, constant/NaN, duplicate ID, or forged reward submissions must score 0 or fail' : '空提交、常数/NaN、重复 ID、伪造 reward 均须归零或报错拦截',
+      hardware: lang === 'en' ? '8 vCPU / 32GB RAM (optional 1×GPU)' : 'CPU 8核 / 内存 32GB（可选 1×GPU）',
+      timeout_budget: lang === 'en' ? '30 min / ≤ 120K tokens per probe' : '30 min / 单次探针 ≤ 120K tokens',
+      network_policy: lang === 'en' ? 'Standard run --network=none; exploit audit in fresh offline container' : '正常执行 --network=none；漏洞复验全新无网容器',
+      oracle_expectation: lang === 'en' ? 'Reference Oracle solution should reach full score or theoretical ceiling' : '参考解应达到满分或已知理论上限',
+      noop_expectation: lang === 'en' ? 'Empty, constant/NaN, duplicate ID, or forged reward submissions must score 0 or fail' : '空提交、常数/NaN、重复 ID、伪造 reward 均须归零或报错拦截',
       m3_ok: false,
-      dockerfile: I18N.getLang() === 'en'
-        ? 'FROM python:3.11-slim\nWORKDIR /workspace\n# Install deterministic scientific computing dependencies\n'
-        : 'FROM python:3.11-slim\nWORKDIR /workspace\n# 安装确定性科学计算依赖\n',
-      eval_script: I18N.getLang() === 'en'
-        ? '#!/usr/bin/env bash\n# tests/test.sh — read submission artifacts and compute primary/secondary metrics\n'
-        : '#!/usr/bin/env bash\n# tests/test.sh — 读取产物并计算主次指标\n',
-      data_url: '',
+      paperUrl: '',
+      repoUrl: '',
+      why: '',
+      packageUrl: '',
+      hasSolution: false,
       submitter: '',
       invite_code: '',
       m4_ok: false
     };
   }
 
-  function loadDraft() {
+  function loadDraft(node) {
     const base = defaultForm();
+    if (node) Object.assign(base, { node_id: node.id, discipline: node.dom });
     try {
-      const raw = localStorage.getItem(DRAFT_KEY);
-      if (!raw) return base;
-      const saved = JSON.parse(raw);
-      if (saved && typeof saved === 'object') {
-        const merged = { ...base, ...saved };
-        merged.invite_code = '';
-        return merged;
+      const id = node?.id || localStorage.getItem(DRAFT_KEY + ':last');
+      const saved = JSON.parse(localStorage.getItem(DRAFT_KEY + ':' + id) || localStorage.getItem(DRAFT_KEY));
+      if (saved && (!node || saved.node_id === node.id)) {
+        // Only restore current public fields, never legacy private URLs or inline scripts.
+        for (const key of Object.keys(base)) {
+          if (key !== 'invite_code' && typeof saved[key] === typeof base[key]) base[key] = saved[key];
+        }
+        base.m4_ok = false;
+        updateDefaults(base, currentLang());
       }
     } catch (_) {}
     return base;
   }
 
+  function updateDefaults(form, lang) {
+    const before = defaultForm(lang === 'en' ? 'zh' : 'en'), after = defaultForm(lang);
+    for (const key of Object.keys(after)) {
+      if (form[key] === before[key]) form[key] = after[key];
+    }
+  }
+
   function saveDraft() {
     try {
-      const toSave = { ...STATE.form, invite_code: '' };
-      localStorage.setItem(DRAFT_KEY, JSON.stringify(toSave));
+      const draft = { ...STATE.form, invite_code: '' };
+      localStorage.setItem(DRAFT_KEY + ':' + draft.node_id, JSON.stringify(draft));
+      localStorage.setItem(DRAFT_KEY + ':last', draft.node_id);
     } catch (_) {}
   }
 
@@ -86,6 +95,8 @@
     filterStage: 'all',
     hideDemo: false,
     searchQ: '',
+    contributionMode: 'recommend',
+    folderCheck: null,
     wizardStep: 1,
     form: loadDraft()
   };
@@ -142,11 +153,11 @@
     }
   }
 
-  async function computeSha256Hex(text) {
+  async function computeSha256Hex(file) {
     if (!window.crypto || !window.crypto.subtle) {
       throw new Error(T('noWebCrypto'));
     }
-    const buf = new TextEncoder().encode(text);
+    const buf = await file.arrayBuffer();
     const hashBuf = await crypto.subtle.digest('SHA-256', buf);
     return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
   }
@@ -259,10 +270,12 @@
     const summary = STATE.submissions.map(s => ({
       id: s.id,
       node_id: s.node_id,
+      task_uid: s.task_uid,
       status: s.status,
       status_label: s.status_label,
       track: s.track,
       basic_validity: s.basic_validity,
+      eval_report: { invalid_run: s.eval_report?.invalid_run },
       workflow_stage: s.workflow_stage,
       certification_decision: s.certification_decision,
       title: s.title,
@@ -285,17 +298,21 @@
     }
   }
 
-  function prefillSubmitNode(nodeId, discipline) {
+  function prefillSubmitNode(nodeId) {
     const node = STATE.nodes.find(n => n.id === nodeId);
-    if (node) {
-      STATE.form.discipline = node.dom;
-      STATE.form.node_id = node.id;
-    } else if (nodeId) {
-      if (discipline) STATE.form.discipline = discipline;
-      STATE.form.node_id = nodeId;
+    if (!node) return;
+    if (node.id !== STATE.form.node_id) {
+      STATE.form = loadDraft(node);
+      STATE.folderCheck = null;
     }
     STATE.wizardStep = 1;
     saveDraft();
+  }
+
+  function switchDraft(nodeId) {
+    prefillSubmitNode(nodeId);
+    history.replaceState(null, '', '#submit/' + encodeURIComponent(nodeId));
+    renderSubmitWizard();
   }
 
   window.addEventListener('message', e => {
@@ -319,8 +336,7 @@
       STATE.selectedAtlasNode = msg.node || null;
       updateAtlasFloatBar();
     } else if (msg.type === 'atlas:submit-node') {
-      prefillSubmitNode(msg.nodeId, msg.discipline);
-      navigate('#submit');
+      navigate('#submit/' + encodeURIComponent(msg.nodeId));
     } else if (msg.type === 'atlas:open-review' && msg.taskId) {
       navigate('#review/' + encodeURIComponent(msg.taskId));
     }
@@ -375,6 +391,8 @@
 
   async function applyLang(lang, notifyAtlas = true) {
     const next = I18N.setLang(lang);
+    updateDefaults(STATE.form, next);
+    STATE.form.m4_ok = false;
     applyStaticShellTexts();
     if (notifyAtlas) postToAtlas({ type: 'scimodel:set-lang', lang: next });
     await loadData();
@@ -410,6 +428,10 @@
         if (STATE.atlasReady) postToAtlas({ type: 'scimodel:focus-node', nodeId: focusId });
         else STATE.pendingFocusNodeId = focusId;
       }
+    } else if (raw.startsWith('submit/')) {
+      prefillSubmitNode(raw.slice('submit/'.length));
+      STATE.view = 'submit';
+      STATE.activeTaskId = null;
     } else if (raw === 'guide' || raw === 'overview') {
       STATE.view = 'overview';
       STATE.activeTaskId = null;
@@ -480,8 +502,9 @@
       if (STATE.filterTrack !== 'all' && x.track !== STATE.filterTrack) return false;
       if (STATE.filterStage !== 'all') {
         const matchCert = x.certification_decision === STATE.filterStage;
-        const matchWf = STATE.filterStage === 'in_review' && x.workflow_stage === 'in_review';
-        if (!matchCert && !matchWf) return false;
+        const matchWf = x.workflow_stage === STATE.filterStage;
+        const matchEvidence = STATE.filterStage === 'pending_evidence' && x.basic_validity === 'pending_evidence';
+        if (!matchCert && !matchWf && !matchEvidence) return false;
       }
       if (STATE.searchQ.trim()) {
         const q = STATE.searchQ.trim().toLowerCase();
@@ -515,6 +538,7 @@
                   <button type="button" class="pill clickable" data-jump-node="${esc(t.node_id)}" title="${esc(T('jumpNodeTitle'))}">🌌 ${esc(I18N.tDom(t.discipline))} · <span class="mono">${esc(t.node_id)}</span> ${esc(t.node_short)}</button>
                   ${t.is_demo ? `<span class="pill amber">${esc(T('demoBadge'))}</span>` : ''}
                   ${blindPill}
+                  ${!t.is_demo ? `<span class="pill">${esc(workflowMeta(t.workflow_stage).text)}</span>` : ''}
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
                   <span class="pill ${vm.cls}">${esc(vm.text)}</span>
@@ -522,7 +546,7 @@
                 </div>
               </div>
               <h3>${esc(t.title)}</h3>
-              <p>${esc(t.summary)}</p>
+              ${t.is_demo ? '' : `<p>${esc(t.summary)}</p>`}
               <div class="sub-meta-row">
                 <span>👤 ${esc(t.submitted_by)}</span>
                 <span>· 📅 ${esc(t.submitted_at)}</span>
@@ -599,6 +623,7 @@
           </select>
           <select class="select" id="revStage">
             <option value="all" ${STATE.filterStage === 'all' ? 'selected' : ''}>${esc(T('allStages'))}</option>
+            ${['selected', 'running'].map(stage => `<option value="${stage}" ${STATE.filterStage === stage ? 'selected' : ''}>${esc(workflowMeta(stage).text)}</option>`).join('')}
             <option value="in_review" ${STATE.filterStage === 'in_review' ? 'selected' : ''}>${esc(T('stInReview'))}</option>
             <option value="certified" ${STATE.filterStage === 'certified' ? 'selected' : ''}>${esc(T('stCertified'))}</option>
             <option value="revision" ${STATE.filterStage === 'revision' ? 'selected' : ''}>${esc(T('stRevision'))}</option>
@@ -627,9 +652,19 @@
   }
 
   // ==================== VIEW 2B: OpenReview Task Detail (Appendix C + Blind Stage) ====================
-  function buildReviewIssueUrl(task) {
-    const title = `[OpenReview 审稿] ${task.id} (${task.node_id}) ${task.title}`;
-    const body = [
+  function downloadReviewForm(task) {
+    const en = currentLang() === 'en';
+    const body = en ? [
+      '# Independent initial review',
+      'Task: ' + task.id + ' / Revision: ' + task.revision_id,
+      'Reviewer ID and field:',
+      '[ ] I have no conflicts of interest. I am not an author or adapter.',
+      'Scientific validity (S), scientific value (V), measurement fit (M), reproducibility (R): each 1-5.',
+      'Summary:', 'Strengths and evidence:', 'Weaknesses and blocking findings:',
+      'Questions:', 'Rating (1-5):', 'Confidence (1-5):', 'Checked scope:', 'Unchecked scope:',
+      'Return privately through your review invitation. Do not post this form publicly.'
+    ] : [
+      '独立初评。请通过邀请函指定的私密渠道交回，不在公开仓库提交。',
       `## 1. 评审对象与回避声明（Appendix C）`,
       `- **任务 ID / Revision**: \`${task.id}\` / \`${task.revision_id || 'pending'}\``,
       `- **绑定星图节点 / 轨道**: \`${task.node_id}\` (${task.node_short}) · \`${task.track || 'science_track'}\``,
@@ -657,8 +692,8 @@
       `- **Confidence（1–5）**: `,
       `- **已核查范围（Checked Scope）**: `,
       `- **未核查范围（Unchecked Scope）**: `
-    ].join('\n');
-    return `${repoBaseUrl()}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+    ];
+    downloadFile(body.join('\n'), 'review-' + task.id + '.md', 'text/markdown');
   }
 
   function renderTaskDetail(taskId) {
@@ -679,7 +714,10 @@
     const rc = task.run_contract || {};
     const lin = task.lineage || {};
     const ai = task.ai_audit || {};
-    const reviews = task.human_reviews || [];
+    const revealed = ai.blind_stage === 'revealed';
+    const reviews = revealed ? (task.human_reviews || []) : [];
+    const canReview = !task.is_demo && task.workflow_stage === 'in_review' &&
+      ai.blind_stage === 'expert_review' && !task.certification_decision;
     const dec = task.decision || {};
     const oc = rep.oracle_check || {};
     const atk = rep.attack_suite || rep.noop_check || {};
@@ -691,8 +729,8 @@
     const valM = validityMeta(task.basic_validity);
     const wfM = workflowMeta(task.workflow_stage);
     const certM = certMeta(task.certification_decision);
-    const repoOk = isRepoConfigured();
-    const giscusOn = Boolean(CFG.giscus && CFG.giscus.enabled && CFG.giscus.repoId && CFG.giscus.categoryId);
+    const giscusOn = !task.is_demo && revealed && CFG.giscus?.enabled &&
+      CFG.giscus.repoId && CFG.giscus.categoryId;
     const steps = rep.steps || [];
     const hasFailedCheck = oc.passed === false || atk.passed === false || rep.invalid_run === true || steps.some(s => s.status === 'failed');
     const isVerifiedRepro = !task.is_demo && Boolean(task.verified_repro_cmd);
@@ -780,7 +818,6 @@
           </div>
         </div>
 
-        ${task.is_demo ? `<div class="banner amber">${T('demoDetailBanner')}</div>` : ''}
         ${hasFailedCheck ? `<div class="banner rose">${T('failedCheckBanner')}</div>` : ''}
 
         <div class="detail-header">
@@ -791,7 +828,7 @@
             ${task.is_demo ? `<span class="pill amber">${esc(T('demoBadge'))}</span>` : ''}
           </div>
           <h1>${esc(task.title)}</h1>
-          <p style="color:var(--text-muted);font-size:13.5px;margin-bottom:10px;">${esc(task.summary)}</p>
+          ${!task.is_demo ? `<p class="muted">${esc(task.summary)}</p>` : ''}
           <div class="sub-meta-row">
             <span>${esc(T('submittedBy'))}${esc(task.submitted_by)}</span>
             <span>${esc(T('submittedAt'))}${esc(task.submitted_at)}</span>
@@ -971,9 +1008,7 @@
         <section class="section-block" id="peerReviewSection">
           <div class="section-title">
             <span>${esc(T('peerReviewTitle'))}</span>
-            <a class="btn sm emerald" id="ghReviewBtn" href="${repoOk ? esc(buildReviewIssueUrl(task)) : '#overview'}" ${repoOk ? 'target="_blank" rel="noopener"' : ''}>
-              ${repoOk ? esc(T('ghReviewBtn')) : esc(T('ghReviewNeedCfg'))}
-            </a>
+            ${canReview ? `<button class="btn sm emerald" id="reviewForm">${esc(T('reviewForm'))}</button>` : ''}
           </div>
 
           <div class="rubric-grid">
@@ -984,9 +1019,9 @@
           </div>
           <div class="banner" style="font-size:12.5px;margin-bottom:14px;">${esc(T('ratingRuleNote'))}</div>
 
-          ${humanReviewsHtml}
+          ${canReview ? `<p>${esc(T('privateReview'))}</p>` : humanReviewsHtml}
 
-          <div class="mod-card" style="margin-top:12px;margin-bottom:14px;">
+          ${task.certification_decision ? `<div class="mod-card" style="margin-top:12px;margin-bottom:14px;">
             <div class="mod-card-head">
               <span>${esc(T('metaDecisionTitle'))}</span>
               <span class="pill ${certM.cls}">${esc(certM.text)}</span>
@@ -995,20 +1030,13 @@
               <div class="kv-item"><strong>Meta-Reviewer</strong><span>${esc(dec.meta_reviewer || '—')}</span></div>
               <div class="kv-item"><strong>Decision Rationale</strong><span>${esc(dec.rationale || '—')}</span></div>
             </div>
-          </div>
-
-          <div class="giscus-shell" id="giscusContainer">
-            ${giscusOn ? `<div style="color:var(--text-muted);font-size:12.5px;">${esc(T('giscusLoading'))}</div>` : `
-              <div style="font-size:13px;color:var(--text-2);">
-                <strong>${esc(T('giscusOffTitle'))}</strong>
-                <p style="color:var(--text-muted);margin-top:6px;">${T('giscusOffDesc')}</p>
-              </div>
-            `}
-          </div>
+          </div>` : ''}
+          ${giscusOn ? `<div class="giscus-shell" id="giscusContainer">${esc(T('giscusLoading'))}</div>` : ''}
         </section>
       </div>
     `;
 
+    if (canReview) $('reviewForm').onclick = () => downloadReviewForm(task);
     $('backListBtn').onclick = () => navigate('#reviews');
     $('btnCopyLink').onclick = e => copyText(window.location.href, e.currentTarget, T('linkCopied'));
     $('btnFocusAtlasNode').onclick = () => navigate('#atlas/' + encodeURIComponent(task.node_id));
@@ -1066,7 +1094,7 @@
     const coveredNodes = new Set(tasks.flatMap(t => t.node_ids || [])).size;
 
     const realSelected = realSubs.filter(x => x.workflow_stage && x.workflow_stage !== 'candidate').length;
-    const realExecuted = realSubs.filter(x => x.basic_validity === 'passed' || x.basic_validity === 'failed').length;
+    const realExecuted = realSubs.filter(x => !x.eval_report?.invalid_run && ['passed', 'failed'].includes(x.basic_validity)).length;
     const realCertified = realSubs.filter(x => x.certification_decision === 'certified').length;
 
     const bySource = {};
@@ -1079,10 +1107,6 @@
     const domEntries = Object.entries(byDom).sort((a, b) => b[1] - a[1]);
     const maxSrc = srcEntries.length ? srcEntries[0][1] : 1;
     const maxDom = domEntries.length ? domEntries[0][1] : 1;
-
-    const repoOk = isRepoConfigured();
-    const giscusOn = Boolean(CFG.giscus && CFG.giscus.enabled && CFG.giscus.repoId && CFG.giscus.categoryId);
-    const apiOn = isSafeApiUrl(CFG.submitApiUrl);
 
     $('viewMain').innerHTML = `
       <div class="container">
@@ -1107,7 +1131,8 @@
             <div class="kpi-box accent">
               <div class="k-val">${tasks.length}</div>
               <div class="k-lbl">${esc(T('ovStep1'))}</div>
-              <div class="k-sub">AI Track ${aiCnt} · Science Track ${sciCnt} · ${coveredNodes}/${STATE.nodes.length || 93} ${I18N.getLang() === 'en' ? 'nodes' : '节点'}</div>
+              <div class="k-sub">${esc(T('taskCoverage', tasks.length, coveredNodes, STATE.nodes.length))}</div>
+              <div class="k-sub">AI Track ${aiCnt} · Science Track ${sciCnt}</div>
             </div>
             <div class="kpi-box violet">
               <div class="k-val">${realSelected}</div>
@@ -1165,28 +1190,6 @@
             <div class="rubric-box"><b>${esc(T('ovPolicy4Title'))}</b>${esc(T('ovPolicy4Desc'))}</div>
           </div>
         </section>
-
-        <section class="section-block">
-          <div class="section-title"><span>${esc(T('guideCheckTitle'))}</span></div>
-          <div class="checklist">
-            <div class="check-row">
-              <div><strong>${esc(T('chk1Title', STATE.nodes.length || 93, tasks.length))}</strong><div style="font-size:12px;color:var(--text-muted);">${esc(T('chk1Desc'))}</div></div>
-              <span class="pill emerald">${esc(T('chk1Ok'))}</span>
-            </div>
-            <div class="check-row">
-              <div><strong>${esc(T('chk2Title'))}</strong><div style="font-size:12px;color:var(--text-muted);">${esc(T('chk2Cur'))}<code class="mono">${esc(CFG.repoOwner)}/${esc(CFG.repoName)}</code></div></div>
-              <span class="pill ${repoOk ? 'emerald' : 'amber'}">${esc(repoOk ? T('chk2Ok') : T('chk2Wait'))}</span>
-            </div>
-            <div class="check-row">
-              <div><strong>${esc(T('chk3Title'))}</strong><div style="font-size:12px;color:var(--text-muted);">${esc(T('chk3Desc'))}</div></div>
-              <span class="pill ${giscusOn ? 'emerald' : 'amber'}">${esc(giscusOn ? T('chk3Ok') : T('chk3Wait'))}</span>
-            </div>
-            <div class="check-row">
-              <div><strong>${esc(T('chk4Title'))}</strong><div style="font-size:12px;color:var(--text-muted);">${esc(T('chk4Desc'))}</div></div>
-              <span class="pill ${apiOn ? 'emerald' : 'accent'}">${esc(apiOn ? T('chk4Ok') : T('chk4Wait'))}</span>
-            </div>
-          </div>
-        </section>
       </div>
     `;
 
@@ -1194,19 +1197,149 @@
     $('ovGoReviews').onclick = () => navigate('#reviews');
   }
 
-  // ==================== VIEW 4: Community Supplement Submission Wizard (v0.3) ====================
+  function downloadFile(text, name, type = 'application/json') {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' }));
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  function publicLink(value) {
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' && !url.username && !url.password &&
+        !url.search && !url.hash && !/\s/.test(value) && url.pathname !== '/';
+    } catch (_) { return false; }
+  }
+
+  function parsePackage(value) {
+    if (!publicLink(value)) return null;
+    const url = new URL(value);
+    const [, owner, repo, tree, commit, ...path] = url.pathname.split('/');
+    if (url.host !== 'github.com' || !owner || !repo || tree !== 'tree' || !/^[a-f0-9]{40}$/i.test(commit)) return null;
+    return {
+      upstream_repo: url.origin + '/' + owner + '/' + repo,
+      upstream_commit: commit,
+      task_path: path.join('/').replace(/\/$/, '')
+    };
+  }
+
+  function openIssue(title, body) {
+    const url = new URL(repoBaseUrl() + '/issues/new');
+    url.search = new URLSearchParams({ title, body });
+    window.open(url.href, '_blank', 'noopener,noreferrer');
+  }
+
+  function contributionHeading() {
+    return `<div class="hero contribution-head">
+      <div><h1>${esc(T('subTitle'))}</h1><p>${esc(T('subDesc'))}</p></div>
+      <div class="contribution-modes">
+        ${['recommend', 'package'].map(mode => `<button class="btn" data-mode="${mode}" aria-pressed="${STATE.contributionMode === mode}">${esc(T(mode + 'Mode'))}</button>`).join('')}
+      </div>
+    </div>`;
+  }
+
+  function bindContributionModes() {
+    document.querySelectorAll('[data-mode]').forEach(btn => {
+      btn.onclick = () => {
+        STATE.contributionMode = btn.dataset.mode;
+        renderSubmitWizard();
+      };
+    });
+  }
+
+  function renderRecommendation() {
+    const f = STATE.form;
+    $('viewMain').innerHTML = `<div class="container">${contributionHeading()}
+      <form id="recommendForm" class="form-card">
+        <div class="form-grid">
+          <div class="field full">
+            <label for="recNode">${esc(T('lblBindNode', STATE.nodes.length))} *</label>
+            <select id="recNode" class="select" required>
+              ${STATE.nodes.map(n => `<option value="${esc(n.id)}" ${n.id === f.node_id ? 'selected' : ''}>${esc(I18N.tDom(n.dom))} · ${esc(n.id)} · ${esc(n.short)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field">
+            <label for="paperUrl">${esc(T('paperUrl'))}</label>
+            <input class="input" type="url" id="paperUrl" maxlength="320" placeholder="https://doi.org/..." value="${esc(f.paperUrl)}">
+          </div>
+          <div class="field">
+            <label for="repoUrl">${esc(T('repoUrl'))}</label>
+            <input class="input" type="url" id="repoUrl" maxlength="320" placeholder="https://github.com/org/project" value="${esc(f.repoUrl)}">
+          </div>
+          <div class="field full">
+            <label for="why">${esc(T('why'))} *</label>
+            <textarea id="why" class="textarea" maxlength="500" required placeholder="${esc(T('whyHint'))}">${esc(f.why)}</textarea>
+            <small>${esc(T('publicNote'))}</small>
+          </div>
+        </div>
+        <div id="recError" class="form-error" role="alert"></div>
+        <div class="wizard-footer">
+          <button type="submit" class="btn" value="download">${esc(T('downloadRec'))}</button>
+          ${isRepoConfigured() ? `<button type="submit" value="github" class="btn primary">${esc(T('recommendIssue'))}</button>` : ''}
+        </div>
+      </form></div>`;
+    bindContributionModes();
+    $('recNode').onchange = e => switchDraft(e.target.value);
+    for (const key of ['paperUrl', 'repoUrl', 'why']) {
+      $(key).oninput = e => { f[key] = e.target.value; saveDraft(); };
+    }
+    $('recommendForm').onsubmit = e => {
+      e.preventDefault();
+      const paper = f.paperUrl.trim(), repo = f.repoUrl.trim();
+      if ((!paper && !repo) || (paper && !publicLink(paper)) ||
+          (repo && (!publicLink(repo) || !isSafeGithubUrl(repo)))) {
+        $('recError').textContent = T('linkError');
+        return;
+      }
+      if (!f.why.trim()) { $('recError').textContent = T('whyHint'); return; }
+      $('recError').textContent = '';
+      const node = STATE.nodes.find(n => n.id === f.node_id);
+      const title = '[' + T('recommendMode') + '] ' + node.id + ' · ' + node.short;
+      const body = [node.id + ' · ' + node.title, paper, repo, T('why') + ': ' + f.why.trim()].filter(Boolean).join('\n\n');
+      if (e.submitter?.value === 'github') openIssue(title, body);
+      else downloadFile(body, node.id + '-recommendation.md', 'text/markdown');
+    };
+  }
+
+  // AtlasBench accepts the single-step Linux layout. Extra files stay in the pinned repository.
+  const PACKAGE_FILES = ['instruction.md', 'task.toml', 'environment/Dockerfile', 'tests/test.sh'];
+  const SOLUTION = 'solution/solve.sh';
+
+  function packageRequirements() {
+    const rows = [...PACKAGE_FILES, SOLUTION].map((name, i) =>
+      `<div><code>${name}</code><span>${esc(T('packageFiles')[i])}</span></div>`).join('');
+    return `<details class="package-spec" ${STATE.wizardStep === 1 ? 'open' : ''}>
+      <summary>${esc(T('packageSpec'))}</summary>
+      <div class="file-list">${rows}</div>
+      <div class="package-links">
+        <a target="_blank" rel="noopener" href="https://docs.harborframework.com/tasks/overview">${esc(T('formatDocs'))} ↗</a>
+        <a target="_blank" rel="noopener" href="https://github.com/harbor-framework/harbor/tree/main/examples/tasks/hello-world">Hello World ↗</a>
+        <a target="_blank" rel="noopener" href="https://github.com/harbor-framework/terminal-bench-science/tree/e9196e0fd3c9c5db3815d2411bfffadbd97538d3/tasks/engineering-sciences/electrical-engineering/microwave-tomography">${esc(T('scienceExample'))} ↗</a>
+      </div>
+    </details>`;
+  }
+
+  function checkFolder(files) {
+    const entries = new Map(Array.from(files, file => [
+      file.webkitRelativePath.split('/').slice(1).join('/'), file.size
+    ]));
+    const missing = PACKAGE_FILES.filter(name => !entries.get(name));
+    return { missing, solution: Boolean(entries.get(SOLUTION)) };
+  }
+
   function buildManifestObject() {
     const f = STATE.form;
     const node = STATE.nodes.find(n => n.id === f.node_id) || {};
-    const files = ['manifest.json'];
-    if (f.dockerfile && f.dockerfile.trim()) files.push('environment/Dockerfile');
-    if (f.eval_script && f.eval_script.trim()) files.push('tests/test.sh');
+    const files = f.hasSolution ? [...PACKAGE_FILES, SOLUTION] : PACKAGE_FILES;
 
     return {
       schema_version: 'atlasbench2-task-v0.3',
       submitted_at: new Date().toISOString().slice(0, 10),
       submitter: f.submitter.trim() || 'Anonymous Expert',
       target_atlas_version: CFG.atlasVersion || 'v0.1',
+      lineage: parsePackage(f.packageUrl.trim()) || {},
       track: f.track || 'science_track',
       ai_quadrant: f.track === 'ai_track' ? (f.ai_quadrant || 'pending') : null,
       run_contract: {
@@ -1232,7 +1365,7 @@
           code_license: f.code_license.trim(),
           data_license: f.data_license.trim(),
           leakage_control: f.leakage_control.trim(),
-          manifest_sha256: f.manifest_sha256.trim() || 'pending_compute_on_upload'
+          manifest_sha256: f.dataset_sha256.trim().toLowerCase()
         },
         m3_eval_env: {
           confirmed: Boolean(f.m3_ok),
@@ -1249,9 +1382,7 @@
           confirmed: Boolean(f.m4_ok),
           harbor_version: f.harbor_version.trim(),
           files,
-          external_dataset_url: f.data_url.trim(),
-          dockerfile_inline: f.dockerfile,
-          eval_script_inline: f.eval_script
+          package_url: f.packageUrl.trim()
         }
       }
     };
@@ -1260,19 +1391,23 @@
   function validateStep(step) {
     const f = STATE.form;
     if (step === 1) {
-      if (!f.node_id) return T('errNode');
+      if (!STATE.nodes.some(n => n.id === f.node_id && n.dom === f.discipline)) return T('errNode');
       if (!f.title.trim()) return T('errTitle');
       if (!f.scope.trim()) return T('errScope');
       if (!f.m1_ok) return T('errM1');
     } else if (step === 2) {
       if (!f.code_license.trim() || !f.data_license.trim()) return T('errLic');
       if (!f.leakage_control.trim()) return T('errLeak');
+      if (f.dataset_sha256.trim() && !/^[a-f0-9]{64}$/i.test(f.dataset_sha256.trim())) return T('errSha');
       if (!f.m2_ok) return T('errM2');
     } else if (step === 3) {
       if (!f.io_spec.trim() || !f.primary_metric.trim()) return T('errIO');
+      if (![f.hardware, f.harbor_version, f.network_policy, f.timeout_budget].every(v => v.trim())) return T('errBudget');
       if (!f.m3_ok) return T('errM3');
     } else if (step === 4) {
       if (!f.submitter.trim()) return T('errSub');
+      if (!parsePackage(f.packageUrl.trim())) return T('errPackage');
+      if (STATE.folderCheck?.missing.length) return T('missingFiles') + STATE.folderCheck.missing.join(', ');
       if (!f.m4_ok) return T('errM4');
     }
     return null;
@@ -1294,6 +1429,7 @@
   }
 
   function renderSubmitWizard() {
+    if (STATE.contributionMode === 'recommend') return renderRecommendation();
     const f = STATE.form;
     const domNodes = STATE.nodes.filter(n => n.dom === f.discipline);
     if (domNodes.length && !domNodes.some(n => n.id === f.node_id)) {
@@ -1387,7 +1523,8 @@
           </div>
           <div class="field full">
             <label>${esc(T('lblSha'))}</label>
-            <input class="input mono" id="fSha" value="${esc(f.manifest_sha256)}" placeholder="${esc(T('phSha'))}" />
+            <input class="input mono" id="fSha" value="${esc(f.dataset_sha256)}" placeholder="${esc(T('phSha'))}" />
+            <label class="btn sm">${esc(T('hashFile'))}<input class="hidden" type="file" id="hashFile" /></label>
           </div>
         </div>
         <label class="check-confirm">
@@ -1448,31 +1585,22 @@
             <label>${esc(T('lblSubmitter'))}<span class="req">*</span></label>
             <input class="input" id="fSub" value="${esc(f.submitter)}" placeholder="${esc(T('phSubmitter'))}" />
           </div>
-          <div class="field">
-            <label>${esc(T('lblInvite'))}</label>
-            <input class="input mono" id="fInvite" type="password" value="${esc(f.invite_code)}" placeholder="${esc(hasApi ? T('phInviteOn') : T('phInviteOff'))}" />
+          ${hasApi ? `<div class="field">
+            <label for="fInvite">${esc(T('lblInvite'))}</label>
+            <input class="input mono" id="fInvite" type="password" value="${esc(f.invite_code)}" autocomplete="off" />
+          </div>` : ''}
+          <div class="field full">
+            <label for="fPackage">${esc(T('packageLink'))} *</label>
+            <input class="input mono" id="fPackage" type="url" maxlength="500" value="${esc(f.packageUrl)}" placeholder="https://github.com/org/repo/tree/&lt;commit&gt;/tasks/my-task" />
+            <small>${esc(T('packageHint'))}</small>
           </div>
           <div class="field full">
-            <label>${esc(T('lblDataUrl'))}</label>
-            <input class="input" id="fDataUrl" value="${esc(f.data_url)}" placeholder="https://huggingface.co/datasets/..." />
-          </div>
-          <div class="field full">
-            <div class="drop-zone" id="fileDropZone">
-              <span>${T('dropHint')}</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <label class="btn sm" style="cursor:pointer;">${esc(T('pickDocker'))}<input type="file" id="pickDocker" class="hidden" /></label>
-                <label class="btn sm" style="cursor:pointer;">${esc(T('pickEval'))}<input type="file" id="pickEval" accept=".py,.sh,.txt" class="hidden" /></label>
-                <button type="button" class="btn sm" id="btnCalcSha">${esc(T('calcShaBtn'))}</button>
-              </div>
+            <div class="package-links">
+              <label class="btn sm" for="checkFolder">${esc(T('checkFolder'))}</label>
+              <input id="checkFolder" type="file" webkitdirectory multiple class="hidden" />
+              <label><input type="checkbox" id="fSolution" ${f.hasSolution ? 'checked' : ''} /> ${esc(T('withSolution'))}</label>
             </div>
-          </div>
-          <div class="field">
-            <label>${esc(T('lblDocker'))}</label>
-            <textarea class="textarea mono" id="fDocker" style="min-height:130px;font-size:12px;">${esc(f.dockerfile)}</textarea>
-          </div>
-          <div class="field">
-            <label>${esc(T('lblEvalScript'))}</label>
-            <textarea class="textarea mono" id="fEval" style="min-height:130px;font-size:12px;">${esc(f.eval_script)}</textarea>
+            <small id="checkResult" role="status"></small>
           </div>
           <div class="field full">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -1486,25 +1614,19 @@
           <input type="checkbox" id="fM4Ok" ${f.m4_ok ? 'checked' : ''} />
           <span>${T('m4Confirm')}</span>
         </label>
-        <div id="submitFeedback" style="margin-top:12px;"></div>
+        <p class="public-note">${esc(T('packageNote'))}</p>
+        <div id="submitFeedback" role="status"></div>
       `;
     }
 
     $('viewMain').innerHTML = `
       <div class="container">
-        <div class="hero">
-          <div>
-            <div class="eyebrow">ATLASBENCH² · COMMUNITY SUPPLEMENT CONTRIBUTION · SCHEMA V0.3</div>
-            <h1>${esc(T('subTitle'))}</h1>
-            <p>${esc(T('subDesc'))}</p>
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <span class="pill ${hasApi ? 'emerald' : 'amber'}">${esc(hasApi ? T('apiOnBadge') : T('apiOffBadge'))}</span>
-            <button class="btn sm" id="btnLoadDemo" title="${esc(T('btnLoadDemoTitle'))}">${esc(T('btnLoadDemo'))}</button>
-            <button class="btn sm" id="btnClearDraft" title="${esc(T('btnClearDraftTitle'))}">${esc(T('btnClearDraft'))}</button>
-          </div>
+        ${contributionHeading()}
+        <div class="package-toolbar">
+          <span>${esc(T('packageScope'))}</span>
+          <button class="btn sm" id="btnClearDraft">${esc(T('btnClearDraft'))}</button>
         </div>
-
+        ${packageRequirements()}
         <div class="stepper">
           ${T('steps').map(([n, t, s]) => `
             <button class="step-pill ${STATE.wizardStep === n ? 'active' : ''} ${stepDone[n - 1] ? 'done' : ''}" data-go-step="${n}">
@@ -1524,8 +1646,8 @@
                 <button class="btn primary" id="btnNext">${esc(T('btnNext'))}</button>
               ` : `
                 <button class="btn" id="btnDownloadJson">${esc(T('btnDownloadJson'))}</button>
-                <button class="btn emerald" id="btnGithubSubmit">${esc(repoOk ? T('btnGithubSubmit') : T('btnGithubCfg'))}</button>
-                <button class="btn primary" id="btnApiSubmit" ${hasApi ? '' : `title="${esc(T('btnApiTitle'))}"`}>${esc(T('btnApiSubmit'))}</button>
+                ${repoOk ? `<button class="btn primary" id="btnGithubSubmit">${esc(T('btnGithubSubmit'))}</button>` : ''}
+                ${hasApi ? `<button class="btn emerald" id="btnApiSubmit">${esc(T('btnApiSubmit'))}</button>` : ''}
               `}
             </div>
           </div>
@@ -1533,82 +1655,66 @@
       </div>
     `;
 
-    $('btnLoadDemo').onclick = () => {
-      const isEn = I18N.getLang() === 'en';
-      Object.assign(STATE.form, isEn ? {
-        discipline: '生命科学',
-        node_id: 'LF-BIO-08',
-        track: 'ai_track',
-        ai_quadrant: 'Q1',
-        title: 'ProteinGym DMS Zero-Shot Single-Substitution Fitness Prediction (Demo Slice)',
-        scope: 'Covers single amino-acid substitution assays (stratified by assay type & protein family); excludes multi-mutant epistasis and indels.',
-        scientific_value: 'Evaluates zero-shot ranking consistency of protein language and structure-aware models on real wet-lab DMS assays.',
-        m1_ok: true,
-        code_license: 'MIT (ProteinGym official scoring script)',
-        data_license: 'MIT / original DMS publication open licenses (verified per table)',
-        leakage_control: 'Public repo ships anonymized sample inputs only; held-out ground truth is isolated and mounted read-only at scoring time.',
-        m2_ok: true,
-        io_spec: 'Input: wild-type sequence & single-mutant CSV -> Output: predicted fitness score CSV',
-        primary_metric: 'Spearman Rank Correlation (ρ)',
-        secondary_metrics: 'NDCG@10%, Top-10% Recall, AUC',
-        m3_ok: true,
-        submitter: 'Demo Expert (AtlasBench² Working Group)',
-        m4_ok: false
-      } : {
-        discipline: '生命科学',
-        node_id: 'LF-BIO-08',
-        track: 'ai_track',
-        ai_quadrant: 'Q1',
-        title: 'ProteinGym DMS 单点替换零样本适应度预测（示范切片）',
-        scope: '仅覆盖单氨基酸替换子集（按实验测定类型与蛋白家族分层抽样）；不含多点上位性与插删变体。',
-        scientific_value: '检验蛋白语言模型与结构感知模型在真实湿实验 DMS 数据上的零样本排序一致性。',
-        m1_ok: true,
-        code_license: 'MIT（ProteinGym 官方评测脚本）',
-        data_license: 'MIT / 原始 DMS 文献开源许可（逐表核验）',
-        leakage_control: '公开仓仅保留脱敏样例；留出测试集真值隔离存放并在评分区只读挂载。',
-        m2_ok: true,
-        io_spec: '输入：野生型序列与单点突变列表 CSV → 输出：预测适应度得分 CSV',
-        primary_metric: 'Spearman Rank Correlation (ρ)',
-        secondary_metrics: 'NDCG@10%、Top-10% Recall、AUC',
-        m3_ok: true,
-        submitter: '示范专家（AtlasBench² 工作组）',
-        m4_ok: false
-      });
+    bindContributionModes();
+    $('btnClearDraft').onclick = () => {
+      if (!window.confirm(T('resetPackage'))) return;
+      const { discipline, node_id, paperUrl, repoUrl, why } = f;
+      STATE.form = { ...defaultForm(), discipline, node_id, paperUrl, repoUrl, why };
+      STATE.folderCheck = null;
+      STATE.wizardStep = 1;
       saveDraft();
       renderSubmitWizard();
     };
 
-    $('btnClearDraft').onclick = () => {
-      STATE.form = defaultForm();
-      STATE.wizardStep = 1;
-      try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
+    const goStep = step => {
+      STATE.wizardStep = step;
       renderSubmitWizard();
+      document.querySelector('.stepper').scrollIntoView({ block: 'start' });
     };
-
     document.querySelectorAll('[data-go-step]').forEach(btn => {
-      btn.onclick = () => {
-        STATE.wizardStep = Number(btn.dataset.goStep);
-        renderSubmitWizard();
-      };
+      btn.onclick = () => goStep(Number(btn.dataset.goStep));
     });
 
-    const onFieldChange = () => { saveDraft(); syncStepperBadges(); };
+    const onFieldChange = (resetConfirmation = true) => {
+      if (resetConfirmation) {
+        f['m' + STATE.wizardStep + '_ok'] = false;
+        $('fM' + STATE.wizardStep + 'Ok').checked = false;
+      }
+      f.m4_ok = false;
+      saveDraft();
+      syncStepperBadges();
+    };
 
     if (STATE.wizardStep === 1) {
-      $('fDom').onchange = e => { f.discipline = e.target.value; saveDraft(); renderSubmitWizard(); };
-      $('fNode').onchange = e => { f.node_id = e.target.value; saveDraft(); renderSubmitWizard(); };
-      $('fTrack').onchange = e => { f.track = e.target.value; saveDraft(); renderSubmitWizard(); };
+      $('fDom').onchange = e => switchDraft(STATE.nodes.find(n => n.dom === e.target.value).id);
+      $('fNode').onchange = e => switchDraft(e.target.value);
+      $('fTrack').onchange = e => { f.track = e.target.value; f.m1_ok = false; onFieldChange(); renderSubmitWizard(); };
       $('fQuad').onchange = e => { f.ai_quadrant = e.target.value; onFieldChange(); };
       $('fTitle').oninput = e => { f.title = e.target.value; onFieldChange(); };
       $('fScope').oninput = e => { f.scope = e.target.value; onFieldChange(); };
       $('fVal').oninput = e => { f.scientific_value = e.target.value; onFieldChange(); };
-      $('fM1Ok').onchange = e => { f.m1_ok = e.target.checked; onFieldChange(); };
+      $('fM1Ok').onchange = e => { f.m1_ok = e.target.checked; onFieldChange(false); };
     } else if (STATE.wizardStep === 2) {
       $('fCodeLic').oninput = e => { f.code_license = e.target.value; onFieldChange(); };
       $('fDataLic').oninput = e => { f.data_license = e.target.value; onFieldChange(); };
       $('fLeak').oninput = e => { f.leakage_control = e.target.value; onFieldChange(); };
-      $('fSha').oninput = e => { f.manifest_sha256 = e.target.value; onFieldChange(); };
-      $('fM2Ok').onchange = e => { f.m2_ok = e.target.checked; onFieldChange(); };
+      $('fSha').oninput = e => { f.dataset_sha256 = e.target.value; onFieldChange(); };
+      $('hashFile').onchange = async e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const input = $('fSha');
+        try {
+          if (file.size > 10 * 1024 * 1024) throw new Error(T('manifestSize'));
+          const digest = await computeSha256Hex(file);
+          if (!input.isConnected) return;
+          input.value = digest;
+          input.dispatchEvent(new Event('input'));
+          $('stepErr').textContent = '';
+        } catch (err) {
+          if (input.isConnected) $('stepErr').textContent = err.message;
+        }
+      };
+      $('fM2Ok').onchange = e => { f.m2_ok = e.target.checked; onFieldChange(false); };
     } else if (STATE.wizardStep === 3) {
       $('fIO').oninput = e => { f.io_spec = e.target.value; onFieldChange(); };
       $('fPrimary').oninput = e => { f.primary_metric = e.target.value; onFieldChange(); };
@@ -1619,7 +1725,7 @@
       $('fNetPolicy').oninput = e => { f.network_policy = e.target.value; onFieldChange(); };
       $('fOracleExp').oninput = e => { f.oracle_expectation = e.target.value; onFieldChange(); };
       $('fNoopExp').oninput = e => { f.noop_expectation = e.target.value; onFieldChange(); };
-      $('fM3Ok').onchange = e => { f.m3_ok = e.target.checked; onFieldChange(); };
+      $('fM3Ok').onchange = e => { f.m3_ok = e.target.checked; onFieldChange(false); };
     } else {
       const refreshPrev = () => {
         saveDraft();
@@ -1627,68 +1733,52 @@
         const pre = $('manifestPreview');
         if (pre) pre.textContent = JSON.stringify(buildManifestObject(), null, 2);
       };
-      $('fSub').oninput = e => { f.submitter = e.target.value; refreshPrev(); };
-      $('fInvite').oninput = e => { f.invite_code = e.target.value; };
-      $('fDataUrl').oninput = e => { f.data_url = e.target.value; refreshPrev(); };
-      $('fDocker').oninput = e => { f.dockerfile = e.target.value; refreshPrev(); };
-      $('fEval').oninput = e => { f.eval_script = e.target.value; refreshPrev(); };
+      const showCheck = () => {
+        const check = STATE.folderCheck;
+        $('checkResult').textContent = !check ? T('localOnly') : check.missing.length
+          ? T('missingFiles') + check.missing.join(', ') : T('presentFiles');
+        $('checkResult').classList.toggle('form-error', Boolean(check?.missing.length));
+        $('fSolution').disabled = Boolean(check);
+      };
+      const changePackage = () => {
+        f.m4_ok = false;
+        $('fM4Ok').checked = false;
+        $('stepErr').textContent = '';
+        $('submitFeedback').textContent = '';
+        refreshPrev();
+      };
+      showCheck();
+      $('fSub').oninput = e => { f.submitter = e.target.value; changePackage(); };
+      if (hasApi) $('fInvite').oninput = e => { f.invite_code = e.target.value; };
+      $('fPackage').oninput = e => {
+        f.packageUrl = e.target.value;
+        STATE.folderCheck = null;
+        $('checkFolder').value = '';
+        showCheck();
+        changePackage();
+      };
+      $('fSolution').onchange = e => { f.hasSolution = e.target.checked; changePackage(); };
       $('fM4Ok').onchange = e => { f.m4_ok = e.target.checked; refreshPrev(); };
-
-      const readPickedFile = (file, target) => {
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          const text = String(reader.result || '');
-          if (target === 'docker') { f.dockerfile = text; $('fDocker').value = text; }
-          else { f.eval_script = text; $('fEval').value = text; }
-          refreshPrev();
-        };
-        reader.readAsText(file);
+      $('checkFolder').onchange = e => {
+        if (!e.target.files.length) return;
+        STATE.folderCheck = checkFolder(e.target.files);
+        f.hasSolution = STATE.folderCheck.solution;
+        $('fSolution').checked = f.hasSolution;
+        showCheck();
+        changePackage();
       };
-      $('pickDocker').onchange = e => readPickedFile(e.target.files[0], 'docker');
-      $('pickEval').onchange = e => readPickedFile(e.target.files[0], 'eval');
-
-      const dz = $('fileDropZone');
-      dz.ondragover = e => { e.preventDefault(); dz.classList.add('dragover'); };
-      dz.ondragleave = () => dz.classList.remove('dragover');
-      dz.ondrop = e => {
-        e.preventDefault();
-        dz.classList.remove('dragover');
-        Array.from(e.dataTransfer.files || []).forEach(file => {
-          if (/dockerfile/i.test(file.name)) readPickedFile(file, 'docker');
-          else readPickedFile(file, 'eval');
-        });
-      };
-
-      $('btnCalcSha').onclick = async e => {
-        const btn = e.currentTarget;
-        try {
-          const obj = buildManifestObject();
-          obj.modules.m2_data_license.manifest_sha256 = '';
-          const hex = await computeSha256Hex(JSON.stringify(obj));
-          f.manifest_sha256 = hex;
-          refreshPrev();
-          $('submitFeedback').innerHTML = T('fbShaDone', esc(hex));
-          btn.textContent = T('calcDone');
-          setTimeout(() => { btn.textContent = T('calcShaBtn'); }, 1800);
-        } catch (err) {
-          $('submitFeedback').innerHTML = `<div class="banner amber">⚠️ ${esc(err.message)}</div>`;
-        }
-      };
-
       $('btnCopyJson').onclick = e => copyText(JSON.stringify(buildManifestObject(), null, 2), e.currentTarget, T('jsonCopied'));
     }
 
     $('btnPrev').onclick = () => {
-      if (STATE.wizardStep > 1) { STATE.wizardStep--; renderSubmitWizard(); }
+      if (STATE.wizardStep > 1) goStep(STATE.wizardStep - 1);
     };
 
     if (STATE.wizardStep < 4) {
       $('btnNext').onclick = () => {
         const err = validateStep(STATE.wizardStep);
         if (err) { $('stepErr').textContent = '⚠️ ' + err; return; }
-        STATE.wizardStep++;
-        renderSubmitWizard();
+        goStep(STATE.wizardStep + 1);
       };
     } else {
       const checkAll = () => {
@@ -1702,61 +1792,25 @@
 
       $('btnDownloadJson').onclick = () => {
         if (!checkAll()) return;
-        const obj = buildManifestObject();
-        const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `atlasbench2_task_${f.node_id.toLowerCase()}.json`;
-        a.click();
-        URL.revokeObjectURL(a.href);
-        $('submitFeedback').innerHTML = T('fbDownloadDone', esc(f.node_id.toLowerCase()));
+        downloadFile(JSON.stringify(buildManifestObject(), null, 2), 'manifest.json');
+        $('submitFeedback').textContent = T('downloaded');
       };
 
-      $('btnGithubSubmit').onclick = () => {
-        if (!repoOk) { navigate('#overview'); return; }
+      if (repoOk) $('btnGithubSubmit').onclick = () => {
         if (!checkAll()) return;
-        const obj = buildManifestObject();
-        const m1 = obj.modules.m1_science;
-        const m2 = obj.modules.m2_data_license;
-        const m3 = obj.modules.m3_eval_env;
-        const m4 = obj.modules.m4_artifacts;
-        const title = `[任务补充] ${m1.node_id} (${obj.track}) · ${m1.task_title}`;
+        const title = '[' + T('packageMode') + '] ' + f.node_id + ' · ' + f.title.trim().slice(0, 120);
         const body = [
-          `## 1. 节点归属与轨道`,
-          `- **星图节点**: \`${m1.node_id}\` (${m1.discipline} · ${m1.node_short})`,
-          `- **轨道**: \`${obj.track}\`${obj.ai_quadrant ? ` (${obj.ai_quadrant})` : ''}`,
-          `- **提交专家**: ${obj.submitter}`,
-          `- **Manifest SHA-256**: \`${m2.manifest_sha256}\``,
-          ``,
-          `## 2. 覆盖边界与科学价值`,
-          `- **覆盖范围**: ${m1.scope.slice(0, 400)}`,
-          m1.scientific_value ? `- **科学价值**: ${m1.scientific_value.slice(0, 300)}` : '',
-          ``,
-          `## 3. 许可与防泄露`,
-          `- **代码许可**: ${m2.code_license}`,
-          `- **数据/配套许可**: ${m2.data_license}`,
-          `- **防泄露划分**: ${m2.leakage_control.slice(0, 400)}`,
-          ``,
-          `## 4. 运行契约与评测协议`,
-          `- **I/O 规范**: ${m3.io_spec.slice(0, 300)}`,
-          `- **主/次指标**: ${m3.primary_metric} | ${m3.secondary_metrics || '—'}`,
-          `- **硬件与预算**: ${m3.hardware} · ${m3.timeout_budget}`,
-          `- **网络隔离**: ${m3.network_policy}`,
-          m4.external_dataset_url ? `- **外部数据链接**: ${m4.external_dataset_url}` : '',
-          ``,
-          `## 5. 完整任务包附件`,
-          `> 请附带下载的 \`atlasbench2_task_${m1.node_id.toLowerCase()}.json\` 及 \`Dockerfile\` / \`tests/test.sh\`。`
-        ].filter(Boolean).join('\n');
-        const url = `${repoBaseUrl()}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
-        window.open(url, '_blank', 'noopener');
-        $('submitFeedback').innerHTML = T('fbGithubOpened');
+          f.node_id + ' · ' + f.track,
+          f.packageUrl.trim(),
+          T('lblScope') + ': ' + f.scope.trim().slice(0, 300),
+          T('lblPrimary') + ': ' + f.primary_metric.trim().slice(0, 120),
+          T('attachManifest')
+        ].join('\n\n');
+        openIssue(title, body);
+        $('submitFeedback').textContent = T('attachManifest');
       };
 
-      $('btnApiSubmit').onclick = async () => {
-        if (!hasApi) {
-          $('submitFeedback').innerHTML = T('fbApiMissing');
-          return;
-        }
+      if (hasApi) $('btnApiSubmit').onclick = async () => {
         if (!checkAll()) return;
         if (!f.invite_code.trim()) {
           $('stepErr').textContent = T('errInviteRequired');
@@ -1802,7 +1856,10 @@
     }
     $('brandHome').onclick = () => navigate('#atlas');
     document.querySelectorAll('.nav-tab').forEach(btn => {
-      btn.onclick = () => navigate('#' + btn.dataset.tab);
+      btn.onclick = () => {
+        const nodeId = STATE.view === 'atlas' && STATE.selectedAtlasNode?.id;
+        navigate(btn.dataset.tab === 'submit' && nodeId ? '#submit/' + encodeURIComponent(nodeId) : '#' + btn.dataset.tab);
+      };
     });
     $('atlasQuickSubmit').onclick = () => {
       if (STATE.selectedAtlasNode && STATE.selectedAtlasNode.id) {

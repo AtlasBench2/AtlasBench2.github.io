@@ -12,7 +12,7 @@
 
 ```text
 .
-├── index.html                           # AtlasBench² 主门户（4 导航：科学星图 / 任务审议台 / 审计总览与规范 / 补充提交）
+├── index.html                           # AtlasBench² 主门户（4 导航：科学星图 / 任务审议台 / 审计总览与规范 / 参与贡献）
 ├── atlas.html                           # 统一三层科学星图（双轨候选任务、三态覆盖计数、中英双语联动）
 ├── config.js                            # 站点配置文件（仓库名、Giscus、版本与二期接口）
 ├── .nojekyll                            # 关闭 GitHub Pages 默认 Jekyll 解析
@@ -28,15 +28,22 @@
 │   ├── build_nodes_index.py             # 从 atlas_base.json 生成轻量节点索引
 │   └── validate_repo.py                 # CI 静态校验（节点、准入底线、盲评防泄漏、AI 3 级证据与 Rating≥4 规则）
 ├── .github/
-│   ├── workflows/validate.yml           # Push / PR 自动 CI 校验
-│   └── ISSUE_TEMPLATE/openreview_audit.md # 附录 C 人类专家结构化审稿模板
+│   └── workflows/validate.yml           # Push / PR 自动 CI 校验
+├── docs/private_review.md                # 独立初评与公开流程
 └── data/
     ├── atlas_base.json / _en.json       # 统一三层星图底座（7 学科 / 23 子领域 / 93 节点 / 457 原题）
     ├── atlas_nodes_index.json / _en.json
-    ├── harbor_tasks.json                # 321 道纯科学双轨 Harbor 候选任务（固定上游 commit）
+    ├── harbor_tasks.json                # 科学任务候选池（固定上游 commit）
     ├── submissions.json / _en.json      # 任务审议台审计证据库（含 2 条前端演示样例，与真实统计严格分离）
     └── fallback_bundle.js               # 本地 file:// 降级兜底数据
 ```
+
+## 贡献与评审
+
+- 推荐任务：选择节点，提供论文或 GitHub 项目链接及推荐理由。
+- 完整任务：提供公开的单步 Linux / Docker [Harbor 目录](https://docs.harborframework.com/tasks/overview)和 AtlasBench² 收录清单。链接须指向固定提交的目录，例如 [Terminal-Bench-Science 任务](https://github.com/harbor-framework/terminal-bench-science/tree/e9196e0fd3c9c5db3815d2411bfffadbd97538d3/tasks/engineering-sciences/electrical-engineering/microwave-tomography)。目录需包含 `instruction.md`、`task.toml`、`environment/Dockerfile`、`tests/test.sh`。验证器写入 `/logs/verifier/reward.txt` 或 `/logs/verifier/reward.json`；[Oracle](https://docs.harborframework.com/tasks/solution) 还需要 `solution/solve.sh`。
+- 本地目录核对只检查必需文件是否存在且非空。数据清单 SHA-256 指数据清单原始字节的摘要。下载 `manifest.json`，用 `python3 scripts/validate_repo.py --manifest manifest.json` 复核。GitHub 只预填公开摘要，发布前另附清单。请勿附带密钥、私有数据链接或留出答案。
+- 选题分批进行。通过 `task_uid` 关联候选条目和当前评审记录。初评由召集人私下收集，详见[独立初评协议](docs/private_review.md)。
 
 ## 本地预览与校验
 

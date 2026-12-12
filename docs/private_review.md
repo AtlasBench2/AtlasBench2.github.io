@@ -1,9 +1,8 @@
----
-name: OpenReview 领域专家结构化审稿（附录 C）
-about: 提交 AtlasBench² 科学 Harbor 任务的独立结构化评审（S/V/M/R、文本四件套、Rating 与 Confidence）
-title: "[OpenReview 审稿] <TASK_ID> (<NODE_ID>) <任务名称>"
-labels: ["openreview", "peer-review"]
----
+# 独立初评（附录 C）
+
+请通过邀请函中约定的私密渠道单独交回评审表。初评期间不在公开 Issue、Discussion 或 Git 历史中存放评审内容。
+
+召集人核对身份和利益冲突，为每位专家分配跨语言一致的 `reviewer_id`，确认无利益冲突后记录 `coi_clear: true`。同一 `revision_id` 至少两份独立初评冻结后，一次性发布 `human_reviews`、`revealed_at` 和 AI 参考分，阶段改为 `revealed`，开放讨论。终裁人使用独立的 `meta_reviewer_id`；终裁时同步填写 `decided_at`、`rationale`、`verdict` 和同值的 `certification_decision`，阶段改为 `decided`。
 
 ## 1. 评审对象与利益冲突声明（COI / Recusal）
 - **任务 ID / Revision**: ``
