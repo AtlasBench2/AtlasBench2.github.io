@@ -1,0 +1,2954 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AtlasBench² — AI4Sci 全学科科学问题星图</title>
+<style>
+  :root {
+    --bg-canvas: #050914;
+    --bg-app: #060B17;
+    --surface: rgba(12, 20, 38, 0.88);
+    --surface-solid: #0C1426;
+    --surface-elevated: rgba(18, 29, 54, 0.94);
+    --card: rgba(20, 33, 60, 0.56);
+    --card-hover: rgba(28, 45, 80, 0.78);
+    --border: rgba(148, 163, 184, 0.14);
+    --border-strong: rgba(148, 163, 184, 0.28);
+    --text: #F1F5F9;
+    --text-2: #CBD5E1;
+    --text-muted: #94A3B8;
+    --text-dim: #64748B;
+    --accent: #38BDF8;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --emerald: #34D399;
+    --emerald-soft: rgba(52, 211, 153, 0.14);
+    --amber: #FBBF24;
+    --amber-soft: rgba(251, 191, 36, 0.14);
+    --violet: #C084FC;
+    --violet-soft: rgba(192, 132, 252, 0.15);
+    --blue: #60A5FA;
+    --blue-soft: rgba(96, 165, 250, 0.15);
+    --rose: #FB7185;
+    --rose-soft: rgba(251, 113, 133, 0.14);
+    --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.52);
+    --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.30);
+    --radius-lg: 14px;
+    --radius-md: 10px;
+    --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --header-h: 60px;
+    --left-w: 278px;
+    --right-w: 408px;
+  }
+
+  body.light {
+    --bg-canvas: #F3F6FB;
+    --bg-app: #EEF2F7;
+    --surface: rgba(255, 255, 255, 0.92);
+    --surface-solid: #FFFFFF;
+    --surface-elevated: rgba(255, 255, 255, 0.98);
+    --card: rgba(241, 245, 249, 0.82);
+    --card-hover: rgba(226, 232, 240, 0.84);
+    --border: rgba(15, 23, 42, 0.10);
+    --border-strong: rgba(15, 23, 42, 0.22);
+    --text: #0F172A;
+    --text-2: #334155;
+    --text-muted: #475569;
+    --text-dim: #64748B;
+    --accent: #0284C7;
+    --accent-soft: rgba(2, 132, 199, 0.10);
+    --emerald: #059669;
+    --emerald-soft: rgba(5, 150, 105, 0.10);
+    --amber: #D97706;
+    --amber-soft: rgba(217, 119, 6, 0.11);
+    --violet: #7C3AED;
+    --violet-soft: rgba(124, 58, 237, 0.10);
+    --blue: #2563EB;
+    --blue-soft: rgba(37, 99, 235, 0.10);
+    --rose: #E11D48;
+    --rose-soft: rgba(225, 29, 72, 0.10);
+    --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.12);
+    --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; overflow: hidden;
+    background: var(--bg-app); color: var(--text);
+    font: 13.5px/1.65 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: none; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .hidden { display: none !important; }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+  .app { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+
+  /* Header */
+  .topbar {
+    height: var(--header-h); flex-shrink: 0; z-index: 30;
+    display: flex; align-items: center; gap: 12px; padding: 0 18px;
+    background: var(--surface); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; cursor: pointer; }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+    background: radial-gradient(circle at 30% 25%, #34D399 0%, #0EA5E9 55%, #1E3A8A 100%);
+    box-shadow: 0 0 22px rgba(14, 165, 233, 0.42), inset 0 1px 1px rgba(255,255,255,0.4);
+    color: #fff; font-size: 16px;
+  }
+  .brand-text b { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .ver-pill {
+    font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+    background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(52,211,153,0.34);
+  }
+  .brand-text small { display: block; font-size: 10.6px; color: var(--text-muted); margin-top: -1px; }
+
+  .breadcrumb {
+    display: flex; align-items: center; gap: 4px; padding: 4px 8px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    overflow-x: auto; max-width: 460px; scrollbar-width: none;
+  }
+  .breadcrumb::-webkit-scrollbar { display: none; }
+  .bc-item {
+    padding: 4.5px 9px; border-radius: 7px; font-size: 12.2px; font-weight: 600;
+    color: var(--text-muted); white-space: nowrap; transition: all 0.14s;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .bc-item:hover { background: var(--accent-soft); color: var(--text); }
+  .bc-item.cur {
+    background: linear-gradient(135deg, rgba(16,185,129,0.18), rgba(14,165,233,0.22));
+    color: var(--text); border: 1px solid rgba(56,189,248,0.32);
+  }
+  .bc-sep { color: var(--text-dim); font-size: 12px; user-select: none; }
+
+  .p0p1-jump {
+    height: 35px; padding: 0 11px; border-radius: 9px;
+    background: var(--emerald-soft); border: 1px solid rgba(52,211,153,0.38);
+    color: var(--emerald); font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    transition: all 0.16s; flex-shrink: 0;
+  }
+  .p0p1-jump:hover { filter: brightness(1.12); box-shadow: 0 0 16px rgba(52,211,153,0.24); }
+  .p0p1-jump.active { background: var(--emerald); color: #052e16; }
+
+  .spacer { flex: 1; }
+
+  .search-box { position: relative; width: 222px; }
+  .search-box input {
+    width: 100%; height: 35px; padding: 0 36px 0 30px; border-radius: 10px;
+    background: var(--card); border: 1px solid var(--border);
+    font-size: 12.5px; color: var(--text); transition: all 0.18s;
+  }
+  .search-box input::placeholder { color: var(--text-dim); }
+  .search-box input:focus {
+    background: var(--surface-elevated); border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft); outline: none;
+  }
+  .search-ico { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-dim); font-size: 14px; pointer-events: none; }
+  .search-kbd {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    font-family: var(--font-mono); font-size: 10.5px; color: var(--text-dim);
+    padding: 1px 5px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface); pointer-events: none;
+  }
+  .search-drop {
+    position: absolute; top: 43px; right: 0; width: 410px; max-height: 440px; overflow-y: auto;
+    background: var(--surface-elevated); backdrop-filter: blur(22px);
+    border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg); padding: 6px; z-index: 60;
+  }
+  .s-item { display: flex; flex-direction: column; width: 100%; text-align: left; padding: 9px 11px; border-radius: 8px; gap: 2px; }
+  .s-item:hover { background: var(--accent-soft); }
+  .s-item-top { font-size: 13px; font-weight: 600; }
+  .s-item-sub { font-size: 11.5px; color: var(--text-muted); }
+
+  .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .icon-btn {
+    height: 35px; padding: 0 10px; border-radius: 9px;
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--text-2); font-size: 12px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 5px; transition: all 0.16s; white-space: nowrap;
+  }
+  .icon-btn:hover, .icon-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+  /* 3-Column Workbench */
+  .workbench {
+    flex: 1; min-height: 0; display: grid;
+    grid-template-columns: var(--left-w) minmax(0, 1fr) var(--right-w);
+    transition: grid-template-columns 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .workbench.left-collapsed { grid-template-columns: 0px minmax(0, 1fr) var(--right-w); }
+  .workbench.right-collapsed { grid-template-columns: var(--left-w) minmax(0, 1fr) 0px; }
+  .workbench.left-collapsed.right-collapsed { grid-template-columns: 0px minmax(0, 1fr) 0px; }
+
+  /* Left Unified Tree Sidebar */
+  .sidebar {
+    background: var(--surface); backdrop-filter: blur(18px);
+    border-right: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+  }
+  .sidebar-head { padding: 14px 16px 10px; border-bottom: 1px solid var(--border); }
+  .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--accent); opacity: 0.92; }
+  .sidebar-head h2 { font-size: 14px; font-weight: 700; margin-top: 2px; color: var(--text); }
+
+  .scope-bar { display: flex; gap: 3px; padding: 4px; margin: 10px 12px 4px; background: var(--card); border: 1px solid var(--border); border-radius: 9px; }
+  .scope-bar button { flex: 1; padding: 5.5px 4px; border-radius: 6px; font-size: 11px; font-weight: 600; color: var(--text-muted); transition: all 0.14s; white-space: nowrap; }
+  .scope-bar button:hover { color: var(--text); }
+  .scope-bar button.active { background: var(--surface-elevated); color: var(--text); border: 1px solid var(--border-strong); box-shadow: 0 2px 6px rgba(0,0,0,0.16); }
+
+  .nav-tree { flex: 1; overflow-y: auto; padding: 6px 9px 14px; }
+  .nav-sec-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; color: var(--text-dim); padding: 9px 8px 5px; text-transform: uppercase; }
+  .nav-item {
+    width: 100%; display: flex; align-items: center; gap: 7px; text-align: left;
+    padding: 7.5px 9px; border-radius: 8px; margin-bottom: 2px;
+    color: var(--text-2); font-size: 12.5px; font-weight: 600; transition: all 0.13s;
+  }
+  .nav-item:hover { background: var(--card-hover); color: var(--text); }
+  .nav-item[aria-expanded]::after {
+    content: ''; width: 6px; height: 6px; margin: 0 3px;
+    border: solid var(--text-muted); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg);
+  }
+  .nav-item[aria-expanded="true"]::after { transform: rotate(45deg); }
+  .nav-item[aria-expanded="true"] { position: sticky; top: 0; z-index: 1; background-color: var(--surface-solid); }
+  .nav-item.lv1, .nav-item.lv2 { scroll-margin-top: 40px; }
+  .nav-item.active { background: linear-gradient(90deg, var(--accent-soft), transparent); color: var(--text); box-shadow: inset 3px 0 0 var(--accent); }
+  .nav-item .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .nav-item .dot.ring { background: transparent !important; border: 1.8px solid #94A3B8; }
+  .nav-item .dot.dia { transform: rotate(45deg); border-radius: 1.5px; }
+  .nav-item .lbl { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav-item .cnt { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-dim); }
+  .nav-item.lv1 { padding-left: 18px; font-size: 12.1px; font-weight: 600; }
+  .nav-item.lv2 { padding: 6px 9px 6px 30px; font-size: 11.7px; font-weight: 500; color: var(--text-muted); }
+  .nav-item.lv2.active { color: var(--text); font-weight: 600; }
+  .mini-tag { font-family: var(--font-mono); font-size: 9.6px; font-weight: 700; padding: 0 5px; border-radius: 4px; flex-shrink: 0; }
+  .mini-tag.p0 { background: var(--emerald-soft); color: var(--emerald); }
+  .mini-tag.p1 { background: var(--amber-soft); color: var(--amber); }
+  .mini-tag.eval { background: var(--violet-soft); color: var(--violet); }
+  .mini-tag.meth { background: var(--blue-soft); color: var(--blue); }
+
+  .sidebar-foot { padding: 12px 14px; border-top: 1px solid var(--border); background: rgba(0,0,0,0.12); }
+  body.light .sidebar-foot { background: rgba(15,23,42,0.025); }
+  .kpi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 10px; }
+  .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 7px 10px; }
+  .kpi-card strong { display: block; font-family: var(--font-mono); font-size: 17px; font-weight: 700; color: var(--text); line-height: 1.2; }
+  .kpi-card small { font-size: 10.8px; color: var(--text-muted); }
+  .lib-btn {
+    width: 100%; padding: 8px 11px; border-radius: 9px; background: var(--card); border: 1px solid var(--border);
+    color: var(--text-2); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: space-between;
+  }
+  .lib-btn:hover { border-color: var(--accent); color: var(--text); background: var(--accent-soft); }
+
+  /* Center Observatory Canvas */
+  .stage { position: relative; min-width: 0; overflow: hidden; background: var(--bg-canvas); display: flex; flex-direction: column; }
+  .canvas-wrap { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+  canvas#atlas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  canvas#atlas:active { cursor: grabbing; }
+
+  .stage-head {
+    position: relative; z-index: 8; flex-shrink: 0;
+    padding: 12px 20px 10px;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  }
+  .stage-title-wrap { max-width: 640px; }
+  .stage-title-wrap h1 { font-size: 19px; font-weight: 700; margin: 2px 0 2px; color: var(--text); }
+  .stage-title-wrap p { font-size: 12px; color: var(--text-muted); }
+  .stage-btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 9px; pointer-events: auto; }
+  .back-btn {
+    padding: 5.5px 11px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    background: var(--surface-elevated); border: 1px solid var(--border-strong); color: var(--text);
+    box-shadow: var(--shadow-sm); display: inline-flex; align-items: center; gap: 5px;
+  }
+  .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .stage-chips { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
+  .chip {
+    font-size: 11.5px; font-weight: 600; padding: 5px 11px; border-radius: 99px;
+    background: var(--surface); backdrop-filter: blur(14px); border: 1px solid var(--border);
+    color: var(--text-2); white-space: nowrap; box-shadow: var(--shadow-sm);
+  }
+  .chip-btn { cursor: pointer; }
+  .chip-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Floating Dock */
+  .dock {
+    position: absolute; bottom: 54px; left: 50%; transform: translateX(-50%); z-index: 9;
+    display: flex; align-items: center; gap: 4px; padding: 5px;
+    background: var(--surface); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border-strong); border-radius: 13px;
+    box-shadow: var(--shadow-lg); max-width: calc(100% - 108px); overflow-x: auto;
+  }
+  .dock-btn {
+    padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    color: var(--text-muted); white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s;
+  }
+  .dock-btn:hover { color: var(--text); background: rgba(148,163,184,0.10); }
+  .dock-btn.on-paper { background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(96,165,250,0.34); }
+  .dock-btn.on-harbor { background: var(--violet-soft); color: var(--violet); border: 1px solid rgba(192,132,252,0.36); }
+  .dock-btn.on-accent { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(56,189,248,0.32); }
+  .dock-btn.on-emerald { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(52,211,153,0.34); }
+  .dock-sep { width: 1px; height: 18px; background: var(--border-strong); margin: 0 2px; flex-shrink: 0; }
+
+  .zoom-stack {
+    position: absolute; right: 16px; bottom: 54px; z-index: 9;
+    display: flex; flex-direction: column; background: var(--surface); backdrop-filter: blur(16px);
+    border: 1px solid var(--border-strong); border-radius: 11px; overflow: hidden; box-shadow: var(--shadow-sm);
+  }
+  .zoom-stack button {
+    width: 36px; height: 34px; display: grid; place-items: center; font-size: 15px;
+    color: var(--text-2); border-bottom: 1px solid var(--border);
+  }
+  .zoom-stack button:last-child { border-bottom: none; }
+  .zoom-stack button:hover { background: var(--accent-soft); color: var(--accent); }
+
+  .stage-foot {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 40px; z-index: 8;
+    padding: 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--surface); backdrop-filter: blur(14px); border-top: 1px solid var(--border);
+  }
+  .legend { display: flex; align-items: center; gap: 13px; flex-wrap: wrap; }
+  .leg-item { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--text-muted); font-weight: 500; }
+  .leg-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .leg-ring { width: 9px; height: 9px; border-radius: 50%; border: 2px solid #94A3B8; display: inline-block; }
+  .leg-sq { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+  .leg-hex { width: 9px; height: 9px; display: inline-block; clip-path: polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0% 50%); }
+  .leg-dia { width: 8px; height: 8px; transform: rotate(45deg); border-radius: 1.5px; display: inline-block; }
+  .stage-hint { font-size: 11px; color: var(--text-dim); white-space: nowrap; }
+
+  .tooltip {
+    position: absolute; z-index: 20; pointer-events: none; max-width: 320px;
+    background: var(--surface-elevated); backdrop-filter: blur(16px);
+    border: 1px solid var(--border-strong); border-radius: 11px; padding: 10px 13px; box-shadow: var(--shadow-lg);
+  }
+  .tt-meta { font-size: 11px; font-weight: 700; color: var(--accent); }
+  .tt-title { font-size: 13px; font-weight: 700; color: var(--text); margin-top: 3px; line-height: 1.4; }
+  .tt-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.45; }
+
+  /* Right Inspector */
+  .inspector {
+    background: var(--surface); backdrop-filter: blur(18px);
+    border-left: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+  }
+  .insp-head { padding: 17px 20px 13px; border-bottom: 1px solid var(--border); }
+  .insp-path { font-size: 11.5px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .insp-head h2 { font-size: 17px; font-weight: 700; line-height: 1.4; margin: 6px 0 10px; color: var(--text); }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 99px;
+    font-size: 11.5px; font-weight: 600; border: 1px solid var(--border-strong); background: var(--card); color: var(--text-2);
+  }
+  .pill i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .pill.emerald { background: var(--emerald-soft); color: var(--emerald); border-color: rgba(52,211,153,0.34); }
+  .pill.amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(251,191,36,0.34); }
+  .pill.violet { background: var(--violet-soft); color: var(--violet); border-color: rgba(192,132,252,0.34); }
+  .pill.blue { background: var(--blue-soft); color: var(--blue); border-color: rgba(96,165,250,0.34); }
+  .pill.rose { background: var(--rose-soft); color: var(--rose); border-color: rgba(251,113,133,0.34); }
+
+  .insp-tabs { display: flex; gap: 4px; padding: 8px 16px; border-bottom: 1px solid var(--border); background: rgba(0,0,0,0.08); }
+  body.light .insp-tabs { background: rgba(15,23,42,0.02); }
+  .insp-tabs button {
+    flex: 1; padding: 6px; border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--text-muted);
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  .insp-tabs button:hover { color: var(--text); background: var(--card); }
+  .insp-tabs button.active { background: var(--surface-elevated); color: var(--accent); border: 1px solid var(--border-strong); }
+  .insp-tabs .tcnt { font-family: var(--font-mono); font-size: 10.5px; opacity: 0.78; }
+
+  .insp-body { flex: 1; overflow-y: auto; padding: 14px 20px 24px; display: flex; flex-direction: column; gap: 13px; }
+  .sec-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 13px 14px; }
+  .sec-card.progress { border-left: 3px solid var(--emerald); }
+  .sec-card.gap { border-left: 3px solid var(--amber); background: linear-gradient(135deg, var(--amber-soft), var(--card)); }
+  .sec-title { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; }
+  .sec-title .idx { font-family: var(--font-mono); color: var(--accent); margin-right: 6px; }
+  .sec-p { font-size: 13px; line-height: 1.72; color: var(--text-2); white-space: pre-line; }
+
+  .ev-card { background: var(--surface-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 14px; }
+  .ev-card.paper { border-left: 3px solid var(--blue); }
+  .ev-card.harbor { border-left: 3px solid var(--violet); }
+  .ev-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; color: var(--text-muted); margin-bottom: 5px; }
+  .ev-card b { font-size: 13.5px; font-weight: 700; color: var(--text); display: block; line-height: 1.4; }
+  .ev-card p { font-size: 12.5px; color: var(--text-muted); line-height: 1.65; margin-top: 6px; }
+  .inline-code {
+    font-family: var(--font-mono); font-size: 11px; padding: 1px 5px; border-radius: 5px;
+    background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(56,189,248,0.20);
+    word-break: break-all;
+  }
+  .ev-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 9px; font-size: 12px; font-weight: 600; color: var(--blue); }
+  .ev-bids { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+  .bid-tag { font-family: var(--font-mono); font-size: 10.5px; padding: 2px 7px; border-radius: 5px; background: var(--violet-soft); color: var(--violet); border: 1px solid rgba(192,132,252,0.28); }
+
+  .kv-list { display: flex; flex-direction: column; gap: 4px; }
+  .kv-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 12.5px; }
+  .progress-counts { display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px 0 12px; border-bottom: 1px solid var(--border); }
+  .progress-counts span { text-align: center; font-size: 11.5px; color: var(--text-muted); }
+  .progress-counts strong { display: block; font: 600 21px var(--font-mono); margin-bottom: 4px; }
+  .kv-row span { color: var(--text-muted); white-space: nowrap; flex-shrink: 0; }
+  .kv-row strong { color: var(--text); font-weight: 600; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .kv-sub { font-size: 11.5px; color: var(--text-dim); text-align: right; margin-top: -2px; padding-bottom: 4px; font-family: var(--font-mono); }
+  .src-list { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; }
+  .src-item { padding: 7px 0; border-bottom: 1px dashed var(--border); display: flex; flex-direction: column; gap: 3px; }
+  .src-item:last-child { border-bottom: none; }
+  .src-item-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .src-item-name { font-size: 12.5px; font-weight: 600; color: var(--text); white-space: nowrap; }
+  .src-item-cnt { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .src-item-desc { font-size: 11.5px; color: var(--text-muted); line-height: 1.45; }
+
+  .notice { padding: 10px 12px; border-radius: 9px; font-size: 11.8px; line-height: 1.65; background: var(--amber-soft); border: 1px solid rgba(251,191,36,0.26); color: var(--text-2); }
+  .row-link { width: 100%; text-align: left; padding: 9px 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--text-2); font-size: 12.5px; font-weight: 500; border-bottom: 1px solid var(--border); }
+  .row-link:hover { background: var(--accent-soft); color: var(--text); }
+  .raw-card { background: var(--surface-elevated); border: 1px solid var(--border); border-radius: 9px; padding: 11px 13px; }
+  .raw-card .rmeta { font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin-bottom: 5px; }
+  .raw-card .rq { font-size: 13px; color: var(--text); line-height: 1.6; }
+  .raw-card .rsrc { font-size: 11.5px; color: var(--text-muted); margin-top: 6px; }
+  details.fold { margin-top: 8px; }
+  details.fold summary { cursor: pointer; font-size: 12px; font-weight: 600; color: var(--accent); }
+  details.fold p { margin-top: 6px; font-size: 12px; color: var(--text-2); }
+  .bar-track { height: 6px; border-radius: 99px; background: var(--border); overflow: hidden; margin-top: 10px; }
+  .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--emerald), var(--accent)); }
+  .insp-foot { padding: 10px 18px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-dim); display: flex; justify-content: space-between; gap: 8px; }
+
+  /* Modals */
+  dialog.modal {
+    margin: auto; max-width: 880px; width: 92%; max-height: 84dvh;
+    background: var(--surface-solid); color: var(--text);
+    border: 1px solid var(--border-strong); border-radius: 16px; box-shadow: var(--shadow-lg); padding: 0; overflow: hidden;
+  }
+  dialog.modal::backdrop { background: rgba(3,6,16,0.72); backdrop-filter: blur(8px); }
+  .modal-inner { display: flex; flex-direction: column; max-height: 84dvh; }
+  .modal-head { padding: 18px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .modal-head h2 { font-size: 18px; font-weight: 700; margin-top: 2px; }
+  .modal-body { padding: 18px 24px 26px; overflow-y: auto; flex: 1; }
+  .modal-body h3 { font-size: 14px; font-weight: 700; color: var(--accent); margin: 18px 0 8px; }
+  .modal-body p { font-size: 13px; color: var(--text-2); line-height: 1.78; margin-bottom: 8px; }
+  .lib-filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+  .lib-filter-bar input[type="text"] { flex: 1; min-width: 200px; height: 36px; padding: 0 12px; border-radius: 9px; background: var(--card); border: 1px solid var(--border); color: var(--text); font-size: 12.5px; }
+  .lib-item { padding: 13px 14px; border-radius: 10px; background: var(--card); border: 1px solid var(--border); margin-bottom: 9px; }
+  .lib-item-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .lib-item b { font-size: 13.5px; color: var(--text); }
+  .lib-item p { font-size: 12.5px; color: var(--text-muted); margin: 6px 0; line-height: 1.6; }
+  .auth-q-wrap { margin-top: 9px; border-radius: 8px; border: 1px solid var(--border); background: rgba(15,23,42,0.28); overflow: hidden; }
+  body.light .auth-q-wrap { background: #F8FAFC; }
+  .auth-q-head { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border-bottom: 1px solid var(--border); font-size: 11px; color: var(--text-muted); }
+  .auth-q-list { max-height: 210px; overflow-y: auto; padding: 4px 0; }
+  .auth-q-row { display: flex; align-items: flex-start; gap: 8px; padding: 5px 10px; font-size: 12px; line-height: 1.5; border-bottom: 1px dashed rgba(148,163,184,0.14); }
+  .auth-q-row:last-child { border-bottom: none; }
+  .auth-q-idx { flex: 0 0 26px; font-family: ui-monospace,monospace; font-size: 11px; color: var(--text-dim); text-align: right; padding-top: 1px; }
+  .auth-q-text { flex: 1; color: var(--text); word-break: break-word; }
+  .auth-q-node { flex: 0 0 auto; font-size: 10.5px; padding: 1.5px 7px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--accent); cursor: pointer; white-space: nowrap; transition: border-color 0.15s, background 0.15s; }
+  .auth-q-node:hover { border-color: var(--accent); background: rgba(56,189,248,0.12); }
+  .auth-toggle-btn { font-size: 11px; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); background: transparent; color: var(--text-muted); cursor: pointer; }
+  .auth-toggle-btn:hover { color: var(--text); border-color: var(--accent); }
+
+  canvas#atlas { touch-action: none; }
+  body.embedded { --header-h: 46px; }
+  body.embedded .topbar { padding: 0 12px; gap: 10px; }
+  body.embedded .brand, body.embedded #themeBtn, body.embedded #langBtn { display: none; }
+
+  @media (max-width: 1240px) {
+    :root { --left-w: 234px; --right-w: 356px; }
+    .search-box { width: 176px; }
+    .stage-hint { display: none; }
+  }
+  @media (max-width: 900px) {
+    .workbench .stage { grid-column: 2; }
+    .workbench { grid-template-columns: 0px minmax(0, 1fr) 0px; }
+    .stage-head { padding: 10px 12px; gap: 6px; }
+    .stage-title-wrap { min-width: 0; }
+    .stage-title-wrap h1 { font-size: 15px; }
+    .stage-title-wrap p, .stage-title-wrap .eyebrow { display: none; }
+    .stage-chips { flex-shrink: 0; }
+    .stage-foot { padding: 0 9px; overflow-x: auto; }
+    .legend { flex-wrap: nowrap; min-width: max-content; }
+    .dock { left: 8px; bottom: 48px; max-width: calc(100% - 66px); transform: none; }
+    .zoom-stack { bottom: 48px; right: 8px; }
+    .insp-tabs { padding: 6px; overflow-x: auto; }
+    .insp-tabs button { min-width: max-content; }
+    .search-drop { position: fixed; left: 6px; right: 6px; top: var(--header-h); width: auto; }
+    .topbar .search-box { width: auto; }
+    body.embedded .topbar { padding: 0 6px; gap: 5px; }
+    #statChip, #exportBtn, .topbar .brand, .topbar .breadcrumb { display: none; }
+    .topbar .search-box { flex: 1; min-width: 72px; }
+    .topbar .icon-btn { flex-shrink: 0; padding: 0 8px; }
+    .topbar { gap: 5px; padding: 0 6px; }
+    #togglePanelsBtn { display: none; }
+    .mobile-nav { display: inline-flex; }
+    .inspector { overflow-y: auto; }
+    .sidebar { position: fixed; top: var(--header-h); left: 0; bottom: 0; width: 278px; z-index: 25; transform: translateX(-100%); transition: transform 0.24s; }
+    .sidebar.mobile-open { transform: translateX(0); box-shadow: var(--shadow-lg); }
+    .inspector { position: fixed; top: var(--header-h); right: 0; bottom: 0; width: min(395px, 94vw); z-index: 25; transform: translateX(100%); transition: transform 0.24s; }
+    .inspector.mobile-open { transform: translateX(0); box-shadow: var(--shadow-lg); }
+    .brand-text small, .p0p1-jump { display: none; }
+  }
+  @media (min-width: 901px) { .mobile-nav { display: none; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <button class="icon-btn mobile-nav" id="mobileMenu" aria-label="目录" aria-controls="sidebar">☰</button>
+    <div class="brand" id="brandHome" title="回到全学科宇宙总图">
+      <div class="brand-mark">✦</div>
+      <div class="brand-text">
+        <b>AtlasBench² <span class="ver-pill">v0.1</span></b>
+        <small>7学科 · 23子领域 · 90节点 · 444原题</small>
+      </div>
+    </div>
+
+    <nav class="breadcrumb" id="breadcrumb" aria-label="当前所在层级路径"></nav>
+
+    <div class="spacer"></div>
+
+    <div class="search-box">
+      <span class="search-ico">⌕</span>
+      <input id="search" type="text" placeholder="搜全学科问题、论文、Harbor…" autocomplete="off" />
+      <span class="search-kbd">/</span>
+      <div id="searchDrop" class="search-drop hidden"></div>
+    </div>
+
+    <div class="top-actions">
+      <button class="icon-btn" id="togglePanelsBtn" title="切换沉浸全屏模式">⛶ 全屏</button>
+      <button class="icon-btn" id="langBtn" title="Switch to English">🌐 EN</button>
+      <button class="icon-btn" id="themeBtn" title="切换深色 / 浅色模式">☀️ 浅色</button>
+      <button class="icon-btn" id="exportBtn" title="导出高清 PNG 截图">📷 导出</button>
+      <button class="icon-btn" id="guideBtn">ℹ️ 说明</button>
+    </div>
+  </header>
+
+  <div class="workbench" id="workbench">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <div class="eyebrow">COMPLETE 7-DOMAIN ATLAS</div>
+        <h2 id="navTitle">全学科一体化目录 (90节点)</h2>
+      </div>
+      <nav class="nav-tree" id="navTree" aria-label="全学科一体化科学问题树"></nav>
+      <div class="sidebar-foot">
+        <div class="eyebrow">AUTHORITY &amp; BENCHMARKS</div>
+        <div class="kpi-row">
+          <div class="kpi-card" id="hbKpiCard" style="cursor:pointer;" title="点击浏览全部已挂载的双轨科学 Harbor 任务"><strong id="hbTotalKpi">—</strong><small>Harbor 科学任务</small></div>
+          <div class="kpi-card" id="srcKpiCard" style="cursor:pointer;" title="点击浏览全学科文献总库"><strong id="srcTotalKpi">123</strong><small>去重文献来源</small></div>
+        </div>
+        <button class="lib-btn" id="authorityBtn" style="margin-bottom:6px;border-color:rgba(56,189,248,0.42);"><span>🏛️ 权威科学报告与来源</span><span class="mono" style="color:var(--accent);">55 份 ↗</span></button>
+        <button class="lib-btn" id="harborLibBtn" style="margin-bottom:6px;border-color:rgba(45,212,191,0.38);"><span>⬡ 双轨 Harbor 科学任务</span><span class="mono" id="hbBtnCnt" style="color:var(--emerald);">—</span></button>
+        <button class="lib-btn" id="libraryBtn"><span>📚 全学科文献总库</span><span class="mono" id="libBtnCnt">123 ↗</span></button>
+      </div>
+    </aside>
+
+    <main class="stage" id="stage">
+      <div class="stage-head">
+        <div class="stage-title-wrap">
+          <div class="eyebrow" id="crumb">LEVEL 0 · ALL 7 DISCIPLINES (90 NODES)</div>
+          <h1 id="stageTitle">AI4Sci 全学科科学问题星图</h1>
+          <p id="stageSub">汇聚 55 份权威科学报告与问题清单（444 题 → 90 节点）</p>
+          <div class="stage-btn-row">
+            <button class="back-btn hidden" id="backUpBtn">↑ 返回上一级</button>
+          </div>
+        </div>
+        <div class="stage-chips">
+          <span class="chip" id="statChip">7 学科 · 23 子领域 · 90 节点</span>
+          <button class="chip chip-btn" id="toggleRightChip">侧栏 ⇄</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="atlas" role="img" aria-label="AI4Sci v0.1 全学科科学问题星图"></canvas>
+        <div id="tooltip" class="tooltip hidden"></div>
+
+        <div class="dock" id="dock">
+          <button class="dock-btn on-paper" id="layerPaperBtn">📄 论文卫星</button>
+          <button class="dock-btn on-harbor" id="layerHarborBtn">⬡ Harbor / 平台</button>
+          <span class="dock-sep"></span>
+          <button class="dock-btn on-accent" id="satScopeBtn" title="仅展开选中节点卫星，或全图同时展开">◎ 聚焦展开</button>
+          <button class="dock-btn on-emerald" id="repelBtn" title="调整节点间物理排斥力度，彻底避免拥挤重合">🧲 排斥：标准</button>
+          <button class="dock-btn" id="labelBtn">Aa 标签：智能</button>
+        </div>
+
+        <div class="zoom-stack">
+          <button id="zoomIn" title="放大">＋</button>
+          <button id="zoomOut" title="缩小">−</button>
+          <button id="zoomReset" title="复位视野">⊙</button>
+        </div>
+
+        <footer class="stage-foot">
+          <div class="legend" id="legend"></div>
+          <div class="stage-hint">点击节点逐层下钻 · 拖动节点可实时推开周边 · 滚轮缩放 · 按 / 搜索</div>
+        </footer>
+      </div>
+    </main>
+
+    <aside class="inspector" id="inspector">
+      <div class="insp-head" id="inspHead"></div>
+      <div class="insp-tabs" id="inspTabs"></div>
+      <div class="insp-body" id="inspBody"></div>
+      <div class="insp-foot">
+        <span>AtlasBench² v0.1 · 55 份权威报告溯源</span>
+        <span class="mono" id="inspFootMeta">123 文献 · 24 Benchmark</span>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- Reading Guide Modal -->
+<dialog class="modal" id="guideModal">
+  <div class="modal-inner">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow">ATLASBENCH² V0.1 · GUIDE &amp; METHODOLOGY</div>
+        <h2>AtlasBench² 科学星图导览与构建方法</h2>
+      </div>
+      <button class="icon-btn" data-close="guideModal">关闭 ×</button>
+    </div>
+    <div class="modal-body">
+      <h3>01 / 问题来源：55 份全球权威科学报告与问题清单</h3>
+      <p>本星图系统汇集并筛选出来自全球顶尖科研机构与学术组织的 <strong>444 条核心前沿原题</strong>，全部映射至统一三层架构下的 7 大学科、23 个子领域与 90 个终端节点，涵盖全球综合科学难题榜单（<em>Science</em> 125、NAE、千禧年难题）、中国科协 CAST 与 NSFC 指南、AI4Sci 战略报告（DOE、<em>Cell</em>、<em>Nature</em> 等）、学科十年规划（EMBL、NIH BRAIN、NASEM、IPCC）以及国际开源科学 Benchmark。<br>
+      可在左侧栏点击「🏛️ 权威科学报告与来源」浏览全部 55 份报告并直达对应星图节点。</p>
+      <h3>02 / 统一三层架构与双轨科学任务准入</h3>
+      <ul><li><strong>L1</strong> 按基础科学研究对象与学科范式划分 7 个一级学科。</li><li><strong>L2</strong> 按各学科内稳定的研究对象或核心主干方向划分 23 个二级子领域，全学科统一采用三层架构。</li><li><strong>L3</strong> 按能够独立判断 AI 研究进展的具体科学问题划分 90 个终端节点。每个节点明确研究对象、核心目标与突破判据，相关论文和评测基准作为判断依据。</li></ul>
+      <p>科学任务分为 AI Track（科学模型研发）与 Science Track（科研工作流）。候选任务按科学价值、可复现性和计算预算分批入选，入选后冻结版本、实跑并评审。</p>
+      <h3>03 / AI 研究进展</h3>
+      <p><strong>已突破</strong>：AI 对节点限定的核心目标有经验证的突破。<strong>进展中</strong>：已有针对具体子问题的研究，效果与适用范围见节点证据。<strong>尚无突破</strong>：已有工作主要提供辅助，或尚缺直接回答核心问题的证据。论文数量不决定分级。</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- Authoritative Problem Sources Modal -->
+<dialog class="modal" id="authorityModal" style="max-width:960px;">
+  <div class="modal-inner">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow">AUTHORITATIVE REPORTS &amp; GRAND CHALLENGES REGISTRY</div>
+        <h2>权威科学报告与问题来源（55 份报告 · 444 条入图原题）</h2>
+      </div>
+      <button class="icon-btn" data-close="authorityModal">关闭 ×</button>
+    </div>
+    <div class="modal-body">
+      <div class="notice" style="margin-bottom:12px;">🏛️ 星图全部 90 个终端节点均自下而上归并自以下 55 份国际/国内权威科学问题清单、机构十年规划与公认开源 Benchmark（每条原题均已精确映射至对应星图节点，点击右侧标签即可直接定位）。</div>
+      <div class="lib-filter-bar">
+        <button class="icon-btn active" data-authcat="all">全部 (55)</button>
+        <button class="icon-btn" data-authcat="global">全球难题榜单</button>
+        <button class="icon-btn" data-authcat="china">中国科协/NSFC</button>
+        <button class="icon-btn" data-authcat="ai4sci">AI4Sci 战略报告</button>
+        <button class="icon-btn" data-authcat="decadal">学科十年规划</button>
+        <button class="icon-btn" data-authcat="bench">开源 Benchmark</button>
+        <input id="authSearch" type="text" placeholder="搜索报告名、机构或具体原题关键词（如 prime、蛋白质、气候）…" />
+        <button class="icon-btn" id="authExpandAllBtn" title="一键展开或收起全部报告的原题明细">收起明细</button>
+        <span class="chip" id="authCount">显示 55 / 55</span>
+      </div>
+      <div id="authList"></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- External Harbor Tasks & Benchmark Registry Modal -->
+<dialog class="modal" id="harborLibModal" style="max-width:980px;">
+  <div class="modal-inner">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow">ATLASBENCH² · DUAL-TRACK HARBOR CANDIDATE POOL &amp; REGISTRY</div>
+        <h2>双轨科学 Harbor 候选任务与来源总库</h2>
+      </div>
+      <button class="icon-btn" data-close="harborLibModal">关闭 ×</button>
+    </div>
+    <div class="modal-body">
+      <div class="notice" style="margin-bottom:12px;"><span id="hbCoverage"></span> <a href="https://github.com/AtlasBench2/AtlasBench2.github.io/blob/main/docs/harbor_collection_audit_log.md" target="_blank" rel="noopener" id="hbReport">收录记录 ↗</a></div>
+      <div class="lib-filter-bar" style="margin-bottom:10px;">
+        <button class="icon-btn active" id="hbModeTasksBtn">⬡ 双轨科学候选任务</button>
+        <button class="icon-btn" id="hbModeBenchBtn">🏛️ 来源 Benchmark 索引</button>
+        <span class="chip" id="hbLibCount">—</span>
+      </div>
+      <div class="lib-filter-bar" id="hbTasksFilterBar">
+        <input id="hbTaskSearch" type="text" placeholder="搜索 task_id、任务名、来源 Benchmark 或星图节点（如 LF-BIO-08）…" />
+        <select id="hbTaskTrackSel" class="icon-btn" style="padding:0 10px;max-width:190px;">
+          <option value="all">全部轨道（双轨）</option>
+          <option value="ai_track">🧠 AI Track（模型研发）</option>
+          <option value="science_track">🔬 Science Track（科研工程）</option>
+        </select>
+        <select id="hbTaskSourceSel" class="icon-btn" style="padding:0 10px;max-width:240px;">
+          <option value="all">全部来源 Benchmark</option>
+        </select>
+      </div>
+      <div class="lib-filter-bar hidden" id="hbBenchFilterBar">
+        <button class="icon-btn active" data-hbtier="all">全部来源</button>
+        <button class="icon-btn" data-hbtier="harbor_native">原生 Harbor 规范</button>
+        <button class="icon-btn" data-hbtier="harbor_adapter">已转为 Harbor 规范</button>
+        <button class="icon-btn" data-hbtier="adapter_candidate">尚未转为 Harbor 规范</button>
+        <input id="hbLibSearch" type="text" placeholder="搜 Benchmark 名、编号(HB-02)、学科或节点(TG-PHYS-10B)…" />
+      </div>
+      <div id="hbLibList"></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Evidence Library Modal -->
+<dialog class="modal" id="libraryModal">
+  <div class="modal-inner">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow">ALL-DISCIPLINE LITERATURE REGISTRY</div>
+        <h2>全学科来源与证据总库（123 条去重记录）</h2>
+      </div>
+      <button class="icon-btn" data-close="libraryModal">关闭 ×</button>
+    </div>
+    <div class="modal-body">
+      <div class="lib-filter-bar">
+        <input id="libSearch" type="text" placeholder="筛选文献名、期刊、节点编号（如 Nature、GraphCast、TG-CHEM-01B）…" />
+        <span class="chip" id="libCount">共 123 条来源记录</span>
+      </div>
+      <div id="libList"></div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(async () => {
+  'use strict';
+
+  const IS_EMBED = new URLSearchParams(window.location.search).get('embed') === '1';
+  if (IS_EMBED) document.body.classList.add('embedded');
+
+  const SUBMISSIONS_BY_NODE = {};
+  const AUDIT_BY_TASK = new Map();
+  const textWidthCache = new Map();
+  let sceneDirty = true;
+  let atlasVisible = true;
+
+  function markDirty() {
+    sceneDirty = true;
+    if (typeof ensureLoop === 'function') ensureLoop();
+  }
+
+  function postToParent(payload) {
+    if (window.parent === window) return;
+    const targetOrigin = window.location.origin === 'null' ? '*' : window.location.origin;
+    try { window.parent.postMessage(payload, targetOrigin); }
+    catch (_) { window.parent.postMessage(payload, '*'); }
+  }
+
+  function notifyParentNodeSelected(node) {
+    if (!IS_EMBED || window.parent === window) return;
+    postToParent({
+      type: 'atlas:node-selected',
+      node: node ? { id: node.id, dom: node.dom, short: node.short, title: node.title } : null
+    });
+  }
+
+  const QS_LANG = new URLSearchParams(window.location.search).get('lang');
+  const LANG = (QS_LANG === 'en' || QS_LANG === 'zh')
+    ? QS_LANG
+    : ((() => { try { const v = localStorage.getItem('scimodel_lang'); return v === 'en' ? 'en' : 'zh'; } catch (_) { return 'zh'; } })());
+  const IS_EN = LANG === 'en';
+  const L = (zh, en) => IS_EN ? en : zh;
+  document.documentElement.lang = IS_EN ? 'en' : 'zh-CN';
+
+  function switchAtlasLang(nextLang, notifyParent = true) {
+    const target = nextLang === 'en' ? 'en' : 'zh';
+    if (target === LANG) return;
+    try {
+      localStorage.setItem('scimodel_lang', target);
+      sessionStorage.setItem('scimodel_atlas_nav', JSON.stringify({
+        dom: st.dom, trunk: st.trunk, branch: st.branch, collapsedDom: st.collapsedDom,
+        selId: st.sel ? st.sel.id : null, selType: st.selType
+      }));
+    } catch (_) {}
+    if (notifyParent && IS_EMBED && window.parent !== window) {
+      postToParent({ type: 'atlas:lang-changed', lang: target });
+    }
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('lang')) url.searchParams.set('lang', target);
+    window.location.replace(url.toString());
+  }
+
+  const taskPromise = fetch("./data/harbor_tasks.json").then(r => r.ok ? r.json() : []).catch(() => []);
+  const subsPromise = fetch(IS_EN ? "./data/submissions_en.json" : "./data/submissions.json", { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : { items: [] })
+    .catch(() => ({ items: [] }));
+  let D;
+  const DATA_URL = IS_EN ? './data/atlas_base_en.json' : './data/atlas_base.json';
+  try {
+    const resp = await fetch(DATA_URL, { cache: 'no-cache' });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    D = await resp.json();
+  } catch (err) {
+    document.body.innerHTML = IS_EN
+      ? '<div style="padding:32px;font-family:sans-serif;color:#f1f5f9;background:#060b17;min-height:100vh;"><h2>Failed to load Atlas data (' + DATA_URL + ')</h2><p style="margin-top:10px;color:#94a3b8;">Error: ' + String(err.message) + '. If opening locally, run <code>python3 -m http.server 8000</code> in the repo root.</p></div>'
+      : '<div style="padding:32px;font-family:sans-serif;color:#f1f5f9;background:#060b17;min-height:100vh;"><h2>无法加载星图底座数据 data/atlas_base.json</h2><p style="margin-top:10px;color:#94a3b8;">错误信息：' + String(err.message) + '。如果你是本地双击打开 HTML，请在仓库根目录运行 <code>python3 -m http.server 8000</code> 后通过 http://localhost:8000 访问。</p></div>';
+    return;
+  }
+  const $ = id => document.getElementById(id);
+  const cv = $('atlas');
+  const ctx = cv.getContext('2d');
+  function measureTextWidth(font, txt) {
+    const key = font + '|' + txt;
+    let w = textWidthCache.get(key);
+    if (w === undefined) {
+      ctx.font = font;
+      w = ctx.measureText(txt).width;
+      if (textWidthCache.size > 2000) textWidthCache.clear();
+      textWidthCache.set(key, w);
+    }
+    return w;
+  }
+
+  $('srcTotalKpi').textContent = D.sources.length;
+  $('libBtnCnt').textContent = D.sources.length + ' ↗';
+  const HARBOR_TASKS = await taskPromise;
+  function renderSummaryHtml(text) {
+    const safe = esc(text || '');
+    return safe.replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+  }
+  function formatResourceHint(rh) {
+    if (!rh || typeof rh !== 'object') return '';
+    const parts = [];
+    const cpus = rh['environment.cpus'] ?? rh['verifier.environment.cpus'];
+    const mem = rh['environment.memory_mb'] ?? rh['environment.memory'] ?? rh['verifier.environment.memory_mb'];
+    const gpus = rh['environment.gpus'] ?? rh['environment.gpu_count'];
+    const tout = rh['agent.timeout_sec'];
+    if (cpus != null) parts.push(`${cpus} CPU`);
+    if (mem != null) parts.push(typeof mem === 'number' ? (mem >= 1024 ? `${Math.round(mem / 1024)}GB` : `${mem}MB`) : String(mem));
+    if (gpus != null && Number(gpus) > 0) parts.push(`${gpus} GPU`);
+    if (tout != null && Number(tout) > 0) {
+      const s = Number(tout);
+      parts.push(s >= 3600 ? `${(s / 3600).toFixed(s % 3600 === 0 ? 0 : 1)}h` : `${Math.round(s / 60)}m`);
+    }
+    return parts.join(' · ');
+  }
+  function taskTrackPill(t) {
+    return t.track === 'ai_track'
+      ? `<span class="pill violet" style="font-size:10px;padding:1px 6px;">${L('🧠 AI Track', '🧠 AI Track')}</span>`
+      : `<span class="pill emerald" style="font-size:10px;padding:1px 6px;">${L('🔬 Science Track', '🔬 Science Track')}</span>`;
+  }
+  function reportHref(item) {
+    return './index.html#report/' + encodeURIComponent(item.task_uid) + '/' + encodeURIComponent(item.revision_id);
+  }
+  function taskStage(t) {
+    const reports = AUDIT_BY_TASK.get(t.task_uid) || [];
+    const current = reports.find(item => item.revision_id === t.revision_id);
+    const item = current || reports[0];
+    if (!item) return '<span class="pill">' + L('候选', 'Candidate') + '</span>';
+    const label = current ? L('查看任务分析', 'View task analysis') : L('查看历史版本分析', 'View previous analysis');
+    return `<a class="pill accent" href="${reportHref(item)}" target="_blank" rel="noopener">${label} · ${esc(item.revision_id)} ↗</a>`;
+  }
+  function taskCard(t) {
+    const u = safeUrl(t.url);
+    const resStr = formatResourceHint(t.resource_hint);
+    const secHtml = (t.secondary_nodes && t.secondary_nodes.length)
+      ? `<div style="margin-top:5px;font-size:11px;color:var(--text-dim);">${L('跨学科关联参考（不重复计数）：', 'Cross-domain reference (non-counting): ')}${t.secondary_nodes.map(s => `<span class="bid-tag" title="${esc(s.reason || '')}">${esc(s.node_id)}</span>`).join(' ')}</div>`
+      : '';
+    return `<article class="ev-card harbor" style="border-left-color:${t.track === 'ai_track' ? 'var(--violet)' : 'var(--emerald)'};">
+      <div class="ev-meta">
+        <span class="mono">${esc(t.task_id)}</span>
+        <span class="pill emerald" style="padding:1px 7px;font-size:10.5px;">${L('来源：', 'From: ')}${esc(t.source_benchmark)}</span>
+      </div>
+      <b>${esc(IS_EN ? t.title_en : t.title_zh)}</b>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;">
+        ${taskTrackPill(t)} ${taskStage(t)}
+        <span class="pill blue" style="font-size:10px;padding:1px 6px;">${t.package_status === 'harbor_ready' ? L('Harbor 包就绪', 'Harbor ready') : L('上游题面 · 待适配', 'Upstream Only')}</span>
+        ${resStr ? `<span class="pill mono" style="font-size:10px;padding:1px 6px;">⚙️ ${esc(resStr)}</span>` : ''}
+      </div>
+      <p style="margin-top:6px;">${renderSummaryHtml(IS_EN ? t.summary_en : t.summary_zh)}</p>
+      ${secHtml}
+      ${u ? `<a class="ev-link" href="${u}" target="_blank" rel="noopener">${L('查看固定 Commit 源码 ↗', 'View Pinned Source ↗')}</a>` : ''}
+    </article>`;
+  }
+  const HB_LIST = D.harbor_ext || [];
+  const HB_BY_ID = Object.fromEntries(HB_LIST.map(h => [h.id, h]));
+  const EXT_EDGES = D.ext_edges || [];
+  const EDGE_BY_KEY = Object.fromEntries(EXT_EDGES.map(e => [e.bench_id + '@' + e.node_id, e]));
+  const REL_PILL = {
+    '直接任务候选': 'emerald',
+    'Direct Task Candidate': 'emerald',
+    '暂列直接任务候选': 'emerald',
+    '互补任务对照': 'violet',
+    'Complementary Task Reference': 'violet',
+    '科研工作流/工程加速': 'blue',
+    'Research Workflow / Engineering Acceleration': 'blue',
+    '方法借用/跨领域对照': 'violet',
+    'Cross-Domain Method Transfer': 'violet',
+    '问答/认知对照': 'amber',
+    'Q&A / Cognitive Reference': 'amber'
+  };
+  if ($('hbTotalKpi')) $('hbTotalKpi').textContent = HARBOR_TASKS.length || HB_LIST.length;
+  if ($('hbBtnCnt')) $('hbBtnCnt').textContent = (HARBOR_TASKS.length || HB_LIST.length) + ' ↗';
+
+  const STATUS_COLOR = {
+    '已突破': { dark: '#34D399', light: '#059669', pill: 'emerald', zh: '已突破', en: 'Breakthrough' },
+    '进展中': { dark: '#FBBF24', light: '#D97706', pill: 'amber', zh: '进展中', en: 'In Progress' },
+    '未攻克': { dark: '#94A3B8', light: '#475569', pill: '', ring: true, zh: '尚无突破', en: 'No Breakthrough' },
+    '工具层': { dark: '#38BDF8', light: '#0284C7', pill: 'blue', diamond: true, zh: '工具层', en: 'Tooling Layer' }
+  };
+  const tStatus = s => {
+    const m = STATUS_COLOR[s];
+    return m ? (IS_EN ? m.en : m.zh) : s;
+  };
+
+  const LAYER_STYLE = {
+    '科学问题':        { pill: 'emerald', short: L('科学问题', 'Scientific Problem') },
+    '跨学科方法层':    { pill: 'blue',    short: L('方法层', 'Methods') },
+    '方法与评测规范层':{ pill: 'blue',    short: L('方法规范层', 'Methods & Standards') },
+    '评测基准层':      { pill: 'violet',  short: L('Benchmark 层', 'Benchmark Layer') },
+    '工具与愿景层':    { pill: '',        short: L('工具/愿景', 'Tools & Vision') }
+  };
+
+  const PRIO_EXPLAIN = {
+    'P0': { short: L('P0 · 首批优先', 'P0 · Wave 1'), pill: 'emerald', desc: L('首批优先方向：公开数据、许可与评分脚本均已齐全，适合率先构建标准 Harbor 任务包', 'Wave 1 priority: open data, licenses, and scoring scripts ready for Harbor packaging') },
+    'P1': { short: L('P1 · 重点前沿', 'P1 · Frontier'), pill: 'amber', desc: L('高区分度前沿科学痛点，第二批重点建设方向', 'High-discrimination frontier scientific challenges') },
+    'P2': { short: L('P2 · 基线与工具', 'P2 · Baseline & Tools'), pill: 'blue', desc: L('成熟基线对照或前置处理/表征支撑工具', 'Established baselines or supporting representation tools') },
+    'P3': { short: L('P3 · 长期前沿', 'P3 · Long-Term'), pill: '', desc: L('长期基础理论前沿或高门槛实验验证方向', 'Long-term foundational theory or high-barrier experimental challenges') }
+  };
+
+  const HARBOR_TIER = {
+    ready:      { label: L('材料齐备', 'Materials available'),     dark: '#34D399', light: '#059669', ring: '#FDE047', pill: 'emerald' },
+    ready_qa:   { label: L('问答评测集', 'Q&A Benchmark'),     dark: '#38BDF8', light: '#0284C7', ring: '#FDE047', pill: 'blue' },
+    priority:   { label: L('重点前沿方向', 'Frontier Priority'),   dark: '#F59E0B', light: '#D97706', ring: '#FCD34D', pill: 'amber' },
+    partial:    { label: L('已有评测框架', 'Eval Framework'),   dark: '#A78BFA', light: '#7C3AED', ring: '#DDD6FE', pill: 'violet' },
+    restricted: { label: L('受限访问', 'Restricted Access'),       dark: '#FB7185', light: '#E11D48', ring: '#FECDD3', pill: 'rose' },
+    tool:              { label: L('基础支撑工具', 'Core Tooling'),   dark: '#38BDF8', light: '#0284C7', ring: '#BAE6FD', pill: 'blue' },
+    harbor_native:     { label: L('原生 Harbor 规范', 'Native Harbor'), dark: '#2DD4BF', light: '#0D9488', ring: '#99F6E4', pill: 'emerald' },
+    harbor_adapter:    { label: L('已转为 Harbor 规范', 'Converted to Harbor'), dark: '#C084FC', light: '#7C3AED', ring: '#E9D5FF', pill: 'violet' },
+    adapter_candidate: { label: L('尚未转为 Harbor 规范', 'Not Yet Harbor'), dark: '#FBBF24', light: '#D97706', ring: '#FDE68A', pill: 'amber' }
+  };
+
+  const DOM_COLOR = {
+    'DOM-BIO':   { dark: '#34D399', light: '#059669' },
+    'DOM-PHYS':  { dark: '#818CF8', light: '#4F46E5' },
+    'DOM-CHEM':  { dark: '#FBBF24', light: '#D97706' },
+    'DOM-CS':    { dark: '#38BDF8', light: '#0284C7' },
+    'DOM-EARTH': { dark: '#2DD4BF', light: '#0D9488' },
+    'DOM-ENG':   { dark: '#FB7185', light: '#E11D48' },
+    'DOM-MATH':  { dark: '#E879F9', light: '#C026D3' }
+  };
+
+  const TRUNK_COLOR = {
+    'BIO-T1': { dark: '#34D399', light: '#059669' },
+    'BIO-T2': { dark: '#38BDF8', light: '#0284C7' },
+    'BIO-T3': { dark: '#FBBF24', light: '#D97706' },
+    'BIO-T4': { dark: '#FB7185', light: '#E11D48' },
+    'BIO-T5': { dark: '#C084FC', light: '#7C3AED' }
+  };
+
+  const REPEL_MODES = [
+    { key: 'std',   label: L('标准', 'Standard'), scale: 1.0 },
+    { key: 'wide',  label: L('宽松', 'Wide'), scale: 1.38 },
+    { key: 'ultra', label: L('超宽', 'Ultra'), scale: 1.78 }
+  ];
+
+  // Unified Node Pool Helper
+  const ALL_NODES = [
+    ...D.lifesci55.map(n => ({ ...n, dom_id: 'DOM-BIO', dom: L('生命科学', 'Life Sciences'), isBio: true })),
+    ...D.nonbio_nodes.map(n => ({ ...n, isBio: false }))
+  ];
+  const nodeById = id => {
+    const alias = D.node_id_aliases?.[id];
+    const target = Array.isArray(alias) ? alias[0] : alias ?? id;
+    return ALL_NODES.find(x => x.id === target);
+  };
+  const coverage = new Set(HARBOR_TASKS.flatMap(t => t.node_ids)).size;
+  $('hbCoverage').textContent = L(
+    `已收录 ${HARBOR_TASKS.length} 道科学任务，覆盖 ${coverage}/${ALL_NODES.length} 个科学节点。按批次选题实跑。`,
+    `${HARBOR_TASKS.length} tasks cover ${coverage}/${ALL_NODES.length} Atlas nodes. Tasks are selected for evaluation in batches.`);
+  $('hbReport').textContent = L('收录记录 ↗', 'Collection log ↗');
+  $('mobileMenu').setAttribute('aria-label', L('目录', 'Directory'));
+  $('mobileMenu').onclick = () => {
+    if (!$('inspector').classList.contains('mobile-open')) $('sidebar').classList.toggle('mobile-open');
+    $('inspector').classList.remove('mobile-open');
+  };
+
+  const st = {
+    collapsedDom: null,
+    dom: null,            // null = Universe | 'P0P1' = Cross-discipline P0/P1 Queue | 'DOM-BIO'..'DOM-MATH'
+    trunk: null,          // inside DOM-BIO: null | 'BIO-T1'..'BIO-T5'
+    branch: null,         // inside DOM-BIO trunk: branch name
+    sel: null,
+    selType: 'summary',   // 'summary' | 'domain' | 'trunk' | 'node' | 'paper' | 'harbor' | 'platform'
+    selParent: null,
+    tab: 'overview',
+    showPaper: true,
+    showHarbor: true,
+    satAll: false,
+    repelIdx: 0,
+    labels: 'smart',
+    light: false,
+    leftCollapsed: false,
+    rightCollapsed: false,
+    hover: null,
+    cam:  { x: 0, y: 0, z: 0.72 },
+    tCam: { x: 0, y: 0, z: 0.72 },
+    time: 0
+  };
+
+  let W = 900, H = 700, DPR = 1;
+  let nodes = [], edges = [], halos = [], bgStars = [];
+  let drag = null, draggedNode = null, physicsEnergy = 0;
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const safeUrl = u => /^https?:\/\//.test(u || '') ? esc(u) : '';
+  const themeCol = pair => pair ? (st.light ? pair.light : pair.dark) : (st.light ? '#475569' : '#94A3B8');
+  const statusHex = s => themeCol(STATUS_COLOR[s] || STATUS_COLOR['未攻克']);
+  const domById = id => D.disciplines.find(d => d.id === id);
+  const trunkById = id => D.trunks.find(t => t.id === id);
+  const trunksByDom = domId => D.trunks.filter(t => t.dom_id === domId);
+  const trunkHex = tr => themeCol(TRUNK_COLOR[tr.id] || { dark: tr.color || '#38BDF8', light: tr.color || '#0284C7' });
+  const focusedNodeObj = () => st.selType === 'node' ? st.sel : (st.selType === 'paper' || st.selType === 'harbor' || st.selType === 'ext_bench') ? st.selParent : null;
+  const repelScale = () => REPEL_MODES[st.repelIdx].scale;
+
+  function passGlobalFilter(n) {
+    return true;
+  }
+
+  function hexRgba(hex, a) {
+    const h = hex.replace('#', '');
+    return `rgba(${parseInt(h.slice(0,2),16)},${parseInt(h.slice(2,4),16)},${parseInt(h.slice(4,6),16)},${a})`;
+  }
+
+  function makeBgStars() {
+    bgStars = Array.from({ length: 240 }, (_, i) => ({
+      x: ((i * 7919 + 131) % 3800) - 1900,
+      y: ((i * 6271 + 257) % 2800) - 1400,
+      r: (i % 19 === 0) ? 1.55 : (i % 7 === 0 ? 1.05 : 0.55),
+      a: (i % 19 === 0) ? 0.52 : 0.14 + (i % 5) * 0.045,
+      sp: 0.5 + (i % 9) * 0.18,
+      ph: (i * 1.37) % (Math.PI * 2)
+    }));
+  }
+
+  function w2s(wx, wy) { return { x: (wx - st.cam.x) * st.cam.z + W * 0.5, y: (wy - st.cam.y) * st.cam.z + H * 0.5 }; }
+  function s2w(sx, sy) { return { x: (sx - W * 0.5) / st.cam.z + st.cam.x, y: (sy - H * 0.5) / st.cam.z + st.cam.y }; }
+
+  function computeBoundsAndFit(instant = false) {
+    if (!nodes.length) return;
+    let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+    nodes.forEach(n => {
+      const m = n.r + (n.always ? 66 : 30);
+      if (n.x - m < minX) minX = n.x - m;
+      if (n.x + m > maxX) maxX = n.x + m;
+      if (n.y - m < minY) minY = n.y - m;
+      if (n.y + m > maxY) maxY = n.y + m;
+    });
+    const bw = Math.max(380, maxX - minX), bh = Math.max(380, maxY - minY);
+    const padTop = 44, padBot = W < 600 ? 125 : 86, padX = W < 600 ? 106 : 88;
+    const availW = Math.max(260, W - padX), availH = Math.max(240, H - padTop - padBot);
+    const z = Math.max(W < 600 ? 0.14 : 0.25, Math.min(1.06, Math.min(availW / bw, availH / bh)));
+    const shiftScreenY = (padTop - padBot) * 0.5;
+    st.tCam = { x: (minX + maxX) * 0.5, y: (minY + maxY) * 0.5 - shiftScreenY / z, z };
+    if (instant) st.cam = { ...st.tCam };
+  }
+
+  function flyTo(wx, wy, minZ = 0.96) { st.tCam = { x: wx, y: wy, z: Math.max(st.tCam.z, minZ) }; }
+  function zoomAt(factor, sx = W * 0.5, sy = H * 0.5) {
+    const before = s2w(sx, sy);
+    const nz = Math.max(0.14, Math.min(2.8, st.tCam.z * factor));
+    st.tCam.z = nz;
+    st.tCam.x = before.x - (sx - W * 0.5) / nz;
+    st.tCam.y = before.y - (sy - H * 0.5) / nz;
+  }
+
+  // =========================================================================
+  // Physics Repulsion Engine
+  // =========================================================================
+  function getNodePad(n) {
+    const sc = repelScale();
+    if (n.kind === 'root')     return 66 * sc;
+    if (n.kind === 'domain')   return 58 * sc;
+    if (n.kind === 'trunk')    return 44 * sc;
+    if (n.kind === 'branch')   return 36 * sc;
+    if (n.kind === 'node')     return ((st.dom && st.dom !== 'DOM-BIO') || st.trunk || st.dom === 'P0P1' ? 42 : 28) * sc;
+    if (n.kind === 'platform') return 36 * sc;
+    if (n.kind === 'harbor')   return 34 * sc;
+    if (n.kind === 'paper')    return 29 * sc;
+    return 24 * sc;
+  }
+
+  function stepPhysics(alpha = 0.26) {
+    const N = nodes.length;
+    if (N < 2) return 0;
+    const sc = repelScale();
+
+    for (let i = 0; i < N; i++) { nodes[i].fx = 0; nodes[i].fy = 0; }
+
+    for (let i = 0; i < N; i++) {
+      const n = nodes[i];
+      if (n.fixed || n === draggedNode) continue;
+      const k = n.kAnchor ?? 0.08;
+      n.fx += (n.ax - n.x) * k;
+      n.fy += (n.ay - n.y) * k;
+      if (n.parentNode) {
+        const dx = n.x - n.parentNode.x, dy = n.y - n.parentNode.y;
+        const d = Math.hypot(dx, dy) || 0.01;
+        const targetD = (n.satDist || 96) * Math.sqrt(sc);
+        const pull = (targetD - d) * 0.14;
+        n.fx += (dx / d) * pull; n.fy += (dy / d) * pull;
+        const rNode = Math.hypot(n.x, n.y) || 1;
+        const rPar = Math.hypot(n.parentNode.x, n.parentNode.y) || 1;
+        if (rNode < rPar + 42) {
+          const outPush = (rPar + 42 - rNode) * 0.22;
+          n.fx += (n.x / rNode) * outPush; n.fy += (n.y / rNode) * outPush;
+        }
+      }
+    }
+
+    for (let i = 0; i < N; i++) {
+      const a = nodes[i], pa = a.padR;
+      for (let j = i + 1; j < N; j++) {
+        const b = nodes[j];
+        let dx = b.x - a.x, dy = b.y - a.y;
+        let d2 = dx * dx + dy * dy;
+        if (d2 < 0.01) { dx = (i % 2 ? 0.6 : -0.6); dy = (j % 2 ? 0.6 : -0.6); d2 = dx * dx + dy * dy; }
+        let minSep = pa + b.padR;
+        if (a.clusterId && b.clusterId && a.clusterId !== b.clusterId) minSep += 26 * sc;
+        const maxRange = minSep * 1.48;
+        if (d2 >= maxRange * maxRange) continue;
+        const d = Math.sqrt(d2), nx = dx / d, ny = dy / d;
+        let force = (d < minSep) ? (minSep - d) * 0.56 : Math.pow((maxRange - d) / (maxRange - minSep), 2) * 3.8 * sc;
+        const wa = (a.fixed || a === draggedNode) ? 0 : (a.mass ? 1 / a.mass : 1);
+        const wb = (b.fixed || b === draggedNode) ? 0 : (b.mass ? 1 / b.mass : 1);
+        const wSum = wa + wb;
+        if (wSum <= 0) continue;
+        a.fx -= nx * force * (wa / wSum); a.fy -= ny * force * (wa / wSum);
+        b.fx += nx * force * (wb / wSum); b.fy += ny * force * (wb / wSum);
+      }
+    }
+
+    let maxMove = 0;
+    for (let i = 0; i < N; i++) {
+      const n = nodes[i];
+      if (n.fixed || n === draggedNode) continue;
+      n.vx = (n.vx || 0) * 0.58 + n.fx * alpha;
+      n.vy = (n.vy || 0) * 0.58 + n.fy * alpha;
+      const spd = Math.hypot(n.vx, n.vy);
+      if (spd > 28) { n.vx = (n.vx / spd) * 28; n.vy = (n.vy / spd) * 28; }
+      n.x += n.vx; n.y += n.vy;
+      if (spd > maxMove) maxMove = spd;
+    }
+    return maxMove;
+  }
+
+  function prewarmPhysics(steps = 160) {
+    for (let k = 0; k < steps; k++) {
+      const m = stepPhysics(0.36);
+      if (k > 35 && m < 0.08) break;
+    }
+    nodes.forEach(n => { if (n.kind !== 'root') n.angle = Math.atan2(n.y, n.x); });
+    halos.forEach(h => { if (h.trackNode) { h.x = h.trackNode.x; h.y = h.trackNode.y; } });
+    physicsEnergy = 0.35;
+  }
+
+  // Attach Paper + Harbor/Platform Satellites to ANY Node across ALL 7 Disciplines!
+  function attachSatellites(pNode, nd, isFocus, addN, addE) {
+    if (!((st.satAll || isFocus || st.branch) && (st.showPaper || st.showHarbor))) return;
+    const sats = [];
+    if (st.showHarbor) {
+      (nd.harbors || []).forEach(h => sats.push({ kind: 'harbor', obj: h }));
+      if (!nd.isBio && nd.plats && nd.plats.length) {
+        nd.plats.forEach(pid => {
+          const pl = D.platforms16.find(x => x.id === pid);
+          if (pl) sats.push({ kind: 'harbor', obj: { id: pl.id, name: pl.name, tier: pl.tier, what: pl.desc, bids: [] } });
+        });
+      }
+      (nd.ext_benches || []).forEach(hid => {
+        const hb = HB_BY_ID[hid];
+        if (hb) sats.push({ kind: 'ext_bench', obj: hb });
+      });
+    }
+    if (st.showPaper) (nd.papers || []).forEach(p => sats.push({ kind: 'paper', obj: p }));
+    const m = sats.length;
+    const a = pNode.angle ?? Math.atan2(pNode.y, pNode.x);
+    sats.forEach((s, si) => {
+      const spread = m <= 1 ? 0 : Math.min(1.05, (m - 1) * (st.satAll ? 0.22 : 0.36));
+      const sa = m <= 1 ? a : a - spread * 0.5 + (si / (m - 1)) * spread;
+      const satDist = st.satAll
+        ? (s.kind === 'harbor' ? 102 : (si % 2 === 0 ? 138 : 180))
+        : (s.kind === 'harbor' ? 104 : 132 + (si % 2) * 24);
+      const isH = (s.kind === 'harbor' || s.kind === 'ext_bench');
+      const hs = isH ? (HARBOR_TIER[s.obj.tier] || HARBOR_TIER.partial) : null;
+      const scol = isH ? themeCol(hs) : (st.light ? '#2563EB' : '#60A5FA');
+      const satN = addN({
+        id: s.obj.id + '@' + nd.id, kind: s.kind,
+        x: pNode.x + Math.cos(sa) * satDist, y: pNode.y + Math.sin(sa) * satDist, angle: sa,
+        r: isH ? 7.8 : 5.8, kAnchor: 0.04, mass: 1.0,
+        parentNode: pNode, satDist,
+        label: s.obj.name.replace(' [Harbor Adapter]', ''), color: scol, ring: hs ? hs.ring : null,
+        data: s.obj, parent: nd, always: isFocus || !st.satAll || !!st.branch || st.labels === 'all'
+      });
+      addE({ a: pNode, b: satN, color: scol, w: isFocus ? 1.5 : 0.9, alpha: isFocus ? 0.78 : 0.36, dash: s.kind === 'paper', lit: isFocus });
+    });
+  }
+
+  // =========================================================================
+  // Unified Multi-Scale V9 Layout Builder (ALL 7 Disciplines Illuminated!)
+  // =========================================================================
+  function buildLayout() {
+    nodes = []; edges = []; halos = [];
+    const sc = repelScale();
+    const fp = focusedNodeObj();
+    const addN = n => { n.ax = n.x; n.ay = n.y; n.vx = 0; n.vy = 0; n.padR = getNodePad(n); nodes.push(n); return n; };
+    const addE = e => { edges.push(e); return e; };
+
+    // -----------------------------------------------------------------------
+    // SPECIAL VIEW: Cross-Discipline P0 / P1 Harbor Priority Queue (12 tasks)
+    // -----------------------------------------------------------------------
+    if (st.dom === 'P0P1') {
+      const list = ALL_NODES.filter(n => ['P0', 'P1'].includes(n.prio));
+      const root = addN({
+        id: 'ROOT-P0P1', kind: 'root', x: 0, y: 0, r: 24, fixed: true, mass: 100,
+        label: 'P0 / P1 优先队列', sub: `${list.length} 项跨学科封包候选`,
+        color: themeCol(DOM_COLOR['DOM-BIO']), always: true
+      });
+      const wings = [
+        { id: 'P0', label: 'P0 首批实施候选 (3项)', start: Math.PI * 0.72, end: Math.PI * 1.28, col: '#10B981' },
+        { id: 'P1', label: 'P1 重点前沿 (9项)', start: -Math.PI * 0.56, end: Math.PI * 0.56, col: '#F59E0B' }
+      ];
+      wings.forEach(w => {
+        const mine = list.filter(n => n.prio === w.id);
+        const mid = (w.start + w.end) * 0.5;
+        const wNode = addN({
+          id: 'W-' + w.id, kind: 'trunk', kAnchor: 0.24, mass: 4,
+          x: Math.cos(mid) * 135, y: Math.sin(mid) * 135, r: 11,
+          label: w.label, color: w.col, always: true
+        });
+        halos.push({ x: wNode.x * 1.6, y: wNode.y, r: 260, color: w.col });
+        addE({ a: root, b: wNode, color: w.col, w: 2.0, alpha: 0.55 });
+        const rad = 310 * Math.pow(sc, 0.42);
+        mine.forEach((nd, i) => {
+          const a = mine.length <= 1 ? mid : w.start + (i / (mine.length - 1)) * (w.end - w.start);
+          const px = Math.cos(a) * rad, py = Math.sin(a) * rad;
+          const col = statusHex(nd.status);
+          const isFocus = fp && fp.id === nd.id;
+          const pNode = addN({
+            id: nd.id, kind: 'node', x: px, y: py, angle: a, kAnchor: 0.12, mass: 2.0,
+            r: 9.2, label: nd.short, color: col, data: nd, always: true, clusterId: w.id
+          });
+          addE({ a: wNode, b: pNode, color: isFocus ? col : w.col, w: isFocus ? 2.0 : 1.1, alpha: isFocus ? 0.88 : 0.40, lit: isFocus });
+          attachSatellites(pNode, nd, isFocus, addN, addE);
+        });
+      });
+
+    // -----------------------------------------------------------------------
+    // LEVEL 0: ALL 7 DISCIPLINES UNIVERSE (Balanced Radial Constellation)
+    // -----------------------------------------------------------------------
+    } else if (!st.dom) {
+      const root = addN({
+        id: 'ROOT-UNIVERSE', kind: 'root', x: 0, y: 0, r: 24, fixed: true, mass: 100,
+        label: L('AI4Sci 宇宙', 'AI4Sci Universe'), sub: L(`7 学科 · ${ALL_NODES.length} 节点`, `7 Disciplines · ${ALL_NODES.length} Nodes`),
+        color: st.light ? '#0284C7' : '#38BDF8', always: true
+      });
+      // Weighted angular sectors matching visual density: Bio(5 trunks), Phys(13), Chem(10), CS(7), Earth(5), Eng(4), Math(7)
+      const weights = [1.32, 1.68, 1.38, 1.12, 0.96, 0.90, 1.12];
+      const sumW = weights.reduce((a, b) => a + b, 0);
+      let curA = -Math.PI * 0.5 - (weights[0] / sumW) * Math.PI; // Center Life Sciences cleanly at 12 o'clock
+      const targetNodeMap = {};
+      const targetDomHub = {};
+
+      D.disciplines.forEach((d, i) => {
+        const span = (weights[i] / sumW) * Math.PI * 2;
+        const mid = curA + span * 0.5;
+        curA += span;
+        const col = themeCol(DOM_COLOR[d.id]);
+        const dist = 335 * Math.pow(sc, 0.32);
+        const dx = Math.cos(mid) * dist, dy = Math.sin(mid) * dist;
+        const isBio = d.id === 'DOM-BIO';
+
+        const dNode = addN({
+          id: d.id, kind: 'domain', x: dx, y: dy, angle: mid, kAnchor: 0.34, mass: 6.0,
+          r: 14 + Math.sqrt(d.total) * 0.42,
+          label: d.name, sub: L(`${d.node_cnt} 节点`, `${d.node_cnt} Nodes`),
+          color: col, data: d, always: true, clusterId: d.id
+        });
+        halos.push({ x: dx, y: dy, r: isBio ? 210 : 190, color: col, trackNode: dNode });
+        addE({ a: root, b: dNode, color: col, w: 1.9, alpha: 0.52 });
+
+        const dTrunks = trunksByDom(d.id);
+        const m = dTrunks.length;
+        const fan = m <= 1 ? 0 : Math.min(Math.PI * 0.86, Math.max(0.48, (m - 1) * 0.30), span * 1.15);
+        dTrunks.forEach((tr, ti) => {
+          const a = m <= 1 ? mid : mid + ((ti - (m - 1) * 0.5) / Math.max(m - 1, 1)) * fan;
+          const orbitR = m >= 5 ? 144 : 126;
+          const tCol = trunkHex(tr);
+          const tn = addN({
+            id: tr.id, kind: 'trunk',
+            x: dx + Math.cos(a) * orbitR, y: dy + Math.sin(a) * orbitR, angle: a,
+            kAnchor: 0.26, mass: 2.6, r: 9.2,
+            label: tr.name, color: tCol, data: tr, always: true, clusterId: d.id
+          });
+          targetNodeMap[tr.id] = tn;
+          targetDomHub[tr.id] = dNode;
+          ALL_NODES.filter(nd => nd.trunk === tr.id).forEach(nd => {
+            targetNodeMap[nd.id] = tn;
+            targetDomHub[nd.id] = dNode;
+          });
+          addE({ a: dNode, b: tn, color: tCol, w: 1.5, alpha: 0.62, lit: true });
+        });
+      });
+
+      if (st.showHarbor) {
+        const countOnTarget = {};
+        const placeOutward = (prim, c, baseDist, stepDist) => {
+          const hub = targetDomHub[prim.id];
+          const baseAng = hub ? Math.atan2(prim.y - hub.y, prim.x - hub.x) : Math.atan2(prim.y, prim.x);
+          const jitter = c === 0 ? 0 : (c % 2 === 1 ? 1 : -1) * Math.ceil(c / 2) * 0.24;
+          const ang = baseAng + jitter;
+          const satDist = prim.r + baseDist + Math.floor(c / 2) * stepDist;
+          return { x: prim.x + Math.cos(ang) * satDist, y: prim.y + Math.sin(ang) * satDist, ang, satDist };
+        };
+
+        D.platforms16.forEach(pl => {
+          const mappedTargets = [...new Set((pl.targets_v9 || pl.targets).map(t => D.tg_to_trunk[t] || t))];
+          const mappedCross = [...new Set((pl.cross_v9 || pl.cross_targets || []).map(t => D.tg_to_trunk[t] || t))];
+          const prim = targetNodeMap[mappedTargets[0]];
+          if (!prim) return;
+          const c = countOnTarget[prim.id] || 0;
+          countOnTarget[prim.id] = c + 1;
+          const pos = placeOutward(prim, c, 64, 20);
+          const hs = HARBOR_TIER[pl.tier] || HARBOR_TIER.partial;
+          const pcol = themeCol(hs);
+          const isSel = st.sel && st.sel.id === pl.id;
+          const plN = addN({
+            id: pl.id, kind: 'platform',
+            x: pos.x, y: pos.y, angle: pos.ang,
+            r: 7.2, kAnchor: 0.14, mass: 1.0, parentNode: prim, satDist: pos.satDist,
+            label: pl.name, color: pcol, ring: hs.ring, data: pl,
+            always: isSel || st.satAll || pl.tier === 'ready' || pl.tier === 'priority',
+            clusterId: prim.clusterId
+          });
+          // Always draw clean local radial spoke; only draw cross-discipline web lines when selected
+          addE({ a: prim, b: plN, color: pcol, w: isSel ? 1.8 : 1.0, alpha: isSel ? 0.9 : 0.48, lit: isSel });
+          if (isSel) {
+            mappedTargets.slice(1).forEach(tid => { if (targetNodeMap[tid]) addE({ a: targetNodeMap[tid], b: plN, color: pcol, w: 1.5, alpha: 0.78, lit: true }); });
+            mappedCross.forEach(tid => { if (targetNodeMap[tid]) addE({ a: targetNodeMap[tid], b: plN, color: st.light ? '#0284C7' : '#38BDF8', w: 1.4, alpha: 0.72, dash: true, lit: true }); });
+          }
+        });
+        HB_LIST.filter(hb => hb.l0_targets && hb.l0_targets.length).forEach(hb => {
+          const tList = [...new Set(hb.l0_targets.map(t => D.tg_to_trunk[t] || t))];
+          const prim = targetNodeMap[tList[0]];
+          if (!prim) return;
+          const c = countOnTarget[prim.id] || 0;
+          countOnTarget[prim.id] = c + 1;
+          const pos = placeOutward(prim, c, 70, 20);
+          const hs = HARBOR_TIER[hb.tier] || HARBOR_TIER.harbor_native;
+          const pcol = themeCol(hs);
+          const isSel = st.sel && st.sel.id === hb.id;
+          const hbN = addN({
+            id: hb.id, kind: 'ext_bench',
+            x: pos.x, y: pos.y, angle: pos.ang,
+            r: 7.0, kAnchor: 0.14, mass: 1.0, parentNode: prim, satDist: pos.satDist,
+            label: hb.name.replace(' [Harbor Adapter]', ''), color: pcol, ring: hs.ring, data: hb,
+            always: isSel || st.satAll || hb.tier === 'harbor_native',
+            clusterId: prim.clusterId
+          });
+          addE({ a: prim, b: hbN, color: pcol, w: isSel ? 1.8 : 0.95, alpha: isSel ? 0.9 : 0.44, dash: hb.tier !== 'harbor_native', lit: isSel });
+          if (isSel) {
+            tList.slice(1).forEach(tid => { if (targetNodeMap[tid]) addE({ a: targetNodeMap[tid], b: hbN, color: pcol, w: 1.5, alpha: 0.78, dash: true, lit: true }); });
+          }
+        });
+      }
+
+    // -----------------------------------------------------------------------
+    // UNIFIED LEVEL 1 (Discipline -> L2 Subfields -> Nodes) & LEVEL 2 (Subfield -> Nodes)
+    // All 7 disciplines share the exact same L0 -> L1 -> L2 -> Terminal Node structure!
+    // -----------------------------------------------------------------------
+    } else {
+      const d = domById(st.dom);
+      const dTrunks = trunksByDom(st.dom);
+      const ps = ALL_NODES.filter(n => n.dom_id === st.dom && (!st.trunk || n.trunk === st.trunk) && passGlobalFilter(n));
+
+      if (!st.trunk) {
+        const dCol = themeCol(DOM_COLOR[d.id]);
+        const root = addN({
+          id: 'ROOT-' + d.id, kind: 'root', x: 0, y: 0, r: 23, fixed: true, mass: 100,
+          label: d.name, sub: L(`${dTrunks.length} 子领域 · ${ps.length} 节点`, `${dTrunks.length} Subfields · ${ps.length} Nodes`),
+          color: dCol, always: true
+        });
+        const total = Math.max(ps.length, 1);
+        let cursor = -Math.PI * 0.92;
+        dTrunks.forEach(tr => {
+          const mine = ps.filter(n => n.trunk === tr.id);
+          if (!mine.length) return;
+          const col = trunkHex(tr);
+          const span = (mine.length / total) * Math.PI * 2;
+          const mid = cursor + span * 0.5;
+          const trDist = dTrunks.length <= 2 ? 150 : 172;
+          const trNode = addN({
+            id: tr.id, kind: 'trunk', kAnchor: 0.22, mass: 3.5,
+            x: Math.cos(mid) * trDist, y: Math.sin(mid) * trDist, r: 11,
+            label: tr.name, color: col, data: tr, always: true, clusterId: tr.id
+          });
+          halos.push({ x: trNode.x * 1.4, y: trNode.y * 1.4, r: 215, color: col, trackNode: trNode });
+          addE({ a: root, b: trNode, color: col, w: 1.9, alpha: 0.56 });
+
+          mine.forEach((nd, i) => {
+            const a = cursor + ((i + 0.5) / mine.length) * span * 0.90 + span * 0.05;
+            const baseR = ps.length > 18 ? (i % 2 === 0 ? 340 : 420) : (i % 2 === 0 ? 295 : 345);
+            const rad = baseR * Math.pow(sc, 0.38);
+            const px = Math.cos(a) * rad, py = Math.sin(a) * rad;
+            const isFocus = fp && fp.id === nd.id;
+            const nCol = statusHex(nd.status);
+            const pNode = addN({
+              id: nd.id, kind: 'node', x: px, y: py, angle: a, kAnchor: 0.10, mass: 1.6,
+              r: nd.status === '已突破' ? 9.5 : 7.6,
+              label: nd.short, color: nCol, data: nd,
+              always: ps.length <= 16 || isFocus || nd.status === '已突破',
+              clusterId: tr.id
+            });
+            addE({ a: trNode, b: pNode, color: isFocus ? nCol : col, w: isFocus ? 1.8 : 0.95, alpha: isFocus ? 0.85 : 0.32, lit: isFocus });
+            attachSatellites(pNode, nd, isFocus, addN, addE);
+          });
+          cursor += span;
+        });
+      } else {
+        const trObj = trunkById(st.trunk);
+        const col = trunkHex(trObj);
+        const root = addN({
+          id: 'ROOT-TR', kind: 'root', x: 0, y: 0, r: 22, fixed: true, mass: 100,
+          label: trObj.name, sub: L(`${ps.length} 科学节点`, `${ps.length} Nodes`), color: col, always: true
+        });
+        halos.push({ x: 0, y: 0, r: 295, color: col });
+        const total = Math.max(ps.length, 1);
+        const probR = (total <= 3 ? 210 : 275) * Math.pow(sc, 0.40);
+        ps.forEach((nd, idx) => {
+          const a = -Math.PI * 0.5 + ((idx + 0.5) / total) * Math.PI * 2;
+          const px = Math.cos(a) * probR, py = Math.sin(a) * probR;
+          const nCol = statusHex(nd.status);
+          const isFocus = fp && fp.id === nd.id;
+          const pNode = addN({
+            id: nd.id, kind: 'node', x: px, y: py, angle: a, kAnchor: 0.12, mass: 2.0,
+            r: nd.status === '已突破' ? 10.5 : 8.4,
+            label: nd.short, color: nCol, data: nd, always: true, clusterId: trObj.id
+          });
+          addE({ a: root, b: pNode, color: isFocus ? nCol : col, w: isFocus ? 2.0 : 1.1, alpha: isFocus ? 0.9 : 0.38, lit: isFocus });
+          attachSatellites(pNode, nd, isFocus, addN, addE);
+        });
+      }
+    }
+
+    prewarmPhysics(160);
+  }
+
+  // =========================================================================
+  // 2D AABB Label Anti-Overlap & Canvas Renderer
+  // =========================================================================
+  function drawHex(x, y, r) {
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = (Math.PI / 3) * i - Math.PI / 6;
+      const px = x + Math.cos(a) * r, py = y + Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+  }
+
+  function resolveLabelBoxes(items) {
+    const M = items.length;
+    if (M < 2) return;
+    const padX = 5, padY = 4;
+    for (let iter = 0; iter < 18; iter++) {
+      let moved = false;
+      for (let i = 0; i < M; i++) {
+        const a = items[i];
+        for (let j = i + 1; j < M; j++) {
+          const b = items[j];
+          const ox = Math.min(a.rx + a.w + padX, b.rx + b.w + padX) - Math.max(a.rx, b.rx);
+          const oy = Math.min(a.ry + a.h + padY, b.ry + b.h + padY) - Math.max(a.ry, b.ry);
+          if (ox > 0 && oy > 0) {
+            moved = true;
+            const wa = a.priority ? 0.15 : 0.5, wb = b.priority ? 0.15 : 0.5, ws = wa + wb;
+            if (oy <= ox * 0.85 || oy < 22) {
+              const dir = (a.ry + a.h * 0.5 <= b.ry + b.h * 0.5) ? -1 : 1;
+              const shift = oy * 0.58;
+              a.ry += dir * shift * (wa / ws); b.ry -= dir * shift * (wb / ws);
+            } else {
+              const dir = (a.rx + a.w * 0.5 <= b.rx + b.w * 0.5) ? -1 : 1;
+              const shift = ox * 0.48;
+              a.rx += dir * shift * (wa / ws); b.rx -= dir * shift * (wb / ws);
+            }
+          }
+        }
+      }
+      if (!moved) break;
+    }
+    items.forEach(it => {
+      it.rx = Math.max(8, Math.min(W - it.w - 8, it.rx));
+      it.ry = Math.max(76, Math.min(H - 96 - it.h, it.ry));
+    });
+  }
+
+  function drawScene() {
+    const z = st.cam.z, light = st.light;
+    const bg = ctx.createRadialGradient(W * 0.5, H * 0.48, 20, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
+    if (light) { bg.addColorStop(0, '#FFFFFF'); bg.addColorStop(0.58, '#F4F7FC'); bg.addColorStop(1, '#E6EDF7'); }
+    else { bg.addColorStop(0, '#0E1B36'); bg.addColorStop(0.55, '#070D1D'); bg.addColorStop(1, '#03060E'); }
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    if (!light) {
+      bgStars.forEach(s => {
+        const sx = (s.x - st.cam.x * 0.18) * 0.85 + W * 0.5;
+        const sy = (s.y - st.cam.y * 0.18) * 0.85 + H * 0.5;
+        if (sx < -6 || sx > W + 6 || sy < -6 || sy > H + 6) return;
+        const tw = 0.68 + 0.32 * Math.sin(st.time * s.sp + s.ph);
+        ctx.fillStyle = `rgba(219,234,254,${(s.a * tw).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(sx, sy, s.r, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+
+    const c0 = w2s(0, 0);
+    const reticleR = !st.dom ? [180, 365, 550] : [140, 265, 390];
+    ctx.save();
+    ctx.strokeStyle = light ? 'rgba(15,23,42,0.06)' : 'rgba(148,163,184,0.07)';
+    ctx.lineWidth = 1;
+    reticleR.forEach((rad, i) => {
+      ctx.setLineDash(i === reticleR.length - 1 ? [3, 8] : []);
+      ctx.beginPath(); ctx.arc(c0.x, c0.y, rad * z, 0, Math.PI * 2); ctx.stroke();
+    });
+    ctx.setLineDash([]); ctx.restore();
+
+    halos.forEach(h => {
+      const p = w2s(h.x, h.y), rad = h.r * z;
+      const g = ctx.createRadialGradient(p.x, p.y, rad * 0.05, p.x, p.y, rad);
+      g.addColorStop(0, hexRgba(h.color, light ? 0.08 : 0.13)); g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2); ctx.fill();
+    });
+
+    const fp = focusedNodeObj();
+    const activeSelId = st.sel ? st.sel.id : null;
+    const hoverId = st.hover ? st.hover.id : null;
+
+    edges.forEach(e => {
+      const a = w2s(e.a.x, e.a.y), b = w2s(e.b.x, e.b.y);
+      const mx = (a.x + b.x) * 0.5 + (b.y - a.y) * 0.08, my = (a.y + b.y) * 0.5 - (b.x - a.x) * 0.08;
+      const isLit = e.lit || (hoverId && (e.b.id === hoverId || e.a.id === hoverId));
+      ctx.save();
+      ctx.strokeStyle = hexRgba(e.color, isLit ? Math.min(0.95, e.alpha + 0.25) : e.alpha);
+      ctx.lineWidth = isLit ? Math.max(1.8, e.w) : e.w;
+      if (e.dash) ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(mx, my, b.x, b.y); ctx.stroke();
+      ctx.restore();
+    });
+
+    const pillBg = light ? 'rgba(255,255,255,0.90)' : 'rgba(9,16,32,0.84)';
+    const pillBgSel = light ? 'rgba(240,249,255,0.99)' : 'rgba(15,28,54,0.97)';
+    const txtMain = light ? '#0F172A' : '#F1F5F9';
+    const txtSub = light ? '#475569' : '#94A3B8';
+
+    const labelQueue = [];
+    nodes.forEach(n => {
+      const p = w2s(n.x, n.y);
+      n.sx = p.x; n.sy = p.y; n.labelRect = null;
+      const r = Math.max(3.5, n.r * Math.min(1.32, Math.max(0.75, z)));
+      const isSel = (n.data && activeSelId && n.data.id === activeSelId) || (fp && n.kind === 'node' && n.id === fp.id);
+      const isHov = st.hover && st.hover.id === n.id;
+
+      ctx.save();
+      if (n.kind === 'root') {
+        const glow = ctx.createRadialGradient(p.x, p.y, 4, p.x, p.y, r * 3.0);
+        glow.addColorStop(0, hexRgba(n.color, light ? 0.22 : 0.36)); glow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(p.x, p.y, r * 3.0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = light ? '#FFFFFF' : '#0B1428';
+        ctx.strokeStyle = hexRgba(n.color, 0.72); ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(p.x, p.y, r * 1.18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = hexRgba(n.color, 0.28); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(p.x, p.y, r * 1.52, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = n.color; ctx.beginPath(); ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '700 13px "PingFang SC","Microsoft YaHei",sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillStyle = txtMain;
+        ctx.fillText(n.label, p.x, p.y + r * 1.70);
+        if (n.sub) { ctx.font = '500 11px "PingFang SC","Microsoft YaHei",sans-serif'; ctx.fillStyle = txtSub; ctx.fillText(n.sub, p.x, p.y + r * 1.70 + 17); }
+        ctx.restore(); return;
+      }
+
+      const coronaR = r * (isSel ? 3.8 : isHov ? 3.0 : 2.3);
+      const halo = ctx.createRadialGradient(p.x, p.y, r * 0.2, p.x, p.y, coronaR);
+      halo.addColorStop(0, hexRgba(n.color, isSel ? 0.45 : (light ? 0.20 : 0.30)));
+      halo.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(p.x, p.y, coronaR, 0, Math.PI * 2); ctx.fill();
+
+      if (isSel) {
+        const pulse = 1 + 0.18 * Math.sin(st.time * 3.0);
+        ctx.strokeStyle = hexRgba(n.color, 0.78); ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(p.x, p.y, (r + 6) * pulse, 0, Math.PI * 2); ctx.stroke();
+      } else if (isHov) {
+        ctx.strokeStyle = hexRgba(n.color, 0.65); ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(p.x, p.y, r + 5, 0, Math.PI * 2); ctx.stroke();
+      }
+
+      const sMeta = n.kind === 'node' ? (STATUS_COLOR[n.data.status] || {}) : {};
+      const isEvalLayer = n.kind === 'node' && n.data.layer === '评测基准层';
+      if (n.kind === 'paper') {
+        ctx.fillStyle = isSel ? '#FFFFFF' : n.color;
+        ctx.beginPath(); ctx.roundRect(p.x - r, p.y - r * 0.82, r * 2, r * 1.64, 3); ctx.fill();
+        ctx.strokeStyle = isSel ? n.color : 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1.2; ctx.stroke();
+      } else if (n.kind === 'harbor' || n.kind === 'platform' || isEvalLayer) {
+        drawHex(p.x, p.y, r * 1.12);
+        ctx.fillStyle = isSel ? '#FFFFFF' : (isEvalLayer ? (st.light ? '#7C3AED' : '#C084FC') : n.color); ctx.fill();
+        ctx.strokeStyle = n.ring || '#DDD6FE'; ctx.lineWidth = (n.data && n.data.tier === 'ready') ? 2.2 : 1.5; ctx.stroke();
+      } else if (sMeta.diamond) {
+        ctx.fillStyle = isSel ? '#FFFFFF' : n.color;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y - r * 1.2); ctx.lineTo(p.x + r * 1.2, p.y); ctx.lineTo(p.x, p.y + r * 1.2); ctx.lineTo(p.x - r * 1.2, p.y); ctx.closePath(); ctx.fill();
+      } else if (sMeta.ring && st.dom) {
+        ctx.fillStyle = light ? '#FFFFFF' : '#080E1E';
+        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = isSel ? txtMain : n.color; ctx.lineWidth = 2.4; ctx.stroke();
+      } else if (n.kind === 'trunk' || n.kind === 'branch' || n.kind === 'domain') {
+        ctx.fillStyle = light ? '#FFFFFF' : '#0B1428';
+        ctx.strokeStyle = n.color; ctx.lineWidth = n.kind === 'domain' ? 2.4 : 1.9;
+        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = n.color; ctx.beginPath(); ctx.arc(p.x, p.y, r * 0.44, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.fillStyle = isSel ? '#FFFFFF' : n.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.62)';
+        ctx.beginPath(); ctx.arc(p.x - r * 0.28, p.y - r * 0.28, Math.max(1.4, r * 0.30), 0, Math.PI * 2); ctx.fill();
+      }
+
+      const compactOverview = !st.dom && W < 600 && st.cam.z < 0.55;
+      const showLabel = isSel || isHov || st.labels === 'all' ||
+        (st.labels === 'smart' && n.always && (!compactOverview || n.kind === 'domain'));
+      if (showLabel && p.x > -140 && p.x < W + 140 && p.y > -60 && p.y < H + 60) {
+        let lblText = n.label;
+        let font = '600 11.8px "PingFang SC","Microsoft YaHei",sans-serif';
+        let tCol = isSel || isHov ? txtMain : (n.kind === 'branch' ? txtSub : txtMain);
+        let bCol = isSel ? hexRgba(n.color, 0.78) : (isHov ? hexRgba(n.color, 0.55) : hexRgba(light ? '#0F172A' : '#94A3B8', 0.16));
+        const rightSide = Math.cos(n.angle ?? 0) >= 0;
+
+        if (n.kind === 'paper') {
+          lblText = '📄 ' + n.label; font = '600 11.2px "PingFang SC","Microsoft YaHei",sans-serif';
+          tCol = light ? '#1D4ED8' : '#93C5FD'; bCol = hexRgba('#60A5FA', 0.48);
+        } else if (n.kind === 'harbor' || n.kind === 'platform' || n.kind === 'ext_bench') {
+          lblText = '⬡ ' + n.label; font = '700 11.4px "PingFang SC","Microsoft YaHei",sans-serif';
+          tCol = n.color; bCol = hexRgba(n.color, 0.56);
+        } else if (n.kind === 'domain') {
+          font = '700 12.6px "PingFang SC","Microsoft YaHei",sans-serif';
+        } else if (n.kind === 'trunk') {
+          font = '700 11.8px "PingFang SC","Microsoft YaHei",sans-serif';
+        } else if (n.kind === 'branch') {
+          font = '600 10.8px "PingFang SC","Microsoft YaHei",sans-serif';
+        }
+
+        ctx.font = font;
+        const tw = measureTextWidth(font, lblText);
+        const w = tw + 14, h = 20;
+        let rx, ry;
+        if (n.kind === 'domain') { rx = p.x - w * 0.5; ry = p.y + r + 7; }
+        else if (n.kind === 'branch') { rx = p.x - w * 0.5; ry = p.y - r - h - 5; }
+        else {
+          const hasOutSat = n.kind === 'node' && (st.satAll || isSel || st.branch) && (
+            (st.showPaper && n.data.papers && n.data.papers.length > 0) ||
+            (st.showHarbor && ((n.data.harbors && n.data.harbors.length > 0) || (n.data.plats && n.data.plats.length > 0) || (n.data.ext_benches && n.data.ext_benches.length > 0)))
+          );
+          const dir = hasOutSat ? (rightSide ? -1 : 1) : (rightSide ? 1 : -1);
+          rx = dir === 1 ? (p.x + r + 8) : (p.x - r - 8 - w);
+          ry = p.y - h * 0.5;
+        }
+
+        labelQueue.push({
+          node: n, text: lblText, font, tCol, bCol,
+          bgFill: isSel ? pillBgSel : pillBg,
+          rx, ry, origX: rx, origY: ry, w, h,
+          px: p.x, py: p.y, priority: isSel || isHov || n.kind === 'domain' || n.kind === 'trunk'
+        });
+      }
+      ctx.restore();
+    });
+
+    resolveLabelBoxes(labelQueue);
+
+    labelQueue.forEach(it => {
+      const cx = it.rx + it.w * 0.5, cy = it.ry + it.h * 0.5;
+      if (Math.hypot(it.rx - it.origX, it.ry - it.origY) > 9) {
+        ctx.save(); ctx.strokeStyle = hexRgba(it.node.color, 0.34); ctx.lineWidth = 0.85;
+        ctx.beginPath(); ctx.moveTo(it.px, it.py); ctx.lineTo(cx, cy); ctx.stroke(); ctx.restore();
+      }
+      ctx.save();
+      ctx.fillStyle = it.bgFill; ctx.beginPath(); ctx.roundRect(it.rx, it.ry, it.w, it.h, 6); ctx.fill();
+      ctx.strokeStyle = it.bCol; ctx.lineWidth = 0.85; ctx.stroke();
+      ctx.font = it.font; ctx.fillStyle = it.tCol; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(it.text, it.rx + 7, cy + 0.5); ctx.restore();
+      it.node.labelRect = { x: it.rx, y: it.ry, w: it.w, h: it.h };
+    });
+  }
+
+  // =========================================================================
+  // Navigation & Sync
+  // =========================================================================
+  function goUniverse() { st.dom = null; st.trunk = null; st.branch = null; st.sel = null; st.selType = 'summary'; st.selParent = null; st.tab = 'overview'; updateAll(true); }
+  function goP0P1Queue() { st.dom = 'P0P1'; st.trunk = null; st.branch = null; st.sel = nodeById('LF-BIO-08'); st.selType = 'node'; st.selParent = null; st.tab = 'overview'; updateAll(true); }
+  function goDiscipline(domId) { st.dom = domId; st.trunk = null; st.branch = null; st.sel = domById(domId); st.selType = 'domain'; st.selParent = null; st.tab = 'overview'; updateAll(true); }
+  function goTrunk(trunkId) {
+    const tr = trunkById(trunkId);
+    if (!tr) return;
+    st.dom = tr.dom_id; st.trunk = tr.id; st.branch = null;
+    const mine = ALL_NODES.filter(n => n.trunk === tr.id && passGlobalFilter(n));
+    if (mine.length === 1) { st.sel = mine[0]; st.selType = 'node'; }
+    else { st.sel = tr; st.selType = 'trunk'; }
+    st.selParent = null; st.tab = 'overview';
+    updateAll(true);
+  }
+  function goBranch(trunkId) { goTrunk(trunkId); }
+  function goUpOneLevel() {
+    if (st.trunk) { st.trunk = null; st.branch = null; st.sel = domById(st.dom); st.selType = 'domain'; updateAll(true); }
+    else if (st.dom) { goUniverse(); }
+  }
+
+  function selectItem(obj, type = 'node', parent = null, fly = false) {
+    st.sel = obj; st.selType = type; st.selParent = parent; st.tab = 'overview';
+    if (window.innerWidth <= 900) $('inspector').classList.add('mobile-open');
+    renderBreadcrumb(); renderSidebar(); renderChrome(); renderInspector(); buildLayout();
+    markDirty();
+    if (fly && obj) {
+      const nd = nodes.find(n => (n.data && n.data.id === obj.id) || n.id === obj.id);
+      if (nd) flyTo(nd.x, nd.y, !st.dom ? 0.90 : 0.94);
+    }
+    notifyParentNodeSelected(type === 'node' ? obj : null);
+  }
+
+  function renderBreadcrumb() {
+    const parts = [{ lbl: L('🌌 全学科宇宙', '🌌 All Disciplines'), fn: goUniverse }];
+    if (st.dom === 'P0P1') {
+      parts.push({ lbl: L('🚀 优先队列 (12)', '🚀 Priority Queue (12)'), fn: goP0P1Queue });
+    } else if (st.dom) {
+      const d = domById(st.dom);
+      parts.push({ lbl: d.name, fn: () => goDiscipline(st.dom) });
+      if (st.trunk) {
+        const tr = trunkById(st.trunk);
+        if (tr) parts.push({ lbl: tr.name, fn: () => goTrunk(st.trunk) });
+      }
+    }
+    $('breadcrumb').innerHTML = parts.map((p, i) =>
+      `${i > 0 ? '<span class="bc-sep">›</span>' : ''}<button class="bc-item${i === parts.length - 1 ? ' cur' : ''}" data-bc="${i}">${esc(p.lbl)}</button>`
+    ).join('');
+    $('breadcrumb').querySelectorAll('[data-bc]').forEach(b => { b.onclick = () => parts[+b.dataset.bc].fn(); });
+  }
+
+  function renderSidebar() {
+    if (st.collapsedDom !== st.dom) st.collapsedDom = null;
+    $('navTitle').textContent = !st.dom
+      ? L(`全学科一体化目录 (${ALL_NODES.length})`, `All-Discipline Directory (${ALL_NODES.length})`)
+      : (st.dom === 'P0P1' ? L('优先队列', 'Priority Queue') : `${domById(st.dom).name} · ${L('完整目录', 'Directory')}`);
+
+    let html = `<button class="nav-item${!st.dom ? ' active' : ''}" data-act="home"><i class="dot" style="background:var(--accent)"></i><span class="lbl">${L('🌌 全学科宇宙全景', '🌌 All-Discipline Universe')}</span><span class="cnt">${ALL_NODES.filter(passGlobalFilter).length}</span></button>`;
+    html += `<div class="nav-sec-label">${L('七大学科', '7 DISCIPLINES')}</div>`;
+
+    D.disciplines.forEach(d => {
+      const col = themeCol(DOM_COLOR[d.id]);
+      const isCurrent = st.dom === d.id;
+      const isOpen = isCurrent && st.collapsedDom !== d.id;
+      const dNodes = ALL_NODES.filter(n => n.dom_id === d.id && passGlobalFilter(n));
+      html += `<div><button class="nav-item${isCurrent && (!isOpen || !st.trunk) ? ' active' : ''}" data-act="dom" data-id="${d.id}" aria-expanded="${isOpen}">
+        <i class="dot" style="background:${col}"></i><span class="lbl">${esc(d.name)}</span><span class="cnt">${dNodes.length}</span>
+      </button>`;
+
+      if (isOpen) {
+        trunksByDom(d.id).forEach(tr => {
+          const tCol = trunkHex(tr);
+          const mine = dNodes.filter(n => n.trunk === tr.id);
+          const trActive = st.trunk === tr.id;
+          html += `<button class="nav-item lv1${trActive ? ' active' : ''}" data-act="trunk" data-id="${tr.id}" title="${esc(tr.full)}">
+            <i class="dot" style="background:${tCol}"></i><span class="lbl">${esc(tr.name)}</span><span class="cnt">${mine.length}</span>
+          </button>`;
+          if (trActive || dNodes.length <= 14) {
+            mine.forEach(n => {
+              const sm = STATUS_COLOR[n.status] || {};
+              const dotCls = sm.ring ? 'ring' : '';
+              let tag = '';
+              if (n.layer === '评测基准层') tag = `<span class="mini-tag eval">${L('评测', 'Bench')}</span>`;
+              else if (n.layer === '跨学科方法层' || n.layer === '方法与评测规范层') tag = `<span class="mini-tag meth">${L('方法', 'Method')}</span>`;
+              html += `<button class="nav-item lv2${st.sel?.id === n.id ? ' active' : ''}" data-act="node" data-id="${n.id}" title="${esc(n.title)}">
+                <i class="dot ${dotCls}" style="background:${statusHex(n.status)}"></i><span class="lbl">${esc(n.short)}</span>${tag}
+              </button>`;
+            });
+          }
+        });
+      }
+      html += '</div>';
+    });
+
+    $('navTree').innerHTML = html;
+    $('navTree').querySelectorAll('[data-act]').forEach(b => {
+      b.onclick = () => {
+        const act = b.dataset.act, id = b.dataset.id;
+        if (act === 'home') goUniverse();
+        else if (act === 'p0p1') goP0P1Queue();
+        else if (act === 'dom') {
+          if (st.dom === id) {
+            st.collapsedDom = st.collapsedDom === id ? null : id;
+            renderSidebar();
+          } else {
+            goDiscipline(id);
+          }
+          $('navTree').querySelector(`[data-act="dom"][data-id="${id}"]`).focus();
+          return;
+        }
+        else if (act === 'trunk') goTrunk(id);
+        else if (act === 'node') selectItem(nodeById(id), 'node', null, true);
+        $('sidebar').classList.remove('mobile-open');
+      };
+    });
+  }
+
+  const SRC_BY_ID = Object.fromEntries((D.sources || []).map(s => [s.id, s]));
+  function paperCardHtml(p) {
+    const src = p.source_id ? SRC_BY_ID[p.source_id] : null;
+    const u = safeUrl(p.url || (src && src.url));
+    const dp = src ? src.verify_depth : '';
+    const dpCls = dp.startsWith('L3') ? 'emerald' : (dp.startsWith('L2') ? 'blue' : 'amber');
+    const tags = src ? `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;"><span class="pill" style="font-size:10px;padding:1px 6px;">${esc(src.pub_form || '')}</span><span class="pill" style="font-size:10px;padding:1px 6px;">${L('载体：', 'Host: ')}${esc(src.link_carrier || '')}</span><span class="pill ${dpCls}" style="font-size:10px;padding:1px 7px;">${esc(dp)}</span></div>` : '';
+    return `<article class="ev-card paper"><div class="ev-meta"><span class="mono">${p.source_id ? '[' + esc(p.source_id) + '] ' : ''}${esc(p.venue)}</span><span>${esc(p.role || (src && src.tier) || L('代表来源', 'Key Reference'))}</span></div><b>${esc(p.name)}</b>${tags}<p>${esc(p.summary)}</p>${u ? `<a class="ev-link" href="${u}" target="_blank" rel="noopener">${L('打开核实链接（', 'Open Verified Link (')}${esc((src && src.link_carrier) || L('原文/文档', 'Paper / Docs'))}${L('）↗', ') ↗')}</a>` : ''}</article>`;
+  }
+  function harborCardHtml(h) {
+    const ht = HARBOR_TIER[h.tier] || HARBOR_TIER.partial;
+    return `<article class="ev-card harbor"><div class="ev-meta"><span class="mono">${esc(h.id)}</span><span class="pill ${ht.pill}" style="padding:1px 7px;font-size:10.5px;">${esc(ht.label)}</span></div><b>${esc(h.name)}</b><p>${esc(h.what || h.desc || '')}</p>${h.bids && h.bids.length ? `<div class="ev-bids">${h.bids.map(b => `<span class="bid-tag">${esc(b)}</span>`).join('')}</div>` : ''}${h.next ? `<details class="fold"><summary>${L('评测指标与协议', 'Evaluation Protocol')}</summary><p>${esc(h.next)}</p></details>` : ''}</article>`;
+  }
+  function extBenchCardHtml(hb, nodeId) {
+    const ht = HARBOR_TIER[hb.tier] || HARBOR_TIER.harbor_native;
+    const u1 = safeUrl(hb.url), u2 = safeUrl(hb.paper_url);
+    const ed = nodeId ? EDGE_BY_KEY[hb.id + '@' + nodeId] : null;
+    const relCls = ed ? (REL_PILL[ed.relation_type] || 'amber') : '';
+    const isNC = (hb.license || '').includes('NC') || (hb.license || '').includes('Noncommercial');
+    const isGated = (hb.gated || '').startsWith('是') || (hb.gated || '').startsWith('部分门控') || /^yes\b|^partially gated/i.test(hb.gated || '');
+    const taskCnt = HARBOR_TASKS.filter(t => t.source_benchmark_id === hb.id).length;
+    return `<article class="ev-card harbor" style="border-left-color:${themeCol(ht)};">
+      <div class="ev-meta"><span class="mono">[${esc(hb.id)}]</span><span class="pill ${ht.pill}" style="padding:1px 7px;font-size:10.5px;">${esc(ht.label)}</span></div>
+      <b>${esc(hb.name)}</b>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;">
+        <span class="pill ${taskCnt ? 'emerald' : ''} mono" style="font-size:10px;padding:1px 7px;">${taskCnt ? L(`已挂载 ${taskCnt} 道候选任务`, `${taskCnt} Mounted Tasks`) : L('宏观生态参考 · 0 题', 'Macro Reference · 0 Tasks')}</span>
+        ${ed ? `<span class="pill ${relCls}" style="font-size:10px;padding:1px 7px;">${esc(ed.relation_type)}</span>` : ''}
+        <span class="pill blue" style="font-size:10px;padding:1px 6px;">${esc(hb.nature)}</span>
+        <span class="pill ${isNC ? 'rose' : ''}" style="font-size:10px;padding:1px 6px;">${L('许可：', 'License: ')}${esc((hb.license || '').slice(0, 34))}${(hb.license || '').length > 34 ? '…' : ''}</span>
+        ${isGated ? `<span class="pill amber" style="font-size:10px;padding:1px 6px;">${L('门控/条件访问', 'Gated / Conditional')}</span>` : ''}
+      </div>
+      ${ed ? `<p style="margin-top:6px;font-size:12px;color:var(--text-2);"><strong>${L('对应子集：', 'Task Subset: ')}</strong>${esc(ed.task_subset)}${ed.coverage_limit ? `<br><strong>${L('适用范围：', 'Scope Limit: ')}</strong>${esc(ed.coverage_limit)}` : ''}${ed.task_or_paper_ids ? `<br><strong>${L('对应任务：', 'Tasks / Papers: ')}</strong>${esc(ed.task_or_paper_ids)}` : ''}${ed.io_and_scoring_target ? `<br><strong>${L('输入与指标：', 'I/O & Metrics: ')}</strong>${esc(ed.io_and_scoring_target)}` : ''}</p>` : `<p>${esc(hb.value)}</p>`}
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+        ${u1 ? `<a class="ev-link" style="margin-top:0;" href="${u1}" target="_blank" rel="noopener">${L('官方主入口 ↗', 'Official Portal ↗')}</a>` : ''}
+        ${u2 ? `<a class="ev-link" style="margin-top:0;color:var(--violet);" href="${u2}" target="_blank" rel="noopener">${L('论文 / 适配器 README ↗', 'Paper / Adapter README ↗')}</a>` : ''}
+      </div>
+      <details class="fold"><summary>${L('规模、版本与许可信息', 'Scale, Version & License')}</summary><p>
+        <strong>${L('规模：', 'Scale: ')}</strong>${esc(hb.scale)}<br>
+        <strong>${L('版本：', 'Version: ')}</strong>${esc(hb.benchmark_version)}<br>
+        <strong>${L('许可证：', 'License: ')}</strong>${esc(hb.license)}<br>
+        <strong>${L('访问方式：', 'Access: ')}</strong>${esc(hb.gated)}
+      </p></details>
+    </article>`;
+  }
+  function rawListHtml(ids) {
+    return (ids || []).map(id => {
+      const r = D.records[id]; if (!r) return '';
+      const u = safeUrl(r.url);
+      return `<div class="raw-card"><div class="rmeta">${esc(id)} · ${esc(r.path)} · ${esc(r.year)}</div><div class="rq">${esc(r.q)}</div><div class="rsrc">${esc(r.src)} ${u ? `· <a href="${u}" target="_blank" rel="noopener">${L('来源原文 ↗', 'Original Source ↗')}</a>` : ''}</div></div>`;
+    }).join('');
+  }
+
+  function renderInspector() {
+    const o = st.sel, typ = st.selType;
+    let head = '', tabs = [], body = '';
+
+    if (typ === 'node' && o) {
+      const sm = STATUS_COLOR[o.status] || STATUS_COLOR['未攻克'];
+      const pr = PRIO_EXPLAIN[o.prio];
+      const ls = LAYER_STYLE[o.layer] || LAYER_STYLE['科学问题'];
+      const plats = o.isBio ? (o.harbors || []) : (o.plats || []).map(pid => D.platforms16.find(x => x.id === pid)).filter(Boolean);
+      const tasks = HARBOR_TASKS.filter(t => t.node_ids.includes(o.id));
+      const exts  = (o.ext_benches || []).map(hid => HB_BY_ID[hid]).filter(Boolean);
+      const pathStr = `${o.dom} › ${trunkById(o.trunk)?.name || o.trunk}${o.branch ? ' › ' + o.branch : ''}`;
+      head = `<div class="insp-path"><span>${esc(pathStr)}</span> · <span class="mono">${esc(o.id)}</span></div>
+        <h2>${esc(o.title)}</h2>
+        <div class="pills">
+          <span class="pill ${ls.pill}">${esc(ls.short)}</span>
+          <span class="pill ${sm.pill}"><i></i>${esc(tStatus(o.status))}</span>
+          ${exts.length ? `<span class="pill emerald">+${exts.length} Benchmark</span>` : ''}
+          <span class="pill">${L(`${o.count} 条原题`, `${o.count} Questions`)}</span>
+        </div>`;
+      tabs = [['overview', L('概览', 'Overview')], ['papers', L('论文', 'Papers'), (o.papers || []).length], ['harbors', L('评测任务', 'Tasks'), tasks.length], ['raw', L('原题', 'Sources'), (o.members || []).length]];
+
+      if (st.tab === 'papers') {
+        body = (o.papers && o.papers.length) ? o.papers.map(paperCardHtml).join('') : `<div class="sec-card"><p class="sec-p" style="color:var(--text-muted)">${L('工具/愿景层节点不单独挂载代表论文。', 'Tooling & vision nodes do not attach standalone reference papers.')}</p></div>`;
+      } else if (st.tab === 'harbors') {
+        body = (tasks.length || plats.length || exts.length)
+          ? `${tasks.length ? `<div class="sec-title"><span>${L('评测任务', 'Tasks')} (${tasks.length})</span></div>` + tasks.map(taskCard).join('') : `<p class="sec-p">${L('暂无评测任务', 'No tasks yet')}</p>`}
+             ${plats.length ? `<div class="sec-title" style="margin-top:4px;"><span>${L('关联平台', 'Related platforms')} (${plats.length})</span></div>` + plats.map(harborCardHtml).join('') : ''}
+             ${exts.length ? `<div class="sec-title" style="margin-top:4px;"><span>${L('关联基准', 'Related benchmarks')} (${exts.length})</span></div>` + exts.map(hb => extBenchCardHtml(hb, o.id)).join('') : ''}`
+          : `<div class="sec-card"><p class="sec-p" style="color:var(--text-muted)">${L('当前暂无直接关联的具体 Harbor 任务或公开 Benchmark，适合作为原创科学评测方向。', 'No directly linked Harbor task or public Benchmark yet — ideal for an original scientific benchmark submission.')}</p></div>`;
+      } else if (st.tab === 'raw') {
+        body = rawListHtml(o.members);
+      } else {
+        const nodeSubs = SUBMISSIONS_BY_NODE[o.id] || [];
+        const reportSubs = nodeSubs.filter(sb => sb.report_published === true);
+        const openReviewBlock = `
+          <div class="sec-card" style="border-color:rgba(52,211,153,0.34);">
+            <div class="sec-title"><span>${L('任务与评审', 'Tasks & reviews')}</span></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+              <span class="pill blue mono">${L(`候选 ${tasks.length}`, `Candidates ${tasks.length}`)}</span>
+              <span class="pill emerald mono">${L(`已发布分析 ${reportSubs.length}`, `Published analyses ${reportSubs.length}`)}</span>
+            </div>
+            ${nodeSubs.length ? nodeSubs.map(sb => sb.report_published === true ? `
+              <button class="row-link" data-open-report="${esc(sb.task_uid)}" data-report-revision="${esc(sb.revision_id)}">
+                <span><span class="mono" style="color:var(--accent);">${L('查看任务分析', 'View task analysis')}</span> · ${esc(sb.title)}</span>
+                <span class="mono">${L('固定版本 ', 'Fixed version ')}${esc(sb.revision_id)} ↗</span>
+              </button>
+            ` : `
+              <button class="row-link" data-open-review="${esc(sb.id)}">
+                <span><span class="mono" style="color:var(--accent);">${esc(sb.id)}</span> · ${esc(sb.title)}</span>
+                <span>${L('既有审议记录', 'Existing review record')} ↗</span>
+              </button>
+            `).join('') : tasks.length ? `<p class="sec-p">${L('本节点暂无公开的任务分析。', 'No task analyses have been published for this node yet.')}</p>` : ''}
+            <button class="row-link" data-submit-node="${esc(o.id)}" data-submit-dom="${esc(o.dom)}" style="border-color:rgba(52,211,153,0.45);color:var(--emerald);">
+              <span>${L(`为 ${o.id} 推荐或提交任务`, `Contribute a task for ${o.id}`)}</span><span>→</span>
+            </button>
+          </div>
+        `;
+        body = `
+          ${openReviewBlock}
+          <div class="sec-card"><div class="sec-title"><span><span class="idx">01</span>${L('问题定义 · DEFINITION', 'DEFINITION')}</span></div><p class="sec-p">${esc(o.what)}</p></div>
+          <div class="sec-card progress"><div class="sec-title"><span><span class="idx">02</span>${L('当前 AI 进展 · PROGRESS', 'CURRENT AI PROGRESS')}</span></div><p class="sec-p">${esc(o.progress)}</p></div>
+          <div class="sec-card gap"><div class="sec-title"><span><span class="idx">03</span>${L('核心短板 · OPEN GAPS', 'OPEN GAPS')}</span></div><p class="sec-p">${esc(o.gap)}</p></div>
+          ${o.cross_bench && o.cross_bench !== '—' ? `<div class="sec-card"><div class="sec-title"><span>${L('跨学科迁移 Benchmark', 'Cross-Disciplinary Transfer Benchmark')}</span></div><p class="sec-p">${esc(o.cross_bench)}</p></div>` : ''}
+          ${tasks.length ? `<div class="sec-title" style="margin-top:2px;margin-bottom:-6px;"><span>${L('⬡ 评测任务', '⬡ Tasks')}</span><span>${L(`${tasks.length} 道`, `${tasks.length}`)}</span></div>` + tasks.slice(0, 3).map(taskCard).join('') + (tasks.length > 3 ? `<button class="row-link" data-switch-tab="harbors" style="border-color:rgba(52,211,153,0.42);color:var(--emerald);"><span>${L(`查看该节点全部 ${tasks.length} 道具体 Harbor 任务`, `View all ${tasks.length} Harbor tasks for this node`)}</span><span>${L('展开 →', 'View all →')}</span></button>` : '') : ''}
+          ${o.papers && o.papers.length ? `<div class="sec-title" style="margin-top:2px;margin-bottom:-6px;"><span>${L('代表来源速览', 'Key References')}</span><span>${L(`${o.papers.length} 条`, `${o.papers.length}`)}</span></div>` + o.papers.slice(0, 2).map(paperCardHtml).join('') : ''}
+          ${plats.length ? `<div class="sec-title" style="margin-top:2px;margin-bottom:-6px;"><span>${L('关联平台', 'Related platforms')}</span></div>` + plats.map(harborCardHtml).join('') : ''}
+          ${exts.length ? `<div class="sec-title" style="margin-top:2px;margin-bottom:-6px;"><span>${L('关联基准', 'Related benchmarks')}</span><span>${L(`${exts.length} 项`, `${exts.length}`)}</span></div>` + exts.slice(0, 3).map(hb => extBenchCardHtml(hb, o.id)).join('') + (exts.length > 3 ? `<button class="row-link" data-switch-tab="harbors"><span>${L(`查看全部 ${exts.length} 项来源 Benchmark 关联`, `View all ${exts.length} linked source Benchmarks`)}</span><span>${L('展开 →', 'View all →')}</span></button>` : '') : ''}
+        `;
+      }
+    } else if ((typ === 'paper' || typ === 'harbor') && o) {
+      const par = st.selParent;
+      head = `<div class="insp-path"><span>${typ === 'paper' ? L('论文证据卫星', 'Reference Paper Satellite') : L('Harbor 评测卫星', 'Harbor Benchmark Satellite')}</span> · <span class="mono">${esc(o.id)}</span></div><h2>${esc(o.name)}</h2><div class="pills"><span class="pill ${typ === 'paper' ? 'blue' : 'violet'}"><i></i>${typ === 'paper' ? esc(o.venue) : esc((HARBOR_TIER[o.tier] || {}).label || o.tier)}</span></div>`;
+      body = `<div class="sec-card"><div class="sec-title"><span>${L('所属科学节点', 'Parent Scientific Node')}</span></div><button class="row-link" id="backToParent"><span>${esc(par.title)}</span><span>${L('返回 ↗', 'Back ↗')}</span></button></div>${typ === 'paper' ? paperCardHtml(o) : harborCardHtml(o)}`;
+    } else if (typ === 'trunk' && o) {
+      const mine = ALL_NODES.filter(n => n.trunk === o.id);
+      const sciC = mine.filter(n => n.layer === '科学问题').length;
+      const methC = mine.filter(n => n.layer !== '科学问题' && n.layer !== '工具与愿景层').length;
+      const toolC = mine.filter(n => n.layer === '工具与愿景层').length;
+      const pendC = mine.filter(n => (n.review_status || '').includes('待审')).length;
+      head = `<div class="insp-path"><span>${esc(domById(o.dom_id)?.name || L('一级学科', 'Discipline'))} · ${L('L2 子领域', 'L2 Subfield')}</span> · <span class="mono">${esc(o.id)}</span></div><h2>${esc(o.full)}</h2><div class="pills"><span class="pill emerald"><i></i>${L(`${sciC} 核心科学`, `${sciC} Core Science`)}</span>${methC ? `<span class="pill blue">${L(`${methC} 方法/评测`, `${methC} Methods/Bench`)}</span>` : ''}<span class="pill">${L(`${o.rec_cnt} 条原题`, `${o.rec_cnt} Questions`)}</span></div>`;
+      body = `<div class="sec-card"><div class="sec-title"><span>${L('子领域下全部节点', 'All Nodes in Subfield')} (${mine.length})</span></div>${mine.map(n => `<button class="row-link" data-jump-node="${esc(n.id)}"><span>${esc(n.short)}</span><span class="mono" style="color:${statusHex(n.status)}">${esc(tStatus(n.status))} ↗</span></button>`).join('')}</div>`;
+    } else if (typ === 'ext_bench' && o) {
+      const ht = HARBOR_TIER[o.tier] || HARBOR_TIER.harbor_native;
+      const par = st.selParent;
+      const benchTasks = HARBOR_TASKS.filter(t => t.source_benchmark_id === o.id);
+      head = `<div class="insp-path"><span>${L('外部 Benchmark / Harbor', 'External Benchmark / Harbor')}</span> · <span class="mono">${esc(o.id)}</span></div>
+        <h2>${esc(o.name)}</h2>
+        <div class="pills">
+          <span class="pill ${ht.pill}"><i></i>${esc(ht.label)}</span>
+          ${benchTasks.length ? `<span class="pill emerald">${L(`已收录 ${benchTasks.length} 道具体任务`, `${benchTasks.length} Harbor Tasks`)}</span>` : ''}
+          <span class="pill blue">${esc(o.nature)}</span>
+        </div>`;
+      body = `
+        ${par ? `<div class="sec-card"><div class="sec-title"><span>${L('当前所在科学节点', 'Current Scientific Node')}</span></div><button class="row-link" id="backToParent"><span>${esc(par.title)}</span><span>${L('返回 ↗', 'Back ↗')}</span></button></div>` : ''}
+        ${benchTasks.length ? `<div class="sec-card" style="border-color:rgba(52,211,153,0.38);">
+          <div class="sec-title"><span>${L(`⬡ 旗下具体 Harbor 任务 (${benchTasks.length})`, `⬡ Concrete Harbor Tasks (${benchTasks.length})`)}</span><button class="auth-toggle-btn" id="openBenchInLib" style="font-size:11px;">${L('在总库中筛选 ↗', 'Filter in Registry ↗')}</button></div>
+          <div class="auth-q-list" style="max-height:260px;">
+            ${benchTasks.map((t, ti) => {
+              const tu = safeUrl(t.url);
+              return `<div class="auth-q-row">
+                <span class="auth-q-idx">${ti + 1}.</span>
+                <span class="auth-q-text">${tu ? `<a href="${tu}" target="_blank" rel="noopener" style="font-weight:600;">${esc(t.task_id)}</a>` : esc(t.task_id)} ${taskTrackPill(t)}</span>
+                ${t.node_ids && t.node_ids[0] ? `<button class="auth-q-node" data-jump-node="${esc(t.node_ids[0])}">${esc(t.node_ids[0])} ↗</button>` : ''}
+              </div>`;
+            }).join('')}
+          </div>
+        </div>` : ''}
+        ${extBenchCardHtml(o, par ? par.id : null)}
+        <div class="sec-card"><div class="sec-title"><span>${L('覆盖学科', 'Covered Disciplines')}</span></div><p class="sec-p">${esc((o.domains || []).join(' · '))}</p></div>
+        <div class="sec-card"><div class="sec-title"><span>${L('关联星图节点与关系', 'Linked Atlas Nodes')} (${(o.nodes || []).length})</span></div>${(o.nodes || []).map(nid => {
+          const nd = nodeById(nid);
+          const ed = EDGE_BY_KEY[o.id + '@' + nid];
+          return nd ? `<button class="row-link" data-jump-node="${esc(nd.id)}"><span>[${esc(nd.id)}] ${esc(nd.short)}</span><span class="mono">${esc(ed ? ed.relation_type : nd.dom)} ↗</span></button>` : '';
+        }).join('')}</div>
+      `;
+    } else if (typ === 'platform' && o) {
+      const ht = HARBOR_TIER[o.tier] || HARBOR_TIER.partial;
+      const tIds = o.targets_v9 || o.targets || [];
+      const cIds = o.cross_v9 || o.cross_targets || [];
+      head = `<div class="insp-path"><span>${L('公开评测平台', 'Public Evaluation Platform')}</span> · <span class="mono">${esc(o.id)}</span></div><h2>${esc(o.name)}</h2><div class="pills"><span class="pill ${ht.pill}"><i></i>${esc(o.type)}</span></div>`;
+      body = `<div class="sec-card"><div class="sec-title"><span>${L('平台定位', 'Platform Overview')}</span></div><p class="sec-p">${esc(o.desc)}</p></div>
+        <div class="sec-card"><div class="sec-title"><span>${L('直接挂接节点 / 主干', 'Linked Nodes / Trunks')} (${tIds.length})</span></div>${tIds.map(tid => {
+          const tr = D.tg_to_trunk[tid];
+          if (tr) return `<button class="row-link" data-jump-trunk="${tr}"><span>${L('生命科学', 'Life Sciences')} › ${esc(trunkById(tr).name)} (${tid})</span><span>${L('进入 ↗', 'Open ↗')}</span></button>`;
+          const nd = nodeById(tid);
+          return nd ? `<button class="row-link" data-jump-node="${nd.id}"><span>${esc(nd.title)}</span><span class="mono">${nd.dom} ↗</span></button>` : '';
+        }).join('')}</div>`;
+    } else if (typ === 'domain' && o) {
+      const isBio = o.id === 'DOM-BIO';
+      const mine = ALL_NODES.filter(n => n.dom_id === o.id);
+      const sciC = mine.filter(n => n.layer === '科学问题').length;
+      const methC = mine.filter(n => n.layer !== '科学问题' && n.layer !== '工具与愿景层').length;
+      const toolC = mine.filter(n => n.layer === '工具与愿景层').length;
+      const pendC = mine.filter(n => (n.review_status || '').includes('待审')).length;
+      const p01 = mine.filter(n => ['P0', 'P1'].includes(n.prio)).length;
+      const dTrunks = trunksByDom(o.id);
+      head = `<div class="insp-path"><span>${L('一级学科', 'Discipline')}</span> · <span class="mono">${esc(o.id)}</span></div><h2>${esc(o.name)}</h2><div class="pills"><span class="pill emerald"><i></i>${L(`${dTrunks.length} 子领域 · ${mine.length} 节点`, `${dTrunks.length} Subfields · ${mine.length} Nodes`)}</span><span class="pill">${L(`${o.total} 条原题`, `${o.total} Questions`)}</span></div>`;
+      body = `<div class="sec-card"><div class="sec-title"><span>${L(`${o.name} · ${dTrunks.length} 大子领域 (L2)`, `${o.name} · ${dTrunks.length} Subfields (L2)`)}</span></div>${dTrunks.map(tr => `<button class="row-link" data-jump-trunk="${tr.id}"><span>${esc(tr.name)} · ${esc(tr.full)}</span><span class="mono">${L(`${tr.node_cnt} 点`, `${tr.node_cnt}`)} ↗</span></button>`).join('')}</div>`;
+    } else {
+      const visible = ALL_NODES.filter(passGlobalFilter);
+      const domainCount = id => visible.filter(n => n.dom_id === id).length;
+      const recTotal = Object.keys(D.records || {}).length;
+      const aiTrackCnt = HARBOR_TASKS.filter(t => t.track === 'ai_track').length;
+      const sciTrackCnt = HARBOR_TASKS.filter(t => t.track === 'science_track').length;
+      const catCnt = c => AUTH_LIST.filter(x => x.cat === c).reduce((s, x) => s + x.count, 0);
+      head = `<div class="insp-path"><span>ATLASBENCH² V0.1</span></div><h2>${L('全学科科学问题星图总览', 'All-Discipline Scientific Problem Atlas')}</h2><div class="pills"><span class="pill emerald"><i></i>${L(`7 学科 · 23 子领域 · ${visible.length} 节点`, `7 Disciplines · 23 Subfields · ${visible.length} Nodes`)}</span><span class="pill accent">${L(`55 份权威报告 · ${recTotal} 原题`, `55 Reports · ${recTotal} Questions`)}</span><span class="pill blue">${L(`${D.sources.length} 文献`, `${D.sources.length} References`)}</span><span class="pill violet">${L(`${HARBOR_TASKS.length} 候选任务`, `${HARBOR_TASKS.length} Candidate Tasks`)}</span></div>`;
+      body = `
+        <div class="sec-card"><div class="sec-title"><span><span class="idx">01</span>${L('AI 研究进展', 'AI research progress')}</span></div>
+          <div class="kv-list">
+            <div class="progress-counts">
+              ${['已突破', '进展中', '未攻克'].map(status => `
+                <span><strong style="color:${statusHex(status)}">${visible.filter(n => n.status === status).length}</strong>${tStatus(status)}</span>
+              `).join('')}
+            </div>
+            <div class="kv-row" style="border-bottom:none;padding-bottom:2px;"><span>⬡ ${L('全库候选任务', 'Full task pool')}</span><strong>${L(`${HARBOR_TASKS.length} 道`, `${HARBOR_TASKS.length}`)}</strong></div>
+            <div class="kv-sub">AI Track ${aiTrackCnt} · Science Track ${sciTrackCnt}</div>
+            <div class="kv-sub">${L(`覆盖 ${coverage}/${ALL_NODES.length} 个科学节点`, `Covers ${coverage}/${ALL_NODES.length} nodes`)}</div>
+          </div>
+        </div>
+        <div class="sec-card" style="border-color:rgba(56,189,248,0.34);">
+          <div class="sec-title"><span><span class="idx">02</span>${L('权威问题来源', 'Authoritative Sources')}</span><span class="mono" style="font-size:11px;color:var(--text-dim);">${L(`55 份报告 · ${recTotal} 题`, `55 Reports · ${recTotal}`)}</span></div>
+          <div class="src-list">
+            <div class="src-item">
+              <div class="src-item-top"><span class="src-item-name">🌍 ${L('全球综合难题', 'Global Challenges')}</span><span class="src-item-cnt">${L(`${catCnt('global')} 题`, `${catCnt('global')}`)}</span></div>
+              <div class="src-item-desc">${L('Science 125 · NAE · 千禧年难题', 'Science 125 · NAE · Millennium Prize')}</div>
+            </div>
+            <div class="src-item">
+              <div class="src-item-top"><span class="src-item-name">📜 ${L('中国权威清单', 'China Priorities')}</span><span class="src-item-cnt">${L(`${catCnt('china')} 题`, `${catCnt('china')}`)}</span></div>
+              <div class="src-item-desc">${L('中国科协 2021–2026 · NSFC 指南', 'CAST 2021–2026 · NSFC Guides')}</div>
+            </div>
+            <div class="src-item">
+              <div class="src-item-top"><span class="src-item-name">🤖 ${L('AI4Sci 战略报告', 'AI4Sci Reports')}</span><span class="src-item-cnt">${L(`${catCnt('ai4sci')} 题`, `${catCnt('ai4sci')}`)}</span></div>
+              <div class="src-item-desc">${L('DOE · Cell 虚拟细胞 · Nature · 皇家学会', 'DOE · Cell Virtual Cell · Nature · Royal Soc.')}</div>
+            </div>
+            <div class="src-item">
+              <div class="src-item-top"><span class="src-item-name">🔭 ${L('学科十年规划', 'Decadal Surveys')}</span><span class="src-item-cnt">${L(`${catCnt('decadal')} 题`, `${catCnt('decadal')}`)}</span></div>
+              <div class="src-item-desc">EMBL · NIH BRAIN · NASEM · IPCC</div>
+            </div>
+            <div class="src-item">
+              <div class="src-item-top"><span class="src-item-name">🧪 ${L('国际开源 Benchmark', 'Open Benchmarks')}</span><span class="src-item-cnt">${L(`${catCnt('bench')} 题`, `${catCnt('bench')}`)}</span></div>
+              <div class="src-item-desc">${L('The Well · OpenProblems · CASP16 等', 'The Well · OpenProblems · CASP16, etc.')}</div>
+            </div>
+          </div>
+          <button class="row-link" id="quickAuthLib" style="border-color:rgba(56,189,248,0.42);color:var(--accent);"><span>${L('🏛️ 查看全部 55 份权威来源', '🏛️ Browse All 55 Authoritative Reports')}</span><span>${L('浏览 ↗', 'Open ↗')}</span></button>
+        </div>
+        <div class="sec-card"><div class="sec-title"><span><span class="idx">03</span>${L('一键直达核心视图', 'Quick Navigation')}</span></div>
+          <button class="row-link" id="quickHbLib"><span>${L(`⬡ 打开 ${HB_LIST.length} 项 Benchmark / Harbor 生态库`, `⬡ Open ${HB_LIST.length} Benchmarks / Harbor Registry`)}</span><span>${L('浏览 ↗', 'Open ↗')}</span></button>
+          <button class="row-link" id="quickBio"><span>${L(`🧬 生命科学 · ${D.lifesci55.filter(passGlobalFilter).length} 节点`, `🧬 Life Sciences · ${D.lifesci55.filter(passGlobalFilter).length} Nodes`)}</span><span>${L('进入 ↗', 'Enter ↗')}</span></button>
+          <button class="row-link" id="quickChem"><span>${L(`⚗️ 化学与材料 · ${domainCount('DOM-CHEM')} 节点`, `⚗️ Chemistry & Materials · ${domainCount('DOM-CHEM')} Nodes`)}</span><span>${L('进入 ↗', 'Enter ↗')}</span></button>
+          <button class="row-link" id="quickPhys"><span>${L('⚛️ 物理与天文 · 13 节点', '⚛️ Physics & Astronomy · 13 Nodes')}</span><span>${L('进入 ↗', 'Enter ↗')}</span></button>
+        </div>
+      `;
+    }
+
+    $('inspHead').innerHTML = head;
+    $('inspTabs').innerHTML = tabs.map(([id, lbl, cnt]) => `<button data-tab="${id}" class="${st.tab === id ? 'active' : ''}">${lbl}${cnt != null ? `<span class="tcnt">${cnt}</span>` : ''}</button>`).join('');
+    $('inspTabs').classList.toggle('hidden', !tabs.length);
+    $('inspBody').innerHTML = body;
+    $('inspBody').scrollTop = 0;
+
+    $('inspTabs').querySelectorAll('[data-tab]').forEach(b => { b.onclick = () => { st.tab = b.dataset.tab; renderInspector(); }; });
+    $('inspBody').querySelectorAll('[data-switch-tab]').forEach(b => { b.onclick = () => { st.tab = b.dataset.switchTab; renderInspector(); }; });
+    const btp = $('backToParent'); if (btp) btp.onclick = () => selectItem(st.selParent, 'node', null, true);
+    const qal = $('quickAuthLib'); if (qal) qal.onclick = () => { renderAuthorityLib(); $('authorityModal').showModal(); };
+    const qhl = $('quickHbLib'); if (qhl) qhl.onclick = () => { hbModalMode = 'benchmarks'; renderHarborLib(); $('harborLibModal').showModal(); };
+    const obil = $('openBenchInLib'); if (obil && typ === 'ext_bench' && o) obil.onclick = () => {
+      hbModalMode = 'tasks'; hbTaskPageLimit = 60;
+      const sel = $('hbTaskSourceSel');
+      if (sel) {
+        const match = Array.from(sel.options).find(opt => opt.value === o.name || o.name.includes(opt.value) || opt.value.includes(o.name));
+        sel.value = match ? match.value : 'all';
+      }
+      renderHarborLib();
+      $('harborLibModal').showModal();
+    };
+    const qp = $('quickP0P1'); if (qp) qp.onclick = goP0P1Queue;
+    const qb = $('quickBio'); if (qb) qb.onclick = () => goDiscipline('DOM-BIO');
+    const qc = $('quickChem'); if (qc) qc.onclick = () => goDiscipline('DOM-CHEM');
+    const qph = $('quickPhys'); if (qph) qph.onclick = () => goDiscipline('DOM-PHYS');
+    $('inspBody').querySelectorAll('[data-jump-trunk]').forEach(b => { b.onclick = () => goTrunk(b.dataset.jumpTrunk); });
+    $('inspBody').querySelectorAll('[data-jump-node]').forEach(b => {
+      b.onclick = () => {
+        const nd = nodeById(b.dataset.jumpNode);
+        if (!nd) return;
+        st.dom = nd.dom_id; st.trunk = nd.trunk || null; st.branch = null;
+        selectItem(nd, 'node', null, true);
+      };
+    });
+    $('inspBody').querySelectorAll('[data-open-review]').forEach(b => {
+      b.onclick = () => {
+        const tid = b.dataset.openReview;
+        if (IS_EMBED && window.parent !== window) postToParent({ type: 'atlas:open-review', taskId: tid });
+        else window.open(`./index.html#review/${encodeURIComponent(tid)}`, '_blank', 'noopener');
+      };
+    });
+    $('inspBody').querySelectorAll('[data-open-report]').forEach(b => {
+      b.onclick = () => {
+        const taskUid = b.dataset.openReport, revisionId = b.dataset.reportRevision;
+        if (IS_EMBED && window.parent !== window) postToParent({ type: 'atlas:open-report', taskUid, revisionId });
+        else window.open(`./index.html#report/${encodeURIComponent(taskUid)}/${encodeURIComponent(revisionId)}`, '_blank', 'noopener');
+      };
+    });
+    $('inspBody').querySelectorAll('[data-submit-node]').forEach(b => {
+      b.onclick = () => {
+        const nid = b.dataset.submitNode, dom = b.dataset.submitDom;
+        if (IS_EMBED && window.parent !== window) postToParent({ type: 'atlas:submit-node', nodeId: nid, discipline: dom });
+        else window.open(`./index.html#submit/${encodeURIComponent(nid)}`, '_blank', 'noopener');
+      };
+    });
+  }
+
+  function renderChrome() {
+    $('backUpBtn').classList.toggle('hidden', !st.dom);
+    if (st.dom === 'P0P1') {
+      $('crumb').textContent = 'HARBOR EXECUTION QUEUE · 12 PRIORITY NODES';
+      $('stageTitle').textContent = L('跨学科 Harbor 优先队列（12 项）', 'Cross-Disciplinary Harbor Priority Queue (12)');
+      $('stageSub').textContent = L('优先建设方向：公开数据与评分脚本齐全的重点前沿科学任务', 'Priority scientific benchmark candidates with open datasets and clear scoring protocols');
+      $('statChip').textContent = L('12 项重点前沿候选', '12 Priority Candidates');
+    } else if (!st.dom) {
+      const recTotal = Object.keys(D.records || {}).length;
+      $('crumb').textContent = `LEVEL 0 · ALL 7 DISCIPLINES (${ALL_NODES.filter(passGlobalFilter).length} NODES)`;
+      $('stageTitle').textContent = L('AI4Sci 全学科科学问题星图', 'AI4Sci Scientific Problem Atlas');
+      $('stageSub').textContent = L(`汇聚 55 份权威科学报告与问题清单（${recTotal} 题 → ${ALL_NODES.length} 节点）`, `55 authoritative scientific reports & problem lists (${recTotal} questions → ${ALL_NODES.length} nodes)`);
+      $('statChip').textContent = L(`7 学科 · 23 子领域 · ${ALL_NODES.filter(passGlobalFilter).length} 节点 · ${HARBOR_TASKS.length} 全库任务`, `7 Disciplines · 23 Subfields · ${ALL_NODES.filter(passGlobalFilter).length} Nodes · ${HARBOR_TASKS.length} total tasks`);
+    } else if (st.trunk) {
+      const d = domById(st.dom);
+      const tr = trunkById(st.trunk);
+      $('crumb').textContent = `LEVEL 2 · ${d.name} / ${tr.name}`;
+      $('stageTitle').textContent = tr.full;
+      $('stageSub').textContent = L('点击任意科学节点查看问题定义、进展短板、代表文献与挂载的双轨 Harbor 候选任务', 'Click any node to inspect problem definition, AI progress, references & dual-track Harbor tasks');
+      $('statChip').textContent = L(`${tr.node_cnt} 节点 · ${tr.rec_cnt} 原题`, `${tr.node_cnt} Nodes · ${tr.rec_cnt} Questions`);
+    } else {
+      const d = domById(st.dom);
+      const dTrunks = trunksByDom(st.dom);
+      $('crumb').textContent = `LEVEL 1 · ${d.name} (${dTrunks.length} SUBFIELDS · ${d.node_cnt} NODES)`;
+      $('stageTitle').textContent = `${d.name} · ${L(`${dTrunks.length} 大子领域全景`, `${dTrunks.length} Subfields Overview`)}`;
+      $('stageSub').textContent = L('点击任一 L2 子领域下钻聚焦，或直接点击终端科学节点展开详情与 Harbor 任务', 'Click any L2 subfield to drill down, or click a terminal node to view details & Harbor tasks');
+      $('statChip').textContent = L(`${dTrunks.length} 子领域 · ${d.node_cnt} 节点 · ${d.total} 原题`, `${dTrunks.length} Subfields · ${d.node_cnt} Nodes · ${d.total} Questions`);
+    }
+
+    $('layerPaperBtn').classList.toggle('on-paper', st.showPaper);
+    $('layerPaperBtn').classList.toggle('hidden', !st.dom);
+    $('layerHarborBtn').classList.toggle('on-harbor', st.showHarbor);
+    $('satScopeBtn').classList.toggle('on-accent', !st.satAll);
+    $('satScopeBtn').textContent = st.satAll ? L('✦ 全图展开', '✦ Expand All') : L('◎ 聚焦展开', '◎ Focus Only');
+    $('repelBtn').textContent = L('🧲 排斥：', '🧲 Repel: ') + REPEL_MODES[st.repelIdx].label;
+    $('labelBtn').textContent = L('Aa 标签：', 'Aa Labels: ') + (IS_EN ? { smart: 'Smart', all: 'All', min: 'Minimal' } : { smart: '智能', all: '全部', min: '极简' })[st.labels];
+
+    if (!st.dom) {
+      $('legend').innerHTML = `
+        <span class="leg-item"><i class="leg-dot" style="background:var(--accent)"></i>${L('学科节点', 'Discipline Nodes')}</span>
+        <span class="leg-item"><i class="leg-hex" style="background:#2DD4BF"></i>${L('原生 Harbor 规范', 'Native Harbor')}</span>
+        <span class="leg-item"><i class="leg-hex" style="background:var(--violet)"></i>${L('已转为 Harbor 规范', 'Converted to Harbor')}</span>
+        <span class="leg-item"><i class="leg-hex" style="background:var(--amber)"></i>${L('尚未转为 Harbor 规范', 'Not Yet Harbor')}</span>
+        <span class="leg-item"><i class="leg-hex" style="background:var(--emerald)"></i>${L('材料齐备', 'Materials available')}</span>
+      `;
+    } else {
+      $('legend').innerHTML = `
+        <span class="leg-item"><i class="leg-dot" style="background:${statusHex('已突破')}"></i>${L('已突破', 'Breakthrough')}</span>
+        <span class="leg-item"><i class="leg-dot" style="background:${statusHex('进展中')}"></i>${L('进展中', 'In Progress')}</span>
+        <span class="leg-item"><i class="leg-ring"></i>${L('尚无突破', 'No Breakthrough')}</span>
+        <span class="leg-item"><i class="leg-sq" style="background:var(--blue)"></i>${L('论文', 'Paper')}</span>
+        <span class="leg-item"><i class="leg-hex" style="background:var(--violet)"></i>${L('Harbor / 评测层', 'Harbor / Bench')}</span>
+      `;
+    }
+  }
+
+  function updateAll(doFit = false) { markDirty();
+    notifyParentNodeSelected(st.selType === 'node' ? st.sel : null);
+    renderBreadcrumb(); renderSidebar(); renderChrome(); renderInspector(); buildLayout();
+    if (doFit) computeBoundsAndFit(false);
+  }
+
+  // =========================================================================
+  // Interactions
+  // =========================================================================
+  function hitTest(sx, sy) {
+    let best = null, bestD = 1e9;
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const n = nodes[i];
+      if (n.kind === 'root') continue;
+      const d = Math.hypot((n.sx ?? -9e4) - sx, (n.sy ?? -9e4) - sy);
+      const r = n.labelRect;
+      const inLbl = r && sx >= r.x && sx <= r.x + r.w && sy >= r.y && sy <= r.y + r.h;
+      if ((d <= Math.max(14, n.r + 6) || inLbl) && d < bestD) { bestD = d; best = n; }
+    }
+    return best;
+  }
+
+  const activePointers = new Map();
+  let pinchState = null;
+
+  cv.addEventListener('pointerdown', e => {
+    const rect = cv.getBoundingClientRect();
+    const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+    activePointers.set(e.pointerId, { x: sx, y: sy });
+    cv.setPointerCapture(e.pointerId);
+
+    if (activePointers.size === 2) {
+      const [p1, p2] = Array.from(activePointers.values());
+      pinchState = {
+        dist: Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y)),
+        mx: (p1.x + p2.x) * 0.5,
+        my: (p1.y + p2.y) * 0.5
+      };
+      drag = null; draggedNode = null;
+      return;
+    }
+
+    const h = hitTest(sx, sy);
+    if (h && !h.fixed && Math.hypot((h.sx ?? -9e4) - sx, (h.sy ?? -9e4) - sy) <= Math.max(16, h.r + 7)) draggedNode = h;
+    else draggedNode = null;
+    drag = { x: sx, y: sy, cx: st.tCam.x, cy: st.tCam.y, moved: false };
+    markDirty();
+  });
+
+  cv.addEventListener('pointermove', e => {
+    const rect = cv.getBoundingClientRect();
+    const sx = e.clientX - rect.left, sy = e.clientY - rect.top;
+    if (activePointers.has(e.pointerId)) activePointers.set(e.pointerId, { x: sx, y: sy });
+
+    if (pinchState && activePointers.size === 2) {
+      const [p1, p2] = Array.from(activePointers.values());
+      const dist = Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y));
+      const mx = (p1.x + p2.x) * 0.5, my = (p1.y + p2.y) * 0.5;
+      const factor = dist / pinchState.dist;
+      if (Math.abs(factor - 1) > 0.005) {
+        zoomAt(factor, mx, my);
+        pinchState.dist = dist;
+        pinchState.mx = mx;
+        pinchState.my = my;
+        markDirty();
+      }
+      return;
+    }
+
+    if (drag) {
+      if (Math.hypot(sx - drag.x, sy - drag.y) > 4) drag.moved = true;
+      if (drag.moved) {
+        $('tooltip').classList.add('hidden');
+        if (draggedNode) {
+          const wPos = s2w(sx, sy);
+          draggedNode.x = wPos.x; draggedNode.y = wPos.y;
+          draggedNode.ax = wPos.x; draggedNode.ay = wPos.y;
+          physicsEnergy = 1.0;
+        } else {
+          st.tCam.x = drag.cx - (sx - drag.x) / st.cam.z;
+          st.tCam.y = drag.cy - (sy - drag.y) / st.cam.z;
+          st.cam.x = st.tCam.x; st.cam.y = st.tCam.y;
+        }
+        markDirty();
+      }
+      return;
+    }
+    const h = hitTest(sx, sy);
+    if (h !== st.hover) { st.hover = h; markDirty(); }
+    cv.style.cursor = h ? 'pointer' : 'grab';
+    const tip = $('tooltip');
+    if (h) {
+      let tag = '', title = h.label, sub = '';
+      if (h.kind === 'node') {
+        tag = `${(LAYER_STYLE[h.data.layer] || {}).short || h.data.layer} · ${tStatus(h.data.status)}`;
+        title = h.data.title; sub = (h.data.what || '').slice(0, 66) + '…';
+      } else if (h.kind === 'paper') { tag = `${L('论文证据', 'Reference Paper')} · ${h.data.venue}`; title = h.data.name; sub = h.data.summary; }
+      else if (h.kind === 'harbor') { tag = `${L('Harbor 挂载', 'Harbor Mounted')} · ${(HARBOR_TIER[h.data.tier] || {}).label || h.data.tier}`; title = h.data.name; sub = h.data.what; }
+      else if (h.kind === 'platform') { tag = `${L('科学评测平台', 'Eval Platform')} · ${h.data.type}`; title = h.data.name; sub = h.data.desc; }
+      else if (h.kind === 'ext_bench') { const ed = h.parent ? EDGE_BY_KEY[h.data.id + '@' + h.parent.id] : null; tag = `${L('外部 Benchmark', 'External Benchmark')} [${h.data.id}] · ${h.data.tier_label}${ed ? ' · ' + ed.relation_type : ''}`; title = h.data.name; sub = `${h.data.nature}｜${L('许可：', 'License: ')}${h.data.license}`; }
+      else if (h.kind === 'domain') { tag = L('一级学科（点击下钻）', 'Discipline (Click to Drill Down)'); title = h.data.name; sub = L(`点击展开 ${h.data.node_cnt} 个节点与论文/Harbor 卫星`, `Click to expand ${h.data.node_cnt} nodes & Paper/Harbor satellites`); }
+      else if (h.kind === 'trunk') { tag = L('二级子领域（点击下钻）', 'Subfield (Click to Drill Down)'); title = h.data.full || h.label; sub = h.data ? L(`包含 ${h.data.node_cnt} 个科学节点，点击展开`, `Contains ${h.data.node_cnt} scientific nodes; click to expand`) : ''; }
+      else if (h.kind === 'branch') { tag = L('问题分支（点击下钻）', 'Sub-branch (Click to Drill Down)'); title = h.label; sub = L('点击放大此分支并展开全部卫星', 'Click to zoom in and expand satellites'); }
+      tip.innerHTML = `<div class="tt-meta">${esc(tag)}</div><div class="tt-title">${esc(title)}</div>${sub ? `<div class="tt-sub">${esc(sub)}</div>` : ''}`;
+      tip.style.left = Math.max(12, Math.min(W - 332, sx + 18)) + 'px';
+      tip.style.top = Math.max(12, Math.min(H - 125, sy - 24)) + 'px';
+      tip.classList.remove('hidden');
+    } else {
+      tip.classList.add('hidden');
+    }
+  });
+
+  cv.addEventListener('pointerup', e => {
+    activePointers.delete(e.pointerId);
+    if (activePointers.size < 2) pinchState = null;
+    if (drag && !drag.moved) {
+      const rect = cv.getBoundingClientRect();
+      const h = hitTest(e.clientX - rect.left, e.clientY - rect.top);
+      if (h) {
+        if (h.kind === 'domain') goDiscipline(h.data.id);
+        else if (h.kind === 'trunk' && h.data) goTrunk(h.data.id);
+        else if (h.kind === 'branch') goBranch(h.trunkId || st.trunk, h.branchKey);
+        else if (h.kind === 'node') {
+          if (!st.dom) { st.dom = h.data.dom_id; st.trunk = h.data.trunk || null; st.branch = null; }
+          selectItem(h.data, 'node', null, true);
+        }
+        else if (h.kind === 'paper' || h.kind === 'harbor') selectItem(h.data, h.kind, h.parent, false);
+        else if (h.kind === 'ext_bench') selectItem(h.data, 'ext_bench', h.parent || null, !h.parent);
+        else if (h.kind === 'platform') selectItem(h.data, 'platform', null, true);
+      }
+    }
+    drag = null; draggedNode = null;
+    markDirty();
+  });
+  cv.addEventListener('pointercancel', e => { activePointers.delete(e.pointerId); if (activePointers.size < 2) pinchState = null; drag = null; draggedNode = null; });
+  cv.addEventListener('pointerleave', () => { if (st.hover) { st.hover = null; markDirty(); } $('tooltip').classList.add('hidden'); });
+  cv.addEventListener('wheel', e => {
+    e.preventDefault();
+    const rect = cv.getBoundingClientRect();
+    zoomAt(e.deltaY < 0 ? 1.12 : 1 / 1.12, e.clientX - rect.left, e.clientY - rect.top);
+    markDirty();
+  }, { passive: false });
+
+  // Controls
+  $('brandHome').onclick = goUniverse;
+  $('backUpBtn').onclick = goUpOneLevel;
+
+  $('layerPaperBtn').onclick = () => { st.showPaper = !st.showPaper; renderChrome(); buildLayout(); markDirty(); };
+  $('layerHarborBtn').onclick = () => { st.showHarbor = !st.showHarbor; renderChrome(); buildLayout(); markDirty(); };
+  $('satScopeBtn').onclick = () => { st.satAll = !st.satAll; renderChrome(); buildLayout(); computeBoundsAndFit(false); markDirty(); };
+  $('repelBtn').onclick = () => { st.repelIdx = (st.repelIdx + 1) % REPEL_MODES.length; renderChrome(); buildLayout(); computeBoundsAndFit(false); markDirty(); };
+  $('labelBtn').onclick = () => { st.labels = st.labels === 'smart' ? 'all' : (st.labels === 'all' ? 'min' : 'smart'); renderChrome(); markDirty(); };
+  $('zoomIn').onclick = () => { zoomAt(1.25); markDirty(); };
+  $('zoomOut').onclick = () => { zoomAt(0.8); markDirty(); };
+  $('zoomReset').onclick = () => { computeBoundsAndFit(false); markDirty(); };
+
+  function applyAtlasTheme(isLight, persist = true) {
+    st.light = Boolean(isLight);
+    document.body.classList.toggle('light', st.light);
+    $('themeBtn').textContent = st.light ? L('🌙 深色', '🌙 Dark') : L('☀️ 浅色', '☀️ Light');
+    if (persist) { try { localStorage.setItem('scimodel_theme', st.light ? 'light' : 'dark'); } catch (_) {} }
+    updateAll(false);
+    markDirty();
+  }
+
+  $('themeBtn').onclick = () => applyAtlasTheme(!st.light, true);
+  function syncPanels() {
+    const wb = $('workbench');
+    wb.classList.toggle('left-collapsed', st.leftCollapsed);
+    wb.classList.toggle('right-collapsed', st.rightCollapsed);
+    $('togglePanelsBtn').classList.toggle('active', st.leftCollapsed && st.rightCollapsed);
+    $('togglePanelsBtn').textContent = (st.leftCollapsed && st.rightCollapsed) ? L('◫ 恢复栏', '◫ Panels') : L('⛶ 全屏', '⛶ Full');
+  }
+  $('togglePanelsBtn').onclick = () => { const f = !(st.leftCollapsed && st.rightCollapsed); st.leftCollapsed = f; st.rightCollapsed = f; syncPanels(); };
+  $('toggleRightChip').onclick = () => {
+    if (window.innerWidth <= 900) $('inspector').classList.toggle('mobile-open');
+    else { st.rightCollapsed = !st.rightCollapsed; syncPanels(); }
+  };
+  $('exportBtn').onclick = () => {
+    const a = document.createElement('a');
+    a.download = `AI4Sci_Atlas_v0.1_${st.dom || 'universe'}_${st.light ? 'light' : 'dark'}.png`;
+    a.href = cv.toDataURL('image/png'); a.click();
+  };
+
+  $('guideBtn').onclick = () => $('guideModal').showModal();
+
+  // Authoritative Problem Sources Registry (dynamically aggregated from D.records)
+  const AUTH_CAT_META = {
+    global:  { label: L('🌍 全球综合难题榜单', '🌍 Global Grand Challenges'), pill: 'emerald' },
+    china:   { label: L('📜 中国权威科学清单', '📜 China National Priorities'), pill: 'rose' },
+    ai4sci:  { label: L('🤖 AI4Sci 战略报告', '🤖 AI4Sci Strategy Reports'),  pill: 'accent' },
+    decadal: { label: L('🔭 学科十年规划', '🔭 Decadal Surveys'),     pill: 'blue' },
+    bench:   { label: L('🧪 国际开源 Benchmark', '🧪 Open Scientific Benchmarks'), pill: 'violet' }
+  };
+  function classifyAuthoritySource(src, sampleId) {
+    if (sampleId.startsWith('B-')) return 'bench';
+    if (/中国科协|国家自然科学基金|CAST:|NSFC:/.test(src)) return 'china';
+    if (/125 Questions|NAE Grand Challenges|Millennium Prize/.test(src)) return 'global';
+    if (/AI for Science|virtual cell|age of artificial intelligence|age of AI|artificial intelligence in science|AI in the Life Sciences|AI and Computing/i.test(src)) return 'ai4sci';
+    return 'decadal';
+  }
+  const RECORD_TO_NODE = (() => {
+    const m = new Map();
+    ALL_NODES.forEach(n => {
+      (n.members || []).forEach(rid => { if (!m.has(rid)) m.set(rid, n); });
+    });
+    return m;
+  })();
+  const AUTH_LIST = (() => {
+    const map = new Map();
+    Object.entries(D.records || {}).forEach(([rid, r]) => {
+      const name = r.src || 'Unknown';
+      if (!map.has(name)) {
+        map.set(name, {
+          name,
+          cat: classifyAuthoritySource(name, rid),
+          count: 0,
+          years: new Set(),
+          url: safeUrl(r.url) || '',
+          records: []
+        });
+      }
+      const item = map.get(name);
+      item.count++;
+      if (r.year) item.years.add(String(r.year));
+      if (!item.url && safeUrl(r.url)) item.url = safeUrl(r.url);
+      const nd = RECORD_TO_NODE.get(rid);
+      item.records.push({
+        rid,
+        q: r.q || '',
+        year: r.year ? String(r.year) : '',
+        url: safeUrl(r.url) || '',
+        nodeId: nd ? nd.id : '',
+        nodeShort: nd ? nd.short : ''
+      });
+    });
+    return Array.from(map.values()).sort((a, b) => b.count - a.count);
+  })();
+
+  let authCatFilter = 'all';
+  let authCollapsedSet = new Set();
+  let authAllCollapsed = false;
+  function renderAuthorityLib() {
+    const kw = ($('authSearch')?.value || '').trim().toLowerCase();
+    const list = AUTH_LIST.filter(item => {
+      if (authCatFilter !== 'all' && item.cat !== authCatFilter) return false;
+      if (!kw) return true;
+      if (item.name.toLowerCase().includes(kw)) return true;
+      return item.records.some(r => r.q.toLowerCase().includes(kw) || r.rid.toLowerCase().includes(kw) || r.nodeShort.toLowerCase().includes(kw));
+    });
+    const totalQ = list.reduce((acc, x) => acc + x.count, 0);
+    $('authCount').textContent = L(`显示 ${list.length} / ${AUTH_LIST.length} 份（${totalQ} 条原题）`, `Showing ${list.length} / ${AUTH_LIST.length} (${totalQ} questions)`);
+    const expBtn = $('authExpandAllBtn');
+    if (expBtn) expBtn.textContent = authAllCollapsed ? L('展开全部明细', 'Expand All') : L('收起全部明细', 'Collapse All');
+
+    $('authList').innerHTML = list.map((item, idx) => {
+      const cm = AUTH_CAT_META[item.cat] || AUTH_CAT_META.decadal;
+      const yrs = Array.from(item.years).sort().join(' / ');
+      const isCollapsed = authCollapsedSet.has(item.name);
+      const matchedRecs = kw && !item.name.toLowerCase().includes(kw)
+        ? item.records.filter(r => r.q.toLowerCase().includes(kw) || r.rid.toLowerCase().includes(kw) || r.nodeShort.toLowerCase().includes(kw))
+        : item.records;
+      const qRows = matchedRecs.map((r, qi) => `
+        <div class="auth-q-row">
+          <span class="auth-q-idx">${qi + 1}.</span>
+          <span class="auth-q-text">${esc(r.q)}</span>
+          ${r.nodeId ? `<button class="auth-q-node" data-auth-jump="${esc(r.nodeId)}" title="${L('在星图中定位该科学问题节点', 'Locate this node on the Atlas')}">${esc(r.nodeShort || r.nodeId)} ↗</button>` : ''}
+        </div>
+      `).join('');
+      return `<article class="lib-item">
+        <div class="lib-item-top">
+          <div><b>${item.url ? `<a href="${item.url}" target="_blank" rel="noopener">${esc(item.name)} ↗</a>` : esc(item.name)}</b></div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+            <span class="pill ${cm.pill}" style="font-size:10.5px;padding:1.5px 7px;">${esc(cm.label)}</span>
+            ${yrs ? `<span class="pill mono" style="font-size:10.5px;padding:1.5px 7px;">${esc(yrs)}</span>` : ''}
+            <span class="pill emerald mono" style="font-size:10.5px;padding:1.5px 7px;">${L(`${item.count} 条原题`, `${item.count} Qs`)}</span>
+            <button class="auth-toggle-btn" data-auth-toggle="${idx}">${isCollapsed ? L('展开原题 ▾', 'Expand ▾') : L('收起 ▴', 'Collapse ▴')}</button>
+          </div>
+        </div>
+        ${!isCollapsed ? `<div class="auth-q-wrap">
+          <div class="auth-q-head">
+            <span>${L(`共收录 ${matchedRecs.length} 条原题${matchedRecs.length > 5 ? '（可在框内向下滚动浏览全部）' : ''}`, `${matchedRecs.length} curated questions${matchedRecs.length > 5 ? ' (scroll inside to view all)' : ''}`)}</span>
+            <span>${L('点击右侧标签可定位至星图节点', 'Click right tag to jump to Atlas node')}</span>
+          </div>
+          <div class="auth-q-list">${qRows}</div>
+        </div>` : ''}
+      </article>`;
+    }).join('');
+
+    $('authList').querySelectorAll('[data-auth-toggle]').forEach(btn => {
+      btn.onclick = () => {
+        const item = list[Number(btn.dataset.authToggle)];
+        if (!item) return;
+        if (authCollapsedSet.has(item.name)) authCollapsedSet.delete(item.name);
+        else authCollapsedSet.add(item.name);
+        renderAuthorityLib();
+      };
+    });
+    $('authList').querySelectorAll('[data-auth-jump]').forEach(btn => {
+      btn.onclick = () => {
+        const nd = nodeById(btn.dataset.authJump);
+        if (!nd) return;
+        $('authorityModal').close();
+        st.dom = nd.dom_id; st.trunk = nd.trunk || null; st.branch = null;
+        selectItem(nd, 'node', null, true);
+      };
+    });
+  }
+  $('authorityBtn').onclick = () => { renderAuthorityLib(); $('authorityModal').showModal(); };
+  $('authSearch').addEventListener('input', renderAuthorityLib);
+  if ($('authExpandAllBtn')) {
+    $('authExpandAllBtn').onclick = () => {
+      authAllCollapsed = !authAllCollapsed;
+      if (authAllCollapsed) AUTH_LIST.forEach(x => authCollapsedSet.add(x.name));
+      else authCollapsedSet.clear();
+      renderAuthorityLib();
+    };
+  }
+  document.querySelectorAll('[data-authcat]').forEach(b => {
+    b.onclick = () => {
+      authCatFilter = b.dataset.authcat;
+      document.querySelectorAll('[data-authcat]').forEach(x => x.classList.toggle('active', x.dataset.authcat === authCatFilter));
+      renderAuthorityLib();
+    };
+  });
+
+  let hbModalMode = 'tasks'; // 'tasks' | 'benchmarks'
+  let hbTierFilter = 'all';
+  let hbTaskPageLimit = 60;
+
+  // Populate source Benchmark selector for concrete Harbor tasks
+  (() => {
+    const sel = $('hbTaskSourceSel');
+    if (!sel) return;
+    const counts = {};
+    HARBOR_TASKS.forEach(t => { counts[t.source_benchmark] = (counts[t.source_benchmark] || 0) + 1; });
+    Object.entries(counts).sort((a, b) => b[1] - a[1]).forEach(([src, cnt]) => {
+      const opt = document.createElement('option');
+      opt.value = src;
+      opt.textContent = `${src} (${cnt})`;
+      sel.appendChild(opt);
+    });
+    const mBtn = $('hbModeTasksBtn');
+    if (mBtn) mBtn.textContent = L(`⬡ 双轨科学候选任务 (${HARBOR_TASKS.length})`, `⬡ Dual-Track Scientific Tasks (${HARBOR_TASKS.length})`);
+    const bBtn = $('hbModeBenchBtn');
+    if (bBtn) bBtn.textContent = L(`🏛️ 来源 Benchmark 索引 (${HB_LIST.length})`, `🏛️ Source Benchmarks (${HB_LIST.length})`);
+    if ($('inspFootMeta')) $('inspFootMeta').textContent = L(`${D.sources.length} 文献 · ${HB_LIST.length} Benchmark`, `${D.sources.length} Refs · ${HB_LIST.length} Benchmarks`);
+    if ($('guideHbCnt')) $('guideHbCnt').textContent = String(HB_LIST.length);
+    const tCnt = {
+      all: HB_LIST.length,
+      harbor_native: HB_LIST.filter(h => h.tier === 'harbor_native').length,
+      harbor_adapter: HB_LIST.filter(h => h.tier === 'harbor_adapter').length,
+      adapter_candidate: HB_LIST.filter(h => h.tier === 'adapter_candidate').length
+    };
+    const tierLabelsBtn = {
+      all: L(`全部来源 (${tCnt.all})`, `All Sources (${tCnt.all})`),
+      harbor_native: L(`原生 Harbor 规范 (${tCnt.harbor_native})`, `Native Harbor (${tCnt.harbor_native})`),
+      harbor_adapter: L(`已转为 Harbor 规范 (${tCnt.harbor_adapter})`, `Converted to Harbor (${tCnt.harbor_adapter})`),
+      adapter_candidate: L(`尚未转为 Harbor 规范 (${tCnt.adapter_candidate})`, `Not Yet Harbor (${tCnt.adapter_candidate})`)
+    };
+    document.querySelectorAll('[data-hbtier]').forEach(b => {
+      if (tierLabelsBtn[b.dataset.hbtier]) b.textContent = tierLabelsBtn[b.dataset.hbtier];
+    });
+  })();
+
+  function renderHarborLib() {
+    const isTasks = hbModalMode === 'tasks';
+    $('hbModeTasksBtn').classList.toggle('active', isTasks);
+    $('hbModeBenchBtn').classList.toggle('active', !isTasks);
+    $('hbTasksFilterBar').classList.toggle('hidden', !isTasks);
+    $('hbBenchFilterBar').classList.toggle('hidden', isTasks);
+
+    if (isTasks) {
+      const kw = ($('hbTaskSearch')?.value || '').trim().toLowerCase();
+      const trackFilter = $('hbTaskTrackSel')?.value || 'all';
+      const srcFilter = $('hbTaskSourceSel')?.value || 'all';
+      const list = HARBOR_TASKS.filter(t => {
+        if (trackFilter !== 'all' && t.track !== trackFilter) return false;
+        if (srcFilter !== 'all' && t.source_benchmark !== srcFilter) return false;
+        if (!kw) return true;
+        return (t.task_id + ' ' + t.title_zh + ' ' + t.title_en + ' ' + t.summary_zh + ' ' + t.summary_en + ' ' + t.source_benchmark + ' ' + t.discipline + ' ' + (t.node_ids || []).join(' ')).toLowerCase().includes(kw);
+      });
+      const shown = list.slice(0, hbTaskPageLimit);
+      $('hbLibCount').textContent = L(`显示 ${shown.length} / ${list.length} 道任务`, `Showing ${shown.length} / ${list.length} tasks`);
+      $('hbLibList').innerHTML = (shown.length ? shown.map(t => {
+        const u = safeUrl(t.url);
+        const resStr = formatResourceHint(t.resource_hint);
+        return `<article class="lib-item" style="border-left:3px solid ${t.track === 'ai_track' ? 'var(--violet)' : 'var(--emerald)'};">
+          <div class="lib-item-top">
+            <div><span class="mono" style="font-size:11px;color:var(--accent);margin-right:8px;">${esc(t.task_id)}</span><b>${u ? `<a href="${u}" target="_blank" rel="noopener">${esc(IS_EN ? t.title_en : t.title_zh)} ↗</a>` : esc(IS_EN ? t.title_en : t.title_zh)}</b></div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <span class="pill emerald" style="font-size:10.5px;padding:1.5px 7px;">${L('来源：', 'From: ')}${esc(t.source_benchmark)}</span>
+              ${taskTrackPill(t)} ${taskStage(t)}
+              ${resStr ? `<span class="pill mono" style="font-size:10px;padding:1.5px 6px;">⚙️ ${esc(resStr)}</span>` : ''}
+            </div>
+          </div>
+          <p style="margin:5px 0 6px;font-size:12px;color:var(--text-2);line-height:1.65;">${renderSummaryHtml(IS_EN ? t.summary_en : t.summary_zh)}</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:11.5px;">
+            ${u ? `<a href="${u}" target="_blank" rel="noopener" style="font-weight:600;">🔗 ${L('查看固定 Commit 源码 ↗', 'Pinned Source ↗')}</a>` : ''}
+            <span style="color:var(--text-dim);">${L('挂载星图节点：', 'Mapped Nodes: ')}</span>
+            ${(t.node_ids && t.node_ids.length) ? t.node_ids.map(nid => {
+              const nd = nodeById(nid);
+              return `<button class="bid-tag" style="cursor:pointer;" data-hb-jump="${esc(nid)}">${esc(nid)}${nd ? ' · ' + esc(nd.short) : ''} ↗</button>`;
+            }).join('') : `<span class="pill amber" style="font-size:10px;padding:1px 6px;">${L('待映射', 'Unmapped')}</span>`}
+            ${(t.secondary_nodes && t.secondary_nodes.length) ? `<span style="color:var(--text-dim);margin-left:6px;">${L('关联参考（不计数）：', 'Ref (non-counting): ')}</span>` + t.secondary_nodes.map(s => `<button class="bid-tag" style="cursor:pointer;opacity:.85;" data-hb-jump="${esc(s.node_id)}" title="${esc(s.reason || '')}">${esc(s.node_id)} ↗</button>`).join('') : ''}
+          </div>
+        </article>`;
+      }).join('') : `<div class="notice">${L('没有符合筛选条件的 Harbor 任务。', 'No matching Harbor tasks found.')}</div>`)
+      + (list.length > hbTaskPageLimit ? `<div style="text-align:center;margin-top:12px;"><button class="icon-btn" id="hbLoadMoreBtn" style="padding:0 18px;">${L(`加载更多（剩余 ${list.length - hbTaskPageLimit} 道）`, `Load More (${list.length - hbTaskPageLimit} remaining)`)}</button></div>` : '');
+
+      const lm = $('hbLoadMoreBtn');
+      if (lm) lm.onclick = () => { hbTaskPageLimit += 80; renderHarborLib(); };
+    } else {
+      const kw = ($('hbLibSearch')?.value || '').trim().toLowerCase();
+      const list = HB_LIST.filter(h => {
+        if (hbTierFilter !== 'all' && h.tier !== hbTierFilter) return false;
+        if (!kw) return true;
+        return (h.id + ' ' + h.name + ' ' + h.tier_label + ' ' + h.nature + ' ' + h.scale + ' ' + h.license + ' ' + h.gated + ' ' + h.benchmark_version + ' ' + h.domains.join(' ') + ' ' + h.nodes.join(' ') + ' ' + h.evidence_note).toLowerCase().includes(kw);
+      });
+      $('hbLibCount').textContent = L(`显示 ${list.length} / ${HB_LIST.length}`, `Showing ${list.length} / ${HB_LIST.length}`);
+      $('hbLibList').innerHTML = list.map(h => {
+        const ht = HARBOR_TIER[h.tier] || HARBOR_TIER.harbor_native;
+        const u1 = safeUrl(h.url), u2 = safeUrl(h.paper_url);
+        const isNC = (h.license || '').includes('NC') || (h.license || '').includes('Noncommercial');
+        const isGated = (h.gated || '').startsWith('是') || (h.gated || '').startsWith('部分门控') || /^yes\b|^partially gated/i.test(h.gated || '');
+        const taskCnt = HARBOR_TASKS.filter(t => t.source_benchmark_id === h.id).length;
+        return `<article class="lib-item" style="border-left:3px solid ${themeCol(ht)};">
+          <div class="lib-item-top">
+            <div><span class="mono" style="font-size:11px;color:var(--accent);margin-right:8px;">${esc(h.id)}</span><b>${u1 ? `<a href="${u1}" target="_blank" rel="noopener">${esc(h.name)} ↗</a>` : esc(h.name)}</b></div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <span class="pill ${ht.pill}" style="font-size:10.5px;padding:1.5px 7px;">${esc(ht.label)}</span>
+              <span class="pill ${taskCnt ? 'emerald' : ''} mono" style="font-size:10.5px;padding:1.5px 7px;">${taskCnt ? L(`已挂载 ${taskCnt} 道候选任务`, `${taskCnt} Mounted Tasks`) : L('仅宏观生态参考 · 0 题', 'Macro Reference · 0 Tasks')}</span>
+              <span class="pill blue" style="font-size:10.5px;padding:1.5px 7px;">${esc(h.nature)}</span>
+              ${isNC ? `<span class="pill rose" style="font-size:10.5px;padding:1.5px 7px;">${L('非商业许可', 'Non-Commercial')}</span>` : ''}
+              ${isGated ? `<span class="pill amber" style="font-size:10.5px;padding:1.5px 7px;">${L('门控/条件访问', 'Gated Access')}</span>` : ''}
+            </div>
+          </div>
+          <p style="margin:6px 0 4px;"><strong>${L('规模：', 'Scale: ')}</strong>${esc(h.scale)} | <strong>${L('版本快照：', 'Version: ')}</strong>${esc(h.benchmark_version)} (${esc(h.harbor_version)})</p>
+          <p style="margin:4px 0;font-size:11.8px;color:var(--text-2);">
+            <strong>${L('许可与门控：', 'License & Gated: ')}</strong>${esc(h.license)} | ${L('门控：', 'Gated: ')}${esc(h.gated)}<br>
+            <strong>${L('实网核验与边界：', 'Verification & Scope: ')}</strong>${esc(h.evidence_note)}
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:7px;font-size:11.5px;">
+            ${u1 ? `<a href="${u1}" target="_blank" rel="noopener" style="font-weight:600;">${L('🔗 官方主入口 ↗', '🔗 Official Portal ↗')}</a>` : ''}
+            ${u2 ? `<a href="${u2}" target="_blank" rel="noopener" style="font-weight:600;color:var(--violet);">${L('📄 论文/文档 ↗', '📄 Paper / Docs ↗')}</a>` : ''}
+            <span style="color:var(--text-dim);">${L('映射节点：', 'Linked Nodes: ')}</span>
+            ${h.nodes.map(nid => {
+              const ed = EDGE_BY_KEY[h.id + '@' + nid];
+              return `<button class="bid-tag" style="cursor:pointer;" data-hb-jump="${esc(nid)}" title="${esc(ed ? ed.relation_type + ': ' + ed.coverage_limit : '')}">${esc(nid)} ↗</button>`;
+            }).join('')}
+          </div>
+        </article>`;
+      }).join('');
+    }
+    $('hbLibList').querySelectorAll('[data-hb-jump]').forEach(b => {
+      b.onclick = () => {
+        const nd = nodeById(b.dataset.hbJump);
+        if (!nd) return;
+        $('harborLibModal').close();
+        st.dom = nd.dom_id; st.trunk = nd.trunk || null; st.branch = null; st.showHarbor = true;
+        selectItem(nd, 'node', null, true);
+      };
+    });
+  }
+  function openTaskBoard() {
+    if (IS_EMBED && window.parent !== window) {
+      postToParent({ type: 'atlas:open-task-board' });
+      return;
+    }
+    window.location.assign(`./index.html${IS_EN ? '?lang=en' : ''}#harbor-tasks`);
+  }
+  $('harborLibBtn').onclick = openTaskBoard;
+  if ($('hbKpiCard')) $('hbKpiCard').onclick = openTaskBoard;
+  if ($('srcKpiCard')) $('srcKpiCard').onclick = () => { renderLibrary(''); $('libraryModal').showModal(); };
+  $('hbModeTasksBtn').onclick = () => { hbModalMode = 'tasks'; hbTaskPageLimit = 60; renderHarborLib(); };
+  $('hbModeBenchBtn').onclick = () => { hbModalMode = 'benchmarks'; renderHarborLib(); };
+  $('hbTaskSearch').addEventListener('input', () => { hbTaskPageLimit = 60; renderHarborLib(); });
+  if ($('hbTaskTrackSel')) $('hbTaskTrackSel').addEventListener('change', () => { hbTaskPageLimit = 60; renderHarborLib(); });
+  $('hbTaskSourceSel').addEventListener('change', () => { hbTaskPageLimit = 60; renderHarborLib(); });
+  $('hbLibSearch').addEventListener('input', renderHarborLib);
+  document.querySelectorAll('[data-hbtier]').forEach(b => {
+    b.onclick = () => {
+      hbTierFilter = b.dataset.hbtier;
+      document.querySelectorAll('[data-hbtier]').forEach(x => x.classList.toggle('active', x.dataset.hbtier === hbTierFilter));
+      renderHarborLib();
+    };
+  });
+  $('libraryBtn').onclick = () => { renderLibrary(''); $('libraryModal').showModal(); };
+  document.querySelectorAll('[data-close]').forEach(b => { b.onclick = () => $(b.dataset.close).close(); });
+
+  function renderLibrary(q) {
+    const kw = (q || '').trim().toLowerCase();
+    const list = D.sources.filter(s => !kw || (s.id + ' ' + s.name + ' ' + s.venue + ' ' + s.nodes + ' ' + s.note).toLowerCase().includes(kw));
+    $('libCount').textContent = L(`显示 ${list.length} / ${D.sources.length} 条来源记录`, `Showing ${list.length} / ${D.sources.length} references`);
+    $('libList').innerHTML = list.map(s => {
+      const u = safeUrl(s.url);
+      const dpCls = (s.verify_depth || '').startsWith('L3') ? 'emerald' : ((s.verify_depth || '').startsWith('L2') ? 'blue' : 'amber');
+      return `<article class="lib-item"><div class="lib-item-top"><div><span class="mono" style="font-size:11px;color:var(--accent);margin-right:8px;">${esc(s.id)}</span><b>${u ? `<a href="${u}" target="_blank" rel="noopener">${esc(s.name)} ↗</a>` : esc(s.name)}</b></div><div style="display:flex;gap:5px;flex-wrap:wrap;"><span class="pill" style="font-size:10.5px;padding:1.5px 7px;">${esc(s.pub_form || '')}</span><span class="pill" style="font-size:10.5px;padding:1.5px 7px;">${L('载体：', 'Host: ')}${esc(s.link_carrier || '')}</span><span class="pill ${dpCls}" style="font-size:10.5px;padding:1.5px 8px;">${esc(s.verify_depth || s.status)}</span></div></div><p>${esc(s.note)}</p><div style="font-size:11px;color:var(--text-dim);display:flex;gap:12px;flex-wrap:wrap;"><span>${esc(s.venue)} (${esc(s.year)})</span><span>${L('角色：', 'Role: ')}${esc(s.tier)}</span><span class="mono">${L('关联：', 'Nodes: ')}${esc(s.nodes)}</span></div></article>`;
+    }).join('');
+  }
+  $('libSearch').addEventListener('input', e => renderLibrary(e.target.value));
+
+  // Global Search across ALL 90 Nodes + All Papers + All 16 Platforms
+  const searchPool = [
+    ...ALL_NODES.map(n => ({
+      title: n.title,
+      sub: `${n.dom} · ${n.id} · ${(LAYER_STYLE[n.layer] || {}).short || n.layer} · ${tStatus(n.status)}`,
+      kw: `${n.id} ${n.orig_tg || ''} ${n.tg_id || ''} ${n.title} ${n.short} ${n.what} ${n.dom}`,
+      run: () => { st.dom = n.dom_id; st.trunk = n.trunk || null; st.branch = null; selectItem(n, 'node', null, true); }
+    })),
+    ...D.platforms16.map(pl => ({
+      title: pl.name, sub: `${L('科学评测平台', 'Eval Platform')} · ${pl.type}`, kw: `${pl.id} ${pl.name} ${pl.desc}`,
+      run: () => { st.dom = null; st.trunk = null; st.branch = null; st.showHarbor = true; selectItem(pl, 'platform', null, true); }
+    })),
+    ...HB_LIST.map(hb => ({
+      title: `${hb.name} [${hb.id}]`, sub: `⬡ ${hb.tier_label} · ${hb.nature} · ${hb.domains.join('/')}`,
+      kw: `${hb.id} ${hb.name} ${hb.tier_label} ${hb.nature} ${hb.scale} ${hb.domains.join(' ')} ${hb.nodes.join(' ')} ${hb.evidence_note}`,
+      run: () => {
+        const firstNd = nodeById(hb.nodes[0]);
+        if (firstNd) { st.dom = firstNd.dom_id; st.trunk = firstNd.trunk || null; st.branch = null; st.showHarbor = true; selectItem(hb, 'ext_bench', firstNd, true); }
+        else { st.dom = null; st.trunk = null; st.branch = null; st.showHarbor = true; selectItem(hb, 'ext_bench', null, true); }
+      }
+    }))
+  ];
+  ALL_NODES.forEach(n => {
+    (n.papers || []).forEach(p => searchPool.push({
+      title: p.name, sub: `📄 ${p.venue} · ${n.dom} · ${n.short}`, kw: `${p.name} ${p.venue} ${p.summary} ${n.id}`,
+      run: () => { st.dom = n.dom_id; st.trunk = n.trunk || null; st.branch = null; st.showPaper = true; selectItem(p, 'paper', n, true); }
+    }));
+  });
+
+  $('search').addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase(), drop = $('searchDrop');
+    if (!q) { drop.classList.add('hidden'); return; }
+    const hits = searchPool.filter(x => x.kw.toLowerCase().includes(q)).slice(0, 18);
+    drop.innerHTML = hits.length
+      ? hits.map((h, i) => `<button class="s-item" data-idx="${i}"><div class="s-item-top">${esc(h.title)}</div><div class="s-item-sub">${esc(h.sub)}</div></button>`).join('')
+      : `<div style="padding:14px;color:var(--text-muted);text-align:center;">${L('未找到匹配项', 'No matching results')}</div>`;
+    drop.classList.remove('hidden');
+    drop.querySelectorAll('[data-idx]').forEach(b => { b.onclick = () => { hits[+b.dataset.idx].run(); drop.classList.add('hidden'); e.target.value = ''; }; });
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.search-box')) $('searchDrop').classList.add('hidden'); });
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && !['search', 'libSearch', 'hbLibSearch'].includes(document.activeElement?.id)) { e.preventDefault(); $('search').focus(); }
+    else if (e.key === 'Escape') { $('searchDrop').classList.add('hidden'); $('search').blur(); }
+  });
+
+  function handleResize() {
+    const rect = $('canvasWrap').getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const refit = Math.abs(W - rect.width) > 1 || Math.abs(H - rect.height) > 1;
+    W = rect.width; H = rect.height;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    if (refit) computeBoundsAndFit(true);
+    markDirty();
+  }
+
+  let rafId = null;
+  let lastStarDraw = 0;
+  function tick(ts) {
+    rafId = null;
+    if (!atlasVisible || document.hidden) return;
+    st.time = ts * 0.001;
+    let needsDraw = sceneDirty;
+
+    if (physicsEnergy > 0.015) {
+      const mv = stepPhysics(0.26 * physicsEnergy);
+      halos.forEach(h => { if (h.trackNode) { h.x = h.trackNode.x; h.y = h.trackNode.y; } });
+      nodes.forEach(n => { if (n.kind !== 'root') n.angle = Math.atan2(n.y, n.x); });
+      if (!draggedNode) physicsEnergy *= (mv < 0.15 ? 0.84 : 0.94);
+      needsDraw = true;
+    }
+
+    const dx = st.tCam.x - st.cam.x, dy = st.tCam.y - st.cam.y, dz = st.tCam.z - st.cam.z;
+    const camMoving = Math.abs(dx) > 0.08 || Math.abs(dy) > 0.08 || Math.abs(dz) > 0.0005;
+    if (camMoving) {
+      st.cam.x += dx * 0.14;
+      st.cam.y += dy * 0.14;
+      st.cam.z += dz * 0.14;
+      needsDraw = true;
+    } else if (dx !== 0 || dy !== 0 || dz !== 0) {
+      st.cam.x = st.tCam.x; st.cam.y = st.tCam.y; st.cam.z = st.tCam.z;
+      needsDraw = true;
+    }
+
+    // In dark mode when idle, throttle twinkling background to ~15 FPS; in light mode, 0 FPS when idle!
+    if (!needsDraw && !st.light && (ts - lastStarDraw) >= 66) {
+      needsDraw = true;
+    }
+
+    if (needsDraw) {
+      sceneDirty = false;
+      lastStarDraw = ts;
+      drawScene();
+    }
+
+    if (physicsEnergy > 0.015 || camMoving || !st.light || sceneDirty) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function ensureLoop() {
+    if (!rafId && atlasVisible && !document.hidden) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && atlasVisible) { markDirty(); ensureLoop(); }
+  });
+
+  function syncSubmissionsList(items) {
+    if (!Array.isArray(items)) return;
+    Object.keys(SUBMISSIONS_BY_NODE).forEach(k => delete SUBMISSIONS_BY_NODE[k]);
+    AUDIT_BY_TASK.clear();
+    items.filter(item => item && !item.is_demo && item.node_id).forEach(rawItem => {
+      const item = Object.assign({}, rawItem, {
+        report_published: rawItem.report_published === true || rawItem.quality_report?.published === true,
+        report_updated_at: rawItem.report_updated_at || rawItem.quality_report?.updated_at || rawItem.quality_report?.published_at || ''
+      });
+      if (item.report_published && item.task_uid && item.revision_id) {
+        if (!AUDIT_BY_TASK.has(item.task_uid)) AUDIT_BY_TASK.set(item.task_uid, []);
+        AUDIT_BY_TASK.get(item.task_uid).push(item);
+      }
+      if (!SUBMISSIONS_BY_NODE[item.node_id]) SUBMISSIONS_BY_NODE[item.node_id] = [];
+      SUBMISSIONS_BY_NODE[item.node_id].push(item);
+    });
+    for (const reports of AUDIT_BY_TASK.values()) {
+      reports.sort((left, right) => right.report_updated_at.localeCompare(left.report_updated_at)
+        || right.revision_id.localeCompare(left.revision_id));
+    }
+    if (st.selType === 'node' && st.sel) renderInspector();
+    if ($('harborLibModal').open) renderHarborLib();
+  }
+  subsPromise.then(d => {
+    if (d && Array.isArray(d.items) && !Object.keys(SUBMISSIONS_BY_NODE).length) {
+      syncSubmissionsList(d.items);
+    }
+  });
+
+  window.addEventListener('message', e => {
+    if (window.location.origin !== 'null' && e.origin !== window.location.origin) return;
+    const msg = e.data;
+    if (!msg || typeof msg !== 'object' || typeof msg.type !== 'string') return;
+    if (msg.type === 'scimodel:set-theme') {
+      applyAtlasTheme(msg.theme === 'light', false);
+    } else if (msg.type === 'scimodel:set-lang' && (msg.lang === 'zh' || msg.lang === 'en')) {
+      switchAtlasLang(msg.lang, false);
+    } else if (msg.type === 'scimodel:set-visible') {
+      atlasVisible = Boolean(msg.visible);
+      if (atlasVisible) { markDirty(); ensureLoop(); }
+    } else if (msg.type === 'scimodel:focus-node' && msg.nodeId) {
+      const nd = nodeById(msg.nodeId);
+      if (nd) {
+        st.dom = nd.dom_id; st.trunk = nd.trunk || null; st.branch = null;
+        selectItem(nd, 'node', null, true);
+      }
+    } else if (msg.type === 'scimodel:submissions-sync' && Array.isArray(msg.items)) {
+      syncSubmissionsList(msg.items);
+    } else if (msg.type === 'scimodel:open-harbor-tasks') {
+      openTaskBoard();
+    }
+  });
+
+  // Restore saved theme immediately (prevents dark flash in light mode)
+  try {
+    const savedTheme = localStorage.getItem('scimodel_theme');
+    if (savedTheme === 'light') {
+      st.light = true;
+      document.documentElement.classList.add('light');
+      document.body.classList.add('light');
+      $('themeBtn').textContent = L('🌙 深色', '🌙 Dark');
+    } else {
+      $('themeBtn').textContent = L('☀️ 浅色', '☀️ Light');
+    }
+  } catch (_) {}
+
+  // Bind standalone language toggle & apply static English UI labels if IS_EN
+  const langBtn = $('langBtn');
+  if (langBtn) {
+    langBtn.textContent = IS_EN ? '🌐 中文' : '🌐 EN';
+    langBtn.title = IS_EN ? '切换为中文' : 'Switch to English';
+    langBtn.onclick = () => switchAtlasLang(IS_EN ? 'zh' : 'en', true);
+  }
+  if (IS_EN) {
+    document.title = 'AI4Sci Atlas v0.1 — Interactive Scientific Problem Star Map';
+    const bSmall = document.querySelector('.brand-text small');
+    if (bSmall) bSmall.textContent = `7 Disciplines · ${ALL_NODES.length} Nodes · ${Object.keys(D.records || {}).length} Questions`;
+    $('search').placeholder = 'Search problems, papers, Harbor Benchmarks…';
+    $('togglePanelsBtn').textContent = '⛶ Full';
+    $('exportBtn').textContent = '📷 Export';
+    $('guideBtn').textContent = 'ℹ️ Guide';
+    $('backUpBtn').textContent = '↑ Up One Level';
+    $('toggleRightChip').textContent = 'Panel ⇄';
+    $('layerPaperBtn').textContent = '📄 Papers';
+    $('layerHarborBtn').textContent = '⬡ Harbor / Bench';
+    const kpiSmalls = document.querySelectorAll('.kpi-card small');
+    if (kpiSmalls[0]) kpiSmalls[0].textContent = 'Scientific Harbor Tasks';
+    if (kpiSmalls[1]) kpiSmalls[1].textContent = 'Verified References';
+    $('authorityBtn').innerHTML = '<span>🏛️ Authoritative Sources</span><span class="mono" style="color:var(--accent);">55 ↗</span>';
+    $('harborLibBtn').innerHTML = `<span>⬡ Dual-Track Harbor Tasks</span><span class="mono" id="hbBtnCnt" style="color:var(--emerald);">${HARBOR_TASKS.length || HB_LIST.length} ↗</span>`;
+    $('libraryBtn').innerHTML = `<span>📚 Literature Library</span><span class="mono" id="libBtnCnt">${D.sources.length} ↗</span>`;
+    const stHint = document.querySelector('.stage-hint');
+    if (stHint) stHint.textContent = 'Click nodes to drill down · Drag to repel neighbors · Scroll to zoom · Press / to search';
+    const inspFoot = document.querySelector('.insp-foot');
+    if (inspFoot) inspFoot.innerHTML = `<span>AtlasBench² v0.1 · 55 Authoritative Reports</span><span class="mono">${D.sources.length} Refs · ${HB_LIST.length} Benchmarks</span>`;
+    document.querySelectorAll('[data-close]').forEach(b => { b.textContent = 'Close ×'; });
+
+    const recTotalEn = Object.keys(D.records || {}).length;
+    // Translate Guide Modal
+    const gH2 = document.querySelector('#guideModal h2');
+    if (gH2) gH2.textContent = 'AtlasBench² Scientific Atlas — Guide & Methodology';
+    const gBody = document.querySelector('#guideModal .modal-body');
+    if (gBody) gBody.innerHTML = `
+      <h3>01 / Authoritative Sources: 55 Global Scientific Reports &amp; Problem Lists</h3>
+      <p>This Atlas curates <strong>${recTotalEn} frontier scientific questions</strong> from 55 authoritative international and national reports, mapped cleanly onto 7 disciplines, 23 subfields, and ${ALL_NODES.length} terminal nodes across global grand challenges (<em>Science</em> 125, NAE, Millennium Prize), CAST/NSFC guides, AI4Sci strategy reports (DOE, <em>Cell</em>, <em>Nature</em>), decadal surveys (EMBL, NIH BRAIN, NASEM, IPCC), and open scientific benchmarks.<br>
+      Click "🏛️ Authoritative Sources" in the left sidebar to browse all 55 reports and jump directly to each mapped Atlas node.</p>
+      <h3>02 / Unified 3-Level Hierarchy &amp; Dual-Track Admission</h3>
+      <ul><li><strong>L1</strong> The 7 disciplines are defined by fundamental objects of study and disciplinary paradigms.</li><li><strong>L2</strong> The 23 subfields follow established objects of study or core research directions within each discipline. Every discipline uses the same three levels.</li><li><strong>L3</strong> The 90 terminal nodes are specific scientific questions on which AI research progress can be assessed independently. Each node defines its object of study, core objective, and breakthrough criteria, with papers and benchmarks as evidence.</li></ul>
+      <p>Tasks in AI Track (model development) and Science Track (scientific workflows) are selected in batches based on scientific value, reproducibility and budget. Selected versions are frozen, executed and reviewed.</p>
+      <h3>03 / AI research progress</h3>
+      <p><strong>Breakthrough:</strong> verified advance on the defined core objective. <strong>In progress:</strong> research on a specific subproblem; see the evidence for scope. <strong>No breakthrough:</strong> primarily supporting work or insufficient evidence on the core question. Paper counts do not determine these labels.</p>
+    `;
+
+    // Translate Authority, Harbor & Library modal headers/filters
+    const aH2 = document.querySelector('#authorityModal h2');
+    if (aH2) aH2.textContent = `Authoritative Scientific Problem Sources (55 Reports · ${recTotalEn} Questions)`;
+    const aNot = document.querySelector('#authorityModal .notice');
+    if (aNot) aNot.textContent = `🏛️ All ${ALL_NODES.length} Atlas terminal nodes are curated bottom-up from these 55 authoritative international/national challenge lists, decadal surveys, and open Benchmarks. Every question maps directly to its corresponding Atlas node.`;
+    const aMap = { all: 'All (55)', global: 'Global Lists', china: 'CAST / NSFC', ai4sci: 'AI4Sci Reports', decadal: 'Decadal Surveys', bench: 'Open Benchmarks' };
+    document.querySelectorAll('[data-authcat]').forEach(b => { if (aMap[b.dataset.authcat]) b.textContent = aMap[b.dataset.authcat]; });
+    $('authSearch').placeholder = 'Search reports, institutions, or question keywords (e.g., prime, protein, climate)…';
+
+    const hH2 = document.querySelector('#harborLibModal h2');
+    if (hH2) hH2.textContent = `Dual-Track Scientific Harbor Candidates (${HARBOR_TASKS.length}) & Benchmarks (${HB_LIST.length})`;
+    if ($('hbModeBenchBtn')) $('hbModeBenchBtn').textContent = `🏛️ Source Benchmarks (${HB_LIST.length})`;
+    if ($('hbTaskSearch')) $('hbTaskSearch').placeholder = 'Search task_id, title, source Benchmark, or node ID (e.g., LF-BIO-08)…';
+    if ($('hbTaskTrackSel') && $('hbTaskTrackSel').options.length >= 3) {
+      $('hbTaskTrackSel').options[0].textContent = 'All Tracks (Dual-Track)';
+      $('hbTaskTrackSel').options[1].textContent = '🧠 AI Track (Model R&D)';
+      $('hbTaskTrackSel').options[2].textContent = '🔬 Science Track (Workflows)';
+    }
+    if ($('hbTaskSourceSel') && $('hbTaskSourceSel').options[0]) $('hbTaskSourceSel').options[0].textContent = 'All Source Benchmarks';
+    const hMap = {
+      all: `All Sources (${HB_LIST.length})`,
+      harbor_native: `Native Harbor (${HB_LIST.filter(h => h.tier === 'harbor_native').length})`,
+      harbor_adapter: `Converted to Harbor (${HB_LIST.filter(h => h.tier === 'harbor_adapter').length})`,
+      adapter_candidate: `Not Yet Harbor (${HB_LIST.filter(h => h.tier === 'adapter_candidate').length})`
+    };
+    document.querySelectorAll('[data-hbtier]').forEach(b => { if (hMap[b.dataset.hbtier]) b.textContent = hMap[b.dataset.hbtier]; });
+    $('hbLibSearch').placeholder = 'Search benchmark name, license, discipline, or node ID…';
+
+    const lH2 = document.querySelector('#libraryModal h2');
+    if (lH2) lH2.textContent = `Verified Literature & Official Sources (${D.sources.length})`;
+    $('libSearch').placeholder = 'Search paper title, venue, node ID, or notes…';
+  }
+
+  // Restore saved navigation view after seamless language switch
+  try {
+    const savedNav = sessionStorage.getItem('scimodel_atlas_nav');
+    if (savedNav) {
+      sessionStorage.removeItem('scimodel_atlas_nav');
+      const nav = JSON.parse(savedNav);
+      if (nav.dom) st.dom = nav.dom;
+      if (nav.collapsedDom) st.collapsedDom = nav.collapsedDom;
+      if (nav.trunk) st.trunk = nav.trunk;
+      if (nav.branch) st.branch = nav.branch;
+      if (nav.selId && nav.selType === 'node') {
+        const nd = nodeById(nav.selId);
+        if (nd) { st.sel = nd; st.selType = 'node'; }
+      } else if (nav.selId && nav.selType === 'domain') {
+        st.sel = domById(nav.selId); st.selType = 'domain';
+      } else if (nav.selId && nav.selType === 'trunk') {
+        st.sel = trunkById(nav.selId); st.selType = 'trunk';
+      }
+    }
+  } catch (_) {}
+
+  // Allow clicking backdrop to close any modal dialog
+  document.querySelectorAll('dialog.modal').forEach(dlg => {
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  });
+
+  makeBgStars();
+  new ResizeObserver(handleResize).observe($('canvasWrap'));
+  handleResize();
+  updateAll(true);
+  computeBoundsAndFit(true);
+  markDirty();
+  ensureLoop();
+  if (IS_EMBED && window.parent !== window) {
+    postToParent({ type: 'atlas:ready' });
+  } else if (/^#(harbor-tasks|tasks)(?:[/?]|$)/.test(window.location.hash)) {
+    window.location.assign(`./index.html${IS_EN ? '?lang=en' : ''}${window.location.hash}`);
+  }
+})();
+</script>
+</body>
+</html>
