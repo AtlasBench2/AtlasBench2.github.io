@@ -23,8 +23,24 @@
     return typeof value === 'string' ? value.trim() : '';
   }
 
+  const HAN_RE = /\p{Script=Han}/u;
+  // Upstream placeholder names such as "Task 12", "task_012", "node: Task-7", or "科学方向 · task_012".
+  const PLACEHOLDER_TASK_RE = /(?:^|[:：|/–—·]\s*)task(?=[\s_-]+\d)/i;
+
+  function readableTitle(value, lang) {
+    const title = text(value);
+    if (!title || PLACEHOLDER_TASK_RE.test(title)) return '';
+    if (lang === 'en') return HAN_RE.test(title) ? '' : title;
+    return HAN_RE.test(title) ? title : '';
+  }
+
   function taskTitle(task, lang) {
-    return text(lang === 'en' ? task.title_en : task.title_zh) || text(task.title_en) || text(task.title_zh) || text(task.task_id);
+    const en = lang === 'en';
+    const title = readableTitle(en ? task.title_en : task.title_zh, en ? 'en' : 'zh');
+    if (title) return title;
+    const id = text(task.id);
+    if (id) return (en ? 'Task ' : '任务 ') + id;
+    return en ? 'Task' : '任务';
   }
 
   // Shared by the task detail view and the Atlas source and task cards.

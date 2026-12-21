@@ -574,13 +574,17 @@
           </div>` : ''}
           <div class="task-board-filters">
             <input class="input" id="taskBoardQuery" type="search" value="${esc(filters.query)}" placeholder="${esc(T('taskBoardSearchPh'))}" aria-label="${esc(T('taskBoardSearchPh'))}" />
-            <select class="input" id="taskBoardTrack" aria-label="${esc(T('taskBoardTrack'))}">
+            <select class="input" id="taskBoardTrack" aria-label="${esc(T('taskBoardTrack'))}" aria-describedby="taskBoardTrackNotes">
               <option value="all">${esc(T('taskBoardAllTracks'))}</option>
               <option value="science_track" ${filters.track === 'science_track' ? 'selected' : ''}>${esc(T('taskBoardScienceTrack'))}</option>
               <option value="ai_track" ${filters.track === 'ai_track' ? 'selected' : ''}>${esc(T('taskBoardAiTrack'))}</option>
             </select>
             <select class="input" id="taskBoardSource" aria-label="${esc(T('taskBoardSource'))}"><option value="all">${esc(T('taskBoardAllSources'))}</option>${sourceOptions}</select>
           </div>
+          <p class="task-board-track-notes" id="taskBoardTrackNotes">
+            <span><b>${esc(T('taskBoardScienceTrack'))}</b> ${esc(T('taskBoardTrackNoteScience'))}</span>
+            <span><b>${esc(T('taskBoardAiTrack'))}</b> ${esc(T('taskBoardTrackNoteAi'))}</span>
+          </p>
           <div class="task-board-disciplines" id="taskBoardDisciplines"></div>
         </section>
         <div class="task-board-toolbar">
@@ -1231,7 +1235,7 @@
         <section class="home-hero">
           <div class="container home-layout">
             <div class="home-intro">
-              <div class="home-kicker">Benchmark the benchmarks</div>
+              <div class="home-kicker">AI4Sci</div>
               <h1 id="homeTitle">${esc(T('homeTitle'))}</h1>
               <p class="home-mission">${esc(T('homeMission'))}</p>
               <div class="home-actions">

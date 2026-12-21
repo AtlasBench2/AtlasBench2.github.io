@@ -126,6 +126,8 @@
       taskBoardOpenNode: '在星图中查看',
       taskBoardAiTrack: '科学模型研发',
       taskBoardScienceTrack: '科研工作流',
+      taskBoardTrackNoteScience: '评估 AI 完成数据分析、实验、模拟或复现等科研步骤的能力。',
+      taskBoardTrackNoteAi: '评估 AI 为具体科学问题开发、改进或验证模型的能力。',
       demoExamples: '查看示例',
       demoExample: '演示',
       reportFixedVersion: '固定版本',
@@ -559,8 +561,10 @@
       taskBoardGpu: 'GPU',
       taskBoardStorage: 'Storage',
       taskBoardOpenNode: 'View in Atlas',
-      taskBoardAiTrack: 'Model development',
-      taskBoardScienceTrack: 'Research workflows',
+      taskBoardAiTrack: 'Scientific Model R&D',
+      taskBoardScienceTrack: 'Scientific Workflows',
+      taskBoardTrackNoteScience: 'Assesses how well AI performs research steps such as data analysis, experiments, simulation or reproduction.',
+      taskBoardTrackNoteAi: 'Assesses how well AI develops, improves or validates models for specific scientific problems.',
       demoExamples: 'View examples',
       demoExample: 'Demo',
       reportFixedVersion: 'Fixed version',
@@ -902,8 +906,8 @@
   };
 
   Object.assign(DICT.zh, {
-    homeTitle: 'AI 如何解决你领域的科学问题？',
-    homeMission: '探索你熟悉的研究方向，查看已有的公开评测任务，体验专家如何判断一份证据。',
+    homeTitle: '面向科学研究的 AI 评测',
+    homeMission: '按学科探索科学问题和公开评测任务，通过示例体验专家如何判断证据。',
     homeExploreProblems: '探索科学问题',
     homeViewCase: '看虚构案例',
     homeProblemHint: '按学科找问题',
@@ -980,8 +984,8 @@
   });
 
   Object.assign(DICT.en, {
-    homeTitle: 'How can AI solve scientific problems in your field?',
-    homeMission: 'Explore research questions in your field, find public benchmark tasks, and try judging an example.',
+    homeTitle: 'Evaluating AI for Scientific Research',
+    homeMission: 'Explore scientific questions and public benchmark tasks by discipline, and see how experts judge evidence through examples.',
     homeExploreProblems: 'Explore scientific problems',
     homeViewCase: 'View a fictional case',
     homeProblemHint: 'Find problems by discipline',

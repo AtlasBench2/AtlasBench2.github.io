@@ -17,13 +17,13 @@
     },
     {
       "path": "assets/app.js",
-      "bytes": 145069,
-      "sha256": "943d5d511cca9e48a10c4ce711d44be9c69e038c34a10528093cefd4b3ae43e1"
+      "bytes": 145377,
+      "sha256": "64c48270ff3e74e87c8cedacfbf3e599f0590de5e07c09f22a9a6ae5a8180359"
     },
     {
       "path": "assets/i18n.js",
-      "bytes": 62764,
-      "sha256": "ac5f6809b2e43de8e8728e8afba1517c641460ea04ed5181735dc4b1c14ecd42"
+      "bytes": 63251,
+      "sha256": "6b83d780723b2cd6f8bf3680d7931958246847aab26199aa65faa4925910fe4c"
     },
     {
       "path": "assets/reports.js",
@@ -32,13 +32,13 @@
     },
     {
       "path": "assets/style.css",
-      "bytes": 53920,
-      "sha256": "3a1b295de8b7a5be739873cb36f5bff10af6de2f00842ca2212e56e183ea5d95"
+      "bytes": 54222,
+      "sha256": "1b26750489368ceadcec60fb4786b03b22e05e0422493d167838c5f1176568aa"
     },
     {
       "path": "assets/task_catalog.js",
-      "bytes": 7391,
-      "sha256": "6265101067016e38baf79adb6be466f56d2411b5f686d2c0707dd85a5bb82f70"
+      "bytes": 7991,
+      "sha256": "099a62707086efe5ed2221f5a9446fcd53648be08e463aedebbdaefa0e3fdd66"
     },
     {
       "path": "atlas.html",
