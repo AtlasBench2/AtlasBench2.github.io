@@ -384,6 +384,21 @@
     word-break: break-all;
   }
   .ev-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 9px; font-size: 12px; font-weight: 600; color: var(--blue); }
+  .task-entry { display: grid; gap: 9px; }
+  .task-entry > a {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    min-height: 42px; padding: 9px 13px; border-radius: 8px; font-weight: 700;
+    color: var(--surface-solid); background: var(--accent);
+  }
+  body.light .task-entry > a { background: var(--blue); }
+  .task-entry > a:hover { text-decoration: none; box-shadow: var(--shadow-sm); }
+  .task-entry-meta, .task-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+  .task-entry-meta { justify-content: space-between; color: var(--text-muted); font-size: 12px; }
+  .task-entry-meta button, .task-actions a { color: var(--blue); font-weight: 600; }
+  .task-entry-meta button:hover { text-decoration: underline; }
+  .task-actions { font-size: 12.5px; margin-top: 10px; }
+  .task-actions .ev-link { margin-top: 0; color: var(--text-muted); font-weight: 500; }
+  .ev-card.harbor, .lib-item { overflow-wrap: anywhere; }
   .ev-bids { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
   .bid-tag { font-family: var(--font-mono); font-size: 10.5px; padding: 2px 7px; border-radius: 5px; background: var(--violet-soft); color: var(--violet); border: 1px solid rgba(192,132,252,0.28); }
 
@@ -410,6 +425,8 @@
   .raw-card .rmeta { font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin-bottom: 5px; }
   .raw-card .rq { font-size: 13px; color: var(--text); line-height: 1.6; }
   .raw-card .rsrc { font-size: 11.5px; color: var(--text-muted); margin-top: 6px; }
+  details.fold.citation { overflow-wrap: anywhere; line-height: 1.55; }
+  details.fold.citation a { font-weight: 600; color: var(--accent); }
   details.fold { margin-top: 8px; }
   details.fold summary { cursor: pointer; font-size: 12px; font-weight: 600; color: var(--accent); }
   details.fold p { margin-top: 6px; font-size: 12px; color: var(--text-2); }
@@ -483,6 +500,8 @@
     #togglePanelsBtn { display: none; }
     .mobile-nav { display: inline-flex; }
     .inspector { overflow-y: auto; }
+    #closeInspector { position: absolute; top: 7px; right: 8px; padding: 0; width: 34px; justify-content: center; font-size: 19px; }
+    .insp-head { padding-right: 48px; }
     .sidebar { position: fixed; top: var(--header-h); left: 0; bottom: 0; width: 278px; z-index: 25; transform: translateX(-100%); transition: transform 0.24s; }
     .sidebar.mobile-open { transform: translateX(0); box-shadow: var(--shadow-lg); }
     .inspector { position: fixed; top: var(--header-h); right: 0; bottom: 0; width: min(395px, 94vw); z-index: 25; transform: translateX(100%); transition: transform 0.24s; }
@@ -500,7 +519,7 @@
       <div class="brand-mark">✦</div>
       <div class="brand-text">
         <b>AtlasBench² <span class="ver-pill">v0.1</span></b>
-        <small>7学科 · 23子领域 · 90节点 · 444原题</small>
+        <small>7学科 · 23子领域 · 90节点 · 444主题</small>
       </div>
     </div>
 
@@ -534,11 +553,11 @@
       <div class="sidebar-foot">
         <div class="eyebrow">AUTHORITY &amp; BENCHMARKS</div>
         <div class="kpi-row">
-          <div class="kpi-card" id="hbKpiCard" style="cursor:pointer;" title="点击浏览全部已挂载的双轨科学 Harbor 任务"><strong id="hbTotalKpi">—</strong><small>Harbor 科学任务</small></div>
+          <button class="kpi-card" id="hbKpiCard" style="text-align:left"><strong id="hbTotalKpi">—</strong><small>收录任务</small></button>
           <div class="kpi-card" id="srcKpiCard" style="cursor:pointer;" title="点击浏览全学科文献总库"><strong id="srcTotalKpi">123</strong><small>去重文献来源</small></div>
         </div>
-        <button class="lib-btn" id="authorityBtn" style="margin-bottom:6px;border-color:rgba(56,189,248,0.42);"><span>🏛️ 权威科学报告与来源</span><span class="mono" style="color:var(--accent);">55 份 ↗</span></button>
-        <button class="lib-btn" id="harborLibBtn" style="margin-bottom:6px;border-color:rgba(45,212,191,0.38);"><span>⬡ 双轨 Harbor 科学任务</span><span class="mono" id="hbBtnCnt" style="color:var(--emerald);">—</span></button>
+        <button class="lib-btn" id="authorityBtn" style="margin-bottom:6px;border-color:rgba(56,189,248,0.42);"><span>🏛️ 研究主题与出处</span><span class="mono" style="color:var(--accent);">55 组 ↗</span></button>
+        <button class="lib-btn" id="harborLibBtn" style="margin-bottom:6px;border-color:rgba(45,212,191,0.38);"><span>⬡ 浏览全部评测任务</span><span class="mono" id="hbBtnCnt" style="color:var(--emerald);">—</span></button>
         <button class="lib-btn" id="libraryBtn"><span>📚 全学科文献总库</span><span class="mono" id="libBtnCnt">123 ↗</span></button>
       </div>
     </aside>
@@ -548,7 +567,7 @@
         <div class="stage-title-wrap">
           <div class="eyebrow" id="crumb">LEVEL 0 · ALL 7 DISCIPLINES (90 NODES)</div>
           <h1 id="stageTitle">AI4Sci 全学科科学问题星图</h1>
-          <p id="stageSub">汇聚 55 份权威科学报告与问题清单（444 题 → 90 节点）</p>
+          <p id="stageSub">55 组来源（444 个主题 → 90 节点）</p>
           <div class="stage-btn-row">
             <button class="back-btn hidden" id="backUpBtn">↑ 返回上一级</button>
           </div>
@@ -586,12 +605,13 @@
     </main>
 
     <aside class="inspector" id="inspector">
+      <button class="icon-btn mobile-nav" id="closeInspector" aria-label="关闭详情">×</button>
       <div class="insp-head" id="inspHead"></div>
       <div class="insp-tabs" id="inspTabs"></div>
       <div class="insp-body" id="inspBody"></div>
       <div class="insp-foot">
-        <span>AtlasBench² v0.1 · 55 份权威报告溯源</span>
-        <span class="mono" id="inspFootMeta">123 文献 · 24 Benchmark</span>
+        <span>AtlasBench² v0.1 · 55 组来源</span>
+        <span class="mono" id="inspFootMeta">123 文献 · 23 Benchmark</span>
       </div>
     </aside>
   </div>
@@ -608,9 +628,8 @@
       <button class="icon-btn" data-close="guideModal">关闭 ×</button>
     </div>
     <div class="modal-body">
-      <h3>01 / 问题来源：55 份全球权威科学报告与问题清单</h3>
-      <p>本星图系统汇集并筛选出来自全球顶尖科研机构与学术组织的 <strong>444 条核心前沿原题</strong>，全部映射至统一三层架构下的 7 大学科、23 个子领域与 90 个终端节点，涵盖全球综合科学难题榜单（<em>Science</em> 125、NAE、千禧年难题）、中国科协 CAST 与 NSFC 指南、AI4Sci 战略报告（DOE、<em>Cell</em>、<em>Nature</em> 等）、学科十年规划（EMBL、NIH BRAIN、NASEM、IPCC）以及国际开源科学 Benchmark。<br>
-      可在左侧栏点击「🏛️ 权威科学报告与来源」浏览全部 55 份报告并直达对应星图节点。</p>
+      <h3>01 / 研究主题与出处</h3>
+      <p>星图团队参考科学问题清单、学科规划、战略报告和评测基准，从 55 组来源中归纳出 <strong>444 个研究主题</strong>，并将它们映射到 90 个节点。可从左侧「研究主题与出处」查看每个主题的来源和对应节点。</p>
       <h3>02 / 统一三层架构与双轨科学任务准入</h3>
       <ul><li><strong>L1</strong> 按基础科学研究对象与学科范式划分 7 个一级学科。</li><li><strong>L2</strong> 按各学科内稳定的研究对象或核心主干方向划分 23 个二级子领域，全学科统一采用三层架构。</li><li><strong>L3</strong> 按能够独立判断 AI 研究进展的具体科学问题划分 90 个终端节点。每个节点明确研究对象、核心目标与突破判据，相关论文和评测基准作为判断依据。</li></ul>
       <p>科学任务分为 AI Track（科学模型研发）与 Science Track（科研工作流）。候选任务按科学价值、可复现性和计算预算分批入选，入选后冻结版本、实跑并评审。</p>
@@ -626,21 +645,21 @@
     <div class="modal-head">
       <div>
         <div class="eyebrow">AUTHORITATIVE REPORTS &amp; GRAND CHALLENGES REGISTRY</div>
-        <h2>权威科学报告与问题来源（55 份报告 · 444 条入图原题）</h2>
+        <h2>研究主题与出处（55 组来源 · 444 个主题）</h2>
       </div>
       <button class="icon-btn" data-close="authorityModal">关闭 ×</button>
     </div>
     <div class="modal-body">
-      <div class="notice" style="margin-bottom:12px;">🏛️ 星图全部 90 个终端节点均自下而上归并自以下 55 份国际/国内权威科学问题清单、机构十年规划与公认开源 Benchmark（每条原题均已精确映射至对应星图节点，点击右侧标签即可直接定位）。</div>
+      <div class="notice" style="margin-bottom:12px;">星图团队撰写了主题概述并将其映射到节点。展开书目信息可查看出处和许可范围，点击右侧标签可定位节点。</div>
       <div class="lib-filter-bar">
         <button class="icon-btn active" data-authcat="all">全部 (55)</button>
         <button class="icon-btn" data-authcat="global">全球难题榜单</button>
         <button class="icon-btn" data-authcat="china">中国科协/NSFC</button>
         <button class="icon-btn" data-authcat="ai4sci">AI4Sci 战略报告</button>
-        <button class="icon-btn" data-authcat="decadal">学科十年规划</button>
-        <button class="icon-btn" data-authcat="bench">开源 Benchmark</button>
-        <input id="authSearch" type="text" placeholder="搜索报告名、机构或具体原题关键词（如 prime、蛋白质、气候）…" />
-        <button class="icon-btn" id="authExpandAllBtn" title="一键展开或收起全部报告的原题明细">收起明细</button>
+        <button class="icon-btn" data-authcat="decadal">学科规划与报告</button>
+        <button class="icon-btn" data-authcat="bench">科学评测基准</button>
+        <input id="authSearch" type="text" placeholder="搜索主题、作者、机构或 DOI…" />
+        <button class="icon-btn" id="authExpandAllBtn" title="展开或收起全部主题">收起明细</button>
         <span class="chip" id="authCount">显示 55 / 55</span>
       </div>
       <div id="authList"></div>
@@ -659,14 +678,14 @@
       <button class="icon-btn" data-close="harborLibModal">关闭 ×</button>
     </div>
     <div class="modal-body">
-      <div class="notice" style="margin-bottom:12px;"><span id="hbCoverage"></span> <a href="https://github.com/AtlasBench2/AtlasBench2.github.io/blob/main/docs/harbor_collection_audit_log.md" target="_blank" rel="noopener" id="hbReport">收录记录 ↗</a></div>
+      <div class="notice" style="margin-bottom:12px;"><span id="hbCoverage"></span> <a href="./index.html#overview" target="_blank" rel="noopener" id="hbReport">评测方法 ↗</a></div>
       <div class="lib-filter-bar" style="margin-bottom:10px;">
         <button class="icon-btn active" id="hbModeTasksBtn">⬡ 双轨科学候选任务</button>
         <button class="icon-btn" id="hbModeBenchBtn">🏛️ 来源 Benchmark 索引</button>
         <span class="chip" id="hbLibCount">—</span>
       </div>
       <div class="lib-filter-bar" id="hbTasksFilterBar">
-        <input id="hbTaskSearch" type="text" placeholder="搜索 task_id、任务名、来源 Benchmark 或星图节点（如 LF-BIO-08）…" />
+        <input id="hbTaskSearch" type="text" placeholder="搜索任务名称、编号、来源或科学方向…" />
         <select id="hbTaskTrackSel" class="icon-btn" style="padding:0 10px;max-width:190px;">
           <option value="all">全部轨道（双轨）</option>
           <option value="ai_track">🧠 AI Track（模型研发）</option>
@@ -708,6 +727,7 @@
   </div>
 </dialog>
 
+<script src="./assets/task_catalog.js"></script>
 <script>
 (async () => {
   'use strict';
@@ -777,10 +797,12 @@
     const resp = await fetch(DATA_URL, { cache: 'no-cache' });
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
     D = await resp.json();
-  } catch (err) {
-    document.body.innerHTML = IS_EN
-      ? '<div style="padding:32px;font-family:sans-serif;color:#f1f5f9;background:#060b17;min-height:100vh;"><h2>Failed to load Atlas data (' + DATA_URL + ')</h2><p style="margin-top:10px;color:#94a3b8;">Error: ' + String(err.message) + '. If opening locally, run <code>python3 -m http.server 8000</code> in the repo root.</p></div>'
-      : '<div style="padding:32px;font-family:sans-serif;color:#f1f5f9;background:#060b17;min-height:100vh;"><h2>无法加载星图底座数据 data/atlas_base.json</h2><p style="margin-top:10px;color:#94a3b8;">错误信息：' + String(err.message) + '。如果你是本地双击打开 HTML，请在仓库根目录运行 <code>python3 -m http.server 8000</code> 后通过 http://localhost:8000 访问。</p></div>';
+  } catch (_) {
+    document.body.innerHTML = `<div style="padding:32px" role="alert">
+      <h2>${L('无法加载科学星图', 'Unable to load the atlas')}</h2>
+      <p>${L('请检查网络后刷新页面，或直接浏览评测任务。', 'Check your connection and reload, or browse the task catalog.')}</p>
+      <a href="./index.html${IS_EN ? '?lang=en' : ''}#harbor-tasks" target="_top">${L('查看任务库', 'Browse tasks')} →</a>
+    </div>`;
     return;
   }
   const $ = id => document.getElementById(id);
@@ -801,6 +823,30 @@
   $('srcTotalKpi').textContent = D.sources.length;
   $('libBtnCnt').textContent = D.sources.length + ' ↗';
   const HARBOR_TASKS = await taskPromise;
+  const TASK_CATALOG = window.SCIMODEL_TASK_CATALOG;
+  function taskBoardLink(label, nodeId = '', taskId = '') {
+    const route = TASK_CATALOG.buildRoute({ node: nodeId }, taskId);
+    const href = `./index.html${IS_EN ? '?lang=en' : ''}${route}`;
+    return `<a href="${esc(href)}" data-task-board data-node-id="${esc(nodeId)}" data-task-id="${esc(taskId)}">${esc(label)} <span aria-hidden="true">→</span></a>`;
+  }
+  function problemLink(node) {
+    const href = `./index.html${IS_EN ? '?lang=en' : ''}#problem/${encodeURIComponent(node.id)}`;
+    return `<a href="${esc(href)}" data-open-problem data-node-id="${esc(node.id)}">${L('查看科学问题', 'View scientific problem')} <span aria-hidden="true">→</span></a>`;
+  }
+  function nodeTaskEntry(node, count, reports) {
+    const message = reports
+      ? L(`${reports} 份公开评测报告`, `${reports} published report${reports === 1 ? '' : 's'}`)
+      : L('暂无公开评测报告', 'No published reports yet');
+    const label = L(`查看本方向的 ${count} 道任务`, `View ${count} task${count === 1 ? '' : 's'} in this area`);
+    return `<div class="sec-card task-entry">
+      ${problemLink(node)}
+      ${count ? taskBoardLink(label, node.id) : `<p class="sec-p">${L('本方向暂无公开的单题索引。', 'No individual tasks are publicly listed in this area yet.')}</p>`}
+      <div class="task-entry-meta">
+        ${count || reports ? `<span>${message}</span>` : ''}
+        <button data-submit-node="${esc(node.id)}" data-submit-dom="${esc(node.dom)}">${L('推荐本方向的任务', 'Suggest a task')} →</button>
+      </div>
+    </div>`;
+  }
   function renderSummaryHtml(text) {
     const safe = esc(text || '');
     return safe.replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
@@ -823,8 +869,8 @@
   }
   function taskTrackPill(t) {
     return t.track === 'ai_track'
-      ? `<span class="pill violet" style="font-size:10px;padding:1px 6px;">${L('🧠 AI Track', '🧠 AI Track')}</span>`
-      : `<span class="pill emerald" style="font-size:10px;padding:1px 6px;">${L('🔬 Science Track', '🔬 Science Track')}</span>`;
+      ? `<span class="pill violet">${L('科学模型研发', 'Model development')}</span>`
+      : `<span class="pill emerald">${L('科研工作流', 'Research workflow')}</span>`;
   }
   function reportHref(item) {
     return './index.html#report/' + encodeURIComponent(item.task_uid) + '/' + encodeURIComponent(item.revision_id);
@@ -833,12 +879,18 @@
     const reports = AUDIT_BY_TASK.get(t.task_uid) || [];
     const current = reports.find(item => item.revision_id === t.revision_id);
     const item = current || reports[0];
-    if (!item) return '<span class="pill">' + L('候选', 'Candidate') + '</span>';
-    const label = current ? L('查看任务分析', 'View task analysis') : L('查看历史版本分析', 'View previous analysis');
+    if (!item) return '<span class="pill">' + L('暂无公开报告', 'No published report') + '</span>';
+    const label = current ? L('查看本版报告', 'View report') : L('查看历史版本报告', 'View previous report');
     return `<a class="pill accent" href="${reportHref(item)}" target="_blank" rel="noopener">${label} · ${esc(item.revision_id)} ↗</a>`;
   }
-  function taskCard(t) {
+  function rightsFold(item) {
+    const rights = TASK_CATALOG.rightsHtml(item, LANG);
+    return rights ? `<details class="fold citation"><summary>${L('署名与许可范围', 'Attribution and license scope')}</summary>${rights}</details>` : '';
+  }
+
+  function taskCard(t, nodeId) {
     const u = safeUrl(t.url);
+    const summary = TASK_CATALOG.taskSummary(t, LANG);
     const resStr = formatResourceHint(t.resource_hint);
     const secHtml = (t.secondary_nodes && t.secondary_nodes.length)
       ? `<div style="margin-top:5px;font-size:11px;color:var(--text-dim);">${L('跨学科关联参考（不重复计数）：', 'Cross-domain reference (non-counting): ')}${t.secondary_nodes.map(s => `<span class="bid-tag" title="${esc(s.reason || '')}">${esc(s.node_id)}</span>`).join(' ')}</div>`
@@ -848,15 +900,19 @@
         <span class="mono">${esc(t.task_id)}</span>
         <span class="pill emerald" style="padding:1px 7px;font-size:10.5px;">${L('来源：', 'From: ')}${esc(t.source_benchmark)}</span>
       </div>
-      <b>${esc(IS_EN ? t.title_en : t.title_zh)}</b>
+      <b>${esc(TASK_CATALOG.taskTitle(t, LANG))}</b>
       <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;">
         ${taskTrackPill(t)} ${taskStage(t)}
-        <span class="pill blue" style="font-size:10px;padding:1px 6px;">${t.package_status === 'harbor_ready' ? L('Harbor 包就绪', 'Harbor ready') : L('上游题面 · 待适配', 'Upstream Only')}</span>
+        <span class="pill blue">${t.package_status === 'harbor_ready' ? L('有任务包', 'Package available') : L('仅上游源码', 'Source only')}</span>
         ${resStr ? `<span class="pill mono" style="font-size:10px;padding:1px 6px;">⚙️ ${esc(resStr)}</span>` : ''}
       </div>
-      <p style="margin-top:6px;">${renderSummaryHtml(IS_EN ? t.summary_en : t.summary_zh)}</p>
+      ${summary ? `<p>${renderSummaryHtml(summary)}</p>` : ''}
       ${secHtml}
-      ${u ? `<a class="ev-link" href="${u}" target="_blank" rel="noopener">${L('查看固定 Commit 源码 ↗', 'View Pinned Source ↗')}</a>` : ''}
+      ${rightsFold(t)}
+      <div class="task-actions">
+        ${taskBoardLink(L('查看任务详情', 'View task details'), nodeId, t.id)}
+        ${u ? `<a class="ev-link" href="${u}" target="_blank" rel="noopener">${L('查看上游来源 ↗', 'View upstream source ↗')}</a>` : ''}
+      </div>
     </article>`;
   }
   const HB_LIST = D.harbor_ext || [];
@@ -876,8 +932,8 @@
     '问答/认知对照': 'amber',
     'Q&A / Cognitive Reference': 'amber'
   };
-  if ($('hbTotalKpi')) $('hbTotalKpi').textContent = HARBOR_TASKS.length || HB_LIST.length;
-  if ($('hbBtnCnt')) $('hbBtnCnt').textContent = (HARBOR_TASKS.length || HB_LIST.length) + ' ↗';
+  if ($('hbTotalKpi')) $('hbTotalKpi').textContent = HARBOR_TASKS.length;
+  if ($('hbBtnCnt')) $('hbBtnCnt').textContent = HARBOR_TASKS.length + ' →';
 
   const STATUS_COLOR = {
     '已突破': { dark: '#34D399', light: '#059669', pill: 'emerald', zh: '已突破', en: 'Breakthrough' },
@@ -899,8 +955,8 @@
   };
 
   const PRIO_EXPLAIN = {
-    'P0': { short: L('P0 · 首批优先', 'P0 · Wave 1'), pill: 'emerald', desc: L('首批优先方向：公开数据、许可与评分脚本均已齐全，适合率先构建标准 Harbor 任务包', 'Wave 1 priority: open data, licenses, and scoring scripts ready for Harbor packaging') },
-    'P1': { short: L('P1 · 重点前沿', 'P1 · Frontier'), pill: 'amber', desc: L('高区分度前沿科学痛点，第二批重点建设方向', 'High-discrimination frontier scientific challenges') },
+    'P0': { short: L('P0 · 首批候选', 'P0 · First round'), pill: 'emerald', desc: L('首批评估的方向，需逐项核实数据访问条件、使用许可与评分脚本。', 'First-round candidates. Check data access, licenses and scoring scripts for each task.') },
+    'P1': { short: L('P1 · 重点前沿', 'P1 · Frontier'), pill: 'amber', desc: L('后续优先评估的前沿科学问题。', 'Frontier research questions prioritized for later evaluation.') },
     'P2': { short: L('P2 · 基线与工具', 'P2 · Baseline & Tools'), pill: 'blue', desc: L('成熟基线对照或前置处理/表征支撑工具', 'Established baselines or supporting representation tools') },
     'P3': { short: L('P3 · 长期前沿', 'P3 · Long-Term'), pill: '', desc: L('长期基础理论前沿或高门槛实验验证方向', 'Long-term foundational theory or high-barrier experimental challenges') }
   };
@@ -946,6 +1002,7 @@
     ...D.lifesci55.map(n => ({ ...n, dom_id: 'DOM-BIO', dom: L('生命科学', 'Life Sciences'), isBio: true })),
     ...D.nonbio_nodes.map(n => ({ ...n, isBio: false }))
   ];
+  const PRIORITY_NODES = ALL_NODES.filter(n => ['P0', 'P1'].includes(n.prio));
   const nodeById = id => {
     const alias = D.node_id_aliases?.[id];
     const target = Array.isArray(alias) ? alias[0] : alias ?? id;
@@ -955,8 +1012,13 @@
   $('hbCoverage').textContent = L(
     `已收录 ${HARBOR_TASKS.length} 道科学任务，覆盖 ${coverage}/${ALL_NODES.length} 个科学节点。按批次选题实跑。`,
     `${HARBOR_TASKS.length} tasks cover ${coverage}/${ALL_NODES.length} Atlas nodes. Tasks are selected for evaluation in batches.`);
-  $('hbReport').textContent = L('收录记录 ↗', 'Collection log ↗');
+  $('hbReport').textContent = L('评测方法 ↗', 'Evaluation methods ↗');
   $('mobileMenu').setAttribute('aria-label', L('目录', 'Directory'));
+  $('closeInspector').setAttribute('aria-label', L('关闭详情', 'Close details'));
+  $('closeInspector').onclick = () => {
+    $('inspector').classList.remove('mobile-open');
+    $('toggleRightChip').focus();
+  };
   $('mobileMenu').onclick = () => {
     if (!$('inspector').classList.contains('mobile-open')) $('sidebar').classList.toggle('mobile-open');
     $('inspector').classList.remove('mobile-open');
@@ -1193,26 +1255,25 @@
     const addE = e => { edges.push(e); return e; };
 
     // -----------------------------------------------------------------------
-    // SPECIAL VIEW: Cross-Discipline P0 / P1 Harbor Priority Queue (12 tasks)
+    // SPECIAL VIEW: Cross-Discipline P0 / P1 Harbor Priority Queue
     // -----------------------------------------------------------------------
     if (st.dom === 'P0P1') {
-      const list = ALL_NODES.filter(n => ['P0', 'P1'].includes(n.prio));
       const root = addN({
         id: 'ROOT-P0P1', kind: 'root', x: 0, y: 0, r: 24, fixed: true, mass: 100,
-        label: 'P0 / P1 优先队列', sub: `${list.length} 项跨学科封包候选`,
+        label: L('P0 / P1 优先队列', 'P0 / P1 Priority Queue'), sub: L(`${PRIORITY_NODES.length} 个候选节点`, `${PRIORITY_NODES.length} candidate nodes`),
         color: themeCol(DOM_COLOR['DOM-BIO']), always: true
       });
       const wings = [
-        { id: 'P0', label: 'P0 首批实施候选 (3项)', start: Math.PI * 0.72, end: Math.PI * 1.28, col: '#10B981' },
-        { id: 'P1', label: 'P1 重点前沿 (9项)', start: -Math.PI * 0.56, end: Math.PI * 0.56, col: '#F59E0B' }
+        { id: 'P0', start: Math.PI * 0.72, end: Math.PI * 1.28, col: '#10B981' },
+        { id: 'P1', start: -Math.PI * 0.56, end: Math.PI * 0.56, col: '#F59E0B' }
       ];
       wings.forEach(w => {
-        const mine = list.filter(n => n.prio === w.id);
+        const mine = PRIORITY_NODES.filter(n => n.prio === w.id);
         const mid = (w.start + w.end) * 0.5;
         const wNode = addN({
           id: 'W-' + w.id, kind: 'trunk', kAnchor: 0.24, mass: 4,
           x: Math.cos(mid) * 135, y: Math.sin(mid) * 135, r: 11,
-          label: w.label, color: w.col, always: true
+          label: `${PRIO_EXPLAIN[w.id].short} (${mine.length})`, color: w.col, always: true
         });
         halos.push({ x: wNode.x * 1.6, y: wNode.y, r: 260, color: w.col });
         addE({ a: root, b: wNode, color: w.col, w: 2.0, alpha: 0.55 });
@@ -1710,7 +1771,7 @@
   function renderBreadcrumb() {
     const parts = [{ lbl: L('🌌 全学科宇宙', '🌌 All Disciplines'), fn: goUniverse }];
     if (st.dom === 'P0P1') {
-      parts.push({ lbl: L('🚀 优先队列 (12)', '🚀 Priority Queue (12)'), fn: goP0P1Queue });
+      parts.push({ lbl: `${L('🚀 优先队列', '🚀 Priority Queue')} (${PRIORITY_NODES.length})`, fn: goP0P1Queue });
     } else if (st.dom) {
       const d = domById(st.dom);
       parts.push({ lbl: d.name, fn: () => goDiscipline(st.dom) });
@@ -1792,25 +1853,52 @@
   }
 
   const SRC_BY_ID = Object.fromEntries((D.sources || []).map(s => [s.id, s]));
+  function citationKeywords(c) {
+    return c ? [c.title, c.authors, c.year, c.doi, c.version, c.url].flat().join(' ') : '';
+  }
+  function workCitations(item, fallback) {
+    const resource = item.resource_citation;
+    const citation = item.citation || fallback?.citation;
+    if (!resource) return citationHtml(citation);
+    return citationHtml(resource, L('所链接资源与许可', 'Linked resource and terms')) +
+      citationHtml(citation, L('关联文献与许可', 'Related publication and terms'));
+  }
+  function citationHtml(c, heading) {
+    if (!c) return '';
+    const authors = Array.isArray(c.authors) ? c.authors.join(', ') : c.authors;
+    const title = esc(c.title);
+    const src = safeUrl(c.url), license = safeUrl(c.license_url), terms = safeUrl(c.terms_url);
+    const label = esc(c.license || L('许可范围待核实', 'License scope unverified'));
+    const details = [authors, c.year, c.version, c.doi && 'DOI ' + c.doi].filter(Boolean);
+    return `<details class="fold citation">
+      <summary>${heading || L('书目与许可范围', 'Citation and license scope')}</summary>
+      <p>${src ? `<a href="${src}" target="_blank" rel="noopener">${title} ↗</a>` : title}
+        ${details.length ? '<br>' + details.map(esc).join(' · ') : ''}</p>
+      <p>${license ? `<a href="${license}" target="_blank" rel="noopener">${label} ↗</a>` : label}
+        ${terms ? ` · <a href="${terms}" target="_blank" rel="noopener">${L('补充条款', 'Additional terms')} ↗</a>` : ''}
+        ${c.license_scope ? '<br>' + esc(c.license_scope) : ''}</p>
+    </details>`;
+  }
   function paperCardHtml(p) {
     const src = p.source_id ? SRC_BY_ID[p.source_id] : null;
     const u = safeUrl(p.url || (src && src.url));
-    const dp = src ? src.verify_depth : '';
+    const dp = src?.verify_depth || '';
     const dpCls = dp.startsWith('L3') ? 'emerald' : (dp.startsWith('L2') ? 'blue' : 'amber');
     const tags = src ? `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;"><span class="pill" style="font-size:10px;padding:1px 6px;">${esc(src.pub_form || '')}</span><span class="pill" style="font-size:10px;padding:1px 6px;">${L('载体：', 'Host: ')}${esc(src.link_carrier || '')}</span><span class="pill ${dpCls}" style="font-size:10px;padding:1px 7px;">${esc(dp)}</span></div>` : '';
-    return `<article class="ev-card paper"><div class="ev-meta"><span class="mono">${p.source_id ? '[' + esc(p.source_id) + '] ' : ''}${esc(p.venue)}</span><span>${esc(p.role || (src && src.tier) || L('代表来源', 'Key Reference'))}</span></div><b>${esc(p.name)}</b>${tags}<p>${esc(p.summary)}</p>${u ? `<a class="ev-link" href="${u}" target="_blank" rel="noopener">${L('打开核实链接（', 'Open Verified Link (')}${esc((src && src.link_carrier) || L('原文/文档', 'Paper / Docs'))}${L('）↗', ') ↗')}</a>` : ''}</article>`;
+    return `<article class="ev-card paper"><div class="ev-meta"><span class="mono">${p.source_id ? '[' + esc(p.source_id) + '] ' : ''}${esc(p.venue)}</span><span>${esc(p.role || (src && src.tier) || L('代表来源', 'Key Reference'))}</span></div><b>${esc(p.name)}</b>${tags}<p>${esc(p.summary)}</p>${u ? `<a class="ev-link" href="${u}" target="_blank" rel="noopener">${L('打开来源（', 'Open Source (')}${esc((src && src.link_carrier) || L('原文/文档', 'Paper / Docs'))}${L('）↗', ') ↗')}</a>` : ''}${workCitations(p, src)}</article>`;
   }
   function harborCardHtml(h) {
     const ht = HARBOR_TIER[h.tier] || HARBOR_TIER.partial;
     return `<article class="ev-card harbor"><div class="ev-meta"><span class="mono">${esc(h.id)}</span><span class="pill ${ht.pill}" style="padding:1px 7px;font-size:10.5px;">${esc(ht.label)}</span></div><b>${esc(h.name)}</b><p>${esc(h.what || h.desc || '')}</p>${h.bids && h.bids.length ? `<div class="ev-bids">${h.bids.map(b => `<span class="bid-tag">${esc(b)}</span>`).join('')}</div>` : ''}${h.next ? `<details class="fold"><summary>${L('评测指标与协议', 'Evaluation Protocol')}</summary><p>${esc(h.next)}</p></details>` : ''}</article>`;
+  }
+  function benchmarkKeywords(h) {
+    return [h.id, h.name, h.tier, h.license, h.attribution, h.domains, h.nodes].flat().filter(Boolean).join(' ');
   }
   function extBenchCardHtml(hb, nodeId) {
     const ht = HARBOR_TIER[hb.tier] || HARBOR_TIER.harbor_native;
     const u1 = safeUrl(hb.url), u2 = safeUrl(hb.paper_url);
     const ed = nodeId ? EDGE_BY_KEY[hb.id + '@' + nodeId] : null;
     const relCls = ed ? (REL_PILL[ed.relation_type] || 'amber') : '';
-    const isNC = (hb.license || '').includes('NC') || (hb.license || '').includes('Noncommercial');
-    const isGated = (hb.gated || '').startsWith('是') || (hb.gated || '').startsWith('部分门控') || /^yes\b|^partially gated/i.test(hb.gated || '');
     const taskCnt = HARBOR_TASKS.filter(t => t.source_benchmark_id === hb.id).length;
     return `<article class="ev-card harbor" style="border-left-color:${themeCol(ht)};">
       <div class="ev-meta"><span class="mono">[${esc(hb.id)}]</span><span class="pill ${ht.pill}" style="padding:1px 7px;font-size:10.5px;">${esc(ht.label)}</span></div>
@@ -1818,28 +1906,19 @@
       <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;">
         <span class="pill ${taskCnt ? 'emerald' : ''} mono" style="font-size:10px;padding:1px 7px;">${taskCnt ? L(`已挂载 ${taskCnt} 道候选任务`, `${taskCnt} Mounted Tasks`) : L('宏观生态参考 · 0 题', 'Macro Reference · 0 Tasks')}</span>
         ${ed ? `<span class="pill ${relCls}" style="font-size:10px;padding:1px 7px;">${esc(ed.relation_type)}</span>` : ''}
-        <span class="pill blue" style="font-size:10px;padding:1px 6px;">${esc(hb.nature)}</span>
-        <span class="pill ${isNC ? 'rose' : ''}" style="font-size:10px;padding:1px 6px;">${L('许可：', 'License: ')}${esc((hb.license || '').slice(0, 34))}${(hb.license || '').length > 34 ? '…' : ''}</span>
-        ${isGated ? `<span class="pill amber" style="font-size:10px;padding:1px 6px;">${L('门控/条件访问', 'Gated / Conditional')}</span>` : ''}
       </div>
-      ${ed ? `<p style="margin-top:6px;font-size:12px;color:var(--text-2);"><strong>${L('对应子集：', 'Task Subset: ')}</strong>${esc(ed.task_subset)}${ed.coverage_limit ? `<br><strong>${L('适用范围：', 'Scope Limit: ')}</strong>${esc(ed.coverage_limit)}` : ''}${ed.task_or_paper_ids ? `<br><strong>${L('对应任务：', 'Tasks / Papers: ')}</strong>${esc(ed.task_or_paper_ids)}` : ''}${ed.io_and_scoring_target ? `<br><strong>${L('输入与指标：', 'I/O & Metrics: ')}</strong>${esc(ed.io_and_scoring_target)}` : ''}</p>` : `<p>${esc(hb.value)}</p>`}
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
         ${u1 ? `<a class="ev-link" style="margin-top:0;" href="${u1}" target="_blank" rel="noopener">${L('官方主入口 ↗', 'Official Portal ↗')}</a>` : ''}
         ${u2 ? `<a class="ev-link" style="margin-top:0;color:var(--violet);" href="${u2}" target="_blank" rel="noopener">${L('论文 / 适配器 README ↗', 'Paper / Adapter README ↗')}</a>` : ''}
       </div>
-      <details class="fold"><summary>${L('规模、版本与许可信息', 'Scale, Version & License')}</summary><p>
-        <strong>${L('规模：', 'Scale: ')}</strong>${esc(hb.scale)}<br>
-        <strong>${L('版本：', 'Version: ')}</strong>${esc(hb.benchmark_version)}<br>
-        <strong>${L('许可证：', 'License: ')}</strong>${esc(hb.license)}<br>
-        <strong>${L('访问方式：', 'Access: ')}</strong>${esc(hb.gated)}
-      </p></details>
+      ${rightsFold(hb)}
     </article>`;
   }
   function rawListHtml(ids) {
     return (ids || []).map(id => {
       const r = D.records[id]; if (!r) return '';
       const u = safeUrl(r.url);
-      return `<div class="raw-card"><div class="rmeta">${esc(id)} · ${esc(r.path)} · ${esc(r.year)}</div><div class="rq">${esc(r.q)}</div><div class="rsrc">${esc(r.src)} ${u ? `· <a href="${u}" target="_blank" rel="noopener">${L('来源原文 ↗', 'Original Source ↗')}</a>` : ''}</div></div>`;
+      return `<div class="raw-card"><div class="rmeta">${esc(id)} · ${esc(r.path)} · ${esc(r.citation?.year || r.year)}</div><div class="rq">${esc(r.q)}</div><div class="rsrc">${esc(r.src)} ${u ? `· <a href="${u}" target="_blank" rel="noopener">${L('来源入口 ↗', 'Source page ↗')}</a>` : ''}</div>${citationHtml(r.citation)}</div>`;
     }).join('');
   }
 
@@ -1853,6 +1932,8 @@
       const ls = LAYER_STYLE[o.layer] || LAYER_STYLE['科学问题'];
       const plats = o.isBio ? (o.harbors || []) : (o.plats || []).map(pid => D.platforms16.find(x => x.id === pid)).filter(Boolean);
       const tasks = HARBOR_TASKS.filter(t => t.node_ids.includes(o.id));
+      const nodeSubs = SUBMISSIONS_BY_NODE[o.id] || [];
+      const taskEntry = nodeTaskEntry(o, tasks.length, nodeSubs.filter(sb => sb.report_published).length);
       const exts  = (o.ext_benches || []).map(hid => HB_BY_ID[hid]).filter(Boolean);
       const pathStr = `${o.dom} › ${trunkById(o.trunk)?.name || o.trunk}${o.branch ? ' › ' + o.branch : ''}`;
       head = `<div class="insp-path"><span>${esc(pathStr)}</span> · <span class="mono">${esc(o.id)}</span></div>
@@ -1861,31 +1942,24 @@
           <span class="pill ${ls.pill}">${esc(ls.short)}</span>
           <span class="pill ${sm.pill}"><i></i>${esc(tStatus(o.status))}</span>
           ${exts.length ? `<span class="pill emerald">+${exts.length} Benchmark</span>` : ''}
-          <span class="pill">${L(`${o.count} 条原题`, `${o.count} Questions`)}</span>
+          <span class="pill">${L(`${o.count} 个主题`, `${o.count} Topics`)}</span>
         </div>`;
-      tabs = [['overview', L('概览', 'Overview')], ['papers', L('论文', 'Papers'), (o.papers || []).length], ['harbors', L('评测任务', 'Tasks'), tasks.length], ['raw', L('原题', 'Sources'), (o.members || []).length]];
+      tabs = [['overview', L('概览', 'Overview')], ['papers', L('论文', 'Papers'), (o.papers || []).length], ['harbors', L('评测任务', 'Tasks'), tasks.length], ['raw', L('主题与出处', 'Topics'), (o.members || []).length]];
 
       if (st.tab === 'papers') {
-        body = (o.papers && o.papers.length) ? o.papers.map(paperCardHtml).join('') : `<div class="sec-card"><p class="sec-p" style="color:var(--text-muted)">${L('工具/愿景层节点不单独挂载代表论文。', 'Tooling & vision nodes do not attach standalone reference papers.')}</p></div>`;
+        body = (o.papers && o.papers.length) ? o.papers.map(paperCardHtml).join('') : `<div class="sec-card"><p class="sec-p" style="color:var(--text-muted)">${L('该节点尚未挂接代表论文。', 'No representative paper is linked to this node yet.')}</p></div>`;
       } else if (st.tab === 'harbors') {
-        body = (tasks.length || plats.length || exts.length)
-          ? `${tasks.length ? `<div class="sec-title"><span>${L('评测任务', 'Tasks')} (${tasks.length})</span></div>` + tasks.map(taskCard).join('') : `<p class="sec-p">${L('暂无评测任务', 'No tasks yet')}</p>`}
-             ${plats.length ? `<div class="sec-title" style="margin-top:4px;"><span>${L('关联平台', 'Related platforms')} (${plats.length})</span></div>` + plats.map(harborCardHtml).join('') : ''}
-             ${exts.length ? `<div class="sec-title" style="margin-top:4px;"><span>${L('关联基准', 'Related benchmarks')} (${exts.length})</span></div>` + exts.map(hb => extBenchCardHtml(hb, o.id)).join('') : ''}`
-          : `<div class="sec-card"><p class="sec-p" style="color:var(--text-muted)">${L('当前暂无直接关联的具体 Harbor 任务或公开 Benchmark，适合作为原创科学评测方向。', 'No directly linked Harbor task or public Benchmark yet — ideal for an original scientific benchmark submission.')}</p></div>`;
+        body = `${taskEntry}
+          ${tasks.map(t => taskCard(t, o.id)).join('')}
+          ${plats.length ? `<div class="sec-title"><span>${L('关联平台', 'Related platforms')} (${plats.length})</span></div>` + plats.map(harborCardHtml).join('') : ''}
+          ${exts.length ? `<div class="sec-title"><span>${L('关联基准', 'Related benchmarks')} (${exts.length})</span></div>` + exts.map(hb => extBenchCardHtml(hb, o.id)).join('') : ''}`;
       } else if (st.tab === 'raw') {
         body = rawListHtml(o.members);
       } else {
-        const nodeSubs = SUBMISSIONS_BY_NODE[o.id] || [];
-        const reportSubs = nodeSubs.filter(sb => sb.report_published === true);
-        const openReviewBlock = `
-          <div class="sec-card" style="border-color:rgba(52,211,153,0.34);">
-            <div class="sec-title"><span>${L('任务与评审', 'Tasks & reviews')}</span></div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-              <span class="pill blue mono">${L(`候选 ${tasks.length}`, `Candidates ${tasks.length}`)}</span>
-              <span class="pill emerald mono">${L(`已发布分析 ${reportSubs.length}`, `Published analyses ${reportSubs.length}`)}</span>
-            </div>
-            ${nodeSubs.length ? nodeSubs.map(sb => sb.report_published === true ? `
+        const openReviewBlock = nodeSubs.length ? `
+          <div class="sec-card">
+            <div class="sec-title"><span>${L('评测报告与审议记录', 'Reports & review records')}</span></div>
+            ${nodeSubs.map(sb => sb.report_published === true ? `
               <button class="row-link" data-open-report="${esc(sb.task_uid)}" data-report-revision="${esc(sb.revision_id)}">
                 <span><span class="mono" style="color:var(--accent);">${L('查看任务分析', 'View task analysis')}</span> · ${esc(sb.title)}</span>
                 <span class="mono">${L('固定版本 ', 'Fixed version ')}${esc(sb.revision_id)} ↗</span>
@@ -1895,19 +1969,19 @@
                 <span><span class="mono" style="color:var(--accent);">${esc(sb.id)}</span> · ${esc(sb.title)}</span>
                 <span>${L('既有审议记录', 'Existing review record')} ↗</span>
               </button>
-            `).join('') : tasks.length ? `<p class="sec-p">${L('本节点暂无公开的任务分析。', 'No task analyses have been published for this node yet.')}</p>` : ''}
-            <button class="row-link" data-submit-node="${esc(o.id)}" data-submit-dom="${esc(o.dom)}" style="border-color:rgba(52,211,153,0.45);color:var(--emerald);">
-              <span>${L(`为 ${o.id} 推荐或提交任务`, `Contribute a task for ${o.id}`)}</span><span>→</span>
-            </button>
-          </div>
-        `;
+            `).join('')}
+          </div>` : '';
         body = `
+          ${taskEntry}
           ${openReviewBlock}
+          ${pr && o.prio === 'P0' ? `<div class="notice">${esc(pr.short)} · ${esc(pr.desc)}</div>` : ''}
           <div class="sec-card"><div class="sec-title"><span><span class="idx">01</span>${L('问题定义 · DEFINITION', 'DEFINITION')}</span></div><p class="sec-p">${esc(o.what)}</p></div>
-          <div class="sec-card progress"><div class="sec-title"><span><span class="idx">02</span>${L('当前 AI 进展 · PROGRESS', 'CURRENT AI PROGRESS')}</span></div><p class="sec-p">${esc(o.progress)}</p></div>
+          <div class="sec-card progress"><div class="sec-title"><span><span class="idx">02</span>${L('当前 AI 进展 · PROGRESS', 'CURRENT AI PROGRESS')}</span></div><p class="sec-p">${esc(o.progress || L('该节点暂无进展说明。', 'No progress summary is available for this node yet.'))}</p></div>
           <div class="sec-card gap"><div class="sec-title"><span><span class="idx">03</span>${L('核心短板 · OPEN GAPS', 'OPEN GAPS')}</span></div><p class="sec-p">${esc(o.gap)}</p></div>
           ${o.cross_bench && o.cross_bench !== '—' ? `<div class="sec-card"><div class="sec-title"><span>${L('跨学科迁移 Benchmark', 'Cross-Disciplinary Transfer Benchmark')}</span></div><p class="sec-p">${esc(o.cross_bench)}</p></div>` : ''}
-          ${tasks.length ? `<div class="sec-title" style="margin-top:2px;margin-bottom:-6px;"><span>${L('⬡ 评测任务', '⬡ Tasks')}</span><span>${L(`${tasks.length} 道`, `${tasks.length}`)}</span></div>` + tasks.slice(0, 3).map(taskCard).join('') + (tasks.length > 3 ? `<button class="row-link" data-switch-tab="harbors" style="border-color:rgba(52,211,153,0.42);color:var(--emerald);"><span>${L(`查看该节点全部 ${tasks.length} 道具体 Harbor 任务`, `View all ${tasks.length} Harbor tasks for this node`)}</span><span>${L('展开 →', 'View all →')}</span></button>` : '') : ''}
+          ${tasks.length ? `<div class="sec-title"><span>${L('评测任务', 'Tasks')} (${tasks.length})</span></div>
+            ${tasks.slice(0, 3).map(t => taskCard(t, o.id)).join('')}
+            ${tasks.length > 3 ? `<button class="row-link" data-switch-tab="harbors">${L('在星图内展开全部任务', 'Show all tasks in the atlas')} →</button>` : ''}` : ''}
           ${o.papers && o.papers.length ? `<div class="sec-title" style="margin-top:2px;margin-bottom:-6px;"><span>${L('代表来源速览', 'Key References')}</span><span>${L(`${o.papers.length} 条`, `${o.papers.length}`)}</span></div>` + o.papers.slice(0, 2).map(paperCardHtml).join('') : ''}
           ${plats.length ? `<div class="sec-title" style="margin-top:2px;margin-bottom:-6px;"><span>${L('关联平台', 'Related platforms')}</span></div>` + plats.map(harborCardHtml).join('') : ''}
           ${exts.length ? `<div class="sec-title" style="margin-top:2px;margin-bottom:-6px;"><span>${L('关联基准', 'Related benchmarks')}</span><span>${L(`${exts.length} 项`, `${exts.length}`)}</span></div>` + exts.slice(0, 3).map(hb => extBenchCardHtml(hb, o.id)).join('') + (exts.length > 3 ? `<button class="row-link" data-switch-tab="harbors"><span>${L(`查看全部 ${exts.length} 项来源 Benchmark 关联`, `View all ${exts.length} linked source Benchmarks`)}</span><span>${L('展开 →', 'View all →')}</span></button>` : '') : ''}
@@ -1923,7 +1997,7 @@
       const methC = mine.filter(n => n.layer !== '科学问题' && n.layer !== '工具与愿景层').length;
       const toolC = mine.filter(n => n.layer === '工具与愿景层').length;
       const pendC = mine.filter(n => (n.review_status || '').includes('待审')).length;
-      head = `<div class="insp-path"><span>${esc(domById(o.dom_id)?.name || L('一级学科', 'Discipline'))} · ${L('L2 子领域', 'L2 Subfield')}</span> · <span class="mono">${esc(o.id)}</span></div><h2>${esc(o.full)}</h2><div class="pills"><span class="pill emerald"><i></i>${L(`${sciC} 核心科学`, `${sciC} Core Science`)}</span>${methC ? `<span class="pill blue">${L(`${methC} 方法/评测`, `${methC} Methods/Bench`)}</span>` : ''}<span class="pill">${L(`${o.rec_cnt} 条原题`, `${o.rec_cnt} Questions`)}</span></div>`;
+      head = `<div class="insp-path"><span>${esc(domById(o.dom_id)?.name || L('一级学科', 'Discipline'))} · ${L('L2 子领域', 'L2 Subfield')}</span> · <span class="mono">${esc(o.id)}</span></div><h2>${esc(o.full)}</h2><div class="pills"><span class="pill emerald"><i></i>${L(`${sciC} 核心科学`, `${sciC} Core Science`)}</span>${methC ? `<span class="pill blue">${L(`${methC} 方法/评测`, `${methC} Methods/Bench`)}</span>` : ''}<span class="pill">${L(`${o.rec_cnt} 个主题`, `${o.rec_cnt} Topics`)}</span></div>`;
       body = `<div class="sec-card"><div class="sec-title"><span>${L('子领域下全部节点', 'All Nodes in Subfield')} (${mine.length})</span></div>${mine.map(n => `<button class="row-link" data-jump-node="${esc(n.id)}"><span>${esc(n.short)}</span><span class="mono" style="color:${statusHex(n.status)}">${esc(tStatus(n.status))} ↗</span></button>`).join('')}</div>`;
     } else if (typ === 'ext_bench' && o) {
       const ht = HARBOR_TIER[o.tier] || HARBOR_TIER.harbor_native;
@@ -1934,7 +2008,6 @@
         <div class="pills">
           <span class="pill ${ht.pill}"><i></i>${esc(ht.label)}</span>
           ${benchTasks.length ? `<span class="pill emerald">${L(`已收录 ${benchTasks.length} 道具体任务`, `${benchTasks.length} Harbor Tasks`)}</span>` : ''}
-          <span class="pill blue">${esc(o.nature)}</span>
         </div>`;
       body = `
         ${par ? `<div class="sec-card"><div class="sec-title"><span>${L('当前所在科学节点', 'Current Scientific Node')}</span></div><button class="row-link" id="backToParent"><span>${esc(par.title)}</span><span>${L('返回 ↗', 'Back ↗')}</span></button></div>` : ''}
@@ -1952,12 +2025,12 @@
           </div>
         </div>` : ''}
         ${extBenchCardHtml(o, par ? par.id : null)}
-        <div class="sec-card"><div class="sec-title"><span>${L('覆盖学科', 'Covered Disciplines')}</span></div><p class="sec-p">${esc((o.domains || []).join(' · '))}</p></div>
-        <div class="sec-card"><div class="sec-title"><span>${L('关联星图节点与关系', 'Linked Atlas Nodes')} (${(o.nodes || []).length})</span></div>${(o.nodes || []).map(nid => {
+        ${o.domains?.length ? `<div class="sec-card"><div class="sec-title"><span>${L('覆盖学科', 'Covered Disciplines')}</span></div><p class="sec-p">${esc((o.domains || []).join(' · '))}</p></div>` : ''}
+        ${o.nodes?.length ? `<div class="sec-card"><div class="sec-title"><span>${L('关联星图节点与关系', 'Linked Atlas Nodes')} (${(o.nodes || []).length})</span></div>${(o.nodes || []).map(nid => {
           const nd = nodeById(nid);
           const ed = EDGE_BY_KEY[o.id + '@' + nid];
           return nd ? `<button class="row-link" data-jump-node="${esc(nd.id)}"><span>[${esc(nd.id)}] ${esc(nd.short)}</span><span class="mono">${esc(ed ? ed.relation_type : nd.dom)} ↗</span></button>` : '';
-        }).join('')}</div>
+        }).join('')}</div>` : ''}
       `;
     } else if (typ === 'platform' && o) {
       const ht = HARBOR_TIER[o.tier] || HARBOR_TIER.partial;
@@ -1980,7 +2053,7 @@
       const pendC = mine.filter(n => (n.review_status || '').includes('待审')).length;
       const p01 = mine.filter(n => ['P0', 'P1'].includes(n.prio)).length;
       const dTrunks = trunksByDom(o.id);
-      head = `<div class="insp-path"><span>${L('一级学科', 'Discipline')}</span> · <span class="mono">${esc(o.id)}</span></div><h2>${esc(o.name)}</h2><div class="pills"><span class="pill emerald"><i></i>${L(`${dTrunks.length} 子领域 · ${mine.length} 节点`, `${dTrunks.length} Subfields · ${mine.length} Nodes`)}</span><span class="pill">${L(`${o.total} 条原题`, `${o.total} Questions`)}</span></div>`;
+      head = `<div class="insp-path"><span>${L('一级学科', 'Discipline')}</span> · <span class="mono">${esc(o.id)}</span></div><h2>${esc(o.name)}</h2><div class="pills"><span class="pill emerald"><i></i>${L(`${dTrunks.length} 子领域 · ${mine.length} 节点`, `${dTrunks.length} Subfields · ${mine.length} Nodes`)}</span><span class="pill">${L(`${o.total} 个主题`, `${o.total} Topics`)}</span></div>`;
       body = `<div class="sec-card"><div class="sec-title"><span>${L(`${o.name} · ${dTrunks.length} 大子领域 (L2)`, `${o.name} · ${dTrunks.length} Subfields (L2)`)}</span></div>${dTrunks.map(tr => `<button class="row-link" data-jump-trunk="${tr.id}"><span>${esc(tr.name)} · ${esc(tr.full)}</span><span class="mono">${L(`${tr.node_cnt} 点`, `${tr.node_cnt}`)} ↗</span></button>`).join('')}</div>`;
     } else {
       const visible = ALL_NODES.filter(passGlobalFilter);
@@ -1989,7 +2062,7 @@
       const aiTrackCnt = HARBOR_TASKS.filter(t => t.track === 'ai_track').length;
       const sciTrackCnt = HARBOR_TASKS.filter(t => t.track === 'science_track').length;
       const catCnt = c => AUTH_LIST.filter(x => x.cat === c).reduce((s, x) => s + x.count, 0);
-      head = `<div class="insp-path"><span>ATLASBENCH² V0.1</span></div><h2>${L('全学科科学问题星图总览', 'All-Discipline Scientific Problem Atlas')}</h2><div class="pills"><span class="pill emerald"><i></i>${L(`7 学科 · 23 子领域 · ${visible.length} 节点`, `7 Disciplines · 23 Subfields · ${visible.length} Nodes`)}</span><span class="pill accent">${L(`55 份权威报告 · ${recTotal} 原题`, `55 Reports · ${recTotal} Questions`)}</span><span class="pill blue">${L(`${D.sources.length} 文献`, `${D.sources.length} References`)}</span><span class="pill violet">${L(`${HARBOR_TASKS.length} 候选任务`, `${HARBOR_TASKS.length} Candidate Tasks`)}</span></div>`;
+      head = `<div class="insp-path"><span>ATLASBENCH² V0.1</span></div><h2>${L('全学科科学问题星图总览', 'All-Discipline Scientific Problem Atlas')}</h2><div class="pills"><span class="pill emerald"><i></i>${L(`7 学科 · 23 子领域 · ${visible.length} 节点`, `7 Disciplines · 23 Subfields · ${visible.length} Nodes`)}</span><span class="pill accent">${L(`55 组来源 · ${recTotal} 主题`, `55 Source Groups · ${recTotal} Topics`)}</span><span class="pill blue">${L(`${D.sources.length} 文献`, `${D.sources.length} References`)}</span><span class="pill violet">${L(`${HARBOR_TASKS.length} 候选任务`, `${HARBOR_TASKS.length} Candidate Tasks`)}</span></div>`;
       body = `
         <div class="sec-card"><div class="sec-title"><span><span class="idx">01</span>${L('AI 研究进展', 'AI research progress')}</span></div>
           <div class="kv-list">
@@ -2004,30 +2077,30 @@
           </div>
         </div>
         <div class="sec-card" style="border-color:rgba(56,189,248,0.34);">
-          <div class="sec-title"><span><span class="idx">02</span>${L('权威问题来源', 'Authoritative Sources')}</span><span class="mono" style="font-size:11px;color:var(--text-dim);">${L(`55 份报告 · ${recTotal} 题`, `55 Reports · ${recTotal}`)}</span></div>
+          <div class="sec-title"><span><span class="idx">02</span>${L('研究主题与出处', 'Topics and sources')}</span><span class="mono" style="font-size:11px;color:var(--text-dim);">${L(`55 组来源 · ${recTotal} 个主题`, `55 Source Groups · ${recTotal}`)}</span></div>
           <div class="src-list">
             <div class="src-item">
-              <div class="src-item-top"><span class="src-item-name">🌍 ${L('全球综合难题', 'Global Challenges')}</span><span class="src-item-cnt">${L(`${catCnt('global')} 题`, `${catCnt('global')}`)}</span></div>
+              <div class="src-item-top"><span class="src-item-name">🌍 ${L('全球综合难题', 'Global Challenges')}</span><span class="src-item-cnt">${L(`${catCnt('global')} 个主题`, `${catCnt('global')}`)}</span></div>
               <div class="src-item-desc">${L('Science 125 · NAE · 千禧年难题', 'Science 125 · NAE · Millennium Prize')}</div>
             </div>
             <div class="src-item">
-              <div class="src-item-top"><span class="src-item-name">📜 ${L('中国权威清单', 'China Priorities')}</span><span class="src-item-cnt">${L(`${catCnt('china')} 题`, `${catCnt('china')}`)}</span></div>
+              <div class="src-item-top"><span class="src-item-name">📜 ${L('中国权威清单', 'China Priorities')}</span><span class="src-item-cnt">${L(`${catCnt('china')} 个主题`, `${catCnt('china')}`)}</span></div>
               <div class="src-item-desc">${L('中国科协 2021–2026 · NSFC 指南', 'CAST 2021–2026 · NSFC Guides')}</div>
             </div>
             <div class="src-item">
-              <div class="src-item-top"><span class="src-item-name">🤖 ${L('AI4Sci 战略报告', 'AI4Sci Reports')}</span><span class="src-item-cnt">${L(`${catCnt('ai4sci')} 题`, `${catCnt('ai4sci')}`)}</span></div>
+              <div class="src-item-top"><span class="src-item-name">🤖 ${L('AI4Sci 战略报告', 'AI4Sci Reports')}</span><span class="src-item-cnt">${L(`${catCnt('ai4sci')} 个主题`, `${catCnt('ai4sci')}`)}</span></div>
               <div class="src-item-desc">${L('DOE · Cell 虚拟细胞 · Nature · 皇家学会', 'DOE · Cell Virtual Cell · Nature · Royal Soc.')}</div>
             </div>
             <div class="src-item">
-              <div class="src-item-top"><span class="src-item-name">🔭 ${L('学科十年规划', 'Decadal Surveys')}</span><span class="src-item-cnt">${L(`${catCnt('decadal')} 题`, `${catCnt('decadal')}`)}</span></div>
+              <div class="src-item-top"><span class="src-item-name">🔭 ${L('学科规划与报告', 'Research Plans and Reports')}</span><span class="src-item-cnt">${L(`${catCnt('decadal')} 个主题`, `${catCnt('decadal')}`)}</span></div>
               <div class="src-item-desc">EMBL · NIH BRAIN · NASEM · IPCC</div>
             </div>
             <div class="src-item">
-              <div class="src-item-top"><span class="src-item-name">🧪 ${L('国际开源 Benchmark', 'Open Benchmarks')}</span><span class="src-item-cnt">${L(`${catCnt('bench')} 题`, `${catCnt('bench')}`)}</span></div>
+              <div class="src-item-top"><span class="src-item-name">🧪 ${L('科学评测基准', 'Benchmarks')}</span><span class="src-item-cnt">${L(`${catCnt('bench')} 个主题`, `${catCnt('bench')}`)}</span></div>
               <div class="src-item-desc">${L('The Well · OpenProblems · CASP16 等', 'The Well · OpenProblems · CASP16, etc.')}</div>
             </div>
           </div>
-          <button class="row-link" id="quickAuthLib" style="border-color:rgba(56,189,248,0.42);color:var(--accent);"><span>${L('🏛️ 查看全部 55 份权威来源', '🏛️ Browse All 55 Authoritative Reports')}</span><span>${L('浏览 ↗', 'Open ↗')}</span></button>
+          <button class="row-link" id="quickAuthLib" style="border-color:rgba(56,189,248,0.42);color:var(--accent);"><span>${L('🏛️ 查看全部 55 组来源', '🏛️ Browse All 55 Source Groups')}</span><span>${L('浏览 ↗', 'Open ↗')}</span></button>
         </div>
         <div class="sec-card"><div class="sec-title"><span><span class="idx">03</span>${L('一键直达核心视图', 'Quick Navigation')}</span></div>
           <button class="row-link" id="quickHbLib"><span>${L(`⬡ 打开 ${HB_LIST.length} 项 Benchmark / Harbor 生态库`, `⬡ Open ${HB_LIST.length} Benchmarks / Harbor Registry`)}</span><span>${L('浏览 ↗', 'Open ↗')}</span></button>
@@ -2098,15 +2171,16 @@
   function renderChrome() {
     $('backUpBtn').classList.toggle('hidden', !st.dom);
     if (st.dom === 'P0P1') {
-      $('crumb').textContent = 'HARBOR EXECUTION QUEUE · 12 PRIORITY NODES';
-      $('stageTitle').textContent = L('跨学科 Harbor 优先队列（12 项）', 'Cross-Disciplinary Harbor Priority Queue (12)');
-      $('stageSub').textContent = L('优先建设方向：公开数据与评分脚本齐全的重点前沿科学任务', 'Priority scientific benchmark candidates with open datasets and clear scoring protocols');
-      $('statChip').textContent = L('12 项重点前沿候选', '12 Priority Candidates');
+      const count = PRIORITY_NODES.length;
+      $('crumb').textContent = `HARBOR PRIORITY QUEUE · ${count} NODES`;
+      $('stageTitle').textContent = L(`跨学科 Harbor 优先队列（${count} 项）`, `Cross-Disciplinary Harbor Priority Queue (${count})`);
+      $('stageSub').textContent = L('优先级表示评估顺序。数据访问条件、使用许可与评分脚本需逐项核实。', 'Priority indicates evaluation order. Check data access, licenses and scoring scripts for each task.');
+      $('statChip').textContent = L(`${count} 个候选节点`, `${count} Candidate Nodes`);
     } else if (!st.dom) {
       const recTotal = Object.keys(D.records || {}).length;
       $('crumb').textContent = `LEVEL 0 · ALL 7 DISCIPLINES (${ALL_NODES.filter(passGlobalFilter).length} NODES)`;
       $('stageTitle').textContent = L('AI4Sci 全学科科学问题星图', 'AI4Sci Scientific Problem Atlas');
-      $('stageSub').textContent = L(`汇聚 55 份权威科学报告与问题清单（${recTotal} 题 → ${ALL_NODES.length} 节点）`, `55 authoritative scientific reports & problem lists (${recTotal} questions → ${ALL_NODES.length} nodes)`);
+      $('stageSub').textContent = L(`55 组来源（${recTotal} 个主题 → ${ALL_NODES.length} 节点）`, `55 source groups (${recTotal} topics → ${ALL_NODES.length} nodes)`);
       $('statChip').textContent = L(`7 学科 · 23 子领域 · ${ALL_NODES.filter(passGlobalFilter).length} 节点 · ${HARBOR_TASKS.length} 全库任务`, `7 Disciplines · 23 Subfields · ${ALL_NODES.filter(passGlobalFilter).length} Nodes · ${HARBOR_TASKS.length} total tasks`);
     } else if (st.trunk) {
       const d = domById(st.dom);
@@ -2114,14 +2188,14 @@
       $('crumb').textContent = `LEVEL 2 · ${d.name} / ${tr.name}`;
       $('stageTitle').textContent = tr.full;
       $('stageSub').textContent = L('点击任意科学节点查看问题定义、进展短板、代表文献与挂载的双轨 Harbor 候选任务', 'Click any node to inspect problem definition, AI progress, references & dual-track Harbor tasks');
-      $('statChip').textContent = L(`${tr.node_cnt} 节点 · ${tr.rec_cnt} 原题`, `${tr.node_cnt} Nodes · ${tr.rec_cnt} Questions`);
+      $('statChip').textContent = L(`${tr.node_cnt} 节点 · ${tr.rec_cnt} 主题`, `${tr.node_cnt} Nodes · ${tr.rec_cnt} Topics`);
     } else {
       const d = domById(st.dom);
       const dTrunks = trunksByDom(st.dom);
       $('crumb').textContent = `LEVEL 1 · ${d.name} (${dTrunks.length} SUBFIELDS · ${d.node_cnt} NODES)`;
       $('stageTitle').textContent = `${d.name} · ${L(`${dTrunks.length} 大子领域全景`, `${dTrunks.length} Subfields Overview`)}`;
       $('stageSub').textContent = L('点击任一 L2 子领域下钻聚焦，或直接点击终端科学节点展开详情与 Harbor 任务', 'Click any L2 subfield to drill down, or click a terminal node to view details & Harbor tasks');
-      $('statChip').textContent = L(`${dTrunks.length} 子领域 · ${d.node_cnt} 节点 · ${d.total} 原题`, `${dTrunks.length} Subfields · ${d.node_cnt} Nodes · ${d.total} Questions`);
+      $('statChip').textContent = L(`${dTrunks.length} 子领域 · ${d.node_cnt} 节点 · ${d.total} 主题`, `${dTrunks.length} Subfields · ${d.node_cnt} Nodes · ${d.total} Topics`);
     }
 
     $('layerPaperBtn').classList.toggle('on-paper', st.showPaper);
@@ -2250,7 +2324,7 @@
       } else if (h.kind === 'paper') { tag = `${L('论文证据', 'Reference Paper')} · ${h.data.venue}`; title = h.data.name; sub = h.data.summary; }
       else if (h.kind === 'harbor') { tag = `${L('Harbor 挂载', 'Harbor Mounted')} · ${(HARBOR_TIER[h.data.tier] || {}).label || h.data.tier}`; title = h.data.name; sub = h.data.what; }
       else if (h.kind === 'platform') { tag = `${L('科学评测平台', 'Eval Platform')} · ${h.data.type}`; title = h.data.name; sub = h.data.desc; }
-      else if (h.kind === 'ext_bench') { const ed = h.parent ? EDGE_BY_KEY[h.data.id + '@' + h.parent.id] : null; tag = `${L('外部 Benchmark', 'External Benchmark')} [${h.data.id}] · ${h.data.tier_label}${ed ? ' · ' + ed.relation_type : ''}`; title = h.data.name; sub = `${h.data.nature}｜${L('许可：', 'License: ')}${h.data.license}`; }
+      else if (h.kind === 'ext_bench') { const ed = h.parent ? EDGE_BY_KEY[h.data.id + '@' + h.parent.id] : null; tag = `${L('外部 Benchmark', 'External Benchmark')} [${h.data.id}] · ${(HARBOR_TIER[h.data.tier] || HARBOR_TIER.harbor_native).label}${ed ? ' · ' + ed.relation_type : ''}`; title = h.data.name; sub = `${L('许可：', 'License: ')}${h.data.license}`; }
       else if (h.kind === 'domain') { tag = L('一级学科（点击下钻）', 'Discipline (Click to Drill Down)'); title = h.data.name; sub = L(`点击展开 ${h.data.node_cnt} 个节点与论文/Harbor 卫星`, `Click to expand ${h.data.node_cnt} nodes & Paper/Harbor satellites`); }
       else if (h.kind === 'trunk') { tag = L('二级子领域（点击下钻）', 'Subfield (Click to Drill Down)'); title = h.data.full || h.label; sub = h.data ? L(`包含 ${h.data.node_cnt} 个科学节点，点击展开`, `Contains ${h.data.node_cnt} scientific nodes; click to expand`) : ''; }
       else if (h.kind === 'branch') { tag = L('问题分支（点击下钻）', 'Sub-branch (Click to Drill Down)'); title = h.label; sub = L('点击放大此分支并展开全部卫星', 'Click to zoom in and expand satellites'); }
@@ -2342,8 +2416,8 @@
     global:  { label: L('🌍 全球综合难题榜单', '🌍 Global Grand Challenges'), pill: 'emerald' },
     china:   { label: L('📜 中国权威科学清单', '📜 China National Priorities'), pill: 'rose' },
     ai4sci:  { label: L('🤖 AI4Sci 战略报告', '🤖 AI4Sci Strategy Reports'),  pill: 'accent' },
-    decadal: { label: L('🔭 学科十年规划', '🔭 Decadal Surveys'),     pill: 'blue' },
-    bench:   { label: L('🧪 国际开源 Benchmark', '🧪 Open Scientific Benchmarks'), pill: 'violet' }
+    decadal: { label: L('🔭 学科规划与报告', '🔭 Research Plans and Reports'),     pill: 'blue' },
+    bench:   { label: L('🧪 科学评测基准', '🧪 Scientific Benchmarks'), pill: 'violet' }
   };
   function classifyAuthoritySource(src, sampleId) {
     if (sampleId.startsWith('B-')) return 'bench';
@@ -2368,26 +2442,30 @@
           name,
           cat: classifyAuthoritySource(name, rid),
           count: 0,
-          years: new Set(),
-          url: safeUrl(r.url) || '',
+          urls: new Set(),
+          works: new Set(),
           records: []
         });
       }
       const item = map.get(name);
       item.count++;
-      if (r.year) item.years.add(String(r.year));
-      if (!item.url && safeUrl(r.url)) item.url = safeUrl(r.url);
+      item.urls.add(safeUrl(r.url));
+      item.works.add(safeUrl(r.citation?.url));
       const nd = RECORD_TO_NODE.get(rid);
       item.records.push({
         rid,
         q: r.q || '',
-        year: r.year ? String(r.year) : '',
+        citation: r.citation,
+        year: String(r.citation?.year || r.year || ''),
         url: safeUrl(r.url) || '',
         nodeId: nd ? nd.id : '',
         nodeShort: nd ? nd.short : ''
       });
     });
-    return Array.from(map.values()).sort((a, b) => b.count - a.count);
+    return Array.from(map.values(), item => {
+      const url = item.urls.size === 1 ? [...item.urls][0] : item.works.size === 1 ? [...item.works][0] : '';
+      return { ...item, url };
+    }).sort((a, b) => b.count - a.count);
   })();
 
   let authCatFilter = 'all';
@@ -2395,28 +2473,31 @@
   let authAllCollapsed = false;
   function renderAuthorityLib() {
     const kw = ($('authSearch')?.value || '').trim().toLowerCase();
-    const list = AUTH_LIST.filter(item => {
-      if (authCatFilter !== 'all' && item.cat !== authCatFilter) return false;
-      if (!kw) return true;
-      if (item.name.toLowerCase().includes(kw)) return true;
-      return item.records.some(r => r.q.toLowerCase().includes(kw) || r.rid.toLowerCase().includes(kw) || r.nodeShort.toLowerCase().includes(kw));
+    const list = AUTH_LIST.flatMap(item => {
+      if (authCatFilter !== 'all' && item.cat !== authCatFilter) return [];
+      const records = !kw || item.name.toLowerCase().includes(kw) ? item.records :
+        item.records.filter(r => [r.q, r.rid, r.nodeShort, citationKeywords(r.citation)]
+          .some(value => value.toLowerCase().includes(kw)));
+      return records.length ? [{ ...item, records, count: records.length }] : [];
     });
     const totalQ = list.reduce((acc, x) => acc + x.count, 0);
-    $('authCount').textContent = L(`显示 ${list.length} / ${AUTH_LIST.length} 份（${totalQ} 条原题）`, `Showing ${list.length} / ${AUTH_LIST.length} (${totalQ} questions)`);
+    $('authCount').textContent = L(`显示 ${list.length} / ${AUTH_LIST.length} 组（${totalQ} 个主题）`, `Showing ${list.length} / ${AUTH_LIST.length} (${totalQ} topics)`);
     const expBtn = $('authExpandAllBtn');
     if (expBtn) expBtn.textContent = authAllCollapsed ? L('展开全部明细', 'Expand All') : L('收起全部明细', 'Collapse All');
 
     $('authList').innerHTML = list.map((item, idx) => {
       const cm = AUTH_CAT_META[item.cat] || AUTH_CAT_META.decadal;
-      const yrs = Array.from(item.years).sort().join(' / ');
+      const yrs = [...new Set(item.records.map(r => r.year).filter(Boolean))].sort().join(' / ');
       const isCollapsed = authCollapsedSet.has(item.name);
-      const matchedRecs = kw && !item.name.toLowerCase().includes(kw)
-        ? item.records.filter(r => r.q.toLowerCase().includes(kw) || r.rid.toLowerCase().includes(kw) || r.nodeShort.toLowerCase().includes(kw))
-        : item.records;
+      const matchedRecs = item.records;
+      const shared = matchedRecs.every(r => JSON.stringify(r.citation) === JSON.stringify(matchedRecs[0].citation));
       const qRows = matchedRecs.map((r, qi) => `
         <div class="auth-q-row">
           <span class="auth-q-idx">${qi + 1}.</span>
-          <span class="auth-q-text">${esc(r.q)}</span>
+          <div class="auth-q-text">${esc(r.q)}
+            ${r.url && (item.urls.size > 1 || r.url !== item.url) ? `<a href="${r.url}" target="_blank" rel="noopener">${L('出处 ↗', 'Source ↗')}</a>` : ''}
+            ${shared ? '' : citationHtml(r.citation)}
+          </div>
           ${r.nodeId ? `<button class="auth-q-node" data-auth-jump="${esc(r.nodeId)}" title="${L('在星图中定位该科学问题节点', 'Locate this node on the Atlas')}">${esc(r.nodeShort || r.nodeId)} ↗</button>` : ''}
         </div>
       `).join('');
@@ -2426,13 +2507,14 @@
           <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
             <span class="pill ${cm.pill}" style="font-size:10.5px;padding:1.5px 7px;">${esc(cm.label)}</span>
             ${yrs ? `<span class="pill mono" style="font-size:10.5px;padding:1.5px 7px;">${esc(yrs)}</span>` : ''}
-            <span class="pill emerald mono" style="font-size:10.5px;padding:1.5px 7px;">${L(`${item.count} 条原题`, `${item.count} Qs`)}</span>
-            <button class="auth-toggle-btn" data-auth-toggle="${idx}">${isCollapsed ? L('展开原题 ▾', 'Expand ▾') : L('收起 ▴', 'Collapse ▴')}</button>
+            <span class="pill emerald mono" style="font-size:10.5px;padding:1.5px 7px;">${L(`${item.count} 个主题`, `${item.count} Topics`)}</span>
+            <button class="auth-toggle-btn" data-auth-toggle="${idx}">${isCollapsed ? L('展开主题 ▾', 'Expand ▾') : L('收起 ▴', 'Collapse ▴')}</button>
           </div>
         </div>
+        ${shared ? citationHtml(matchedRecs[0].citation) : ''}
         ${!isCollapsed ? `<div class="auth-q-wrap">
           <div class="auth-q-head">
-            <span>${L(`共收录 ${matchedRecs.length} 条原题${matchedRecs.length > 5 ? '（可在框内向下滚动浏览全部）' : ''}`, `${matchedRecs.length} curated questions${matchedRecs.length > 5 ? ' (scroll inside to view all)' : ''}`)}</span>
+            <span>${L(`显示 ${matchedRecs.length} 个主题${matchedRecs.length > 5 ? '（可在框内向下滚动浏览全部）' : ''}`, `${matchedRecs.length} curated topics${matchedRecs.length > 5 ? ' (scroll inside to view all)' : ''}`)}</span>
             <span>${L('点击右侧标签可定位至星图节点', 'Click right tag to jump to Atlas node')}</span>
           </div>
           <div class="auth-q-list">${qRows}</div>
@@ -2527,16 +2609,14 @@
       const kw = ($('hbTaskSearch')?.value || '').trim().toLowerCase();
       const trackFilter = $('hbTaskTrackSel')?.value || 'all';
       const srcFilter = $('hbTaskSourceSel')?.value || 'all';
-      const list = HARBOR_TASKS.filter(t => {
-        if (trackFilter !== 'all' && t.track !== trackFilter) return false;
-        if (srcFilter !== 'all' && t.source_benchmark !== srcFilter) return false;
-        if (!kw) return true;
-        return (t.task_id + ' ' + t.title_zh + ' ' + t.title_en + ' ' + t.summary_zh + ' ' + t.summary_en + ' ' + t.source_benchmark + ' ' + t.discipline + ' ' + (t.node_ids || []).join(' ')).toLowerCase().includes(kw);
-      });
+      const list = TASK_CATALOG.filterTasks(HARBOR_TASKS, {
+        ...TASK_CATALOG.DEFAULT_FILTERS, track: trackFilter, source: srcFilter, query: kw
+      }, ALL_NODES);
       const shown = list.slice(0, hbTaskPageLimit);
       $('hbLibCount').textContent = L(`显示 ${shown.length} / ${list.length} 道任务`, `Showing ${shown.length} / ${list.length} tasks`);
       $('hbLibList').innerHTML = (shown.length ? shown.map(t => {
         const u = safeUrl(t.url);
+        const summary = TASK_CATALOG.taskSummary(t, LANG);
         const resStr = formatResourceHint(t.resource_hint);
         return `<article class="lib-item" style="border-left:3px solid ${t.track === 'ai_track' ? 'var(--violet)' : 'var(--emerald)'};">
           <div class="lib-item-top">
@@ -2547,9 +2627,11 @@
               ${resStr ? `<span class="pill mono" style="font-size:10px;padding:1.5px 6px;">⚙️ ${esc(resStr)}</span>` : ''}
             </div>
           </div>
-          <p style="margin:5px 0 6px;font-size:12px;color:var(--text-2);line-height:1.65;">${renderSummaryHtml(IS_EN ? t.summary_en : t.summary_zh)}</p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:11.5px;">
-            ${u ? `<a href="${u}" target="_blank" rel="noopener" style="font-weight:600;">🔗 ${L('查看固定 Commit 源码 ↗', 'Pinned Source ↗')}</a>` : ''}
+          ${summary ? `<p class="sec-p">${renderSummaryHtml(summary)}</p>` : ''}
+          ${rightsFold(t)}
+          <div class="task-actions">
+            ${taskBoardLink(L('查看任务详情', 'View task details'), '', t.id)}
+            ${u ? `<a href="${u}" target="_blank" rel="noopener" style="font-weight:600;">🔗 ${L('查看上游来源 ↗', 'View upstream source ↗')}</a>` : ''}
             <span style="color:var(--text-dim);">${L('挂载星图节点：', 'Mapped Nodes: ')}</span>
             ${(t.node_ids && t.node_ids.length) ? t.node_ids.map(nid => {
               const nd = nodeById(nid);
@@ -2568,14 +2650,12 @@
       const list = HB_LIST.filter(h => {
         if (hbTierFilter !== 'all' && h.tier !== hbTierFilter) return false;
         if (!kw) return true;
-        return (h.id + ' ' + h.name + ' ' + h.tier_label + ' ' + h.nature + ' ' + h.scale + ' ' + h.license + ' ' + h.gated + ' ' + h.benchmark_version + ' ' + h.domains.join(' ') + ' ' + h.nodes.join(' ') + ' ' + h.evidence_note).toLowerCase().includes(kw);
+        return benchmarkKeywords(h).toLowerCase().includes(kw);
       });
       $('hbLibCount').textContent = L(`显示 ${list.length} / ${HB_LIST.length}`, `Showing ${list.length} / ${HB_LIST.length}`);
       $('hbLibList').innerHTML = list.map(h => {
         const ht = HARBOR_TIER[h.tier] || HARBOR_TIER.harbor_native;
         const u1 = safeUrl(h.url), u2 = safeUrl(h.paper_url);
-        const isNC = (h.license || '').includes('NC') || (h.license || '').includes('Noncommercial');
-        const isGated = (h.gated || '').startsWith('是') || (h.gated || '').startsWith('部分门控') || /^yes\b|^partially gated/i.test(h.gated || '');
         const taskCnt = HARBOR_TASKS.filter(t => t.source_benchmark_id === h.id).length;
         return `<article class="lib-item" style="border-left:3px solid ${themeCol(ht)};">
           <div class="lib-item-top">
@@ -2583,23 +2663,16 @@
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <span class="pill ${ht.pill}" style="font-size:10.5px;padding:1.5px 7px;">${esc(ht.label)}</span>
               <span class="pill ${taskCnt ? 'emerald' : ''} mono" style="font-size:10.5px;padding:1.5px 7px;">${taskCnt ? L(`已挂载 ${taskCnt} 道候选任务`, `${taskCnt} Mounted Tasks`) : L('仅宏观生态参考 · 0 题', 'Macro Reference · 0 Tasks')}</span>
-              <span class="pill blue" style="font-size:10.5px;padding:1.5px 7px;">${esc(h.nature)}</span>
-              ${isNC ? `<span class="pill rose" style="font-size:10.5px;padding:1.5px 7px;">${L('非商业许可', 'Non-Commercial')}</span>` : ''}
-              ${isGated ? `<span class="pill amber" style="font-size:10.5px;padding:1.5px 7px;">${L('门控/条件访问', 'Gated Access')}</span>` : ''}
             </div>
           </div>
-          <p style="margin:6px 0 4px;"><strong>${L('规模：', 'Scale: ')}</strong>${esc(h.scale)} | <strong>${L('版本快照：', 'Version: ')}</strong>${esc(h.benchmark_version)} (${esc(h.harbor_version)})</p>
-          <p style="margin:4px 0;font-size:11.8px;color:var(--text-2);">
-            <strong>${L('许可与门控：', 'License & Gated: ')}</strong>${esc(h.license)} | ${L('门控：', 'Gated: ')}${esc(h.gated)}<br>
-            <strong>${L('实网核验与边界：', 'Verification & Scope: ')}</strong>${esc(h.evidence_note)}
-          </p>
+          ${rightsFold(h)}
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:7px;font-size:11.5px;">
             ${u1 ? `<a href="${u1}" target="_blank" rel="noopener" style="font-weight:600;">${L('🔗 官方主入口 ↗', '🔗 Official Portal ↗')}</a>` : ''}
             ${u2 ? `<a href="${u2}" target="_blank" rel="noopener" style="font-weight:600;color:var(--violet);">${L('📄 论文/文档 ↗', '📄 Paper / Docs ↗')}</a>` : ''}
-            <span style="color:var(--text-dim);">${L('映射节点：', 'Linked Nodes: ')}</span>
-            ${h.nodes.map(nid => {
+            ${h.nodes?.length ? `<span style="color:var(--text-dim);">${L('映射节点：', 'Linked Nodes: ')}</span>` : ''}
+            ${(h.nodes || []).map(nid => {
               const ed = EDGE_BY_KEY[h.id + '@' + nid];
-              return `<button class="bid-tag" style="cursor:pointer;" data-hb-jump="${esc(nid)}" title="${esc(ed ? ed.relation_type + ': ' + ed.coverage_limit : '')}">${esc(nid)} ↗</button>`;
+              return `<button class="bid-tag" style="cursor:pointer;" data-hb-jump="${esc(nid)}" title="${esc(ed?.relation_type || '')}">${esc(nid)} ↗</button>`;
             }).join('')}
           </div>
         </article>`;
@@ -2613,6 +2686,22 @@
         st.dom = nd.dom_id; st.trunk = nd.trunk || null; st.branch = null; st.showHarbor = true;
         selectItem(nd, 'node', null, true);
       };
+    });
+  }
+  if (IS_EMBED && window.parent !== window) {
+    document.addEventListener('click', event => {
+      const problem = event.target.closest('a[data-open-problem]');
+      if (problem && !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+        event.preventDefault();
+        postToParent({ type: 'atlas:open-problem', nodeId: problem.dataset.nodeId });
+        return;
+      }
+      const link = event.target.closest('a[data-task-board]');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if ($('harborLibModal').open) $('harborLibModal').close();
+      const { nodeId, taskId } = link.dataset;
+      postToParent({ type: 'atlas:open-task-board', nodeId, taskId });
     });
   }
   function openTaskBoard() {
@@ -2641,14 +2730,27 @@
   $('libraryBtn').onclick = () => { renderLibrary(''); $('libraryModal').showModal(); };
   document.querySelectorAll('[data-close]').forEach(b => { b.onclick = () => $(b.dataset.close).close(); });
 
+  const PAPER_NODES = new Map();
+  ALL_NODES.forEach(node => (node.papers || []).forEach(p => {
+    if (!PAPER_NODES.has(p.source_id)) PAPER_NODES.set(p.source_id, new Set());
+    PAPER_NODES.get(p.source_id).add(node.id);
+  }));
+  function sourceNodes(s) {
+    const linked = [...(PAPER_NODES.get(s.id) || [])];
+    const related = String(s.nodes || '').split(',').map(id => id.trim()).filter(id => id && !linked.includes(id));
+    return [
+      linked.length && L('引用节点 · ', 'Cited by · ') + linked.join(', '),
+      related.length && L('其他相关节点 · ', 'Also related · ') + related.join(', ')
+    ].filter(Boolean).join(' / ');
+  }
   function renderLibrary(q) {
     const kw = (q || '').trim().toLowerCase();
-    const list = D.sources.filter(s => !kw || (s.id + ' ' + s.name + ' ' + s.venue + ' ' + s.nodes + ' ' + s.note).toLowerCase().includes(kw));
+    const list = D.sources.filter(s => !kw || (s.id + ' ' + s.name + ' ' + s.venue + ' ' + sourceNodes(s) + ' ' + s.note + ' ' + citationKeywords(s.citation)).toLowerCase().includes(kw));
     $('libCount').textContent = L(`显示 ${list.length} / ${D.sources.length} 条来源记录`, `Showing ${list.length} / ${D.sources.length} references`);
     $('libList').innerHTML = list.map(s => {
       const u = safeUrl(s.url);
       const dpCls = (s.verify_depth || '').startsWith('L3') ? 'emerald' : ((s.verify_depth || '').startsWith('L2') ? 'blue' : 'amber');
-      return `<article class="lib-item"><div class="lib-item-top"><div><span class="mono" style="font-size:11px;color:var(--accent);margin-right:8px;">${esc(s.id)}</span><b>${u ? `<a href="${u}" target="_blank" rel="noopener">${esc(s.name)} ↗</a>` : esc(s.name)}</b></div><div style="display:flex;gap:5px;flex-wrap:wrap;"><span class="pill" style="font-size:10.5px;padding:1.5px 7px;">${esc(s.pub_form || '')}</span><span class="pill" style="font-size:10.5px;padding:1.5px 7px;">${L('载体：', 'Host: ')}${esc(s.link_carrier || '')}</span><span class="pill ${dpCls}" style="font-size:10.5px;padding:1.5px 8px;">${esc(s.verify_depth || s.status)}</span></div></div><p>${esc(s.note)}</p><div style="font-size:11px;color:var(--text-dim);display:flex;gap:12px;flex-wrap:wrap;"><span>${esc(s.venue)} (${esc(s.year)})</span><span>${L('角色：', 'Role: ')}${esc(s.tier)}</span><span class="mono">${L('关联：', 'Nodes: ')}${esc(s.nodes)}</span></div></article>`;
+      return `<article class="lib-item"><div class="lib-item-top"><div><span class="mono" style="font-size:11px;color:var(--accent);margin-right:8px;">${esc(s.id)}</span><b>${u ? `<a href="${u}" target="_blank" rel="noopener">${esc(s.name)} ↗</a>` : esc(s.name)}</b></div><div style="display:flex;gap:5px;flex-wrap:wrap;"><span class="pill" style="font-size:10.5px;padding:1.5px 7px;">${esc(s.pub_form || '')}</span><span class="pill" style="font-size:10.5px;padding:1.5px 7px;">${L('载体：', 'Host: ')}${esc(s.link_carrier || '')}</span><span class="pill ${dpCls}" style="font-size:10.5px;padding:1.5px 8px;">${esc(s.verify_depth || s.status)}</span></div></div><p>${esc(s.note)}</p><div style="font-size:11px;color:var(--text-dim);display:flex;gap:12px;flex-wrap:wrap;"><span>${esc(s.venue)} (${esc(s.year)})</span><span>${L('角色：', 'Role: ')}${esc(s.tier)}</span><span class="mono">${esc(sourceNodes(s))}</span></div>${workCitations(s)}</article>`;
     }).join('');
   }
   $('libSearch').addEventListener('input', e => renderLibrary(e.target.value));
@@ -2666,10 +2768,10 @@
       run: () => { st.dom = null; st.trunk = null; st.branch = null; st.showHarbor = true; selectItem(pl, 'platform', null, true); }
     })),
     ...HB_LIST.map(hb => ({
-      title: `${hb.name} [${hb.id}]`, sub: `⬡ ${hb.tier_label} · ${hb.nature} · ${hb.domains.join('/')}`,
-      kw: `${hb.id} ${hb.name} ${hb.tier_label} ${hb.nature} ${hb.scale} ${hb.domains.join(' ')} ${hb.nodes.join(' ')} ${hb.evidence_note}`,
+      title: `${hb.name} [${hb.id}]`, sub: (HARBOR_TIER[hb.tier] || HARBOR_TIER.harbor_native).label,
+      kw: benchmarkKeywords(hb),
       run: () => {
-        const firstNd = nodeById(hb.nodes[0]);
+        const firstNd = nodeById(hb.nodes?.[0]);
         if (firstNd) { st.dom = firstNd.dom_id; st.trunk = firstNd.trunk || null; st.branch = null; st.showHarbor = true; selectItem(hb, 'ext_bench', firstNd, true); }
         else { st.dom = null; st.trunk = null; st.branch = null; st.showHarbor = true; selectItem(hb, 'ext_bench', null, true); }
       }
@@ -2677,7 +2779,7 @@
   ];
   ALL_NODES.forEach(n => {
     (n.papers || []).forEach(p => searchPool.push({
-      title: p.name, sub: `📄 ${p.venue} · ${n.dom} · ${n.short}`, kw: `${p.name} ${p.venue} ${p.summary} ${n.id}`,
+      title: p.name, sub: `📄 ${p.venue} · ${n.dom} · ${n.short}`, kw: `${p.name} ${p.venue} ${p.summary} ${n.id} ${citationKeywords(p.citation)}`,
       run: () => { st.dom = n.dom_id; st.trunk = n.trunk || null; st.branch = null; st.showPaper = true; selectItem(p, 'paper', n, true); }
     }));
   });
@@ -2840,7 +2942,7 @@
   if (IS_EN) {
     document.title = 'AI4Sci Atlas v0.1 — Interactive Scientific Problem Star Map';
     const bSmall = document.querySelector('.brand-text small');
-    if (bSmall) bSmall.textContent = `7 Disciplines · ${ALL_NODES.length} Nodes · ${Object.keys(D.records || {}).length} Questions`;
+    if (bSmall) bSmall.textContent = `7 Disciplines · ${ALL_NODES.length} Nodes · ${Object.keys(D.records || {}).length} Topics`;
     $('search').placeholder = 'Search problems, papers, Harbor Benchmarks…';
     $('togglePanelsBtn').textContent = '⛶ Full';
     $('exportBtn').textContent = '📷 Export';
@@ -2850,15 +2952,15 @@
     $('layerPaperBtn').textContent = '📄 Papers';
     $('layerHarborBtn').textContent = '⬡ Harbor / Bench';
     const kpiSmalls = document.querySelectorAll('.kpi-card small');
-    if (kpiSmalls[0]) kpiSmalls[0].textContent = 'Scientific Harbor Tasks';
-    if (kpiSmalls[1]) kpiSmalls[1].textContent = 'Verified References';
-    $('authorityBtn').innerHTML = '<span>🏛️ Authoritative Sources</span><span class="mono" style="color:var(--accent);">55 ↗</span>';
-    $('harborLibBtn').innerHTML = `<span>⬡ Dual-Track Harbor Tasks</span><span class="mono" id="hbBtnCnt" style="color:var(--emerald);">${HARBOR_TASKS.length || HB_LIST.length} ↗</span>`;
+    if (kpiSmalls[0]) kpiSmalls[0].textContent = 'Listed tasks';
+    if (kpiSmalls[1]) kpiSmalls[1].textContent = 'References';
+    $('authorityBtn').innerHTML = '<span>🏛️ Topics and sources</span><span class="mono" style="color:var(--accent);">55 ↗</span>';
+    $('harborLibBtn').innerHTML = `<span>⬡ Browse all tasks</span><span class="mono" id="hbBtnCnt" style="color:var(--emerald);">${HARBOR_TASKS.length} →</span>`;
     $('libraryBtn').innerHTML = `<span>📚 Literature Library</span><span class="mono" id="libBtnCnt">${D.sources.length} ↗</span>`;
     const stHint = document.querySelector('.stage-hint');
     if (stHint) stHint.textContent = 'Click nodes to drill down · Drag to repel neighbors · Scroll to zoom · Press / to search';
     const inspFoot = document.querySelector('.insp-foot');
-    if (inspFoot) inspFoot.innerHTML = `<span>AtlasBench² v0.1 · 55 Authoritative Reports</span><span class="mono">${D.sources.length} Refs · ${HB_LIST.length} Benchmarks</span>`;
+    if (inspFoot) inspFoot.innerHTML = `<span>AtlasBench² v0.1 · 55 Source Groups</span><span class="mono">${D.sources.length} Refs · ${HB_LIST.length} Benchmarks</span>`;
     document.querySelectorAll('[data-close]').forEach(b => { b.textContent = 'Close ×'; });
 
     const recTotalEn = Object.keys(D.records || {}).length;
@@ -2867,9 +2969,8 @@
     if (gH2) gH2.textContent = 'AtlasBench² Scientific Atlas — Guide & Methodology';
     const gBody = document.querySelector('#guideModal .modal-body');
     if (gBody) gBody.innerHTML = `
-      <h3>01 / Authoritative Sources: 55 Global Scientific Reports &amp; Problem Lists</h3>
-      <p>This Atlas curates <strong>${recTotalEn} frontier scientific questions</strong> from 55 authoritative international and national reports, mapped cleanly onto 7 disciplines, 23 subfields, and ${ALL_NODES.length} terminal nodes across global grand challenges (<em>Science</em> 125, NAE, Millennium Prize), CAST/NSFC guides, AI4Sci strategy reports (DOE, <em>Cell</em>, <em>Nature</em>), decadal surveys (EMBL, NIH BRAIN, NASEM, IPCC), and open scientific benchmarks.<br>
-      Click "🏛️ Authoritative Sources" in the left sidebar to browse all 55 reports and jump directly to each mapped Atlas node.</p>
+      <h3>01 / Research topics and sources</h3>
+      <p>The Atlas team grouped scientific challenges, research plans, strategy reports and benchmarks into <strong>${recTotalEn} research topics</strong> across ${ALL_NODES.length} nodes. Open “Topics and sources” to explore the 55 source groups and follow the links to the original material.</p>
       <h3>02 / Unified 3-Level Hierarchy &amp; Dual-Track Admission</h3>
       <ul><li><strong>L1</strong> The 7 disciplines are defined by fundamental objects of study and disciplinary paradigms.</li><li><strong>L2</strong> The 23 subfields follow established objects of study or core research directions within each discipline. Every discipline uses the same three levels.</li><li><strong>L3</strong> The 90 terminal nodes are specific scientific questions on which AI research progress can be assessed independently. Each node defines its object of study, core objective, and breakthrough criteria, with papers and benchmarks as evidence.</li></ul>
       <p>Tasks in AI Track (model development) and Science Track (scientific workflows) are selected in batches based on scientific value, reproducibility and budget. Selected versions are frozen, executed and reviewed.</p>
@@ -2879,17 +2980,17 @@
 
     // Translate Authority, Harbor & Library modal headers/filters
     const aH2 = document.querySelector('#authorityModal h2');
-    if (aH2) aH2.textContent = `Authoritative Scientific Problem Sources (55 Reports · ${recTotalEn} Questions)`;
+    if (aH2) aH2.textContent = `Topics and sources (55 Source Groups · ${recTotalEn} Topics)`;
     const aNot = document.querySelector('#authorityModal .notice');
-    if (aNot) aNot.textContent = `🏛️ All ${ALL_NODES.length} Atlas terminal nodes are curated bottom-up from these 55 authoritative international/national challenge lists, decadal surveys, and open Benchmarks. Every question maps directly to its corresponding Atlas node.`;
-    const aMap = { all: 'All (55)', global: 'Global Lists', china: 'CAST / NSFC', ai4sci: 'AI4Sci Reports', decadal: 'Decadal Surveys', bench: 'Open Benchmarks' };
+    if (aNot) aNot.textContent = 'Topic descriptions and node mappings are by the Atlas team. Expand a citation for the source and license scope, or select a tag to locate its node.';
+    const aMap = { all: 'All (55)', global: 'Global Lists', china: 'CAST / NSFC', ai4sci: 'AI4Sci Reports', decadal: 'Research Plans and Reports', bench: 'Benchmarks' };
     document.querySelectorAll('[data-authcat]').forEach(b => { if (aMap[b.dataset.authcat]) b.textContent = aMap[b.dataset.authcat]; });
-    $('authSearch').placeholder = 'Search reports, institutions, or question keywords (e.g., prime, protein, climate)…';
+    $('authSearch').placeholder = 'Search topics, authors, institutions or DOIs…';
 
     const hH2 = document.querySelector('#harborLibModal h2');
     if (hH2) hH2.textContent = `Dual-Track Scientific Harbor Candidates (${HARBOR_TASKS.length}) & Benchmarks (${HB_LIST.length})`;
     if ($('hbModeBenchBtn')) $('hbModeBenchBtn').textContent = `🏛️ Source Benchmarks (${HB_LIST.length})`;
-    if ($('hbTaskSearch')) $('hbTaskSearch').placeholder = 'Search task_id, title, source Benchmark, or node ID (e.g., LF-BIO-08)…';
+    if ($('hbTaskSearch')) $('hbTaskSearch').placeholder = 'Search by task name, ID, source or topic…';
     if ($('hbTaskTrackSel') && $('hbTaskTrackSel').options.length >= 3) {
       $('hbTaskTrackSel').options[0].textContent = 'All Tracks (Dual-Track)';
       $('hbTaskTrackSel').options[1].textContent = '🧠 AI Track (Model R&D)';

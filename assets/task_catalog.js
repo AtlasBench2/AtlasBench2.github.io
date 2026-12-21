@@ -14,6 +14,7 @@
     discipline: 'all',
     track: 'all',
     source: 'all',
+    node: '',
     query: '',
     page: 1
   });
@@ -26,6 +27,32 @@
     return text(lang === 'en' ? task.title_en : task.title_zh) || text(task.title_en) || text(task.title_zh) || text(task.task_id);
   }
 
+  // Shared by the task detail view and the Atlas source and task cards.
+  function rightsHtml(item, lang) {
+    const en = lang === 'en';
+    const esc = value => text(value).replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+    const link = (url, label) => /^https:\/\//i.test(text(url))
+      ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>` : '';
+    const license = esc(item.license);
+    const credit = esc(item.attribution);
+    const publicSource = link(item.url, en ? 'Pinned public source' : '固定版本的公开来源');
+    if (!license && !credit && !publicSource && !item.canary) return '';
+    const terms = link(item.license_url, en ? 'License or usage conditions' : '许可或使用条件');
+    const additionalTerms = item.terms_url !== item.license_url && link(item.terms_url, en ? 'Additional terms' : '补充条款');
+    const notice = esc(item.modification_notice);
+    const marker = esc(item.canary);
+    return `<div class="rights-note">
+      ${publicSource ? `<p>${publicSource}</p>` : ''}
+      ${credit ? `<p>${credit}</p>` : ''}
+      ${license ? `<p>${license}</p>` : ''}
+      ${terms || additionalTerms ? `<p>${[terms, additionalTerms].filter(Boolean).join(' · ')}</p>` : ''}
+      ${notice ? `<p>${notice}</p>` : ''}
+      ${marker ? `<details class="rights-canary"><summary>${en ? 'Contamination warning' : '防污染标记'}</summary><p><code>${marker}</code></p></details>` : ''}
+    </div>`;
+  }
+
   function taskBadge(task) {
     return text(task && task.title_badge);
   }
@@ -34,7 +61,7 @@
     return text(lang === 'en' ? task.summary_en : task.summary_zh) || text(task.summary_en) || text(task.summary_zh);
   }
 
-  function searchText(task) {
+  function searchText(task, nodeIds) {
     return [
       task.id,
       task.task_uid,
@@ -47,29 +74,38 @@
       task.summary_zh,
       task.source_benchmark,
       task.discipline,
-      ...(task.node_ids || []),
-      ...((task.secondary_nodes || []).map(node => node.node_id))
+      ...nodeIds
     ].map(value => text(value).toLocaleLowerCase()).join(' ');
   }
 
-  function matchesFilters(task, filters, ignored) {
-    const skip = ignored || '';
-    if (skip !== 'discipline' && filters.discipline !== 'all' && task.discipline !== filters.discipline) return false;
-    if (skip !== 'track' && filters.track !== 'all' && task.track !== filters.track) return false;
-    if (skip !== 'source' && filters.source !== 'all' && task.source_benchmark !== filters.source) return false;
-    if (skip !== 'query' && text(filters.query)) {
-      if (!searchText(task).includes(text(filters.query).toLocaleLowerCase())) return false;
+  function filterTasks(tasks, filters, nodes) {
+    const { discipline, track, source, node, query } = { ...DEFAULT_FILTERS, ...filters };
+    const term = text(query).toLocaleLowerCase();
+    // Resolve displayed labels once per query. A bilingual index can have two rows per ID.
+    const matchingIds = new Set();
+    if (term) {
+      for (const entry of nodes || []) {
+        if ([entry.short, entry.title].some(label => text(label).toLocaleLowerCase().includes(term))) {
+          matchingIds.add(entry.id);
+        }
+      }
     }
-    return true;
+    return (tasks || []).filter(task => {
+      if (discipline !== 'all' && task.discipline !== discipline) return false;
+      if (track !== 'all' && task.track !== track) return false;
+      if (source !== 'all' && task.source_benchmark !== source) return false;
+      // A node link must agree with the Atlas count. Free text also finds related nodes.
+      const primary = task.node_ids || [];
+      if (node && !primary.includes(node)) return false;
+      if (!term) return true;
+      const nodeIds = [...primary, ...(task.secondary_nodes || []).map(item => item.node_id)];
+      return nodeIds.some(id => matchingIds.has(id)) || searchText(task, nodeIds).includes(term);
+    });
   }
 
-  function filterTasks(tasks, filters) {
-    return (tasks || []).filter(task => matchesFilters(task, filters || DEFAULT_FILTERS));
-  }
-
-  function disciplineCounts(tasks, filters) {
+  function disciplineCounts(tasks, filters, nodes) {
     const counts = Object.fromEntries(DISCIPLINES.map(name => [name, 0]));
-    (tasks || []).filter(task => matchesFilters(task, filters || DEFAULT_FILTERS, 'discipline')).forEach(task => {
+    filterTasks(tasks, { ...filters, discipline: 'all' }, nodes).forEach(task => {
       if (Object.prototype.hasOwnProperty.call(counts, task.discipline)) counts[task.discipline] += 1;
     });
     return counts;
@@ -105,6 +141,7 @@
       discipline: params.get('discipline') || DEFAULT_FILTERS.discipline,
       track: params.get('track') || DEFAULT_FILTERS.track,
       source: params.get('source') || DEFAULT_FILTERS.source,
+      node: params.get('node') || DEFAULT_FILTERS.node,
       query: params.get('q') || '',
       page: Number.isFinite(page) && page > 0 ? page : 1
     };
@@ -116,6 +153,7 @@
     if (values.discipline !== DEFAULT_FILTERS.discipline) params.set('discipline', values.discipline);
     if (values.track !== DEFAULT_FILTERS.track) params.set('track', values.track);
     if (values.source !== DEFAULT_FILTERS.source) params.set('source', values.source);
+    if (text(values.node)) params.set('node', text(values.node));
     if (text(values.query)) params.set('q', text(values.query));
     if (Number(values.page) > 1) params.set('page', String(Number(values.page)));
     const base = alias === 'tasks' ? '#tasks' : '#harbor-tasks';
@@ -136,6 +174,7 @@
     DEFAULT_FILTERS,
     taskTitle,
     taskBadge,
+    rightsHtml,
     taskSummary,
     filterTasks,
     disciplineCounts,

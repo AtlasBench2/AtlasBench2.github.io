@@ -9,7 +9,7 @@
   const T = (key, ...args) => I18N.t(key, ...args);
   const $ = id => document.getElementById(id);
   const DRAFT_KEY = 'atlasbench2_submit_draft_v3';
-  const DOMAINS = ['生命科学', '物理与天文', '化学与材料', '信息与计算', '地球与气候', '能源与工程', '数学'];
+  const DOMAINS = TASK_CATALOG.DISCIPLINES;
 
   function currentLang() {
     return I18N.getLang();
@@ -86,9 +86,11 @@
 
   const STATE = {
     nodes: [],
+    searchNodes: [],
     submissions: [],
     harborTasks: [],
     taskBoard: null,
+    listPosition: null,
     view: 'home', // home | atlas | tasks | reports | reviews | detail | overview | submit
     activeReport: null,
     reportSearch: '',
@@ -96,6 +98,10 @@
     pendingFocusNodeId: null,
     selectedAtlasNode: null,
     atlasReady: false,
+    activeProblemId: null,
+    problemQuery: '',
+    problemDiscipline: 'all',
+    caseJudgments: {},
     filterDom: 'all',
     filterTrack: 'all',
     filterStage: 'all',
@@ -181,27 +187,29 @@
 
   async function loadData() {
     const isEn = currentLang() === 'en';
-    const nodesUrl = isEn ? './data/atlas_nodes_index_en.json' : './data/atlas_nodes_index.json';
     const subsUrl = isEn ? './data/submissions_en.json' : './data/submissions.json';
     const tasksUrl = './data/harbor_tasks.json';
     if (window.location.protocol !== 'file:') {
       try {
-        const [rNodes, rSubs, rTasks] = await Promise.all([
-          fetch(nodesUrl, { cache: 'no-cache' }),
+        const [rZh, rEn, rSubs, rTasks] = await Promise.all([
+          fetch('./data/atlas_nodes_index.json', { cache: 'no-cache' }),
+          fetch('./data/atlas_nodes_index_en.json', { cache: 'no-cache' }),
           fetch(subsUrl, { cache: 'no-cache' }),
           fetch(tasksUrl, { cache: 'no-cache' })
         ]);
-        if (rNodes.ok && rSubs.ok) {
-          STATE.nodes = await rNodes.json();
-          const subData = await rSubs.json();
+        if (rZh.ok && rEn.ok && rSubs.ok && rTasks.ok) {
+          const [zh, en, subData, tasks] = await Promise.all([rZh.json(), rEn.json(), rSubs.json(), rTasks.json()]);
+          STATE.nodes = isEn ? en : zh;
+          STATE.searchNodes = zh.concat(en);
           STATE.submissions = subData.items || [];
-          STATE.harborTasks = rTasks.ok ? await rTasks.json() : [];
+          STATE.harborTasks = tasks;
           return;
         }
       } catch (_) {}
     }
     const fb = await loadFallbackScript();
     STATE.nodes = (isEn && fb.nodes_en) ? fb.nodes_en : (fb.nodes || []);
+    STATE.searchNodes = (fb.nodes || []).concat(fb.nodes_en || []);
     STATE.submissions = (isEn && fb.submissions_en && fb.submissions_en.items)
       ? fb.submissions_en.items
       : ((fb.submissions && fb.submissions.items) || []);
@@ -345,7 +353,11 @@
       STATE.selectedAtlasNode = msg.node || null;
       updateAtlasFloatBar();
     } else if (msg.type === 'atlas:open-task-board') {
-      navigate('#harbor-tasks');
+      const node = taskNode(msg.nodeId);
+      const task = STATE.harborTasks.find(item => item.id === msg.taskId);
+      navigate(TASK_CATALOG.buildRoute({ node: node?.id || '' }, task?.id));
+    } else if (msg.type === 'atlas:open-problem' && msg.nodeId) {
+      navigate('#problem/' + encodeURIComponent(msg.nodeId));
     } else if (msg.type === 'atlas:submit-node') {
       navigate('#submit/' + encodeURIComponent(msg.nodeId));
     } else if (msg.type === 'atlas:open-review' && msg.taskId) {
@@ -361,7 +373,7 @@
     document.body.classList.toggle('light', isLight);
     try { localStorage.setItem('scimodel_theme', theme); } catch (_) {}
     const btn = $('themeBtn');
-    if (btn) btn.textContent = isLight ? T('themeDark') : T('themeLight');
+    if (btn) btn.title = btn.ariaLabel = isLight ? T('themeDark') : T('themeLight');
     postToAtlas({ type: 'scimodel:set-theme', theme });
     const giscusFrame = document.querySelector('iframe.giscus-frame');
     if (giscusFrame && giscusFrame.contentWindow) {
@@ -376,8 +388,7 @@
     document.title = T('pageTitle');
     const brandHome = $('brandHome');
     if (brandHome) brandHome.title = T('brandHomeTitle');
-    const brandSub = $('brandSub');
-    if (brandSub) brandSub.textContent = T('brandSub');
+    $('mainNav').ariaLabel = T('mainNav');
     const tHome = $('navTabHome');
     if (tHome) tHome.textContent = T('navHome');
     const tAtlas = $('navTabAtlas');
@@ -390,16 +401,23 @@
     if (tSub) tSub.textContent = T('navSubmit');
     const langBtn = $('langBtn');
     if (langBtn) {
-      langBtn.textContent = T('langSwitch');
+      $('langLabel').textContent = T('langSwitch');
       langBtn.title = T('langSwitchTitle');
     }
     const themeBtn = $('themeBtn');
-    if (themeBtn) themeBtn.textContent = currentTheme() === 'light' ? T('themeDark') : T('themeLight');
+    if (themeBtn) themeBtn.title = themeBtn.ariaLabel = currentTheme() === 'light' ? T('themeDark') : T('themeLight');
     updateAtlasFloatBar();
   }
 
   async function applyLang(lang, notifyAtlas = true) {
     const next = I18N.setLang(lang);
+    if (window.location.search) {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('lang')) {
+        url.searchParams.set('lang', next);
+        history.replaceState(null, '', url);
+      }
+    }
     updateDefaults(STATE.form, next);
     STATE.form.m4_ok = false;
     applyStaticShellTexts();
@@ -448,7 +466,7 @@
 
   function taskNodeLabel(nodeId) {
     const node = taskNode(nodeId);
-    return node ? `${node.id} · ${node.short || node.title || ''}` : nodeId;
+    return node?.short || node?.title || nodeId;
   }
 
   function formatDuration(seconds) {
@@ -486,6 +504,8 @@
     const lang = currentLang();
     const title = TASK_CATALOG.taskTitle(task, lang);
     const badge = TASK_CATALOG.taskBadge(task);
+    const summary = TASK_CATALOG.taskSummary(task, lang);
+    const hasReport = Boolean(TASK_CATALOG.reportsForTask(task, STATE.submissions, REPORTS).current);
     const idHint = `${task.id} · ${task.task_id}`;
     return `<article class="task-card" data-discipline="${esc(task.discipline)}">
       <div class="task-card-head">
@@ -493,24 +513,25 @@
         ${badge ? `<span class="task-card-badge mono" title="${esc(idHint)}">${esc(badge)}</span>` : ''}
       </div>
       <h2><a href="${esc(taskBoardHref(task.id))}" title="${esc(title + ' (' + task.task_id + ')')}">${esc(title)}</a></h2>
-      <p class="task-card-summary">${esc(TASK_CATALOG.taskSummary(task, lang))}</p>
+      ${summary ? `<p class="task-card-summary">${esc(summary)}</p>` : ''}
+      <div class="task-card-nodes" aria-label="${esc(T('taskBoardNodes'))}">${taskNodeChips(task)}</div>
       <div class="task-card-footer">
         <div class="task-card-source"><span>${esc(T('taskBoardSource'))}</span><strong>${esc(task.source_benchmark)}</strong><code class="mono" title="${esc(T('taskBoardRevision'))} · ${esc(task.revision_id)}">${esc(String(task.revision_id || '').slice(0, 8))}</code></div>
-        <div class="task-card-nodes" aria-label="${esc(T('taskBoardNodes'))}">${taskNodeChips(task)}</div>
+        <div class="task-card-meta"><span>${esc(taskTrackLabel(task.track))}</span><span class="${hasReport ? 'has-report' : ''}">${esc(T(hasReport ? 'taskWithReport' : 'taskNoReport'))}</span><b aria-hidden="true">→</b></div>
       </div>
     </article>`;
   }
 
   function updateTaskBoardResults() {
     const filters = STATE.taskBoard;
-    const filtered = TASK_CATALOG.filterTasks(STATE.harborTasks, filters);
+    const filtered = TASK_CATALOG.filterTasks(STATE.harborTasks, filters, STATE.searchNodes);
     const pages = TASK_CATALOG.pageCount(filtered.length, TASK_PAGE_SIZE);
     if (filters.page > pages) {
       replaceTaskBoardState({ page: pages });
       return updateTaskBoardResults();
     }
     const shown = TASK_CATALOG.pageItems(filtered, filters.page, TASK_PAGE_SIZE);
-    const counts = TASK_CATALOG.disciplineCounts(STATE.harborTasks, filters);
+    const counts = TASK_CATALOG.disciplineCounts(STATE.harborTasks, filters, STATE.searchNodes);
     const allCount = Object.values(counts).reduce((sum, value) => sum + value, 0);
     const disciplineNames = [TASK_CATALOG.DEFAULT_FILTERS.discipline, ...TASK_CATALOG.DISCIPLINES];
     $('taskBoardDisciplines').innerHTML = disciplineNames.map(name => {
@@ -518,16 +539,20 @@
       const label = name === 'all' ? T('taskBoardAllDisciplines') : I18N.tDom(name);
       return `<button type="button" data-task-discipline="${esc(name)}" aria-pressed="${name === filters.discipline}"><span>${esc(label)}</span><b>${value}</b></button>`;
     }).join('');
-    $('taskBoardCount').textContent = T('taskBoardShowing', shown.length, filtered.length, STATE.harborTasks.length);
+    const first = (filters.page - 1) * TASK_PAGE_SIZE + 1;
+    $('taskBoardCount').textContent = T('taskBoardShowing', first, first + shown.length - 1, filtered.length);
     $('taskBoardCards').innerHTML = shown.length
       ? shown.map(taskCard).join('')
-      : `<div class="task-board-empty">${esc(T('taskBoardEmpty'))}</div>`;
+      : `<div class="task-board-empty"><p>${esc(T('taskBoardEmpty'))}</p>
+          <a class="btn" href="#harbor-tasks">${esc(T('homeAll'))}</a>
+          <a class="btn" href="${taskNode(filters.node) ? '#submit/' + encodeURIComponent(filters.node) : '#submit'}">${esc(T('homeContribute'))}</a></div>`;
     $('taskBoardPagination').innerHTML = filtered.length > TASK_PAGE_SIZE
       ? `<a class="btn ${filters.page <= 1 ? 'disabled' : ''}" href="${esc(taskBoardHref('', { page: Math.max(1, filters.page - 1) }))}" ${filters.page <= 1 ? 'aria-disabled="true" tabindex="-1"' : ''}>${esc(T('taskBoardPrevious'))}</a>
          <span>${esc(T('taskBoardPage', filters.page, pages))}</span>
          <a class="btn ${filters.page >= pages ? 'disabled' : ''}" href="${esc(taskBoardHref('', { page: Math.min(pages, filters.page + 1) }))}" ${filters.page >= pages ? 'aria-disabled="true" tabindex="-1"' : ''}>${esc(T('taskBoardNext'))}</a>`
       : '';
-    $('taskBoardReset').hidden = filters.discipline === 'all' && filters.track === 'all' && filters.source === 'all' && !filters.query;
+    if (filters.node) $('clearNode').href = taskBoardHref('', { node: '', page: 1 });
+    $('taskBoardReset').hidden = filters.discipline === 'all' && filters.track === 'all' && filters.source === 'all' && !filters.query && !filters.node;
   }
 
   function renderTaskBoard() {
@@ -537,11 +562,16 @@
     $('viewMain').innerHTML = `
       <div class="container task-board">
         <header class="task-board-head">
-          <div><div class="eyebrow">${esc(T('taskBoardEyebrow'))}</div><h1>${esc(T('taskBoardTitle'))}</h1><p>${esc(T('taskBoardDesc'))}</p></div>
-          <a class="btn" href="#reports">${esc(T('taskBoardPublishedReports'))}</a>
+          <div><h1>${esc(T('taskBoardTitle'))}</h1><p>${esc(T('taskBoardDesc'))}</p></div>
+          ${REPORTS.listReports(STATE.submissions).length
+            ? `<a class="btn" href="#reports">${esc(T('taskBoardPublishedReports'))} →</a>`
+            : `<a class="btn" href="#atlas">${esc(T('homeAtlas'))} ↗</a>`}
         </header>
         <section class="task-board-controls" aria-label="${esc(T('taskBoardTitle'))}">
-          <div class="task-board-disciplines" id="taskBoardDisciplines"></div>
+          ${filters.node ? `<div class="area-focus">
+            <a href="#atlas/${encodeURIComponent(filters.node)}">${esc(T('taskFocus'))} · ${esc(taskNodeLabel(filters.node))}</a>
+            <a href="${esc(taskBoardHref('', { node: '', page: 1 }))}" id="clearNode" aria-label="${esc(T('taskClearFocus'))}">×</a>
+          </div>` : ''}
           <div class="task-board-filters">
             <input class="input" id="taskBoardQuery" type="search" value="${esc(filters.query)}" placeholder="${esc(T('taskBoardSearchPh'))}" aria-label="${esc(T('taskBoardSearchPh'))}" />
             <select class="input" id="taskBoardTrack" aria-label="${esc(T('taskBoardTrack'))}">
@@ -550,12 +580,15 @@
               <option value="ai_track" ${filters.track === 'ai_track' ? 'selected' : ''}>${esc(T('taskBoardAiTrack'))}</option>
             </select>
             <select class="input" id="taskBoardSource" aria-label="${esc(T('taskBoardSource'))}"><option value="all">${esc(T('taskBoardAllSources'))}</option>${sourceOptions}</select>
-            <button class="btn" id="taskBoardReset" type="button">${esc(T('taskBoardReset'))}</button>
           </div>
+          <div class="task-board-disciplines" id="taskBoardDisciplines"></div>
         </section>
-        <div class="task-board-count" id="taskBoardCount" aria-live="polite"></div>
+        <div class="task-board-toolbar">
+          <div class="task-board-count" id="taskBoardCount" aria-live="polite"></div>
+          <button id="taskBoardReset" type="button">${esc(T('taskBoardReset'))} ×</button>
+        </div>
         <section class="task-board-grid" id="taskBoardCards"></section>
-        <nav class="task-board-pagination" id="taskBoardPagination" aria-label="Pagination"></nav>
+        <nav class="task-board-pagination" id="taskBoardPagination" aria-label="${esc(T('taskPagination'))}"></nav>
       </div>`;
     $('taskBoardDisciplines').onclick = event => {
       const button = event.target.closest('[data-task-discipline]');
@@ -591,7 +624,7 @@
       <div><dt>${esc(T('taskBoardSource'))}</dt><dd>${esc(task.source_benchmark)}</dd></div>
       <div><dt>${esc(T('taskBoardRevision'))}</dt><dd class="mono">${esc(task.revision_id)}</dd></div>
       <div><dt>${esc(T('taskBoardCommit'))}</dt><dd class="mono">${esc(task.upstream_commit)}</dd></div>
-      <div><dt>${esc(T('taskBoardPath'))}</dt><dd class="mono">${esc(task.upstream_path)}</dd></div>
+      ${task.upstream_path ? `<div><dt>${esc(T('taskBoardPath'))}</dt><dd class="mono">${esc(task.upstream_path)}</dd></div>` : ''}
       <div><dt>${esc(T('taskBoardPackage'))}</dt><dd>${esc(task.harbor_ready ? T('taskBoardReady') : T('taskBoardUpstreamOnly'))}</dd></div>
     </dl>`;
   }
@@ -617,9 +650,23 @@
   }
 
   function detailNodes(task) {
-    const primary = (task.node_ids || []).map(nodeId => `<a class="task-detail-node" href="#atlas/${encodeURIComponent(nodeId)}"><span>${esc(taskNodeLabel(nodeId))}</span><small>${esc(T('taskBoardOpenNode'))} ↗</small></a>`).join('');
-    const secondary = (task.secondary_nodes || []).map(node => `<a class="task-detail-node secondary" href="#atlas/${encodeURIComponent(node.node_id)}" title="${esc(node.reason || '')}"><span>${esc(taskNodeLabel(node.node_id))}</span><small>${esc(T('taskBoardSecondaryNodes'))} ↗</small></a>`).join('');
+    const entry = (nodeId, secondary, reason) => `<div class="task-detail-node${secondary ? ' secondary' : ''}"${reason ? ` title="${esc(reason)}"` : ''}>
+      <a href="#atlas/${encodeURIComponent(nodeId)}"><span>${esc(taskNodeLabel(nodeId))}</span><small>${esc(T(secondary ? 'taskBoardSecondaryNodes' : 'taskBoardOpenNode'))} ↗</small></a>
+      <a href="#problem/${encodeURIComponent(nodeId)}"><span>${esc(T('problemOpen'))}</span><small>↗</small></a>
+    </div>`;
+    const primary = (task.node_ids || []).map(nodeId => entry(nodeId, false)).join('');
+    const secondary = (task.secondary_nodes || []).map(node => entry(node.node_id, true, node.reason || '')).join('');
     return primary + secondary;
+  }
+
+  function taskPublicStatus(task, summary) {
+    const hasReport = Boolean(TASK_CATALOG.reportsForTask(task, STATE.submissions, REPORTS).current);
+    const status = (key, ready, readyKey, missingKey) => `<span class="task-public-status ${ready ? 'ready' : 'missing'}"><b>${esc(T(key))}</b>${esc(T(ready ? readyKey : missingKey))}</span>`;
+    return `<div class="task-public-statuses" aria-label="${esc(T('problemEvidenceTitle'))}">
+      ${status('taskStatusSummary', Boolean(summary), 'taskStatusSummaryReady', 'taskStatusSummaryMissing')}
+      ${status('taskStatusReport', hasReport, 'taskStatusReportReady', 'taskStatusReportMissing')}
+      ${status('taskStatusPackage', Boolean(task.harbor_ready), 'taskStatusPackageReady', 'taskStatusPackagePending')}
+    </div>`;
   }
 
   function detailReports(task) {
@@ -636,46 +683,95 @@
   function renderTaskDetailBoard() {
     const task = STATE.harborTasks.find(item => item.id === STATE.taskBoard.detailId || item.task_id === STATE.taskBoard.detailId);
     if (!task) {
-      $('viewMain').innerHTML = `<div class="container task-board"><div class="task-board-empty"><p>${esc(T('taskBoardEmpty'))}</p><a class="btn" href="${esc(taskBoardHref(''))}">${esc(T('taskBoardDetailBack'))}</a></div></div>`;
+      $('viewMain').innerHTML = `<div class="container task-board"><div class="task-board-empty"><p>${esc(T('taskNotFound'))}</p><a class="btn" href="${esc(taskBoardHref(''))}">${esc(T('taskBoardDetailBack'))}</a></div></div>`;
       return;
     }
     const lang = currentLang();
     const badge = TASK_CATALOG.taskBadge(task);
     const instructionUrl = safeExternalUrl(task.instruction_url);
     const sourceUrl = safeExternalUrl(task.url);
-    $('viewMain').innerHTML = `<div class="container task-detail">
-      <a class="task-detail-back" href="${esc(taskBoardHref(''))}">← ${esc(T('taskBoardDetailBack'))}</a>
-      <header class="task-detail-head">
-        <div class="task-card-head">
-          <div class="task-card-discipline">${esc(I18N.tDom(task.discipline))}</div>
-          ${badge ? `<span class="task-card-badge mono" title="${esc(task.id + ' · ' + task.task_id)}">${esc(badge)}</span>` : ''}
-        </div>
-        <h1>${esc(TASK_CATALOG.taskTitle(task, lang))}</h1>
-        <div class="task-detail-actions">
-          ${instructionUrl ? `<a class="btn" href="${esc(instructionUrl)}" target="_blank" rel="noopener">${esc(T('taskBoardOriginal'))} ↗</a>` : ''}
-          ${sourceUrl ? `<a class="btn" href="${esc(sourceUrl)}" target="_blank" rel="noopener">${esc(T('taskBoardPinnedSource'))} ↗</a>` : ''}
-        </div>
-      </header>
-      <section class="task-detail-section"><h2>${esc(T('taskBoardOverview'))}</h2><p class="task-detail-summary">${esc(TASK_CATALOG.taskSummary(task, lang))}</p></section>
-      <section class="task-detail-section"><h2>${esc(T('taskBoardRuntime'))}</h2>${detailDefinition(task)}</section>
-      <section class="task-detail-section">${detailResources(task)}</section>
-      <section class="task-detail-section"><h2>${esc(T('taskBoardNodes'))}</h2><div class="task-detail-nodes">${detailNodes(task)}</div></section>
-      <section class="task-detail-section"><h2>${esc(T('taskBoardReports'))}</h2><div class="task-detail-reports">${detailReports(task)}</div></section>
-    </div>`;
+    const summary = TASK_CATALOG.taskSummary(task, lang);
+    const nodes = detailNodes(task);
+    const rights = TASK_CATALOG.rightsHtml(task, lang);
+    $('viewMain').innerHTML = `
+      <div class="container task-detail">
+        <a class="task-detail-back" href="${esc(taskBoardHref(''))}">← ${esc(T('taskBoardDetailBack'))}</a>
+        <header class="task-detail-head">
+          <div class="task-card-head" data-discipline="${esc(task.discipline)}">
+            <div class="task-card-discipline">${esc(I18N.tDom(task.discipline))} · ${esc(taskTrackLabel(task.track))}</div>
+            ${badge ? `<span class="task-card-badge mono" title="${esc(task.id + ' · ' + task.task_id)}">${esc(badge)}</span>` : ''}
+          </div>
+          <h1>${esc(TASK_CATALOG.taskTitle(task, lang))}</h1>
+          <div class="task-byline">${esc(task.source_benchmark)} · <code>${esc(String(task.revision_id || '').slice(0, 8))}</code></div>
+          ${taskPublicStatus(task, summary)}
+          <p class="task-detail-summary">${esc(summary || T('taskNoSummary'))}</p>
+          <div class="task-detail-actions">
+            ${instructionUrl ? `<a class="btn primary" href="${esc(instructionUrl)}" target="_blank" rel="noopener">${esc(T('taskBoardOriginal'))} ↗</a>` : ''}
+            ${sourceUrl && sourceUrl !== instructionUrl ? `<a class="btn" href="${esc(sourceUrl)}" target="_blank" rel="noopener">${esc(T(instructionUrl ? 'taskBoardPinnedSource' : 'taskBoardSourcePage'))} ↗</a>` : ''}
+          </div>
+        </header>
+        ${rights ? `<section class="task-detail-section"><h2>${esc(T('taskBoardRightsSource'))}</h2>${rights}</section>` : ''}
+        ${nodes ? `<section class="task-detail-section"><h2>${esc(T('taskBoardNodes'))}</h2><div class="task-detail-nodes">${nodes}</div></section>` : ''}
+        <section class="task-detail-section">
+          <h2>${esc(T('taskBoardReports'))}</h2>
+          <div class="task-detail-reports">${detailReports(task)}</div>
+          <a class="method-link" href="#overview">${esc(T('navOverview'))} →</a>
+        </section>
+        <details class="task-detail-section task-runtime">
+          <summary>${esc(T('taskRuntime'))}<span>${esc(T(task.harbor_ready ? 'taskBoardReady' : 'taskBoardUpstreamOnly'))}</span></summary>
+          <p>${esc(T('taskPackageNote'))}</p>
+          ${detailResources(task)}
+          <h2>${esc(T('taskBoardRuntime'))}</h2>${detailDefinition(task)}
+        </details>
+      </div>`;
   }
 
   function handleRoute() {
     const raw = (window.location.hash || '').replace(/^#/, '');
     const taskRoute = TASK_CATALOG.parseRoute(raw);
     if (taskRoute) {
+      // Keep the reader's place only when returning to the same filtered page.
+      const listRoute = TASK_CATALOG.buildRoute(taskRoute, '', taskRoute.alias);
+      const fromList = STATE.view === 'tasks' && !STATE.taskBoard.detailId;
+      const returning = !taskRoute.detailId && STATE.listPosition?.route === listRoute;
+      const position = returning ? STATE.listPosition : null;
+      STATE.listPosition = fromList && taskRoute.detailId && taskBoardHref('') === listRoute
+        ? { route: listRoute, top: window.scrollY, taskId: taskRoute.detailId }
+        : null;
       STATE.view = 'tasks';
       STATE.taskBoard = taskRoute;
       STATE.activeTaskId = null;
       STATE.activeReport = null;
       render();
+      if (position) {
+        const link = Array.from(document.querySelectorAll('.task-card h2 a'))
+          .find(a => a.hash === taskBoardHref(position.taskId));
+        link?.focus({ preventScroll: true });
+        window.scrollTo({ top: position.top, behavior: 'instant' });
+      }
       return;
     }
-    if (raw.startsWith('report/') || raw.startsWith('report-demo/')) {
+    STATE.listPosition = null;
+    if (raw === 'problems') {
+      STATE.view = 'problems';
+      STATE.activeProblemId = null;
+      STATE.activeTaskId = null;
+      STATE.activeReport = null;
+    } else if (raw.startsWith('problem/')) {
+      STATE.view = 'problem';
+      try {
+        STATE.activeProblemId = decodeURIComponent(raw.slice('problem/'.length));
+      } catch (_) {
+        STATE.activeProblemId = null;
+      }
+      STATE.activeTaskId = null;
+      STATE.activeReport = null;
+    } else if (raw === 'case-demo') {
+      STATE.view = 'case';
+      STATE.caseJudgments = {};
+      STATE.activeTaskId = null;
+      STATE.activeReport = null;
+    } else if (raw.startsWith('report/') || raw.startsWith('report-demo/')) {
       const demo = raw.startsWith('report-demo/');
       const parts = raw.slice((demo ? 'report-demo/' : 'report/').length).split('/');
       STATE.view = 'reports';
@@ -729,6 +825,7 @@
       const target = btn.dataset.tab;
       const active = target === STATE.view || (target === 'reports' && ['tasks', 'detail', 'reviews'].includes(STATE.view));
       btn.classList.toggle('active', active);
+      btn.ariaCurrent = active ? 'page' : null;
     });
   }
 
@@ -742,6 +839,12 @@
     if (isAtlas) return;
     if (STATE.view === 'home') {
       renderHome();
+    } else if (STATE.view === 'problems') {
+      renderProblems();
+    } else if (STATE.view === 'problem') {
+      renderProblemDetail();
+    } else if (STATE.view === 'case') {
+      renderCaseDemo();
     } else if (STATE.view === 'tasks') {
       if (STATE.taskBoard && STATE.taskBoard.detailId) renderTaskDetailBoard();
       else renderTaskBoard();
@@ -981,32 +1084,370 @@
     `;
   }
 
+  // Decorative celestial globe. Points are illustrative, independent of catalog counts.
+  function drawSky() {
+    const ctx = $('sky').getContext?.('2d');
+    if (!ctx) return;
+    const light = currentTheme() === 'light';
+    const teal = light ? '#048679' : '#60fce5';
+    const blue = light ? '#376ddd' : '#78bfff';
+    const star = light ? '#055775' : '#edffff';
+    const turn = Math.PI * 2;
+    const radius = 147;
+    let seed = 73;
+    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    ctx.setTransform(2, 0, 0, 2, 600, 416);
+    ctx.clearRect(-300, -208, 600, 450);
+
+    function dot(x, y, r, color, alpha) {
+      ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, turn);
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+    function glow(x, y, r, color, alpha) {
+      const fill = ctx.createRadialGradient(x, y, 0, x, y, r);
+      fill.addColorStop(0, color);
+      fill.addColorStop(1, color + '00');
+      dot(x, y, r, fill, alpha);
+    }
+    function ring(rx, ry, angle, color, alpha, width = 0.65, start = 0, end = turn) {
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rx, ry, angle, start, end);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.globalAlpha = alpha;
+      ctx.stroke();
+    }
+    function beacon(x, y, size, color) {
+      glow(x, y, size * 9, color, light ? 0.34 : 0.53);
+      dot(x, y, size * 1.6, color, 0.34);
+      dot(x, y, size, star, 1);
+      if (size > 2) {
+        ctx.fillStyle = star;
+        ctx.fillRect(x - size * 4, y, size * 8, 0.6);
+        ctx.fillRect(x, y - size * 4, 0.6, size * 8);
+      }
+    }
+
+    glow(28, -28, 233, blue, 0.16);
+    glow(-62, 16, 171, teal, 0.13);
+    for (let i = 0; i < 850; i++) {
+      const x = random() * 600 - 300, y = random() * 438 - 208;
+      const opacity = Math.max(0, 1 - Math.hypot(x / 315, y / 231));
+      dot(x, y, random() * 0.95 + 0.2, i % 2 ? star : blue, opacity * random());
+    }
+    ring(189, 189, 0, blue, 0.28);
+    ctx.setLineDash([1, 4]);
+    ring(181, 181, 0, blue, 0.6, 3);
+    ctx.setLineDash([]);
+    ring(241, 101, -0.48, teal, 0.4);
+    ring(272, 75, -0.34, blue, 0.55);
+    ring(207, 113, 0.88, blue, 0.4);
+
+    const shell = ctx.createRadialGradient(-16, 13, 44, 0, 0, radius);
+    shell.addColorStop(0, light ? '#edf9ff' : '#08182f');
+    shell.addColorStop(0.86, light ? '#b6ddee' : '#103760');
+    shell.addColorStop(1, light ? '#97d4dc' : '#185071');
+    dot(0, 0, radius, shell, 0.8);
+    ring(radius, radius, 0, teal, 0.8, 1.1);
+    ctx.save();
+    ctx.rotate(0.41);
+    for (let i = 1; i < 12; i++) {
+      const angle = i * Math.PI / 12;
+      const r = radius * Math.sin(angle);
+      const offset = radius * Math.cos(angle);
+      ctx.save();
+      ctx.translate(0, offset * 0.98);
+      ring(r, r * 0.198, 0, blue, 0.37);
+      ctx.restore();
+      ring(Math.abs(offset), radius, 0, teal, 0.22);
+    }
+    ctx.restore();
+
+    // Project a star field onto the visible hemisphere and connect close neighbours.
+    const points = [];
+    for (let i = 0; i < 1850; i++) {
+      const a = random() * turn, z = random();
+      const r = radius * Math.sqrt(1 - z*z);
+      const x = Math.cos(a) * r, y = Math.sin(a) * r;
+      const color = x + y < 0 ? teal : blue;
+      dot(x, y, 0.3 + random() * 0.75, color, 0.18 + random() * 0.56);
+      if (i < 105) points.push({ x, y, z, color });
+    }
+    for (const p of points) {
+      ctx.beginPath();
+      for (const q of points) {
+        if (p.x < q.x && Math.hypot(p.x-q.x, p.y-q.y, (p.z-q.z)*radius) < 69) {
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+        }
+      }
+      ctx.strokeStyle = p.color;
+      ctx.globalAlpha = 0.39;
+      ctx.lineWidth = 0.75;
+      ctx.stroke();
+      beacon(p.x, p.y, 0.6 + random() ** 4 * 2.3, p.color);
+    }
+    ring(241, 101, -0.48, teal, 0.9, 1, 0, Math.PI);
+    ring(272, 75, -0.34, blue, 0.9, 1, 0, Math.PI);
+    ring(207, 113, 0.88, blue, 0.8, 0.8, 0, Math.PI);
+    for (const [rx, ry, angle, t] of [[241,101,-0.48,2.69],[241,101,-0.48,0.42],[272,75,-0.34,3.8],[207,113,0.88,5.95]]) {
+      ctx.save();
+      ctx.rotate(angle);
+      beacon(rx * Math.cos(t), ry * Math.sin(t), 3, teal);
+      ctx.restore();
+    }
+  }
+
+  const DOMAIN_ICONS = {
+    '生命科学': '<path d="M7 3c0 11 18 15 18 26M25 3c0 11-18 15-18 26M8 6h16M11 11h10m-10 10h10M8 26h16"/>',
+    '物理与天文': '<circle cx="16" cy="16" r="2" fill="currentColor"/>' +
+      [0, 60, 120].map(a => `<ellipse cx="16" cy="16" rx="15" ry="5.5" transform="rotate(${a} 16 16)"/>`).join(''),
+    '化学与材料': '<path d="M11 3h10m-8 0v9L5 25q-1.6 4 3 4h16q4.6 0 3-4l-8-13V3M10 17q3-2 6 0t6 0"/><circle cx="13" cy="22" r="1"/><circle cx="20" cy="25" r=".8"/>',
+    '信息与计算': '<rect x="6" y="6" width="20" height="20" rx="3"/><rect x="11" y="11" width="10" height="10" rx="1"/><path d="M11 2v4m5-4v4m5-4v4M11 26v4m5-4v4m5-4v4M2 11h4m-4 5h4m-4 5h4m20-10h4m-4 5h4m-4 5h4"/>',
+    '地球与气候': '<circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M3 16h26M6 8q10 5 20 0M6 24q10-5 20 0"/>',
+    '能源与工程': '<path d="M18 2L5 18h10l-1 12 13-17H17z"/>',
+    '数学': '<path d="M16 16C12 9 10 9 8 9a7 7 0 0 0 0 14c6 0 10-14 16-14a7 7 0 0 1 0 14c-2 0-4 0-8-7z"/>'
+  };
+
   function renderHome() {
+    const tasks = STATE.harborTasks;
+    const counts = TASK_CATALOG.disciplineCounts(tasks);
+    const subjectLinks = DOMAINS.map(name => {
+      const route = TASK_CATALOG.buildRoute({ discipline: name });
+      return `<a class="domain-link" data-discipline="${esc(name)}" href="${esc(route)}">
+        <svg viewBox="0 0 32 32" aria-hidden="true">${DOMAIN_ICONS[name]}</svg>
+        <span>${esc(I18N.tDom(name))}</span>
+        <small>${esc(T('homeCount', counts[name]))}</small>
+      </a>`;
+    }).join('');
+    const examples = T('homeExamples');
+    const searches = examples.filter(query => TASK_CATALOG.filterTasks(tasks, { query }, STATE.searchNodes).length)
+      .map(query => `<a href="${esc(TASK_CATALOG.buildRoute({ query }))}">${esc(query)}</a>`).join('');
     $('viewMain').innerHTML = `
-      <div class="container home-page">
+      <div class="home-page">
         <section class="home-hero">
-          <h1 id="homeTitle">${esc(T('homeTitle'))}</h1>
-          <p class="home-mission">${esc(T('homeMission'))}</p>
+          <div class="container home-layout">
+            <div class="home-intro">
+              <div class="home-kicker">Benchmark the benchmarks</div>
+              <h1 id="homeTitle">${esc(T('homeTitle'))}</h1>
+              <p class="home-mission">${esc(T('homeMission'))}</p>
+              <div class="home-actions">
+                <a class="btn primary" href="#problems">${esc(T('homeExploreProblems'))}<span aria-hidden="true">→</span></a>
+                <a class="btn" href="#case-demo">${esc(T('homeViewCase'))}</a>
+              </div>
+              <form class="home-search" id="homeSearch" role="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+                <input id="homeQuery" type="search" aria-label="${esc(T('homeSearchHint'))}" placeholder="${esc(T('taskBoardSearchPh'))}" />
+                <button class="btn primary" type="submit">${esc(T('homeSearch'))}<span aria-hidden="true">→</span></button>
+              </form>
+              ${searches ? `<div class="home-examples"><span>${esc(T('homeSuggestions'))}</span>${searches}</div>` : ''}
+            </div>
+            <a class="atlas-portal" href="#atlas">
+              <canvas id="sky" width="1200" height="900" aria-hidden="true"></canvas>
+              <span>${esc(T('homeAtlas'))} <b aria-hidden="true">↗</b></span>
+            </a>
+          </div>
         </section>
-        <div class="home-entries">
-          <a class="home-entry" href="#atlas">
-            <h2>${esc(T('homeAtlasTitle'))}</h2>
-            <p>${esc(T('homeAtlasDesc'))}</p>
-          </a>
-          <a class="home-entry" href="#harbor-tasks">
-            <h2>${esc(T('homeTasksTitle'))}</h2>
-            <p>${esc(T('homeTasksDesc'))}</p>
-          </a>
-          <a class="home-entry" href="#overview">
-            <h2>${esc(T('homeOverviewTitle'))}</h2>
-            <p>${esc(T('homeOverviewDesc'))}</p>
-          </a>
-          <a class="home-entry" href="#submit">
-            <h2>${esc(T('homeSubmitTitle'))}</h2>
-            <p>${esc(T('homeSubmitDesc'))}</p>
-          </a>
+        <div class="container home-content">
+          <section aria-labelledby="homeDomains">
+            <div class="home-section-head">
+              <h2 id="homeDomains">${esc(T('homeDomains'))}</h2>
+              <span>${esc(T('homeStats', TASK_CATALOG.sources(tasks).length, tasks.length))}</span>
+              <a href="#harbor-tasks">${esc(T('homeAll'))} →</a>
+            </div>
+            <p class="home-section-note">${esc(T('homeProblemHint'))} · <a href="#problems">${esc(T('homeExploreProblems'))}</a></p>
+            <div class="domain-list">${subjectLinks}</div>
+          </section>
+          <section class="home-guide" aria-labelledby="homeGuide">
+            <div class="home-section-head"><h2 id="homeGuide">${esc(T('homeGuide'))}</h2>
+              <a href="#overview">${esc(T('navOverview'))} →</a>
+            </div>
+            <ol>${T('homeSteps').map(([title, desc], i) => `<li><span>0${i+1}</span><div><h3>${esc(title)}</h3><p>${esc(desc)}</p></div></li>`).join('')}</ol>
+          </section>
+          <footer><span>AtlasBench²</span><a href="#submit">${esc(T('homeContribute'))} →</a></footer>
         </div>
       </div>`;
+    $('homeSearch').onsubmit = event => {
+      event.preventDefault();
+      navigate(TASK_CATALOG.buildRoute({ query: $('homeQuery').value.trim() }));
+    };
+    drawSky();
+  }
+
+  function problemTasks(nodeId) {
+    return STATE.harborTasks.filter(task => (task.node_ids || []).includes(nodeId));
+  }
+
+  function problemReportCount(tasks) {
+    return tasks.filter(task => Boolean(TASK_CATALOG.reportsForTask(task, STATE.submissions, REPORTS).current)).length;
+  }
+
+  function problemNode(nodeId) {
+    return STATE.nodes.find(node => node.id === nodeId) || null;
+  }
+
+  function updateProblemResults() {
+    const query = STATE.problemQuery.trim().toLocaleLowerCase();
+    const nodes = STATE.nodes.filter(node => {
+      if (STATE.problemDiscipline !== 'all' && node.dom !== STATE.problemDiscipline) return false;
+      if (!query) return true;
+      const labels = STATE.searchNodes.filter(entry => entry.id === node.id);
+      return [node.id, node.dom, I18N.tDom(node.dom), ...labels.flatMap(entry => [entry.short, entry.title, entry.what])]
+        .some(value => String(value || '').toLocaleLowerCase().includes(query));
+    });
+    $('problemCount').textContent = T('problemCount', nodes.length);
+    $('problemCards').innerHTML = nodes.map(node => {
+    const tasks = problemTasks(node.id);
+    const reports = problemReportCount(tasks);
+    return `<article class="problem-card">
+      <div class="problem-card-meta"><span>${esc(I18N.tDom(node.dom))}</span><code class="mono">${esc(node.id)}</code></div>
+      <h2><a href="#problem/${encodeURIComponent(node.id)}">${esc(node.title || node.short)}</a></h2>
+      <p>${esc(node.what || T('problemNoDefinition'))}</p>
+      <div class="problem-card-status">
+        <span class="pill ${tasks.length ? 'accent' : 'amber'}">${esc(tasks.length ? T('problemTaskCount', tasks.length) : T('problemNoTasks'))}</span>
+        <span class="pill ${reports ? 'emerald' : ''}">${esc(reports ? T('problemReportCount', reports) : T('problemNoReports'))}</span>
+      </div>
+      <a class="problem-card-link" href="#problem/${encodeURIComponent(node.id)}">${esc(T('problemOpen'))} →</a>
+    </article>`;
+    }).join('') || `<div class="task-board-empty"><p>${esc(T('problemNotFound'))}</p></div>`;
+  }
+
+  function renderProblems() {
+    const disciplines = DOMAINS.map(name => `<button type="button" data-problem-discipline="${esc(name)}" aria-pressed="${STATE.problemDiscipline === name}">${esc(I18N.tDom(name))}</button>`).join('');
+    $('viewMain').innerHTML = `
+      <div class="container problem-page">
+        <header class="problem-head">
+          <div>
+            <h1>${esc(T('problemDirTitle'))}</h1>
+            <p>${esc(T('problemDirDesc'))}</p>
+          </div>
+          <a class="btn" href="#atlas">${esc(T('problemViewAtlas'))} ↗</a>
+        </header>
+        <section class="problem-controls" aria-label="${esc(T('problemDirTitle'))}">
+          <input class="input" id="problemQuery" type="search" value="${esc(STATE.problemQuery)}" placeholder="${esc(T('problemSearchPh'))}" aria-label="${esc(T('problemSearchPh'))}" />
+          <div class="problem-disciplines" id="problemDisciplines">
+            <button type="button" data-problem-discipline="all" aria-pressed="${STATE.problemDiscipline === 'all'}">${esc(T('problemAllDisciplines'))}</button>
+            ${disciplines}
+          </div>
+          <div class="problem-count" id="problemCount" aria-live="polite"></div>
+        </section>
+        <section class="problem-grid" id="problemCards"></section>
+      </div>`;
+    const input = $('problemQuery');
+    const updateQuery = () => {
+      STATE.problemQuery = input.value;
+      updateProblemResults();
+    };
+    input.oninput = event => {
+      if (!event.isComposing) updateQuery();
+    };
+    input.oncompositionend = updateQuery;
+    const filters = $('problemDisciplines');
+    filters.onclick = event => {
+      const button = event.target.closest('[data-problem-discipline]');
+      if (!button) return;
+      STATE.problemDiscipline = button.dataset.problemDiscipline;
+      for (const option of filters.querySelectorAll('button')) {
+        option.setAttribute('aria-pressed', String(option === button));
+      }
+      updateProblemResults();
+    };
+    updateProblemResults();
+  }
+
+  function renderProblemDetail() {
+    const node = problemNode(STATE.activeProblemId);
+    if (!node) {
+      $('viewMain').innerHTML = `<div class="container problem-page"><div class="task-board-empty"><p>${esc(T('problemNotFound'))}</p><a class="btn" href="#problems">${esc(T('problemBack'))}</a></div></div>`;
+      return;
+    }
+    const tasks = problemTasks(node.id);
+    const reports = problemReportCount(tasks);
+    const taskRoute = TASK_CATALOG.buildRoute({ node: node.id });
+    $('viewMain').innerHTML = `
+      <div class="container problem-page problem-detail">
+        <a class="task-detail-back" href="#problems">← ${esc(T('problemBack'))}</a>
+        <header class="problem-detail-head">
+          <div class="problem-card-meta"><span>${esc(I18N.tDom(node.dom))}</span><code class="mono">${esc(node.id)}</code>${reports ? '' : `<span class="pill">${esc(T('problemIndexOnly'))}</span>`}</div>
+          <h1>${esc(node.title || node.short)}</h1>
+          ${node.short && node.short !== node.title ? `<p class="problem-short">${esc(node.short)}</p>` : ''}
+        </header>
+        <section class="problem-detail-section">
+          <h2>${esc(T('problemDefinition'))}</h2>
+          <p>${esc(node.what || T('problemNoDefinition'))}</p>
+        </section>
+        <section class="problem-detail-section">
+          <h2>${esc(T('problemEvidenceTitle'))}</h2>
+          <div class="problem-status-grid">
+            <div><strong>${tasks.length}</strong><span>${esc(T('problemTaskCount', tasks.length))}</span></div>
+            <div><strong>${reports}</strong><span>${esc(reports ? T('problemReportCount', reports) : T('problemNoReports'))}</span></div>
+          </div>
+          <p class="problem-evidence-note">${esc(T('problemEvidenceNote'))}</p>
+          ${reports ? '' : `<a class="method-link" href="#case-demo">${esc(T('homeViewCase'))} →</a>`}
+        </section>
+        <section class="problem-detail-section">
+          <h2>${esc(T('problemUsefulLinks'))}</h2>
+          <div class="problem-links">
+            ${tasks.length ? `<a class="btn primary" href="${esc(taskRoute)}">${esc(T('problemViewTasks'))} →</a>` : ''}
+            <a class="btn" href="#atlas/${encodeURIComponent(node.id)}">${esc(T('problemViewAtlas'))} ↗</a>
+            <a class="btn" href="#submit/${encodeURIComponent(node.id)}">${esc(T('problemSuggest'))}</a>
+          </div>
+        </section>
+      </div>`;
+  }
+
+  function renderCaseDemo() {
+    const evidence = ['caseEvidenceA', 'caseEvidenceB', 'caseEvidenceC'];
+    const judgments = [
+      ['strong', 'caseEvidenceStrong'],
+      ['partial', 'caseEvidencePartial'],
+      ['needs', 'caseEvidenceNeeds']
+    ];
+    const list = key => T(key).map(item => `<li>${esc(item)}</li>`).join('');
+    $('viewMain').innerHTML = `
+      <div class="container case-page">
+        <div class="case-disclaimer" role="note">${esc(T('caseDisclaimer'))}</div>
+        <header class="case-head"><h1>${esc(T('caseTitle'))}</h1><p>${esc(T('caseLead'))}</p></header>
+        <section class="case-section"><h2>${esc(T('caseProblem'))}</h2><p>${esc(T('caseProblemText'))}</p></section>
+        <div class="case-overview">
+          <section class="case-section"><h2>${esc(T('caseGiven'))}</h2><ul>${list('caseGivenItems')}</ul></section>
+          <section class="case-section"><h2>${esc(T('caseChoice'))}</h2><p>${esc(T('caseChoiceText'))}</p></section>
+        </div>
+        <section class="case-section case-results"><h2>${esc(T('caseResult'))}</h2><ul>${list('caseResultItems')}</ul></section>
+        <section class="case-section">
+          <h2>${esc(T('caseEvidencePrompt'))}</h2>
+          <div class="case-evidence-list">
+            ${evidence.map((key, index) => {
+              const selected = STATE.caseJudgments[index];
+              const explanationKey = selected ? `caseExplain${index}${selected[0].toUpperCase()}${selected.slice(1)}` : '';
+              return `<article class="case-evidence">
+                <h3>${esc(T(key))}</h3>
+                <div class="case-judgments" role="group" aria-label="${esc(T('caseYourJudgment'))} · ${esc(T(key))}">
+                  ${judgments.map(item => `<button type="button" data-case-index="${index}" data-case-judgment="${item[0]}" aria-pressed="${selected === item[0]}">${esc(T(item[1]))}</button>`).join('')}
+                </div>
+                <p class="case-feedback" aria-live="polite">${esc(explanationKey ? T(explanationKey) : T('caseNoSelection'))}</p>
+              </article>`;
+            }).join('')}
+          </div>
+          <button type="button" class="btn" id="caseReset">${esc(T('caseReset'))}</button>
+          <p class="case-local-note">${esc(T('caseLocalNote'))}</p>
+        </section>
+      </div>`;
+    $('viewMain').querySelector('.case-evidence-list').onclick = event => {
+      const button = event.target.closest('[data-case-judgment]');
+      if (!button) return;
+      STATE.caseJudgments[button.dataset.caseIndex] = button.dataset.caseJudgment;
+      renderCaseDemo();
+      $('viewMain').querySelector(`[data-case-index="${button.dataset.caseIndex}"][data-case-judgment="${button.dataset.caseJudgment}"]`)?.focus();
+    };
+    $('caseReset').onclick = () => {
+      STATE.caseJudgments = {};
+      renderCaseDemo();
+      $('caseReset').focus();
+    };
   }
 
   function renderReports() {
@@ -1690,10 +2131,9 @@
     const maxDom = domEntries.length ? domEntries[0][1] : 1;
 
     $('viewMain').innerHTML = `
-      <div class="container">
+      <div class="container methodology">
         <div class="hero">
           <div>
-            <div class="eyebrow">ATLASBENCH² · BENCHMARK² TRANSPARENCY &amp; METHODOLOGY</div>
             <h1>${esc(T('ovTitle'))}</h1>
             <p>${esc(T('ovDesc'))}</p>
           </div>
@@ -1704,12 +2144,24 @@
         </div>
 
         <section class="section-block">
-          <div class="section-title"><span>${esc(T('atlasClassification'))}</span></div>
-          <ul>
-            <li><strong>L1</strong> ${esc(T('atlasLevel1'))}</li>
-            <li><strong>L2</strong> ${esc(T('atlasLevel2'))}</li>
-            <li><strong>L3</strong> ${esc(T('atlasLevel3'))}</li>
-          </ul>
+          <div class="section-title"><span>${esc(T('ovPolicyTitle'))}</span></div>
+          <div class="rubric-grid" style="margin-bottom:0;">
+            <div class="rubric-box"><b>${esc(T('ovPolicy1Title'))}</b>${esc(T('ovPolicy1Desc'))}</div>
+            <div class="rubric-box"><b>${esc(T('ovPolicy2Title'))}</b>${esc(T('ovPolicy2Desc'))}</div>
+            <div class="rubric-box"><b>${esc(T('ovPolicy3Title'))}</b>${esc(T('ovPolicy3Desc'))}</div>
+            <div class="rubric-box"><b>${esc(T('ovPolicy4Title'))}</b>${esc(T('ovPolicy4Desc'))}</div>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-title"><span>${esc(T('ovExpertTitle'))}</span></div>
+          <div class="expert-grid">
+            <div class="rubric-box"><b>${esc(T('ovExpert1Title'))}</b>${esc(T('ovExpert1Desc'))}</div>
+            <div class="rubric-box"><b>${esc(T('ovExpert2Title'))}</b>${esc(T('ovExpert2Desc'))}</div>
+            <div class="rubric-box"><b>${esc(T('ovExpert3Title'))}</b>${esc(T('ovExpert3Desc'))}</div>
+          </div>
+          <p class="method-note">${esc(T('ovBlindNote'))}</p>
+          <a class="method-link" href="#case-demo">${esc(T('homeViewCase'))} →</a>
         </section>
 
         <section class="section-block">
@@ -1722,7 +2174,7 @@
               <div class="k-val">${tasks.length}</div>
               <div class="k-lbl">${esc(T('ovStep1'))}</div>
               <div class="k-sub">${esc(T('taskCoverage', tasks.length, coveredNodes, STATE.nodes.length))}</div>
-              <div class="k-sub">AI Track ${aiCnt} · Science Track ${sciCnt}</div>
+              <div class="k-sub">${esc(T('taskBoardAiTrack'))} ${aiCnt} · ${esc(T('taskBoardScienceTrack'))} ${sciCnt}</div>
             </div>
             <div class="kpi-box violet">
               <div class="k-val">${realSelected}</div>
@@ -1748,7 +2200,7 @@
             <div class="bar-list">
               ${srcEntries.map(([name, cnt]) => `
                 <div class="bar-row">
-                  <div class="bar-head"><span>${esc(name)}</span><strong class="mono">${cnt} (${Math.round(cnt / Math.max(tasks.length, 1) * 100)}%)</strong></div>
+                  <div class="bar-head"><a href="${esc(TASK_CATALOG.buildRoute({ source: name }))}">${esc(name)}</a><strong class="mono">${cnt} (${Math.round(cnt / Math.max(tasks.length, 1) * 100)}%)</strong></div>
                   <div class="bar-track"><div class="bar-fill" style="width:${Math.round(cnt / maxSrc * 100)}%;"></div></div>
                 </div>
               `).join('')}
@@ -1763,7 +2215,7 @@
             <div class="bar-list">
               ${domEntries.map(([dom, cnt]) => `
                 <div class="bar-row">
-                  <div class="bar-head"><span>${esc(I18N.tDom(dom))}</span><strong class="mono">${cnt}</strong></div>
+                  <div class="bar-head"><a href="${esc(TASK_CATALOG.buildRoute({ discipline: dom }))}">${esc(I18N.tDom(dom))}</a><strong class="mono">${cnt}</strong></div>
                   <div class="bar-track"><div class="bar-fill" style="width:${Math.round(cnt / maxDom * 100)}%;${dom === '待映射' ? 'background:var(--amber);' : ''}"></div></div>
                 </div>
               `).join('')}
@@ -1772,19 +2224,18 @@
         </div>
 
         <section class="section-block">
-          <div class="section-title"><span>${esc(T('ovPolicyTitle'))}</span></div>
-          <div class="rubric-grid" style="margin-bottom:0;">
-            <div class="rubric-box"><b>${esc(T('ovPolicy1Title'))}</b>${esc(T('ovPolicy1Desc'))}</div>
-            <div class="rubric-box"><b>${esc(T('ovPolicy2Title'))}</b>${esc(T('ovPolicy2Desc'))}</div>
-            <div class="rubric-box"><b>${esc(T('ovPolicy3Title'))}</b>${esc(T('ovPolicy3Desc'))}</div>
-            <div class="rubric-box"><b>${esc(T('ovPolicy4Title'))}</b>${esc(T('ovPolicy4Desc'))}</div>
-          </div>
+          <div class="section-title"><span>${esc(T('atlasClassification'))}</span></div>
+          <ul>
+            <li><strong>L1</strong> ${esc(T('atlasLevel1'))}</li>
+            <li><strong>L2</strong> ${esc(T('atlasLevel2'))}</li>
+            <li><strong>L3</strong> ${esc(T('atlasLevel3'))}</li>
+          </ul>
         </section>
       </div>
     `;
 
     $('ovGoAtlas').onclick = () => navigate('#atlas');
-    $('ovGoReviews').onclick = () => navigate('#reports');
+    $('ovGoReviews').onclick = () => navigate('#harbor-tasks');
   }
 
   function downloadFile(text, name, type = 'application/json') {
@@ -2435,6 +2886,7 @@
     $('themeBtn').onclick = () => {
       const next = currentTheme() === 'light' ? 'dark' : 'light';
       applyTheme(next);
+      if (STATE.view === 'home') drawSky();
     };
     const langBtn = $('langBtn');
     if (langBtn) {
@@ -2460,7 +2912,6 @@
       navigate('#submit');
     };
 
-    if (!window.location.hash || window.location.hash === '#home') render();
     await loadData();
     syncSubmissionsToAtlas();
     window.addEventListener('hashchange', handleRoute);
