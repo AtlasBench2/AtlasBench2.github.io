@@ -469,6 +469,19 @@
     return node?.short || node?.title || nodeId;
   }
 
+  function taskTopicLabel(task) {
+    for (const nodeId of task.node_ids || []) {
+      const node = taskNode(nodeId);
+      if (!node) continue;
+      const short = (node.short || '').trim();
+      const title = (node.title || '').trim();
+      // A truncated short name falls back to the full title so a label never ends in an ellipsis.
+      const label = short && /(?:…|\.\.\.)$/.test(short) && title ? title : (short || title);
+      if (label && label !== nodeId) return label;
+    }
+    return '';
+  }
+
   function formatDuration(seconds) {
     const value = Number(seconds);
     if (!Number.isFinite(value) || value <= 0) return T('taskBoardUndeclared');
@@ -494,27 +507,37 @@
     return null;
   }
 
-  function taskNodeChips(task) {
-    const primary = (task.node_ids || []).map(nodeId => `<span class="task-node-chip" title="${esc(taskNodeLabel(nodeId))}">${esc(taskNodeLabel(nodeId))}</span>`).join('');
+  function taskNodeChips(task, title, topicLabel) {
+    const fullNodeTitle = topicLabel && title === topicLabel ? topicLabel : '';
+    const primary = (task.node_ids || []).map(nodeId => {
+      const node = taskNode(nodeId);
+      const label = taskNodeLabel(nodeId);
+      if (label === title) return '';
+      if (fullNodeTitle && node && ((node.short || '').trim() === fullNodeTitle || (node.title || '').trim() === fullNodeTitle)) return '';
+      return `<span class="task-node-chip" title="${esc(label)}">${esc(label)}</span>`;
+    }).join('');
     const secondary = (task.secondary_nodes || []).map(node => `<span class="task-node-chip secondary" title="${esc(node.reason || taskNodeLabel(node.node_id))}">${esc(taskNodeLabel(node.node_id))}</span>`).join('');
     return primary + secondary;
   }
 
   function taskCard(task) {
     const lang = currentLang();
-    const title = TASK_CATALOG.taskTitle(task, lang);
+    const topicLabel = taskTopicLabel(task);
+    const title = TASK_CATALOG.taskTitle(task, lang, topicLabel);
     const badge = TASK_CATALOG.taskBadge(task);
     const summary = TASK_CATALOG.taskSummary(task, lang);
     const hasReport = Boolean(TASK_CATALOG.reportsForTask(task, STATE.submissions, REPORTS).current);
-    const idHint = `${task.id} · ${task.task_id}`;
     return `<article class="task-card" data-discipline="${esc(task.discipline)}">
       <div class="task-card-head">
         <div class="task-card-discipline">${esc(I18N.tDom(task.discipline))}</div>
-        ${badge ? `<span class="task-card-badge mono" title="${esc(idHint)}">${esc(badge)}</span>` : ''}
+        <div class="task-card-head-meta">
+          <span class="task-card-id mono">${esc(task.id)}</span>
+          ${badge ? `<span class="task-card-badge mono" title="${esc(task.id)}">${esc(badge)}</span>` : ''}
+        </div>
       </div>
-      <h2><a href="${esc(taskBoardHref(task.id))}" title="${esc(title + ' (' + task.task_id + ')')}">${esc(title)}</a></h2>
+      <h2><a href="${esc(taskBoardHref(task.id))}" title="${esc(title)}">${esc(title)}</a></h2>
       ${summary ? `<p class="task-card-summary">${esc(summary)}</p>` : ''}
-      <div class="task-card-nodes" aria-label="${esc(T('taskBoardNodes'))}">${taskNodeChips(task)}</div>
+      <div class="task-card-nodes" aria-label="${esc(T('taskBoardNodes'))}">${taskNodeChips(task, title, topicLabel)}</div>
       <div class="task-card-footer">
         <div class="task-card-source"><span>${esc(T('taskBoardSource'))}</span><strong>${esc(task.source_benchmark)}</strong><code class="mono" title="${esc(T('taskBoardRevision'))} · ${esc(task.revision_id)}">${esc(String(task.revision_id || '').slice(0, 8))}</code></div>
         <div class="task-card-meta"><span>${esc(taskTrackLabel(task.track))}</span><span class="${hasReport ? 'has-report' : ''}">${esc(T(hasReport ? 'taskWithReport' : 'taskNoReport'))}</span><b aria-hidden="true">→</b></div>
@@ -582,8 +605,8 @@
             <select class="input" id="taskBoardSource" aria-label="${esc(T('taskBoardSource'))}"><option value="all">${esc(T('taskBoardAllSources'))}</option>${sourceOptions}</select>
           </div>
           <p class="task-board-track-notes" id="taskBoardTrackNotes">
-            <span><b>${esc(T('taskBoardScienceTrack'))}</b> ${esc(T('taskBoardTrackNoteScience'))}</span>
-            <span><b>${esc(T('taskBoardAiTrack'))}</b> ${esc(T('taskBoardTrackNoteAi'))}</span>
+            <span><b>${esc(T('taskBoardScienceTrack'))}</b>${esc(T('taskBoardTrackNoteJoin'))}${esc(T('taskBoardTrackNoteScience'))}</span>
+            <span><b>${esc(T('taskBoardAiTrack'))}</b>${esc(T('taskBoardTrackNoteJoin'))}${esc(T('taskBoardTrackNoteAi'))}</span>
           </p>
           <div class="task-board-disciplines" id="taskBoardDisciplines"></div>
         </section>
@@ -623,7 +646,7 @@
 
   function detailDefinition(task) {
     return `<dl class="task-detail-dl">
-      <div><dt>${esc(T('taskBoardTaskId'))}</dt><dd class="mono">${esc(task.id)} · ${esc(task.task_id)}</dd></div>
+      <div><dt>${esc(T('taskBoardTaskId'))}</dt><dd class="mono">${esc(task.id)}</dd></div>
       <div><dt>${esc(T('taskBoardTrack'))}</dt><dd>${esc(taskTrackLabel(task.track))}</dd></div>
       <div><dt>${esc(T('taskBoardSource'))}</dt><dd>${esc(task.source_benchmark)}</dd></div>
       <div><dt>${esc(T('taskBoardRevision'))}</dt><dd class="mono">${esc(task.revision_id)}</dd></div>
@@ -691,6 +714,7 @@
       return;
     }
     const lang = currentLang();
+    const title = TASK_CATALOG.taskTitle(task, lang, taskTopicLabel(task));
     const badge = TASK_CATALOG.taskBadge(task);
     const instructionUrl = safeExternalUrl(task.instruction_url);
     const sourceUrl = safeExternalUrl(task.url);
@@ -703,9 +727,12 @@
         <header class="task-detail-head">
           <div class="task-card-head" data-discipline="${esc(task.discipline)}">
             <div class="task-card-discipline">${esc(I18N.tDom(task.discipline))} · ${esc(taskTrackLabel(task.track))}</div>
-            ${badge ? `<span class="task-card-badge mono" title="${esc(task.id + ' · ' + task.task_id)}">${esc(badge)}</span>` : ''}
+            <div class="task-card-head-meta">
+              <span class="task-card-id mono">${esc(task.id)}</span>
+              ${badge ? `<span class="task-card-badge mono" title="${esc(task.id)}">${esc(badge)}</span>` : ''}
+            </div>
           </div>
-          <h1>${esc(TASK_CATALOG.taskTitle(task, lang))}</h1>
+          <h1>${esc(title)}</h1>
           <div class="task-byline">${esc(task.source_benchmark)} · <code>${esc(String(task.revision_id || '').slice(0, 8))}</code></div>
           ${taskPublicStatus(task, summary)}
           <p class="task-detail-summary">${esc(summary || T('taskNoSummary'))}</p>
@@ -1235,7 +1262,6 @@
         <section class="home-hero">
           <div class="container home-layout">
             <div class="home-intro">
-              <div class="home-kicker">AI4Sci</div>
               <h1 id="homeTitle">${esc(T('homeTitle'))}</h1>
               <p class="home-mission">${esc(T('homeMission'))}</p>
               <div class="home-actions">
@@ -1271,7 +1297,10 @@
             </div>
             <ol>${T('homeSteps').map(([title, desc], i) => `<li><span>0${i+1}</span><div><h3>${esc(title)}</h3><p>${esc(desc)}</p></div></li>`).join('')}</ol>
           </section>
-          <footer><span>AtlasBench²</span><a href="#submit">${esc(T('homeContribute'))} →</a></footer>
+          <footer>
+            <p class="home-contribute-prompt">${esc(T('homeContributePrompt'))}</p>
+            <a class="btn" href="#submit">${esc(T('homeContribute'))} →</a>
+          </footer>
         </div>
       </div>`;
     $('homeSearch').onsubmit = event => {

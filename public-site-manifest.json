@@ -17,13 +17,13 @@
     },
     {
       "path": "assets/app.js",
-      "bytes": 145377,
-      "sha256": "64c48270ff3e74e87c8cedacfbf3e599f0590de5e07c09f22a9a6ae5a8180359"
+      "bytes": 146603,
+      "sha256": "5a420c27675bf1544e66dd0a9e1f9046796e7a8d0d6b28fa3c359bf7fcb30865"
     },
     {
       "path": "assets/i18n.js",
-      "bytes": 63251,
-      "sha256": "6b83d780723b2cd6f8bf3680d7931958246847aab26199aa65faa4925910fe4c"
+      "bytes": 63732,
+      "sha256": "87dcb1b36dc8195e386905c01a8c7b03f0c9669b211f7a9897ef6debbead95da"
     },
     {
       "path": "assets/reports.js",
@@ -32,18 +32,18 @@
     },
     {
       "path": "assets/style.css",
-      "bytes": 54222,
-      "sha256": "1b26750489368ceadcec60fb4786b03b22e05e0422493d167838c5f1176568aa"
+      "bytes": 54278,
+      "sha256": "a2991c4791fb95c011772ee0d1b1c7ec634bd41ba4c966bee138535abacd2418"
     },
     {
       "path": "assets/task_catalog.js",
-      "bytes": 7991,
-      "sha256": "099a62707086efe5ed2221f5a9446fcd53648be08e463aedebbdaefa0e3fdd66"
+      "bytes": 11137,
+      "sha256": "265224743ad3135aebe17b35fdfe0a8de58cc05781152323fc6e67454b36ff23"
     },
     {
       "path": "atlas.html",
-      "bytes": 184644,
-      "sha256": "cdd58888f3bb161acb017f898f27d09df04a69dadced490f340cc4338ec58771"
+      "bytes": 185440,
+      "sha256": "40dcd4b01eeb96b97cb486add19d44815264d017782cb1c56ebcea268cea8c18"
     },
     {
       "path": "config.js",
@@ -72,13 +72,13 @@
     },
     {
       "path": "data/fallback_bundle.js",
-      "bytes": 2098495,
-      "sha256": "b2b6efab58e2d84a9ec35393622f32fa4ea130897fedb01f39317d4128391ae4"
+      "bytes": 2096697,
+      "sha256": "2b742b098e0a05409379c2b048d3d77f3f887eb0ee650fe6668c1299d326f691"
     },
     {
       "path": "data/harbor_tasks.json",
-      "bytes": 591352,
-      "sha256": "a6714a949cc2c25f94e88bcb25c00469acdcaa3f4c01625b18fd1c6cd6e880b3"
+      "bytes": 589554,
+      "sha256": "760e85b4032c04d6a9ca7f0321e38696c3700aa65db36cf346994942f5aba501"
     },
     {
       "path": "data/submissions.json",

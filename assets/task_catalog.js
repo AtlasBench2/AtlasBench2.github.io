@@ -26,21 +26,83 @@
   const HAN_RE = /\p{Script=Han}/u;
   // Upstream placeholder names such as "Task 12", "task_012", "node: Task-7", or "科学方向 · task_012".
   const PLACEHOLDER_TASK_RE = /(?:^|[:：|/–—·]\s*)task(?=[\s_-]+\d)/i;
+  // Directory slugs such as "battery-degradation" or "single_cell_rna".
+  const SLUG_TITLE_RE = /^[a-z0-9]+(?:[_-][a-z0-9]+)+$/;
+  const TITLE_SEPARATOR = ' · ';
+  const TRUNCATED_LABEL_RE = /(?:…|\.\.\.)$/;
 
-  function readableTitle(value, lang) {
-    const title = text(value);
-    if (!title || PLACEHOLDER_TASK_RE.test(title)) return '';
-    if (lang === 'en') return HAN_RE.test(title) ? '' : title;
-    return HAN_RE.test(title) ? title : '';
+  function normalizedToken(value) {
+    return text(value).toLocaleLowerCase().replace(/[\s_-]+/g, '');
   }
 
-  function taskTitle(task, lang) {
+  function titleLangFits(title, lang) {
+    return lang === 'en' ? !HAN_RE.test(title) : HAN_RE.test(title);
+  }
+
+  function generatedTitleNode(value, task) {
+    const title = text(value);
+    const index = title.lastIndexOf(TITLE_SEPARATOR);
+    if (index <= 0) return '';
+    const nodeLabel = title.slice(0, index).trim();
+    const suffix = title.slice(index + TITLE_SEPARATOR.length).trim();
+    const ids = [text(task.task_id), text(task.id)].filter(Boolean);
+    return nodeLabel && ids.includes(suffix) ? nodeLabel : '';
+  }
+
+  function isPlaceholderOrSlug(value, task, allowUpstreamShortName = false) {
+    const title = text(value);
+    if (!title) return true;
+    if (PLACEHOLDER_TASK_RE.test(title)) return true;
+    const normalized = normalizedToken(title);
+    const siteId = normalizedToken(task.id);
+    if (siteId && normalized === siteId) return true;
+    const upstreamNames = [task.task_id].map(normalizedToken).filter(Boolean);
+    const pathBase = text(task.upstream_path).split('/').filter(Boolean).pop() || '';
+    const pathToken = pathBase && normalizedToken(pathBase);
+    if (pathToken) upstreamNames.push(pathToken);
+    if (!allowUpstreamShortName && upstreamNames.includes(normalized)) return true;
+    return SLUG_TITLE_RE.test(title);
+  }
+
+  // The counterpart language title is independent when it is human-written Chinese:
+  // it contains Han characters and is neither a generated "node · id" composite nor a placeholder.
+  function counterpartIndependent(value, task) {
+    const title = text(value);
+    if (!title || !HAN_RE.test(title) || generatedTitleNode(title, task)) return false;
+    return !isPlaceholderOrSlug(title, task);
+  }
+
+  // An English title with real word spacing may legitimately normalize to the upstream short
+  // name, but only when its Chinese counterpart is an independent readable title. Site IDs and
+  // pure slugs still count as placeholders.
+  function allowsUpstreamShortName(title, lang, task) {
+    return lang === 'en' && /\s/.test(text(title)) && counterpartIndependent(task.title_zh, task);
+  }
+
+  function readableTitle(value, lang, task) {
+    const title = text(value);
+    if (!title) return '';
+    if (isPlaceholderOrSlug(title, task, allowsUpstreamShortName(title, lang, task))) return '';
+    return titleLangFits(title, lang) ? title : '';
+  }
+
+  function taskTitle(task, lang, topicLabel = '') {
     const en = lang === 'en';
-    const title = readableTitle(en ? task.title_en : task.title_zh, en ? 'en' : 'zh');
+    const raw = en ? task.title_en : task.title_zh;
+    const generated = generatedTitleNode(raw, task);
+    if (generated && titleLangFits(generated, lang) && !isPlaceholderOrSlug(generated, task, allowsUpstreamShortName(generated, lang, task))) {
+      const topic = text(topicLabel);
+      const taskIds = [text(task.task_id), text(task.id)].filter(Boolean);
+      // "Node… · task_id" carries a truncated node name: reuse the full current-language topic label.
+      if (TRUNCATED_LABEL_RE.test(generated) && topic && titleLangFits(topic, lang) && !taskIds.includes(topic)) return topic;
+      return generated;
+    }
+    const title = readableTitle(raw, lang, task);
     if (title) return title;
-    const id = text(task.id);
-    if (id) return (en ? 'Task ' : '任务 ') + id;
-    return en ? 'Task' : '任务';
+    const topic = text(topicLabel);
+    const taskIds = [text(task.task_id), text(task.id)].filter(Boolean);
+    if (topic && titleLangFits(topic, lang) && !taskIds.includes(topic)) return topic;
+    return en ? 'Scientific task' : '科学任务';
   }
 
   // Shared by the task detail view and the Atlas source and task cards.

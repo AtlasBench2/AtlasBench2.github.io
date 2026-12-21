@@ -632,7 +632,7 @@
       <p>星图团队参考科学问题清单、学科规划、战略报告和评测基准，从 55 组来源中归纳出 <strong>444 个研究主题</strong>，并将它们映射到 90 个节点。可从左侧「研究主题与出处」查看每个主题的来源和对应节点。</p>
       <h3>02 / 统一三层架构与双轨科学任务准入</h3>
       <ul><li><strong>L1</strong> 按基础科学研究对象与学科范式划分 7 个一级学科。</li><li><strong>L2</strong> 按各学科内稳定的研究对象或核心主干方向划分 23 个二级子领域，全学科统一采用三层架构。</li><li><strong>L3</strong> 按能够独立判断 AI 研究进展的具体科学问题划分 90 个终端节点。每个节点明确研究对象、核心目标与突破判据，相关论文和评测基准作为判断依据。</li></ul>
-      <p>科学任务分为 AI Track（科学模型研发）与 Science Track（科研工作流）。候选任务按科学价值、可复现性和计算预算分批入选，入选后冻结版本、实跑并评审。</p>
+      <p>科学任务分为 Scientific Modeling：开发、改进或验证模型；Scientific Execution：科研步骤。候选任务按科学价值、可复现性和计算预算分批入选，入选后冻结版本、实跑并评审。</p>
       <h3>03 / AI 研究进展</h3>
       <p><strong>已突破</strong>：AI 对节点限定的核心目标有经验证的突破。<strong>进展中</strong>：已有针对具体子问题的研究，效果与适用范围见节点证据。<strong>尚无突破</strong>：已有工作主要提供辅助，或尚缺直接回答核心问题的证据。论文数量不决定分级。</p>
     </div>
@@ -688,8 +688,8 @@
         <input id="hbTaskSearch" type="text" placeholder="搜索任务名称、编号、来源或科学方向…" />
         <select id="hbTaskTrackSel" class="icon-btn" style="padding:0 10px;max-width:190px;">
           <option value="all">全部轨道（双轨）</option>
-          <option value="ai_track">🧠 AI Track（模型研发）</option>
-          <option value="science_track">🔬 Science Track（科研工程）</option>
+          <option value="ai_track">🧠 Scientific Modeling：开发、改进或验证模型</option>
+          <option value="science_track">🔬 Scientific Execution：科研步骤</option>
         </select>
         <select id="hbTaskSourceSel" class="icon-btn" style="padding:0 10px;max-width:240px;">
           <option value="all">全部来源 Benchmark</option>
@@ -869,8 +869,20 @@
   }
   function taskTrackPill(t) {
     return t.track === 'ai_track'
-      ? `<span class="pill violet">${L('科学模型研发', 'Model development')}</span>`
-      : `<span class="pill emerald">${L('科研工作流', 'Research workflow')}</span>`;
+      ? `<span class="pill violet">${L('Scientific Modeling：开发、改进或验证模型', 'Scientific Modeling')}</span>`
+      : `<span class="pill emerald">${L('Scientific Execution：科研步骤', 'Scientific Execution')}</span>`;
+  }
+  function taskTopicLabel(t) {
+    for (const nodeId of t.node_ids || []) {
+      const node = nodeById(nodeId);
+      if (!node) continue;
+      const short = (node.short || '').trim();
+      const title = (node.title || '').trim();
+      // A truncated short name falls back to the full title so a label never ends in an ellipsis.
+      const label = short && /(?:…|\.\.\.)$/.test(short) && title ? title : (short || title);
+      if (label && label !== nodeId) return label;
+    }
+    return '';
   }
   function reportHref(item) {
     return './index.html#report/' + encodeURIComponent(item.task_uid) + '/' + encodeURIComponent(item.revision_id);
@@ -897,10 +909,10 @@
       : '';
     return `<article class="ev-card harbor" style="border-left-color:${t.track === 'ai_track' ? 'var(--violet)' : 'var(--emerald)'};">
       <div class="ev-meta">
-        <span class="mono">${esc(t.task_id)}</span>
+        <span class="mono" title="${esc(t.task_id)}">${esc(t.id)}</span>
         <span class="pill emerald" style="padding:1px 7px;font-size:10.5px;">${L('来源：', 'From: ')}${esc(t.source_benchmark)}</span>
       </div>
-      <b>${esc(TASK_CATALOG.taskTitle(t, LANG))}</b>
+      <b>${esc(TASK_CATALOG.taskTitle(t, LANG, taskTopicLabel(t)))}</b>
       <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;">
         ${taskTrackPill(t)} ${taskStage(t)}
         <span class="pill blue">${t.package_status === 'harbor_ready' ? L('有任务包', 'Package available') : L('仅上游源码', 'Source only')}</span>
@@ -2018,7 +2030,7 @@
               const tu = safeUrl(t.url);
               return `<div class="auth-q-row">
                 <span class="auth-q-idx">${ti + 1}.</span>
-                <span class="auth-q-text">${tu ? `<a href="${tu}" target="_blank" rel="noopener" style="font-weight:600;">${esc(t.task_id)}</a>` : esc(t.task_id)} ${taskTrackPill(t)}</span>
+                <span class="auth-q-text">${tu ? `<a href="${tu}" target="_blank" rel="noopener" style="font-weight:600;" title="${esc(t.task_id)}">${esc(t.id)}</a>` : esc(t.id)} ${taskTrackPill(t)}</span>
                 ${t.node_ids && t.node_ids[0] ? `<button class="auth-q-node" data-jump-node="${esc(t.node_ids[0])}">${esc(t.node_ids[0])} ↗</button>` : ''}
               </div>`;
             }).join('')}
@@ -2072,7 +2084,7 @@
               `).join('')}
             </div>
             <div class="kv-row" style="border-bottom:none;padding-bottom:2px;"><span>⬡ ${L('全库候选任务', 'Full task pool')}</span><strong>${L(`${HARBOR_TASKS.length} 道`, `${HARBOR_TASKS.length}`)}</strong></div>
-            <div class="kv-sub">AI Track ${aiTrackCnt} · Science Track ${sciTrackCnt}</div>
+            <div class="kv-sub">Scientific Modeling ${aiTrackCnt} · Scientific Execution ${sciTrackCnt}</div>
             <div class="kv-sub">${L(`覆盖 ${coverage}/${ALL_NODES.length} 个科学节点`, `Covers ${coverage}/${ALL_NODES.length} nodes`)}</div>
           </div>
         </div>
@@ -2620,7 +2632,7 @@
         const resStr = formatResourceHint(t.resource_hint);
         return `<article class="lib-item" style="border-left:3px solid ${t.track === 'ai_track' ? 'var(--violet)' : 'var(--emerald)'};">
           <div class="lib-item-top">
-            <div><span class="mono" style="font-size:11px;color:var(--accent);margin-right:8px;">${esc(t.task_id)}</span><b>${u ? `<a href="${u}" target="_blank" rel="noopener">${esc(IS_EN ? t.title_en : t.title_zh)} ↗</a>` : esc(IS_EN ? t.title_en : t.title_zh)}</b></div>
+            <div><span class="mono" style="font-size:11px;color:var(--accent);margin-right:8px;" title="${esc(t.task_id)}">${esc(t.id)}</span><b>${u ? `<a href="${u}" target="_blank" rel="noopener">${esc(TASK_CATALOG.taskTitle(t, LANG, taskTopicLabel(t)))} ↗</a>` : esc(TASK_CATALOG.taskTitle(t, LANG, taskTopicLabel(t)))}</b></div>
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <span class="pill emerald" style="font-size:10.5px;padding:1.5px 7px;">${L('来源：', 'From: ')}${esc(t.source_benchmark)}</span>
               ${taskTrackPill(t)} ${taskStage(t)}
@@ -2973,7 +2985,7 @@
       <p>The Atlas team grouped scientific challenges, research plans, strategy reports and benchmarks into <strong>${recTotalEn} research topics</strong> across ${ALL_NODES.length} nodes. Open “Topics and sources” to explore the 55 source groups and follow the links to the original material.</p>
       <h3>02 / Unified 3-Level Hierarchy &amp; Dual-Track Admission</h3>
       <ul><li><strong>L1</strong> The 7 disciplines are defined by fundamental objects of study and disciplinary paradigms.</li><li><strong>L2</strong> The 23 subfields follow established objects of study or core research directions within each discipline. Every discipline uses the same three levels.</li><li><strong>L3</strong> The 90 terminal nodes are specific scientific questions on which AI research progress can be assessed independently. Each node defines its object of study, core objective, and breakthrough criteria, with papers and benchmarks as evidence.</li></ul>
-      <p>Tasks in AI Track (model development) and Science Track (scientific workflows) are selected in batches based on scientific value, reproducibility and budget. Selected versions are frozen, executed and reviewed.</p>
+      <p>Tasks in Scientific Modeling (model development) and Scientific Execution (scientific workflows) are selected in batches based on scientific value, reproducibility and budget. Selected versions are frozen, executed and reviewed.</p>
       <h3>03 / AI research progress</h3>
       <p><strong>Breakthrough:</strong> verified advance on the defined core objective. <strong>In progress:</strong> research on a specific subproblem; see the evidence for scope. <strong>No breakthrough:</strong> primarily supporting work or insufficient evidence on the core question. Paper counts do not determine these labels.</p>
     `;
@@ -2993,8 +3005,8 @@
     if ($('hbTaskSearch')) $('hbTaskSearch').placeholder = 'Search by task name, ID, source or topic…';
     if ($('hbTaskTrackSel') && $('hbTaskTrackSel').options.length >= 3) {
       $('hbTaskTrackSel').options[0].textContent = 'All Tracks (Dual-Track)';
-      $('hbTaskTrackSel').options[1].textContent = '🧠 AI Track (Model R&D)';
-      $('hbTaskTrackSel').options[2].textContent = '🔬 Science Track (Workflows)';
+      $('hbTaskTrackSel').options[1].textContent = '🧠 Scientific Modeling (Model Development)';
+      $('hbTaskTrackSel').options[2].textContent = '🔬 Scientific Execution (Research Steps)';
     }
     if ($('hbTaskSourceSel') && $('hbTaskSourceSel').options[0]) $('hbTaskSourceSel').options[0].textContent = 'All Source Benchmarks';
     const hMap = {
