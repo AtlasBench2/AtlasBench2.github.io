@@ -748,7 +748,7 @@
 
   function postToParent(payload) {
     if (window.parent === window) return;
-    const targetOrigin = window.location.origin === 'null' ? '*' : window.location.origin;
+    const targetOrigin = window.location.protocol === 'file:' || window.location.origin === 'null' ? '*' : window.location.origin;
     try { window.parent.postMessage(payload, targetOrigin); }
     catch (_) { window.parent.postMessage(payload, '*'); }
   }
@@ -774,7 +774,7 @@
     if (target === LANG) return;
     try {
       localStorage.setItem('scimodel_lang', target);
-      sessionStorage.setItem('scimodel_atlas_nav', JSON.stringify({
+      sessionStorage.setItem(window.AtlasCatalogue ? 'atlas_catalogue_nav' : 'scimodel_atlas_nav', JSON.stringify({
         dom: st.dom, trunk: st.trunk, branch: st.branch, collapsedDom: st.collapsedDom,
         selId: st.sel ? st.sel.id : null, selType: st.selType
       }));
@@ -783,17 +783,19 @@
       postToParent({ type: 'atlas:lang-changed', lang: target });
     }
     const url = new URL(window.location.href);
-    if (url.searchParams.has('lang')) url.searchParams.set('lang', target);
+    if (window.AtlasCatalogue || url.searchParams.has('lang')) url.searchParams.set('lang', target);
     window.location.replace(url.toString());
   }
 
-  const taskPromise = fetch("./data/harbor_tasks.json").then(r => r.ok ? r.json() : []).catch(() => []);
-  const subsPromise = fetch(IS_EN ? "./data/submissions_en.json" : "./data/submissions.json", { cache: 'no-cache' })
+  const catalogue = window.AtlasCatalogue?.view(LANG);
+  const taskPromise = catalogue ? catalogue.tasks : fetch("./data/harbor_tasks.json").then(r => r.ok ? r.json() : []).catch(() => []);
+  const subsPromise = catalogue ? Promise.resolve({ items: [] }) : fetch(IS_EN ? "./data/submissions_en.json" : "./data/submissions.json", { cache: 'no-cache' })
     .then(r => r.ok ? r.json() : { items: [] })
     .catch(() => ({ items: [] }));
   let D;
   const DATA_URL = IS_EN ? './data/atlas_base_en.json' : './data/atlas_base.json';
-  try {
+  if (catalogue) D = catalogue.map;
+  else try {
     const resp = await fetch(DATA_URL, { cache: 'no-cache' });
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
     D = await resp.json();
@@ -831,7 +833,7 @@
   }
   function problemLink(node) {
     const href = `./index.html${IS_EN ? '?lang=en' : ''}#problem/${encodeURIComponent(node.id)}`;
-    return `<a href="${esc(href)}" data-open-problem data-node-id="${esc(node.id)}">${L('查看科学问题', 'View scientific problem')} <span aria-hidden="true">→</span></a>`;
+    return `<a href="${esc(href)}" data-open-problem data-node-id="${esc(node.id)}">${catalogue && node.kind !== 'question' ? L('查看条目','View entry') : L('查看科学问题', 'View scientific problem')} <span aria-hidden="true">→</span></a>`;
   }
   function nodeTaskEntry(node, count, reports) {
     const message = reports
@@ -948,6 +950,7 @@
   if ($('hbBtnCnt')) $('hbBtnCnt').textContent = HARBOR_TASKS.length + ' →';
 
   const STATUS_COLOR = {
+    question: { dark: '#5DDAD1', light: '#087875', zh: '主图', en: 'Main map' },
     '已突破': { dark: '#34D399', light: '#059669', pill: 'emerald', zh: '已突破', en: 'Breakthrough' },
     '进展中': { dark: '#FBBF24', light: '#D97706', pill: 'amber', zh: '进展中', en: 'In Progress' },
     '未攻克': { dark: '#94A3B8', light: '#475569', pill: '', ring: true, zh: '尚无突破', en: 'No Breakthrough' },
@@ -1010,17 +1013,18 @@
   ];
 
   // Unified Node Pool Helper
-  const ALL_NODES = [
+  const ALL_NODES = catalogue ? catalogue.main : [
     ...D.lifesci55.map(n => ({ ...n, dom_id: 'DOM-BIO', dom: L('生命科学', 'Life Sciences'), isBio: true })),
     ...D.nonbio_nodes.map(n => ({ ...n, isBio: false }))
   ];
   const PRIORITY_NODES = ALL_NODES.filter(n => ['P0', 'P1'].includes(n.prio));
   const nodeById = id => {
+    if (catalogue) return catalogue.byId.get(id);
     const alias = D.node_id_aliases?.[id];
     const target = Array.isArray(alias) ? alias[0] : alias ?? id;
     return ALL_NODES.find(x => x.id === target);
   };
-  const coverage = new Set(HARBOR_TASKS.flatMap(t => t.node_ids)).size;
+  const coverage = catalogue ? catalogue.covered : new Set(HARBOR_TASKS.flatMap(t => t.node_ids)).size;
   $('hbCoverage').textContent = L(
     `已收录 ${HARBOR_TASKS.length} 道科学任务，覆盖 ${coverage}/${ALL_NODES.length} 个科学节点。按批次选题实跑。`,
     `${HARBOR_TASKS.length} tasks cover ${coverage}/${ALL_NODES.length} Atlas nodes. Tasks are selected for evaluation in batches.`);
@@ -1046,7 +1050,7 @@
     selParent: null,
     tab: 'overview',
     showPaper: true,
-    showHarbor: true,
+    showHarbor: !catalogue,
     satAll: false,
     repelIdx: 0,
     labels: 'smart',
@@ -1439,13 +1443,13 @@
           label: d.name, sub: L(`${dTrunks.length} 子领域 · ${ps.length} 节点`, `${dTrunks.length} Subfields · ${ps.length} Nodes`),
           color: dCol, always: true
         });
-        const total = Math.max(ps.length, 1);
+        const total = Math.max(ps.length + (catalogue ? dTrunks.filter(t => !t.node_cnt).length : 0), 1);
         let cursor = -Math.PI * 0.92;
         dTrunks.forEach(tr => {
           const mine = ps.filter(n => n.trunk === tr.id);
-          if (!mine.length) return;
+          if (!mine.length && !catalogue) return;
           const col = trunkHex(tr);
-          const span = (mine.length / total) * Math.PI * 2;
+          const span = (Math.max(mine.length, 1) / total) * Math.PI * 2;
           const mid = cursor + span * 0.5;
           const trDist = dTrunks.length <= 2 ? 150 : 172;
           const trNode = addN({
@@ -1521,6 +1525,10 @@
     const M = items.length;
     if (M < 2) return;
     const padX = 5, padY = 4;
+    const clampBox = it => {
+      it.rx = Math.max(8, Math.min(W - it.w - 8, it.rx));
+      it.ry = Math.max(catalogue ? 12 : 76, Math.min(H - 96 - it.h, it.ry));
+    };
     for (let iter = 0; iter < 18; iter++) {
       let moved = false;
       for (let i = 0; i < M; i++) {
@@ -1544,12 +1552,10 @@
           }
         }
       }
+      if (catalogue) items.forEach(clampBox);
       if (!moved) break;
     }
-    items.forEach(it => {
-      it.rx = Math.max(8, Math.min(W - it.w - 8, it.rx));
-      it.ry = Math.max(76, Math.min(H - 96 - it.h, it.ry));
-    });
+    items.forEach(clampBox);
   }
 
   function drawScene() {
@@ -1656,7 +1662,7 @@
         ctx.fillStyle = isSel ? '#FFFFFF' : n.color;
         ctx.beginPath(); ctx.roundRect(p.x - r, p.y - r * 0.82, r * 2, r * 1.64, 3); ctx.fill();
         ctx.strokeStyle = isSel ? n.color : 'rgba(255,255,255,0.45)'; ctx.lineWidth = 1.2; ctx.stroke();
-      } else if (n.kind === 'harbor' || n.kind === 'platform' || isEvalLayer) {
+      } else if (n.kind === 'harbor' || n.kind === 'platform' || (catalogue && n.kind === 'ext_bench') || isEvalLayer) {
         drawHex(p.x, p.y, r * 1.12);
         ctx.fillStyle = isSel ? '#FFFFFF' : (isEvalLayer ? (st.light ? '#7C3AED' : '#C084FC') : n.color); ctx.fill();
         ctx.strokeStyle = n.ring || '#DDD6FE'; ctx.lineWidth = (n.data && n.data.tier === 'ready') ? 2.2 : 1.5; ctx.stroke();
@@ -1690,7 +1696,7 @@
         const rightSide = Math.cos(n.angle ?? 0) >= 0;
 
         if (n.kind === 'paper') {
-          lblText = '📄 ' + n.label; font = '600 11.2px "PingFang SC","Microsoft YaHei",sans-serif';
+          lblText = (catalogue ? '▪ ' : '📄 ') + n.label; font = '600 11.2px "PingFang SC","Microsoft YaHei",sans-serif';
           tCol = light ? '#1D4ED8' : '#93C5FD'; bCol = hexRgba('#60A5FA', 0.48);
         } else if (n.kind === 'harbor' || n.kind === 'platform' || n.kind === 'ext_bench') {
           lblText = '⬡ ' + n.label; font = '700 11.4px "PingFang SC","Microsoft YaHei",sans-serif';
@@ -1730,8 +1736,18 @@
     });
 
     resolveLabelBoxes(labelQueue);
-
+    // A clamped label at the edge can still cover its neighbor. Always prefer the focused target.
+    const shown = [];
+    if (catalogue && st.labels === 'smart') {
+      const rank = it => it.node === st.hover || it.node.data?.id === st.sel?.id && st.sel ? 2 : Number(it.priority);
+      labelQueue.sort((a, b) => rank(b) - rank(a));
+    }
     labelQueue.forEach(it => {
+      if (catalogue && st.labels === 'smart') {
+        if (shown.some(b => Math.abs(it.ry - b.ry) < it.h + 1 &&
+            it.rx < b.rx + b.w + 2 && b.rx < it.rx + it.w + 2)) return;
+        shown.push(it);
+      }
       const cx = it.rx + it.w * 0.5, cy = it.ry + it.h * 0.5;
       if (Math.hypot(it.rx - it.origX, it.ry - it.origY) > 9) {
         ctx.save(); ctx.strokeStyle = hexRgba(it.node.color, 0.34); ctx.lineWidth = 0.85;
@@ -1757,7 +1773,8 @@
     if (!tr) return;
     st.dom = tr.dom_id; st.trunk = tr.id; st.branch = null;
     const mine = ALL_NODES.filter(n => n.trunk === tr.id && passGlobalFilter(n));
-    if (mine.length === 1) { st.sel = mine[0]; st.selType = 'node'; }
+    if (catalogue && !mine.length && window.innerWidth <= 900) $('inspector').classList.add('mobile-open');
+    if (!catalogue && mine.length === 1) { st.sel = mine[0]; st.selType = 'node'; }
     else { st.sel = tr; st.selType = 'trunk'; }
     st.selParent = null; st.tab = 'overview';
     updateAll(true);
@@ -1781,7 +1798,7 @@
   }
 
   function renderBreadcrumb() {
-    const parts = [{ lbl: L('🌌 全学科宇宙', '🌌 All Disciplines'), fn: goUniverse }];
+    const parts = [{ lbl: catalogue ? L('全部学科', 'All disciplines') : L('🌌 全学科宇宙', '🌌 All Disciplines'), fn: goUniverse }];
     if (st.dom === 'P0P1') {
       parts.push({ lbl: `${L('🚀 优先队列', '🚀 Priority Queue')} (${PRIORITY_NODES.length})`, fn: goP0P1Queue });
     } else if (st.dom) {
@@ -1804,7 +1821,7 @@
       ? L(`全学科一体化目录 (${ALL_NODES.length})`, `All-Discipline Directory (${ALL_NODES.length})`)
       : (st.dom === 'P0P1' ? L('优先队列', 'Priority Queue') : `${domById(st.dom).name} · ${L('完整目录', 'Directory')}`);
 
-    let html = `<button class="nav-item${!st.dom ? ' active' : ''}" data-act="home"><i class="dot" style="background:var(--accent)"></i><span class="lbl">${L('🌌 全学科宇宙全景', '🌌 All-Discipline Universe')}</span><span class="cnt">${ALL_NODES.filter(passGlobalFilter).length}</span></button>`;
+    let html = `<button class="nav-item${!st.dom ? ' active' : ''}" data-act="home"><i class="dot" style="background:var(--accent)"></i><span class="lbl">${catalogue ? L('星图总览','Overview') : L('🌌 全学科宇宙全景', '🌌 All-Discipline Universe')}</span><span class="cnt">${ALL_NODES.filter(passGlobalFilter).length}</span></button>`;
     html += `<div class="nav-sec-label">${L('七大学科', '7 DISCIPLINES')}</div>`;
 
     D.disciplines.forEach(d => {
@@ -1858,7 +1875,7 @@
           return;
         }
         else if (act === 'trunk') goTrunk(id);
-        else if (act === 'node') selectItem(nodeById(id), 'node', null, true);
+        else if (act === 'node') catalogue ? focusEntry(id) : selectItem(nodeById(id), 'node', null, true);
         $('sidebar').classList.remove('mobile-open');
       };
     });
@@ -1935,6 +1952,10 @@
   }
 
   function renderInspector() {
+    if (catalogue) {
+      catalogue.inspect(st, { taskBoardLink, problemLink, taskCard, rightsFold });
+      return;
+    }
     const o = st.sel, typ = st.selType;
     let head = '', tabs = [], body = '';
 
@@ -2218,6 +2239,10 @@
     $('repelBtn').textContent = L('🧲 排斥：', '🧲 Repel: ') + REPEL_MODES[st.repelIdx].label;
     $('labelBtn').textContent = L('Aa 标签：', 'Aa Labels: ') + (IS_EN ? { smart: 'Smart', all: 'All', min: 'Minimal' } : { smart: '智能', all: '全部', min: '极简' })[st.labels];
 
+    if (catalogue) {
+      catalogue.chrome(st);
+      return;
+    }
     if (!st.dom) {
       $('legend').innerHTML = `
         <span class="leg-item"><i class="leg-dot" style="background:var(--accent)"></i>${L('学科节点', 'Discipline Nodes')}</span>
@@ -2765,16 +2790,16 @@
       return `<article class="lib-item"><div class="lib-item-top"><div><span class="mono" style="font-size:11px;color:var(--accent);margin-right:8px;">${esc(s.id)}</span><b>${u ? `<a href="${u}" target="_blank" rel="noopener">${esc(s.name)} ↗</a>` : esc(s.name)}</b></div><div style="display:flex;gap:5px;flex-wrap:wrap;"><span class="pill" style="font-size:10.5px;padding:1.5px 7px;">${esc(s.pub_form || '')}</span><span class="pill" style="font-size:10.5px;padding:1.5px 7px;">${L('载体：', 'Host: ')}${esc(s.link_carrier || '')}</span><span class="pill ${dpCls}" style="font-size:10.5px;padding:1.5px 8px;">${esc(s.verify_depth || s.status)}</span></div></div><p>${esc(s.note)}</p><div style="font-size:11px;color:var(--text-dim);display:flex;gap:12px;flex-wrap:wrap;"><span>${esc(s.venue)} (${esc(s.year)})</span><span>${L('角色：', 'Role: ')}${esc(s.tier)}</span><span class="mono">${esc(sourceNodes(s))}</span></div>${workCitations(s)}</article>`;
     }).join('');
   }
-  $('libSearch').addEventListener('input', e => renderLibrary(e.target.value));
+  $('libSearch').addEventListener('input', e => (catalogue?.library || renderLibrary)(e.target.value));
 
   // Global Search across ALL 90 Nodes + All Papers + All 16 Platforms
   const searchPool = [
-    ...ALL_NODES.map(n => ({
+    ...(catalogue ? catalogue.search(focusEntry) : ALL_NODES.map(n => ({
       title: n.title,
       sub: `${n.dom} · ${n.id} · ${(LAYER_STYLE[n.layer] || {}).short || n.layer} · ${tStatus(n.status)}`,
       kw: `${n.id} ${n.orig_tg || ''} ${n.tg_id || ''} ${n.title} ${n.short} ${n.what} ${n.dom}`,
       run: () => { st.dom = n.dom_id; st.trunk = n.trunk || null; st.branch = null; selectItem(n, 'node', null, true); }
-    })),
+    }))),
     ...D.platforms16.map(pl => ({
       title: pl.name, sub: `${L('科学评测平台', 'Eval Platform')} · ${pl.type}`, kw: `${pl.id} ${pl.name} ${pl.desc}`,
       run: () => { st.dom = null; st.trunk = null; st.branch = null; st.showHarbor = true; selectItem(pl, 'platform', null, true); }
@@ -2908,7 +2933,9 @@
   });
 
   window.addEventListener('message', e => {
-    if (window.location.origin !== 'null' && e.origin !== window.location.origin) return;
+    const local = window.location.protocol === 'file:';
+    if (!local && window.location.origin !== 'null' && e.origin !== window.location.origin) return;
+    if ((local || catalogue) && e.source !== window.parent) return;
     const msg = e.data;
     if (!msg || typeof msg !== 'object' || typeof msg.type !== 'string') return;
     if (msg.type === 'scimodel:set-theme') {
@@ -2919,6 +2946,7 @@
       atlasVisible = Boolean(msg.visible);
       if (atlasVisible) { markDirty(); ensureLoop(); }
     } else if (msg.type === 'scimodel:focus-node' && msg.nodeId) {
+      if (catalogue) return focusEntry(msg.nodeId);
       const nd = nodeById(msg.nodeId);
       if (nd) {
         st.dom = nd.dom_id; st.trunk = nd.trunk || null; st.branch = null;
@@ -3023,11 +3051,28 @@
     $('libSearch').placeholder = 'Search paper title, venue, node ID, or notes…';
   }
 
+  function focusEntry(id) {
+    $('sidebar').classList.remove('mobile-open');
+    if (domById(id)) return goDiscipline(id);
+    const matches = catalogue.resolve(id);
+    if (matches.length !== 1) {
+      goUniverse();
+      selectItem({ id, matches }, 'choices');
+      return;
+    }
+    const entry = nodeById(matches[0]);
+    st.dom = entry.dom_id;
+    st.trunk = entry.trunk;
+    st.branch = null;
+    selectItem(entry, entry.kind === 'branch' ? 'trunk' : 'node');
+    computeBoundsAndFit(false);
+  }
+  if (catalogue) catalogue.mount({ focusEntry, selectItem, postToParent, embedded: IS_EMBED });
   // Restore saved navigation view after seamless language switch
   try {
-    const savedNav = sessionStorage.getItem('scimodel_atlas_nav');
+    const savedNav = sessionStorage.getItem(catalogue ? 'atlas_catalogue_nav' : 'scimodel_atlas_nav');
     if (savedNav) {
-      sessionStorage.removeItem('scimodel_atlas_nav');
+      sessionStorage.removeItem(catalogue ? 'atlas_catalogue_nav' : 'scimodel_atlas_nav');
       const nav = JSON.parse(savedNav);
       if (nav.dom) st.dom = nav.dom;
       if (nav.collapsedDom) st.collapsedDom = nav.collapsedDom;

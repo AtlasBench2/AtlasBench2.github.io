@@ -5,82 +5,91 @@
   const I18N = window.SCIMODEL_I18N;
   const REPORTS = window.SCIMODEL_REPORTS;
   const TASK_CATALOG = window.SCIMODEL_TASK_CATALOG;
+  const catalogue = window.AtlasCatalogue;
   const TASK_PAGE_SIZE = 24;
   const T = (key, ...args) => I18N.t(key, ...args);
   const $ = id => document.getElementById(id);
-  const DRAFT_KEY = 'atlasbench2_submit_draft_v3';
+  const DRAFT_KEY = 'atlasbench2_submit_draft_v4';
+  const UNASSIGNED_DRAFT_ID = 'unassigned';
+  const CUSTOM_DIRECTION = '__custom__';
   const DOMAINS = TASK_CATALOG.DISCIPLINES;
+  const TASK_DISCUSSION_PUBLIC_ORIGIN = 'https://atlasbench2.github.io';
+  const TASK_DISCUSSION_REPO = 'AtlasBench2/AtlasBench2.github.io';
+  const TASK_DISCUSSION_TERM_PREFIX = 'AtlasBench2-Catalog-';
+  const TASK_DISCUSSION_SCRIPT_SRC = 'https://giscus.app/client.js';
+  const TASK_DISCUSSION_TIMEOUT_MS = 15000;
+  const TASK_DISCUSSION_RUNTIME = {
+    scripts: [],
+    scriptHost: null,
+    mount: null,
+    target: null,
+    identity: null,
+    generation: 0,
+    timer: null,
+    observer: null,
+    backlink: null,
+    location: null,
+    messageHandler: null,
+    setState: null,
+    needsScript: false,
+    onlineHandler: null
+  };
 
   function currentLang() {
     return I18N.getLang();
   }
 
-  function defaultForm(lang = currentLang()) {
+  function defaultForm() {
     return {
-      discipline: '生命科学',
-      node_id: 'LF-BIO-08',
-      track: 'ai_track',
-      ai_quadrant: 'pending',
+      node_id: '',
+      direction: '',
+      customDirection: '',
       title: '',
-      scope: '',
-      scientific_value: '',
-      m1_ok: false,
-      code_license: 'Apache-2.0',
-      data_license: '',
-      leakage_control: '',
-      dataset_sha256: '',
-      m2_ok: false,
-      io_spec: '',
-      primary_metric: '',
-      secondary_metrics: '',
-      harbor_version: 'Harbor >= 0.25.0',
-      hardware: lang === 'en' ? '8 vCPU / 32GB RAM (optional 1×GPU)' : 'CPU 8核 / 内存 32GB（可选 1×GPU）',
-      timeout_budget: lang === 'en' ? '30 min / ≤ 120K tokens per probe' : '30 min / 单次探针 ≤ 120K tokens',
-      network_policy: lang === 'en' ? 'Standard run --network=none; exploit audit in fresh offline container' : '正常执行 --network=none；漏洞复验全新无网容器',
-      oracle_expectation: lang === 'en' ? 'Reference Oracle solution should reach full score or theoretical ceiling' : '参考解应达到满分或已知理论上限',
-      noop_expectation: lang === 'en' ? 'Empty, constant/NaN, duplicate ID, or forged reward submissions must score 0 or fail' : '空提交、常数/NaN、重复 ID、伪造 reward 均须归零或报错拦截',
-      m3_ok: false,
-      paperUrl: '',
-      repoUrl: '',
+      description: '',
+      sourceUrl: '',
       why: '',
-      packageUrl: '',
-      hasSolution: false,
-      submitter: '',
-      invite_code: '',
-      m4_ok: false
+      dataNotes: '',
+      evaluationNotes: '',
+      materialUrl: '',
+      authorization: false
     };
   }
 
-  function loadDraft(node) {
+  function draftStorageKey(mode, id) {
+    return DRAFT_KEY + ':' + mode + ':' + (id || UNASSIGNED_DRAFT_ID);
+  }
+
+  function draftLastKey(mode) {
+    return DRAFT_KEY + ':last:' + mode;
+  }
+
+  function nodeName(node) {
+    return String(node.title || node.short || I18N.tDom(node.dom) || '').trim();
+  }
+
+  function loadDraft(mode, node, useLast = false) {
     const base = defaultForm();
-    if (node) Object.assign(base, { node_id: node.id, discipline: node.dom });
+    if (node) Object.assign(base, { node_id: node.id, direction: nodeName(node) });
     try {
-      const id = node?.id || localStorage.getItem(DRAFT_KEY + ':last');
-      const saved = JSON.parse(localStorage.getItem(DRAFT_KEY + ':' + id) || localStorage.getItem(DRAFT_KEY));
+      const id = node ? node.id : (useLast ? localStorage.getItem(draftLastKey(mode)) : UNASSIGNED_DRAFT_ID);
+      const saved = id ? JSON.parse(localStorage.getItem(draftStorageKey(mode, id)) || 'null') : null;
       if (saved && (!node || saved.node_id === node.id)) {
-        // Only restore current public fields, never legacy private URLs or inline scripts.
         for (const key of Object.keys(base)) {
-          if (key !== 'invite_code' && typeof saved[key] === typeof base[key]) base[key] = saved[key];
+          if (key !== 'authorization' && typeof saved[key] === typeof base[key]) base[key] = saved[key];
         }
-        base.m4_ok = false;
-        updateDefaults(base, currentLang());
       }
     } catch (_) {}
+    if (node) base.direction = nodeName(node);
+    base.authorization = false;
     return base;
   }
 
-  function updateDefaults(form, lang) {
-    const before = defaultForm(lang === 'en' ? 'zh' : 'en'), after = defaultForm(lang);
-    for (const key of Object.keys(after)) {
-      if (form[key] === before[key]) form[key] = after[key];
-    }
-  }
-
-  function saveDraft() {
+  function saveDraft(mode = STATE.contributionMode) {
     try {
-      const draft = { ...STATE.form, invite_code: '' };
-      localStorage.setItem(DRAFT_KEY + ':' + draft.node_id, JSON.stringify(draft));
-      localStorage.setItem(DRAFT_KEY + ':last', draft.node_id);
+      const draft = { ...STATE.form, authorization: false };
+      const id = draft.node_id || UNASSIGNED_DRAFT_ID;
+      localStorage.setItem(draftStorageKey(mode, id), JSON.stringify(draft));
+      localStorage.setItem(draftLastKey(mode), id);
     } catch (_) {}
   }
 
@@ -101,6 +110,7 @@
     activeProblemId: null,
     problemQuery: '',
     problemDiscipline: 'all',
+    problemLayer: 'question',
     caseJudgments: {},
     filterDom: 'all',
     filterTrack: 'all',
@@ -108,9 +118,12 @@
     hideDemo: false,
     searchQ: '',
     contributionMode: 'recommend',
-    folderCheck: null,
-    wizardStep: 1,
-    form: loadDraft()
+    materialSets: {
+      recommend: { items: [], error: '', zip: null, zipVersion: -1, version: 0 },
+      package: { items: [], error: '', zip: null, zipVersion: -1, version: 0 }
+    },
+    submissionPreview: null,
+    form: loadDraft('recommend', null, true)
   };
 
   function esc(str) {
@@ -122,22 +135,360 @@
       .replace(/'/g, '&#39;');
   }
 
+  function taskDiscussionIdentity(task) {
+    if (!task || task.is_demo === true) return null;
+    const taskId = typeof task.id === 'string' ? task.id : '';
+    const revisionId = typeof task.revision_id === 'string' ? task.revision_id : '';
+    if (!/^HT-\d{4}$/.test(taskId) || !/^[A-Za-z0-9_-]{12}$/.test(revisionId)) return null;
+    return {
+      taskId,
+      revisionId,
+      term: `${TASK_DISCUSSION_TERM_PREFIX}${taskId}-${revisionId}`,
+      containerId: `harbor-tasks/${taskId}`,
+      route: `#harbor-tasks/${taskId}`,
+      strict: '1',
+      backlink: `${TASK_DISCUSSION_PUBLIC_ORIGIN}/#harbor-tasks/${taskId}`
+    };
+  }
+
+  function reportDiscussionIdentity(task) {
+    const taskId = typeof task?.id === 'string' ? task.id : '';
+    if (!taskId) return null;
+    return {
+      taskId,
+      term: `${CFG.giscus?.termPrefix || 'AtlasBench2-Task-'}${taskId}`,
+      containerId: `review/${encodeURIComponent(taskId)}`,
+      backlink: `${TASK_DISCUSSION_PUBLIC_ORIGIN}/#review/${encodeURIComponent(taskId)}`,
+      strict: '0'
+    };
+  }
+
+  function taskDiscussionConfig() {
+    const giscus = CFG.giscus;
+    if (!giscus || giscus.enabled !== true || giscus.repo !== TASK_DISCUSSION_REPO) return null;
+    const required = ['repoId', 'category', 'categoryId'];
+    if (required.some(key => typeof giscus[key] !== 'string' || !giscus[key].trim())) return null;
+    return {
+      repo: TASK_DISCUSSION_REPO,
+      repoId: giscus.repoId.trim(),
+      category: giscus.category.trim(),
+      categoryId: giscus.categoryId.trim(),
+      lang: typeof giscus.lang === 'string' && giscus.lang.trim() ? giscus.lang.trim() : 'zh-CN'
+    };
+  }
+
+  function isTaskDiscussionPublicOrigin(location) {
+    return Boolean(location) && location.protocol === 'https:' &&
+      location.hostname === 'atlasbench2.github.io' && !location.port;
+  }
+
+  function taskDiscussionFrameMatches(frame, identity) {
+    if (!frame || !identity || !frame.classList || !frame.classList.contains('giscus-frame')) return false;
+    try {
+      const url = new URL(frame.src);
+      const repo = url.searchParams.get('repo');
+      const mapping = url.searchParams.get('mapping');
+      const strict = url.searchParams.get('strict');
+      const expectedStrict = identity.strict || '1';
+      return url.origin === 'https://giscus.app' && url.searchParams.get('term') === identity.term &&
+        repo === TASK_DISCUSSION_REPO && strict === expectedStrict &&
+        (!mapping || mapping === 'specific');
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function prepareTaskDiscussionLocation(generation) {
+    const runtime = TASK_DISCUSSION_RUNTIME;
+    if (!window.location.search) return true;
+    // Let client.js consume its own OAuth parameter. Never save it in the return URL.
+    const params = new URLSearchParams(window.location.search);
+    const callback = params.has('giscus');
+    const widgetQuery = callback ? '?' + new URLSearchParams({ giscus: params.get('giscus') }) : '';
+    params.delete('giscus');
+    const { hash, pathname } = window.location;
+    runtime.location = { generation, hash, params, callback, state: history.state };
+    try {
+      history.replaceState(history.state, '', pathname + widgetQuery + hash);
+      return true;
+    } catch (_) {
+      runtime.location = null;
+      return false;
+    }
+  }
+
+  function restoreTaskDiscussionLocation(generation, clientLoaded = false) {
+    const runtime = TASK_DISCUSSION_RUNTIME;
+    const saved = runtime.location;
+    if (!saved || saved.generation !== generation) return;
+    runtime.location = null;
+    const callback = clientLoaded && saved.callback && !window.location.hash;
+    const hash = callback ? saved.hash : window.location.hash;
+    const query = saved.params.toString();
+    try {
+      history.replaceState(callback ? saved.state : history.state, '',
+        window.location.pathname + (query ? '?' + query : '') + hash);
+    } catch (_) {}
+  }
+
+  function syncTaskDiscussionBacklink(identity) {
+    const runtime = TASK_DISCUSSION_RUNTIME;
+    if (runtime.backlink && runtime.backlink.parentNode) runtime.backlink.parentNode.removeChild(runtime.backlink);
+    const meta = document.createElement('meta');
+    meta.setAttribute('name', 'giscus:backlink');
+    meta.setAttribute('content', identity.backlink);
+    meta.setAttribute('data-task-discussion', '1');
+    document.head.appendChild(meta);
+    runtime.backlink = meta;
+  }
+
+  function setTaskDiscussionState(mount, state, messageKey, canRetry) {
+    if (!mount) return;
+    mount.dataset.state = state;
+    const status = mount.querySelector('[data-task-discussion-status]');
+    if (status) {
+      status.textContent = messageKey ? T(messageKey) : '';
+      status.hidden = !messageKey;
+    }
+    const actions = mount.querySelector('[data-task-discussion-actions]');
+    if (actions) actions.hidden = state === 'ready' || state === 'loading';
+    const retry = mount.querySelector('[data-task-discussion-retry]');
+    if (retry) retry.hidden = !canRetry;
+  }
+
+  function removeTaskDiscussionScript(script) {
+    const runtime = TASK_DISCUSSION_RUNTIME;
+    const index = runtime.scripts.indexOf(script);
+    if (index >= 0) runtime.scripts.splice(index, 1);
+    script.onload = null;
+    script.onerror = null;
+    script.remove();
+    if (!runtime.scriptHost) return;
+    runtime.scriptHost.querySelectorAll('iframe.giscus-frame').forEach(frame => frame.remove());
+    runtime.scriptHost.querySelectorAll('.giscus').forEach(wrapper => wrapper.remove());
+    if (!runtime.scripts.length) {
+      if (runtime.scriptHost.parentNode) runtime.scriptHost.parentNode.removeChild(runtime.scriptHost);
+      runtime.scriptHost = null;
+    }
+  }
+
+  function clearTaskDiscussionTarget() {
+    const runtime = TASK_DISCUSSION_RUNTIME;
+    if (!runtime.mount) return;
+    runtime.mount.querySelectorAll('iframe.giscus-frame').forEach(frame => frame.remove());
+    if (runtime.target?.classList.contains('giscus')) runtime.target.classList.remove('giscus');
+  }
+
+  function destroyTaskDiscussion() {
+    const runtime = TASK_DISCUSSION_RUNTIME;
+    const generation = runtime.generation;
+    clearTaskDiscussionTarget();
+    if (runtime.timer) clearTimeout(runtime.timer);
+    if (runtime.observer) runtime.observer.disconnect();
+    if (runtime.onlineHandler) window.removeEventListener('online', runtime.onlineHandler);
+    if (runtime.messageHandler) window.removeEventListener('message', runtime.messageHandler);
+    if (runtime.backlink && runtime.backlink.parentNode) runtime.backlink.parentNode.removeChild(runtime.backlink);
+    restoreTaskDiscussionLocation(generation);
+    runtime.generation += 1;
+    runtime.timer = null;
+    runtime.observer = null;
+    runtime.onlineHandler = null;
+    runtime.messageHandler = null;
+    runtime.backlink = null;
+    runtime.mount = null;
+    runtime.target = null;
+    runtime.identity = null;
+    runtime.setState = null;
+  }
+
+  function failTaskDiscussion(mount, messageKey, canRetry) {
+    const runtime = TASK_DISCUSSION_RUNTIME;
+    if (runtime.mount !== mount) return;
+    const generation = runtime.generation;
+    if (runtime.timer) clearTimeout(runtime.timer);
+    if (runtime.observer) runtime.observer.disconnect();
+    runtime.timer = null;
+    runtime.observer = null;
+    runtime.needsScript = true;
+    clearTaskDiscussionTarget();
+    restoreTaskDiscussionLocation(generation);
+    if (runtime.setState) runtime.setState('failed', messageKey, canRetry);
+  }
+
+  function inspectTaskDiscussion(mount, identity) {
+    const runtime = TASK_DISCUSSION_RUNTIME;
+    if (runtime.mount !== mount || runtime.identity !== identity) return;
+    const frames = Array.from(mount.querySelectorAll('iframe.giscus-frame'));
+    if (!frames.length) return;
+    const matching = frames.filter(frame => taskDiscussionFrameMatches(frame, identity));
+    if (matching.length !== frames.length) {
+      failTaskDiscussion(mount, 'taskDiscussionFailed', true);
+      return;
+    }
+    matching.slice(1).forEach(frame => frame.remove());
+    if (runtime.target?.classList.contains('giscus')) runtime.target.classList.remove('giscus');
+  }
+
+  function configureTaskDiscussionScript(script, identity, config, generation) {
+    script.setAttribute('data-managed-giscus', '1');
+    script.setAttribute('data-task-discussion-generation', String(generation));
+    script.setAttribute('data-repo', config.repo);
+    script.setAttribute('data-repo-id', config.repoId);
+    script.setAttribute('data-category', config.category);
+    script.setAttribute('data-category-id', config.categoryId);
+    script.setAttribute('data-mapping', 'specific');
+    script.setAttribute('data-term', identity.term);
+    script.setAttribute('data-strict', identity.strict);
+    script.setAttribute('data-reactions-enabled', '1');
+    script.setAttribute('data-emit-metadata', '0');
+    script.setAttribute('data-input-position', 'top');
+    script.setAttribute('data-theme', currentTheme() === 'light' ? 'light' : 'dark_dimmed');
+    script.setAttribute('data-lang', currentLang() === 'en' ? 'en' : config.lang);
+  }
+
+  function createTaskDiscussionScript() {
+    const runtime = TASK_DISCUSSION_RUNTIME;
+    if (!runtime.scriptHost || !runtime.scriptHost.parentNode) {
+      const host = document.createElement('span');
+      host.hidden = true;
+      host.setAttribute('data-task-discussion-script-host', '1');
+      document.body.appendChild(host);
+      runtime.scriptHost = host;
+    }
+    const script = document.createElement('script');
+    script.src = TASK_DISCUSSION_SCRIPT_SRC;
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    script.onload = () => {
+      const generation = Number(script.getAttribute('data-task-discussion-generation'));
+      removeTaskDiscussionScript(script);
+      if (runtime.generation !== generation || !runtime.mount) return;
+      restoreTaskDiscussionLocation(generation, true);
+      if (!runtime.mount.querySelector('iframe.giscus-frame') && !runtime.scripts.length) {
+        failTaskDiscussion(runtime.mount, 'taskDiscussionFailed', true);
+        return;
+      }
+      inspectTaskDiscussion(runtime.mount, runtime.identity);
+    };
+    script.onerror = () => {
+      const generation = Number(script.getAttribute('data-task-discussion-generation'));
+      removeTaskDiscussionScript(script);
+      if (runtime.generation !== generation || !runtime.mount || runtime.scripts.length ||
+          runtime.mount.querySelector('iframe.giscus-frame')) return;
+      failTaskDiscussion(runtime.mount, 'taskDiscussionFailed', true);
+    };
+    runtime.scripts.push(script);
+    return script;
+  }
+
+  function handleTaskDiscussionMessage(event) {
+    const runtime = TASK_DISCUSSION_RUNTIME;
+    if (!runtime.mount || event.origin !== 'https://giscus.app') return;
+    const frame = runtime.mount.querySelector('iframe.giscus-frame');
+    if (!frame || !frame.contentWindow || event.source !== frame.contentWindow) return;
+    const message = event.data && event.data.giscus;
+    if (!message || !taskDiscussionFrameMatches(frame, runtime.identity)) return;
+    if (typeof message.error === 'string' && message.error &&
+        !/Discussion not found|Bad credentials|Invalid state value|State has expired/i.test(message.error)) {
+      failTaskDiscussion(runtime.mount, 'taskDiscussionFailed', true);
+      return;
+    }
+    if (runtime.timer === null || (!(Number.isFinite(message.resizeHeight) && message.resizeHeight > 0) &&
+        message.discussionLoaded !== true)) return;
+    if (runtime.timer) clearTimeout(runtime.timer);
+    if (runtime.observer) runtime.observer.disconnect();
+    runtime.timer = null;
+    runtime.observer = null;
+    if (runtime.setState) runtime.setState('ready', '', false);
+    frame.contentWindow.postMessage({ giscus: { setConfig: {
+      theme: currentTheme() === 'light' ? 'light' : 'dark_dimmed',
+      lang: currentLang() === 'en' ? 'en' : (taskDiscussionConfig()?.lang || 'zh-CN')
+    } } }, 'https://giscus.app');
+  }
+
+  function startManagedDiscussion(mount, identity, config, options) {
+    const runtime = TASK_DISCUSSION_RUNTIME;
+    if (runtime.mount) destroyTaskDiscussion();
+    runtime.generation += 1;
+    const generation = runtime.generation;
+    runtime.mount = mount;
+    runtime.target = options.target || mount;
+    runtime.identity = identity;
+    runtime.setState = options.setState;
+    document.querySelectorAll('.giscus').forEach(element => {
+      if (element !== runtime.target) element.classList.remove('giscus');
+    });
+    if (!isTaskDiscussionPublicOrigin(window.location)) {
+      clearTaskDiscussionTarget();
+      options.setState('unavailable', 'taskDiscussionUnavailable', false);
+      return;
+    }
+    if (!config) {
+      clearTaskDiscussionTarget();
+      options.setState('unavailable', 'taskDiscussionUnavailable', false);
+      return;
+    }
+    if (navigator.onLine === false) {
+      clearTaskDiscussionTarget();
+      options.setState('failed', 'taskDiscussionOffline', true);
+      runtime.onlineHandler = () => {
+        destroyTaskDiscussion();
+        startManagedDiscussion(mount, identity, config, options);
+      };
+      window.addEventListener('online', runtime.onlineHandler);
+      return;
+    }
+
+    options.setState('loading', 'taskDiscussionLoading', false);
+    syncTaskDiscussionBacklink(identity);
+    if (!prepareTaskDiscussionLocation(generation)) {
+      failTaskDiscussion(mount, 'taskDiscussionFailed', true);
+      return;
+    }
+    runtime.target.classList.add('giscus');
+    runtime.messageHandler = handleTaskDiscussionMessage;
+    window.addEventListener('message', runtime.messageHandler);
+    runtime.observer = new MutationObserver(() => inspectTaskDiscussion(mount, identity));
+    runtime.observer.observe(mount, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+    runtime.timer = setTimeout(() => failTaskDiscussion(mount, 'taskDiscussionFailed', true), TASK_DISCUSSION_TIMEOUT_MS);
+
+    if (!runtime.scripts.length || runtime.needsScript) createTaskDiscussionScript();
+    runtime.needsScript = false;
+    runtime.scripts.forEach(script => {
+      configureTaskDiscussionScript(script, identity, config, generation);
+      if (!script.parentNode) runtime.scriptHost.appendChild(script);
+    });
+  }
+
+  function startTaskDiscussion(mount, identity, config) {
+    startManagedDiscussion(mount, identity, config, {
+      target: mount.querySelector('.task-discussion-giscus') || document.getElementById(identity.containerId),
+      setState: (state, messageKey, canRetry) => setTaskDiscussionState(mount, state, messageKey, canRetry)
+    });
+  }
+
+  function startReportDiscussion(mount, task, config) {
+    const identity = reportDiscussionIdentity(task);
+    if (!identity) return;
+    mount.id = identity.containerId;
+    startManagedDiscussion(mount, identity, config, {
+      setState: (state, messageKey) => {
+        mount.dataset.state = state;
+        if (state === 'loading') mount.textContent = T('giscusLoading');
+        else if (state !== 'ready' && messageKey) mount.textContent = T(messageKey);
+      }
+    });
+  }
+
+  function updateTaskDiscussionWidget(attribute, value, message) {
+    const runtime = TASK_DISCUSSION_RUNTIME;
+    runtime.scripts.forEach(script => script.setAttribute(attribute, value));
+    const frame = runtime.mount && runtime.mount.querySelector('iframe.giscus-frame');
+    if (frame && frame.contentWindow) frame.contentWindow.postMessage(message, 'https://giscus.app');
+  }
+
   function isSafeGithubUrl(url) {
     return typeof url === 'string' && /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+/.test(url.trim());
-  }
-
-  function isSafeApiUrl(url) {
-    if (typeof url !== 'string' || !url.trim()) return false;
-    const u = url.trim();
-    return /^https:\/\//i.test(u) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(u);
-  }
-
-  function isRepoConfigured() {
-    return Boolean(CFG.repoOwner && CFG.repoName && !String(CFG.repoOwner).includes('YOUR_GITHUB'));
-  }
-
-  function repoBaseUrl() {
-    return `https://github.com/${CFG.repoOwner}/${CFG.repoName}`;
   }
 
   function currentTheme() {
@@ -146,23 +497,31 @@
 
   async function copyText(text, btn, doneLabel) {
     const label = doneLabel || T('copied');
+    let copied = false;
     try {
       await navigator.clipboard.writeText(text);
+      copied = true;
     } catch (_) {
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
+      try {
+        ta.select();
+        copied = document.execCommand('copy');
+      } catch (_) {
+        copied = false;
+      } finally {
+        ta.remove();
+      }
     }
-    if (btn) {
+    if (btn && copied) {
       const orig = btn.textContent;
       btn.textContent = label;
       setTimeout(() => { btn.textContent = orig; }, 1600);
     }
+    return copied;
   }
 
   async function computeSha256Hex(file) {
@@ -186,6 +545,14 @@
   }
 
   async function loadData() {
+    if (catalogue) {
+      const view = catalogue.view(currentLang());
+      STATE.nodes = view.entries;
+      STATE.searchNodes = [...catalogue.view('zh').entries, ...catalogue.view('en').entries];
+      STATE.harborTasks = view.tasks;
+      STATE.submissions = [];
+      return;
+    }
     const isEn = currentLang() === 'en';
     const subsUrl = isEn ? './data/submissions_en.json' : './data/submissions.json';
     const tasksUrl = './data/harbor_tasks.json';
@@ -271,7 +638,7 @@
   function postToAtlas(payload) {
     const frame = $('atlasFrame');
     if (!frame || !frame.contentWindow) return;
-    const targetOrigin = window.location.origin === 'null' ? '*' : window.location.origin;
+    const targetOrigin = window.location.protocol === 'file:' || window.location.origin === 'null' ? '*' : window.location.origin;
     try {
       frame.contentWindow.postMessage(payload, targetOrigin);
     } catch (_) {
@@ -318,26 +685,39 @@
   function prefillSubmitNode(nodeId) {
     const node = STATE.nodes.find(n => n.id === nodeId);
     if (!node) return;
+    saveDraft();
     if (node.id !== STATE.form.node_id) {
-      STATE.form = loadDraft(node);
-      STATE.folderCheck = null;
+      STATE.form = loadDraft(STATE.contributionMode, node);
+      clearMaterials();
     }
-    STATE.wizardStep = 1;
+    STATE.form.direction = nodeName(node);
+    STATE.submissionPreview = null;
     saveDraft();
   }
 
   function switchDraft(nodeId) {
-    prefillSubmitNode(nodeId);
-    history.replaceState(null, '', '#submit/' + encodeURIComponent(nodeId));
+    saveDraft();
+    const node = STATE.nodes.find(item => item.id === nodeId);
+    STATE.form = node ? loadDraft(STATE.contributionMode, node) : loadDraft(STATE.contributionMode);
+    clearMaterials();
+    STATE.submissionPreview = null;
+    history.replaceState(null, '', node ? '#submit/' + encodeURIComponent(node.id) : '#submit');
     renderSubmitWizard();
   }
 
   window.addEventListener('message', e => {
-    if (window.location.origin !== 'null' && e.origin !== window.location.origin) return;
+    const local = window.location.protocol === 'file:';
+    if (!local && window.location.origin !== 'null' && e.origin !== window.location.origin) return;
+    if ((local || catalogue) && e.source !== $('atlasFrame')?.contentWindow) return;
     const msg = e.data;
     if (!msg || typeof msg !== 'object' || typeof msg.type !== 'string') return;
 
-    if (msg.type === 'atlas:ready') {
+    if (catalogue && msg.type === 'atlas:directory') {
+      STATE.problemLayer = catalogue.layers.includes(msg.layer) ? msg.layer : 'question';
+      STATE.problemQuery = '';
+      STATE.problemDiscipline = 'all';
+      navigate('#problems');
+    } else if (msg.type === 'atlas:ready') {
       STATE.atlasReady = true;
       postToAtlas({ type: 'scimodel:set-theme', theme: currentTheme() });
       postToAtlas({ type: 'scimodel:set-lang', lang: currentLang() });
@@ -375,13 +755,8 @@
     const btn = $('themeBtn');
     if (btn) btn.title = btn.ariaLabel = isLight ? T('themeDark') : T('themeLight');
     postToAtlas({ type: 'scimodel:set-theme', theme });
-    const giscusFrame = document.querySelector('iframe.giscus-frame');
-    if (giscusFrame && giscusFrame.contentWindow) {
-      giscusFrame.contentWindow.postMessage(
-        { giscus: { setConfig: { theme: isLight ? 'light' : 'dark_dimmed' } } },
-        'https://giscus.app'
-      );
-    }
+    updateTaskDiscussionWidget('data-theme', isLight ? 'light' : 'dark_dimmed',
+      { giscus: { setConfig: { theme: isLight ? 'light' : 'dark_dimmed' } } });
   }
 
   function applyStaticShellTexts() {
@@ -411,26 +786,22 @@
 
   async function applyLang(lang, notifyAtlas = true) {
     const next = I18N.setLang(lang);
+    const savedQuery = TASK_DISCUSSION_RUNTIME.location?.params;
+    if (savedQuery?.has('lang')) savedQuery.set('lang', next);
     if (window.location.search) {
       const url = new URL(window.location.href);
       if (url.searchParams.has('lang')) {
         url.searchParams.set('lang', next);
-        history.replaceState(null, '', url);
+        history.replaceState(history.state, '', url);
       }
     }
-    updateDefaults(STATE.form, next);
-    STATE.form.m4_ok = false;
+    STATE.submissionPreview = null;
     applyStaticShellTexts();
     if (notifyAtlas) postToAtlas({ type: 'scimodel:set-lang', lang: next });
     await loadData();
     syncSubmissionsToAtlas();
-    const giscusFrame = document.querySelector('iframe.giscus-frame');
-    if (giscusFrame && giscusFrame.contentWindow) {
-      giscusFrame.contentWindow.postMessage(
-        { giscus: { setConfig: { lang: next === 'en' ? 'en' : 'zh-CN' } } },
-        'https://giscus.app'
-      );
-    }
+    updateTaskDiscussionWidget('data-lang', next === 'en' ? 'en' : 'zh-CN',
+      { giscus: { setConfig: { lang: next === 'en' ? 'en' : 'zh-CN' } } });
     render();
   }
 
@@ -517,7 +888,7 @@
       return `<span class="task-node-chip" title="${esc(label)}">${esc(label)}</span>`;
     }).join('');
     const secondary = (task.secondary_nodes || []).map(node => `<span class="task-node-chip secondary" title="${esc(node.reason || taskNodeLabel(node.node_id))}">${esc(taskNodeLabel(node.node_id))}</span>`).join('');
-    return primary + secondary;
+    return (catalogue ? catalogue.view(currentLang()).taskLabel(task) : '') + primary + secondary;
   }
 
   function taskCard(task) {
@@ -526,7 +897,7 @@
     const title = TASK_CATALOG.taskTitle(task, lang, topicLabel);
     const badge = TASK_CATALOG.taskBadge(task);
     const summary = TASK_CATALOG.taskSummary(task, lang);
-    const hasReport = Boolean(TASK_CATALOG.reportsForTask(task, STATE.submissions, REPORTS).current);
+    const hasReport = Boolean(TASK_CATALOG.publicAssessment(task) || TASK_CATALOG.reportsForTask(task, STATE.submissions, REPORTS).current);
     return `<article class="task-card" data-discipline="${esc(task.discipline)}">
       <div class="task-card-head">
         <div class="task-card-discipline">${esc(I18N.tDom(task.discipline))}</div>
@@ -679,15 +1050,15 @@
   function detailNodes(task) {
     const entry = (nodeId, secondary, reason) => `<div class="task-detail-node${secondary ? ' secondary' : ''}"${reason ? ` title="${esc(reason)}"` : ''}>
       <a href="#atlas/${encodeURIComponent(nodeId)}"><span>${esc(taskNodeLabel(nodeId))}</span><small>${esc(T(secondary ? 'taskBoardSecondaryNodes' : 'taskBoardOpenNode'))} ↗</small></a>
-      <a href="#problem/${encodeURIComponent(nodeId)}"><span>${esc(T('problemOpen'))}</span><small>↗</small></a>
+      <a href="#problem/${encodeURIComponent(nodeId)}"><span>${esc(entryLinkLabel(taskNode(nodeId)))}</span><small>↗</small></a>
     </div>`;
     const primary = (task.node_ids || []).map(nodeId => entry(nodeId, false)).join('');
     const secondary = (task.secondary_nodes || []).map(node => entry(node.node_id, true, node.reason || '')).join('');
-    return primary + secondary;
+    return (catalogue ? catalogue.view(currentLang()).taskLabel(task) : '') + primary + secondary;
   }
 
   function taskPublicStatus(task, summary) {
-    const hasReport = Boolean(TASK_CATALOG.reportsForTask(task, STATE.submissions, REPORTS).current);
+    const hasReport = Boolean(TASK_CATALOG.publicAssessment(task) || TASK_CATALOG.reportsForTask(task, STATE.submissions, REPORTS).current);
     const status = (key, ready, readyKey, missingKey) => `<span class="task-public-status ${ready ? 'ready' : 'missing'}"><b>${esc(T(key))}</b>${esc(T(ready ? readyKey : missingKey))}</span>`;
     return `<div class="task-public-statuses" aria-label="${esc(T('problemEvidenceTitle'))}">
       ${status('taskStatusSummary', Boolean(summary), 'taskStatusSummaryReady', 'taskStatusSummaryMissing')}
@@ -697,22 +1068,27 @@
   }
 
   function detailReports(task) {
+    const assessment = TASK_CATALOG.assessmentHtml(task, currentLang());
     const reports = TASK_CATALOG.reportsForTask(task, STATE.submissions, REPORTS);
     const current = reports.current
       ? `<a class="task-report-link current" href="${esc(REPORTS.reportRoute(reports.current, false))}"><strong>${esc(T('taskBoardCurrentReport'))}</strong><span class="mono">${esc(task.revision_id)} · ${esc(REPORTS.reportTime(reports.current))}</span></a>`
-      : `<p class="task-report-empty">${esc(T('taskBoardNoCurrentReport'))}</p>`;
+      : assessment ? '' : `<p class="task-report-empty">${esc(T('taskBoardNoCurrentReport'))}</p>`;
     const history = reports.history.length
       ? `<h3>${esc(T('taskBoardHistoryReports'))}</h3>${reports.history.map(item => `<a class="task-report-link history" href="${esc(REPORTS.reportRoute(item, false))}"><strong>${esc(T('taskBoardHistoryLabel'))}</strong><span class="mono">${esc(item.revision_id)} · ${esc(REPORTS.reportTime(item))}</span></a>`).join('')}`
       : '';
-    return current + history;
+    return assessment + current + history;
   }
 
   function renderTaskDetailBoard() {
     const task = STATE.harborTasks.find(item => item.id === STATE.taskBoard.detailId || item.task_id === STATE.taskBoard.detailId);
     if (!task) {
+      destroyTaskDiscussion();
       $('viewMain').innerHTML = `<div class="container task-board"><div class="task-board-empty"><p>${esc(T('taskNotFound'))}</p><a class="btn" href="${esc(taskBoardHref(''))}">${esc(T('taskBoardDetailBack'))}</a></div></div>`;
       return;
     }
+    const discussionConfig = taskDiscussionConfig();
+    const discussionIdentity = discussionConfig && taskDiscussionIdentity(task);
+    destroyTaskDiscussion();
     const lang = currentLang();
     const title = TASK_CATALOG.taskTitle(task, lang, taskTopicLabel(task));
     const badge = TASK_CATALOG.taskBadge(task);
@@ -739,8 +1115,27 @@
           <div class="task-detail-actions">
             ${instructionUrl ? `<a class="btn primary" href="${esc(instructionUrl)}" target="_blank" rel="noopener">${esc(T('taskBoardOriginal'))} ↗</a>` : ''}
             ${sourceUrl && sourceUrl !== instructionUrl ? `<a class="btn" href="${esc(sourceUrl)}" target="_blank" rel="noopener">${esc(T(instructionUrl ? 'taskBoardPinnedSource' : 'taskBoardSourcePage'))} ↗</a>` : ''}
+            ${discussionIdentity ? `<button type="button" class="btn" id="taskDiscussionJump">${esc(T('taskDiscussionJump'))} <span aria-hidden="true">↓</span></button>` : ''}
           </div>
         </header>
+        ${discussionIdentity ? `
+          <section class="task-detail-section task-discussion" id="task-discussion" aria-labelledby="taskDiscussionTitle">
+            <h2 id="taskDiscussionTitle" tabindex="-1">${esc(T('taskDiscussionTitle'))}</h2>
+            <p class="task-discussion-prompt">${esc(T('taskDiscussionPrompt'))}</p>
+            ${summary ? '' : `<p class="task-discussion-note">${esc(T('taskDiscussionNoSummary'))}</p>`}
+            <p class="task-discussion-note">${esc(T('taskDiscussionAccess'))}</p>
+            <p class="task-discussion-note">${esc(T('taskDiscussionGuide'))}</p>
+            <p class="task-discussion-warning">${esc(T('taskDiscussionPublic'))}</p>
+            <div class="task-discussion-mount" id="taskDiscussionMount" data-state="loading">
+              <div class="giscus task-discussion-giscus" id="${esc(discussionIdentity.containerId)}"></div>
+              <p class="task-discussion-status" data-task-discussion-status role="status" aria-live="polite">${esc(T('taskDiscussionLoading'))}</p>
+              <div class="task-discussion-actions" data-task-discussion-actions hidden>
+                <button type="button" class="btn" data-task-discussion-retry hidden>${esc(T('taskDiscussionRetry'))}</button>
+                <a class="btn" data-task-discussion-public href="${TASK_DISCUSSION_PUBLIC_ORIGIN}/#harbor-tasks" rel="noreferrer">${esc(T('taskDiscussionOpenPublic'))} <span aria-hidden="true">↗</span></a>
+                <a class="btn" href="https://github.com/${TASK_DISCUSSION_REPO}/discussions" target="_blank" rel="noopener noreferrer">${esc(T('taskDiscussionOpenGithub'))} <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </section>` : ''}
         ${rights ? `<section class="task-detail-section"><h2>${esc(T('taskBoardRightsSource'))}</h2>${rights}</section>` : ''}
         ${nodes ? `<section class="task-detail-section"><h2>${esc(T('taskBoardNodes'))}</h2><div class="task-detail-nodes">${nodes}</div></section>` : ''}
         <section class="task-detail-section">
@@ -755,11 +1150,41 @@
           <h2>${esc(T('taskBoardRuntime'))}</h2>${detailDefinition(task)}
         </details>
       </div>`;
+
+    if (!discussionIdentity) return;
+    const discussionMount = $('taskDiscussionMount');
+    const publicLink = discussionMount.querySelector('[data-task-discussion-public]');
+    if (publicLink) publicLink.hidden = isTaskDiscussionPublicOrigin(window.location);
+    $('taskDiscussionJump').onclick = () => {
+      $('taskDiscussionTitle').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      $('taskDiscussionTitle').focus({ preventScroll: true });
+    };
+    discussionMount.querySelector('[data-task-discussion-retry]').onclick = () => {
+      $('taskDiscussionTitle').focus({ preventScroll: true });
+      destroyTaskDiscussion();
+      startTaskDiscussion(discussionMount, discussionIdentity, discussionConfig);
+    };
+    startTaskDiscussion(discussionMount, discussionIdentity, discussionConfig);
   }
 
   function handleRoute() {
-    const raw = (window.location.hash || '').replace(/^#/, '');
+    const raw = (window.location.hash || '').replace(/^#/, '') || (catalogue ? 'atlas' : '');
+    if (catalogue && (raw === 'submit' || raw.startsWith('submit/'))) {
+      navigate('#problems');
+      return;
+    }
     const taskRoute = TASK_CATALOG.parseRoute(raw);
+    if (catalogue && taskRoute?.node && !taskNode(taskRoute.node)) {
+      const view = catalogue.view(currentLang());
+      const targets = view.resolve(taskRoute.node);
+      const owner = STATE.harborTasks.find(t => t.id === taskRoute.detailId)?.node_ids[0];
+      if (owner || targets.length === 1) {
+        taskRoute.node = owner || targets[0];
+      } else {
+        navigate('#problem/' + encodeURIComponent(taskRoute.node));
+        return;
+      }
+    }
     if (taskRoute) {
       // Keep the reader's place only when returning to the same filtered page.
       const listRoute = TASK_CATALOG.buildRoute(taskRoute, '', taskRoute.alias);
@@ -783,7 +1208,8 @@
       return;
     }
     STATE.listPosition = null;
-    if (raw === 'problems') {
+    if (raw === 'problems' || (catalogue && raw.startsWith('problems/'))) {
+      if (catalogue && catalogue.layers.includes(raw.slice(9))) STATE.problemLayer = raw.slice(9);
       STATE.view = 'problems';
       STATE.activeProblemId = null;
       STATE.activeTaskId = null;
@@ -819,7 +1245,8 @@
     } else if (raw.startsWith('atlas/')) {
       STATE.view = 'atlas';
       STATE.activeTaskId = null;
-      const focusId = decodeURIComponent(raw.slice('atlas/'.length));
+      let focusId;
+      try { focusId = decodeURIComponent(raw.slice('atlas/'.length)); } catch (_) { focusId = ''; }
       if (focusId) {
         if (STATE.atlasReady) postToAtlas({ type: 'scimodel:focus-node', nodeId: focusId });
         else STATE.pendingFocusNodeId = focusId;
@@ -862,6 +1289,7 @@
 
   function render() {
     updateNavHighlight();
+    if (!(STATE.view === 'tasks' && STATE.taskBoard && STATE.taskBoard.detailId)) destroyTaskDiscussion();
     const isAtlas = STATE.view === 'atlas';
     $('viewAtlas').classList.toggle('hidden', !isAtlas);
     $('viewMain').classList.toggle('hidden', isAtlas);
@@ -1315,23 +1743,29 @@
   }
 
   function problemReportCount(tasks) {
-    return tasks.filter(task => Boolean(TASK_CATALOG.reportsForTask(task, STATE.submissions, REPORTS).current)).length;
+    return tasks.filter(task => Boolean(TASK_CATALOG.publicAssessment(task) || TASK_CATALOG.reportsForTask(task, STATE.submissions, REPORTS).current)).length;
   }
 
   function problemNode(nodeId) {
     return STATE.nodes.find(node => node.id === nodeId) || null;
   }
 
+  function entryLinkLabel(node) {
+    if (catalogue && node?.kind !== 'question') return currentLang() === 'en' ? 'View entry' : '查看条目';
+    return T('problemOpen');
+  }
+
   function updateProblemResults() {
     const query = STATE.problemQuery.trim().toLocaleLowerCase();
     const nodes = STATE.nodes.filter(node => {
+      if (catalogue && node.kind !== STATE.problemLayer) return false;
       if (STATE.problemDiscipline !== 'all' && node.dom !== STATE.problemDiscipline) return false;
       if (!query) return true;
       const labels = STATE.searchNodes.filter(entry => entry.id === node.id);
       return [node.id, node.dom, I18N.tDom(node.dom), ...labels.flatMap(entry => [entry.short, entry.title, entry.what])]
         .some(value => String(value || '').toLocaleLowerCase().includes(query));
     });
-    $('problemCount').textContent = T('problemCount', nodes.length);
+    $('problemCount').textContent = catalogue ? catalogue.view(currentLang()).countLabel(STATE.problemLayer, nodes.length) : T('problemCount', nodes.length);
     $('problemCards').innerHTML = nodes.map(node => {
     const tasks = problemTasks(node.id);
     const reports = problemReportCount(tasks);
@@ -1343,7 +1777,7 @@
         <span class="pill ${tasks.length ? 'accent' : 'amber'}">${esc(tasks.length ? T('problemTaskCount', tasks.length) : T('problemNoTasks'))}</span>
         <span class="pill ${reports ? 'emerald' : ''}">${esc(reports ? T('problemReportCount', reports) : T('problemNoReports'))}</span>
       </div>
-      <a class="problem-card-link" href="#problem/${encodeURIComponent(node.id)}">${esc(T('problemOpen'))} →</a>
+      <a class="problem-card-link" href="#problem/${encodeURIComponent(node.id)}">${esc(entryLinkLabel(node))} →</a>
     </article>`;
     }).join('') || `<div class="task-board-empty"><p>${esc(T('problemNotFound'))}</p></div>`;
   }
@@ -1354,12 +1788,13 @@
       <div class="container problem-page">
         <header class="problem-head">
           <div>
-            <h1>${esc(T('problemDirTitle'))}</h1>
-            <p>${esc(T('problemDirDesc'))}</p>
+            <h1>${esc(catalogue ? (currentLang() === 'en' ? 'Atlas directory' : '星图目录') : T('problemDirTitle'))}</h1>
+            <p>${esc(catalogue ? catalogue.view(currentLang()).description : T('problemDirDesc'))}</p>
           </div>
           <a class="btn" href="#atlas">${esc(T('problemViewAtlas'))} ↗</a>
         </header>
         <section class="problem-controls" aria-label="${esc(T('problemDirTitle'))}">
+          ${catalogue ? catalogue.view(currentLang()).switcher(STATE.problemLayer) : ''}
           <input class="input" id="problemQuery" type="search" value="${esc(STATE.problemQuery)}" placeholder="${esc(T('problemSearchPh'))}" aria-label="${esc(T('problemSearchPh'))}" />
           <div class="problem-disciplines" id="problemDisciplines">
             <button type="button" data-problem-discipline="all" aria-pressed="${STATE.problemDiscipline === 'all'}">${esc(T('problemAllDisciplines'))}</button>
@@ -1369,6 +1804,17 @@
         </section>
         <section class="problem-grid" id="problemCards"></section>
       </div>`;
+    if (catalogue) {
+      $('problemLayers').onclick = event => {
+        const button = event.target.closest('[data-layer]');
+        if (!button) return;
+        STATE.problemLayer = button.dataset.layer;
+        for (const tab of $('problemLayers').querySelectorAll('button')) {
+          tab.setAttribute('aria-pressed', String(tab === button));
+        }
+        updateProblemResults();
+      };
+    }
     const input = $('problemQuery');
     const updateQuery = () => {
       STATE.problemQuery = input.value;
@@ -1392,6 +1838,16 @@
   }
 
   function renderProblemDetail() {
+    if (catalogue) {
+      const view = catalogue.view(currentLang());
+      const resolved = view.resolve(STATE.activeProblemId);
+      if (resolved.length !== 1) {
+        $('viewMain').innerHTML = view.choose(STATE.activeProblemId, resolved);
+        return;
+      }
+      STATE.activeProblemId = resolved[0];
+      STATE.problemLayer = problemNode(STATE.activeProblemId).kind;
+    }
     const node = problemNode(STATE.activeProblemId);
     if (!node) {
       $('viewMain').innerHTML = `<div class="container problem-page"><div class="task-board-empty"><p>${esc(T('problemNotFound'))}</p><a class="btn" href="#problems">${esc(T('problemBack'))}</a></div></div>`;
@@ -1406,12 +1862,13 @@
         <header class="problem-detail-head">
           <div class="problem-card-meta"><span>${esc(I18N.tDom(node.dom))}</span><code class="mono">${esc(node.id)}</code>${reports ? '' : `<span class="pill">${esc(T('problemIndexOnly'))}</span>`}</div>
           <h1>${esc(node.title || node.short)}</h1>
-          ${node.short && node.short !== node.title ? `<p class="problem-short">${esc(node.short)}</p>` : ''}
+          ${!catalogue && node.short && node.short !== node.title ? `<p class="problem-short">${esc(node.short)}</p>` : ''}
         </header>
         <section class="problem-detail-section">
-          <h2>${esc(T('problemDefinition'))}</h2>
+          <h2>${esc(catalogue && node.kind !== 'question' ? node.layer : T('problemDefinition'))}</h2>
           <p>${esc(node.what || T('problemNoDefinition'))}</p>
         </section>
+        ${catalogue ? catalogue.view(currentLang()).evidence(node) : ''}
         <section class="problem-detail-section">
           <h2>${esc(T('problemEvidenceTitle'))}</h2>
           <div class="problem-status-grid">
@@ -1786,6 +2243,7 @@
     const certM = certMeta(task.certification_decision);
     const giscusOn = !task.is_demo && revealed && CFG.giscus?.enabled &&
       CFG.giscus.repoId && CFG.giscus.categoryId;
+    const giscusConfig = giscusOn ? taskDiscussionConfig() : null;
     const steps = rep.steps || [];
     const hasFailedCheck = oc.passed === false || atk.passed === false || rep.invalid_run === true || steps.some(s => s.status === 'failed');
     const isVerifiedRepro = !task.is_demo && Boolean(task.verified_repro_cmd);
@@ -2086,7 +2544,7 @@
               <div class="kv-item"><strong>Decision Rationale</strong><span>${esc(dec.rationale || '—')}</span></div>
             </div>
           </div>` : ''}
-          ${giscusOn ? `<div class="giscus-shell" id="giscusContainer">${esc(T('giscusLoading'))}</div>` : ''}
+          ${giscusConfig ? `<div class="giscus-shell" id="giscusContainer">${esc(T('giscusLoading'))}</div>` : ''}
         </section>
       </div>
     `;
@@ -2116,26 +2574,10 @@
       };
     });
 
-    if (giscusOn) {
+    if (giscusConfig) {
       const box = $('giscusContainer');
       box.innerHTML = '';
-      const s = document.createElement('script');
-      s.src = 'https://giscus.app/client.js';
-      s.async = true;
-      s.crossOrigin = 'anonymous';
-      s.setAttribute('data-repo', CFG.giscus.repo);
-      s.setAttribute('data-repo-id', CFG.giscus.repoId);
-      s.setAttribute('data-category', CFG.giscus.category || 'General');
-      s.setAttribute('data-category-id', CFG.giscus.categoryId);
-      s.setAttribute('data-mapping', 'specific');
-      s.setAttribute('data-term', `${CFG.giscus.termPrefix || 'AtlasBench2-Task-'}${task.id}`);
-      s.setAttribute('data-strict', '0');
-      s.setAttribute('data-reactions-enabled', '1');
-      s.setAttribute('data-emit-metadata', '0');
-      s.setAttribute('data-input-position', 'top');
-      s.setAttribute('data-theme', currentTheme() === 'light' ? 'light' : 'dark_dimmed');
-      s.setAttribute('data-lang', currentLang() === 'en' ? 'en' : (CFG.giscus.lang || 'zh-CN'));
-      box.appendChild(s);
+      startReportDiscussion(box, task, giscusConfig);
     }
   }
 
@@ -2147,6 +2589,7 @@
     const sciCnt = tasks.filter(t => t.track === 'science_track').length;
     const unmappedCnt = tasks.filter(t => t.mapping_status === 'unmapped').length;
     const coveredNodes = new Set(tasks.flatMap(t => t.node_ids || [])).size;
+    const view = catalogue?.view(currentLang());
 
     const realSelected = realSubs.filter(x => x.workflow_stage && x.workflow_stage !== 'candidate').length;
     const realExecuted = realSubs.filter(x => !x.eval_report?.invalid_run && ['passed', 'failed'].includes(x.basic_validity)).length;
@@ -2206,7 +2649,7 @@
             <div class="kpi-box accent">
               <div class="k-val">${tasks.length}</div>
               <div class="k-lbl">${esc(T('ovStep1'))}</div>
-              <div class="k-sub">${esc(T('taskCoverage', tasks.length, coveredNodes, STATE.nodes.length))}</div>
+              <div class="k-sub">${esc(view ? view.coverage : T('taskCoverage', tasks.length, coveredNodes, STATE.nodes.length))}</div>
               <div class="k-sub">${esc(T('taskBoardAiTrack'))} ${aiCnt} · ${esc(T('taskBoardScienceTrack'))} ${sciCnt}</div>
             </div>
             <div class="kpi-box violet">
@@ -2261,7 +2704,7 @@
           <ul>
             <li><strong>L1</strong> ${esc(T('atlasLevel1'))}</li>
             <li><strong>L2</strong> ${esc(T('atlasLevel2'))}</li>
-            <li><strong>L3</strong> ${esc(T('atlasLevel3'))}</li>
+            <li><strong>L3</strong> ${esc(view ? view.description : T('atlasLevel3'))}</li>
           </ul>
         </section>
       </div>
@@ -2279,37 +2722,204 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
-  function publicLink(value) {
+  function isHttpUrl(value) {
     try {
-      const url = new URL(value);
-      return url.protocol === 'https:' && !url.username && !url.password &&
-        !url.search && !url.hash && !/\s/.test(value) && url.pathname !== '/';
+      const text = String(value || '').trim();
+      const url = new URL(text);
+      return (url.protocol === 'http:' || url.protocol === 'https:') && !url.username && !url.password && !/\s/.test(text);
     } catch (_) { return false; }
   }
 
-  function parsePackage(value) {
-    if (!publicLink(value)) return null;
-    const url = new URL(value);
-    const [, owner, repo, tree, commit, ...path] = url.pathname.split('/');
-    if (url.host !== 'github.com' || !owner || !repo || tree !== 'tree' || !/^[a-f0-9]{40}$/i.test(commit)) return null;
+  function downloadBlob(blob, name) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  const MATERIAL_MAX_BYTES = 64 * 1024 * 1024;
+  const MATERIAL_MAX_FILES = 500;
+  const MATERIAL_ZIP_NAME = 'atlasbench-materials.zip';
+
+  function crc32(bytes) {
+    let crc = 0xffffffff;
+    for (const byte of bytes) {
+      crc ^= byte;
+      for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ (0xedb88320 & -(crc & 1));
+    }
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+
+  function zipDate(date) {
+    const year = Math.max(1980, date.getFullYear());
     return {
-      upstream_repo: url.origin + '/' + owner + '/' + repo,
-      upstream_commit: commit,
-      task_path: path.join('/').replace(/\/$/, '')
+      time: (date.getHours() << 11) | (date.getMinutes() << 5) | Math.floor(date.getSeconds() / 2),
+      date: ((year - 1980) << 9) | ((date.getMonth() + 1) << 5) | date.getDate()
     };
   }
 
-  function openIssue(title, body) {
-    const url = new URL(repoBaseUrl() + '/issues/new');
-    url.search = new URLSearchParams({ title, body });
-    window.open(url.href, '_blank', 'noopener,noreferrer');
+  function zipHeader(size, values) {
+    const bytes = new Uint8Array(size);
+    const view = new DataView(bytes.buffer);
+    values.forEach(([offset, width, value]) => {
+      if (width === 2) view.setUint16(offset, value, true);
+      else view.setUint32(offset, value, true);
+    });
+    return bytes;
+  }
+
+  async function buildMaterialZip(files) {
+    const encoder = new TextEncoder();
+    const parts = [];
+    const central = [];
+    let offset = 0;
+    for (const item of files) {
+      const name = encoder.encode(item.path);
+      const data = new Uint8Array(await item.file.arrayBuffer());
+      const checksum = crc32(data);
+      const stamp = zipDate(new Date(item.file.lastModified || Date.now()));
+      const local = zipHeader(30, [
+        [0, 4, 0x04034b50], [4, 2, 20], [6, 2, 0x0800], [8, 2, 0],
+        [10, 2, stamp.time], [12, 2, stamp.date], [14, 4, checksum],
+        [18, 4, data.length], [22, 4, data.length], [26, 2, name.length], [28, 2, 0]
+      ]);
+      parts.push(local, name, data);
+      central.push(zipHeader(46, [
+        [0, 4, 0x02014b50], [4, 2, 20], [6, 2, 20], [8, 2, 0x0800], [10, 2, 0],
+        [12, 2, stamp.time], [14, 2, stamp.date], [16, 4, checksum],
+        [20, 4, data.length], [24, 4, data.length], [28, 2, name.length], [30, 2, 0],
+        [32, 2, 0], [34, 2, 0], [36, 2, 0], [38, 4, 0], [42, 4, offset]
+      ]), name);
+      offset += local.length + name.length + data.length;
+    }
+    const centralSize = central.reduce((sum, part) => sum + part.length, 0);
+    parts.push(...central, zipHeader(22, [
+      [0, 4, 0x06054b50], [4, 2, 0], [6, 2, 0], [8, 2, files.length],
+      [10, 2, files.length], [12, 4, centralSize], [16, 4, offset], [20, 2, 0]
+    ]));
+    return new Blob(parts, { type: 'application/zip' });
+  }
+
+  function activeMaterialSet() {
+    return STATE.materialSets[STATE.contributionMode];
+  }
+
+  function materialAttachment(mode = STATE.contributionMode) {
+    const items = STATE.materialSets[mode].items;
+    if (!items.length) return null;
+    if (items.length === 1 && !items[0].path.includes('/')) {
+      return { kind: 'original', name: items[0].name, path: items[0].path };
+    }
+    return { kind: 'zip', name: MATERIAL_ZIP_NAME, count: items.length };
+  }
+
+  function clearMaterials() {
+    const set = activeMaterialSet();
+    set.nodeId = STATE.form.node_id;
+    set.items = [];
+    set.error = '';
+    set.zip = null;
+    set.zipVersion = -1;
+    set.version += 1;
+    if (STATE.contributionMode === 'package') {
+      STATE.form.authorization = false;
+      const authorization = $('authorization');
+      if (authorization) authorization.checked = false;
+    }
+  }
+
+  function selectMaterials(fileList) {
+    clearMaterials();
+    const set = activeMaterialSet();
+    if (fileList && fileList.length > MATERIAL_MAX_FILES) {
+      set.error = T('materialTooMany', MATERIAL_MAX_FILES);
+      return;
+    }
+    const files = Array.from(fileList || []);
+    const issues = [];
+    const seen = new Set();
+    let total = 0;
+    const selected = files.map(file => {
+      const path = String(file.webkitRelativePath || file.name || '').replace(/\\/g, '/');
+      const segments = path.split('/');
+      const unsafe = !path || segments.some(segment => !segment || segment === '.' || segment === '..' || /[\u0000-\u001f]/.test(segment));
+      const hidden = segments.some(segment => segment.startsWith('.'));
+      const sensitive = /(^|[\/_.-])(secret|credentials?|password|tokens?|private|id_rsa)([\/_.-]|$)|\.(pem|key)$/i.test(path);
+      if (unsafe || hidden || sensitive) issues.push(path || file.name || '?');
+      const key = path.toLocaleLowerCase('en-US');
+      if (seen.has(key)) issues.push(path + ' (duplicate)');
+      seen.add(key);
+      total += file.size;
+      return { file, name: file.name, path, size: file.size };
+    });
+    if (total > MATERIAL_MAX_BYTES) {
+      set.error = T('materialTooLarge', '64 MB');
+      return;
+    }
+    if (issues.length) {
+      set.error = T('materialRejected', issues.slice(0, 8).join(', ') + (issues.length > 8 ? '…' : ''));
+      return;
+    }
+    set.items = selected;
+  }
+
+  function formatBytes(size) {
+    if (size < 1024) return size + ' B';
+    if (size < 1024 * 1024) return (size / 1024).toFixed(1) + ' KB';
+    return (size / 1024 / 1024).toFixed(1) + ' MB';
+  }
+
+  function materialSummaryHtml() {
+    const set = activeMaterialSet();
+    if (set.error) return `<div class="form-error" role="alert">${esc(set.error)}</div>`;
+    if (!set.items.length) return `<p class="material-empty">${esc(T('materialNone'))}</p>`;
+    const total = set.items.reduce((sum, item) => sum + item.size, 0);
+    const shown = set.items.slice(0, 8).map(item => `<li><code>${esc(item.path)}</code><span>${esc(formatBytes(item.size))}</span></li>`).join('');
+    const more = set.items.length > 8 ? `<li>${esc(T('materialMore', set.items.length - 8))}</li>` : '';
+    const action = materialAttachment().kind === 'zip'
+      ? `<button type="button" class="btn" id="btnZipMaterials">${esc(T('downloadZip'))}</button>`
+      : `<p class="material-note">${esc(T('singleFileHint'))}</p>`;
+    return `<div class="material-summary"><p>${esc(T('materialSelected', set.items.length, formatBytes(total)))}</p>
+      <ul class="material-list">${shown}${more}</ul>${action}
+      <button type="button" class="btn" id="btnClearMaterials">${esc(T('clearMaterials'))}</button></div>`;
+  }
+
+  async function downloadMaterials() {
+    showMaterialError('');
+    const mode = STATE.contributionMode;
+    const set = STATE.materialSets[mode];
+    const version = set.version;
+    const items = set.items.slice();
+    const attachment = materialAttachment(mode);
+    if (!attachment) return;
+    if (attachment.kind === 'original') {
+      downloadBlob(items[0].file, items[0].name);
+      return;
+    }
+    let zip = set.zipVersion === version ? set.zip : null;
+    if (!zip) zip = await buildMaterialZip(items);
+    if (set.version !== version || STATE.contributionMode !== mode) throw new Error(T('materialChanged'));
+    set.zip = zip;
+    set.zipVersion = version;
+    downloadBlob(zip, MATERIAL_ZIP_NAME);
+  }
+
+  function showMaterialError(message) {
+    const target = $('materialDownloadError');
+    if (target) target.textContent = message;
+  }
+
+  function configuredSubmissionEmail() {
+    const value = typeof CFG.submissionEmail === 'string' ? CFG.submissionEmail.trim() : '';
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? value : '';
   }
 
   function contributionHeading() {
     return `<div class="hero contribution-head">
       <div><h1>${esc(T('subTitle'))}</h1><p>${esc(T('subDesc'))}</p></div>
-      <div class="contribution-modes">
-        ${['recommend', 'package'].map(mode => `<button class="btn" data-mode="${mode}" aria-pressed="${STATE.contributionMode === mode}">${esc(T(mode + 'Mode'))}</button>`).join('')}
+      <div class="contribution-modes" role="group" aria-label="${esc(T('submissionModes'))}">
+        ${['recommend', 'package'].map(mode => `<button type="button" class="btn" data-mode="${mode}" aria-pressed="${STATE.contributionMode === mode}">${esc(T(mode + 'Mode'))}</button>`).join('')}
       </div>
     </div>`;
   }
@@ -2317,599 +2927,296 @@
   function bindContributionModes() {
     document.querySelectorAll('[data-mode]').forEach(btn => {
       btn.onclick = () => {
-        STATE.contributionMode = btn.dataset.mode;
+        const nextMode = btn.dataset.mode;
+        if (nextMode === STATE.contributionMode) return;
+        saveDraft();
+        const node = STATE.nodes.find(item => item.id === STATE.form.node_id);
+        STATE.contributionMode = nextMode;
+        STATE.form = loadDraft(nextMode, node);
+        if (activeMaterialSet().nodeId !== STATE.form.node_id) clearMaterials();
+        STATE.submissionPreview = null;
+        history.replaceState(null, '', node ? '#submit/' + encodeURIComponent(node.id) : '#submit');
         renderSubmitWizard();
       };
     });
   }
 
+  function draftControls() {
+    const f = STATE.form;
+    const custom = !f.node_id;
+    return `<div class="draft-controls">
+      <div class="field">
+        <label for="submissionDirection">${esc(T('lblDirection'))} <span class="req">*</span></label>
+        <select id="submissionDirection" class="select" aria-describedby="submissionDirectionHint">
+          <option value="${CUSTOM_DIRECTION}" ${custom ? 'selected' : ''}>${esc(T('directionCustom'))}</option>
+          ${STATE.nodes.map(node => `<option value="${esc(node.id)}" ${node.id === f.node_id ? 'selected' : ''}>${esc(I18N.tDom(node.dom))} · ${esc(node.id)} · ${esc(nodeName(node))}</option>`).join('')}
+        </select>
+        <small id="submissionDirectionHint">${esc(T('directionHint'))}</small>
+      </div>
+      ${custom ? `<div class="field"><label for="submissionCustomDirection">${esc(T('lblCustomDirection'))} <span class="req">*</span></label>
+        <input class="input" id="submissionCustomDirection" maxlength="120" value="${esc(f.direction)}" placeholder="${esc(T('phCustomDirection'))}" required></div>` : ''}
+    </div>`;
+  }
+
+  function clearDraftButton() {
+    return `<button type="button" class="btn secondary draft-clear" id="btnClearDraft">${esc(T('btnClearDraft'))}</button>`;
+  }
+
+  function clearCurrentDraft() {
+    if (!window.confirm(T('confirmClearDraft'))) return;
+    const mode = STATE.contributionMode;
+    const id = STATE.form.node_id || UNASSIGNED_DRAFT_ID;
+    const node = STATE.nodes.find(item => item.id === STATE.form.node_id);
+    try {
+      localStorage.removeItem(draftStorageKey(mode, id));
+      if (localStorage.getItem(draftLastKey(mode)) === id) localStorage.removeItem(draftLastKey(mode));
+    } catch (_) {}
+    STATE.form = loadDraft(mode, node);
+    clearMaterials();
+    STATE.submissionPreview = null;
+    renderSubmitWizard();
+  }
+
+  function bindDraftControls() {
+    const f = STATE.form;
+    $('submissionDirection').onchange = event => switchDraft(event.target.value === CUSTOM_DIRECTION ? '' : event.target.value);
+    const customDirection = $('submissionCustomDirection');
+    if (customDirection) customDirection.oninput = event => {
+      f.direction = event.target.value;
+      f.customDirection = f.direction;
+      saveDraft();
+    };
+    $('btnClearDraft').onclick = clearCurrentDraft;
+  }
+
   function renderRecommendation() {
     const f = STATE.form;
     $('viewMain').innerHTML = `<div class="container">${contributionHeading()}
-      <form id="recommendForm" class="form-card">
+      <form id="recommendForm" class="form-card" novalidate>
+        ${draftControls()}
         <div class="form-grid">
           <div class="field full">
-            <label for="recNode">${esc(T('lblBindNode', STATE.nodes.length))} *</label>
-            <select id="recNode" class="select" required>
-              ${STATE.nodes.map(n => `<option value="${esc(n.id)}" ${n.id === f.node_id ? 'selected' : ''}>${esc(I18N.tDom(n.dom))} · ${esc(n.id)} · ${esc(n.short)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="field">
-            <label for="paperUrl">${esc(T('paperUrl'))}</label>
-            <input class="input" type="url" id="paperUrl" maxlength="320" placeholder="https://doi.org/..." value="${esc(f.paperUrl)}">
-          </div>
-          <div class="field">
-            <label for="repoUrl">${esc(T('repoUrl'))}</label>
-            <input class="input" type="url" id="repoUrl" maxlength="320" placeholder="https://github.com/org/project" value="${esc(f.repoUrl)}">
+            <label for="sourceUrl">${esc(T('lblSourceUrl'))} <span class="req">*</span></label>
+            <input class="input" type="url" id="sourceUrl" maxlength="2000" placeholder="https://..." value="${esc(f.sourceUrl)}" required>
+            <small>${esc(T('sourceUrlHint'))}</small>
           </div>
           <div class="field full">
-            <label for="why">${esc(T('why'))} *</label>
-            <textarea id="why" class="textarea" maxlength="500" required placeholder="${esc(T('whyHint'))}">${esc(f.why)}</textarea>
-            <small>${esc(T('publicNote'))}</small>
+            <label for="why">${esc(T('why'))} <span class="req">*</span></label>
+            <textarea id="why" class="textarea" maxlength="4000" required placeholder="${esc(T('whyHint'))}">${esc(f.why)}</textarea>
           </div>
         </div>
-        <div id="recError" class="form-error" role="alert"></div>
-        <div class="wizard-footer">
-          <button type="submit" class="btn" value="download">${esc(T('downloadRec'))}</button>
-          ${isRepoConfigured() ? `<button type="submit" value="github" class="btn primary">${esc(T('recommendIssue'))}</button>` : ''}
-        </div>
+        <div id="submissionError" class="form-error" role="alert"></div>
+        <div class="submission-actions"><button type="submit" class="btn primary">${esc(T('generateEmail'))}</button>${clearDraftButton()}</div>
       </form></div>`;
     bindContributionModes();
-    $('recNode').onchange = e => switchDraft(e.target.value);
-    for (const key of ['paperUrl', 'repoUrl', 'why']) {
-      $(key).oninput = e => { f[key] = e.target.value; saveDraft(); };
-    }
-    $('recommendForm').onsubmit = e => {
-      e.preventDefault();
-      const paper = f.paperUrl.trim(), repo = f.repoUrl.trim();
-      if ((!paper && !repo) || (paper && !publicLink(paper)) ||
-          (repo && (!publicLink(repo) || !isSafeGithubUrl(repo)))) {
-        $('recError').textContent = T('linkError');
-        return;
-      }
-      if (!f.why.trim()) { $('recError').textContent = T('whyHint'); return; }
-      $('recError').textContent = '';
-      const node = STATE.nodes.find(n => n.id === f.node_id);
-      const title = '[' + T('recommendMode') + '] ' + node.id + ' · ' + node.short;
-      const body = [node.id + ' · ' + node.title, paper, repo, T('why') + ': ' + f.why.trim()].filter(Boolean).join('\n\n');
-      if (e.submitter?.value === 'github') openIssue(title, body);
-      else downloadFile(body, node.id + '-recommendation.md', 'text/markdown');
+    bindDraftControls();
+    $('sourceUrl').oninput = event => { f.sourceUrl = event.target.value; saveDraft(); };
+    $('why').oninput = event => { f.why = event.target.value; saveDraft(); };
+    $('recommendForm').onsubmit = event => {
+      event.preventDefault();
+      const error = validateSubmission('recommend');
+      if (error) { $('submissionError').textContent = error; return; }
+      showSubmissionPreview('recommend');
     };
   }
 
-  // AtlasBench accepts the single-step Linux layout. Extra files stay in the pinned repository.
-  const PACKAGE_FILES = ['instruction.md', 'task.toml', 'environment/Dockerfile', 'tests/test.sh'];
-  const SOLUTION = 'solution/solve.sh';
-
-  function packageRequirements() {
-    const rows = [...PACKAGE_FILES, SOLUTION].map((name, i) =>
-      `<div><code>${name}</code><span>${esc(T('packageFiles')[i])}</span></div>`).join('');
-    return `<details class="package-spec" ${STATE.wizardStep === 1 ? 'open' : ''}>
-      <summary>${esc(T('packageSpec'))}</summary>
-      <div class="file-list">${rows}</div>
-      <div class="package-links">
-        <a target="_blank" rel="noopener" href="https://docs.harborframework.com/tasks/overview">${esc(T('formatDocs'))} ↗</a>
-        <a target="_blank" rel="noopener" href="https://github.com/harbor-framework/harbor/tree/main/examples/tasks/hello-world">Hello World ↗</a>
-      </div>
-    </details>`;
-  }
-
-  function checkFolder(files) {
-    const entries = new Map(Array.from(files, file => [
-      file.webkitRelativePath.split('/').slice(1).join('/'), file.size
-    ]));
-    const missing = PACKAGE_FILES.filter(name => !entries.get(name));
-    return { missing, solution: Boolean(entries.get(SOLUTION)) };
-  }
-
-  function buildManifestObject() {
+  function renderPackage() {
     const f = STATE.form;
-    const node = STATE.nodes.find(n => n.id === f.node_id) || {};
-    const files = f.hasSolution ? [...PACKAGE_FILES, SOLUTION] : PACKAGE_FILES;
-
-    return {
-      schema_version: 'atlasbench2-task-v0.3',
-      submitted_at: new Date().toISOString().slice(0, 10),
-      submitter: f.submitter.trim() || 'Anonymous Expert',
-      target_atlas_version: CFG.atlasVersion || 'v0.1',
-      lineage: parsePackage(f.packageUrl.trim()) || {},
-      track: f.track || 'science_track',
-      ai_quadrant: f.track === 'ai_track' ? (f.ai_quadrant || 'pending') : null,
-      run_contract: {
-        hardware: f.hardware.trim(),
-        timeout_budget: f.timeout_budget.trim(),
-        network_policy: f.network_policy.trim(),
-        harbor_version: f.harbor_version.trim()
-      },
-      modules: {
-        m1_science: {
-          confirmed: Boolean(f.m1_ok),
-          discipline: node.dom || f.discipline,
-          node_id: f.node_id,
-          node_short: node.short || '',
-          track: f.track || 'science_track',
-          ai_quadrant: f.track === 'ai_track' ? (f.ai_quadrant || 'pending') : null,
-          task_title: f.title.trim(),
-          scope: f.scope.trim(),
-          scientific_value: f.scientific_value.trim()
-        },
-        m2_data_license: {
-          confirmed: Boolean(f.m2_ok),
-          code_license: f.code_license.trim(),
-          data_license: f.data_license.trim(),
-          leakage_control: f.leakage_control.trim(),
-          manifest_sha256: f.dataset_sha256.trim().toLowerCase()
-        },
-        m3_eval_env: {
-          confirmed: Boolean(f.m3_ok),
-          io_spec: f.io_spec.trim(),
-          primary_metric: f.primary_metric.trim(),
-          secondary_metrics: f.secondary_metrics.trim(),
-          hardware: f.hardware.trim(),
-          timeout_budget: f.timeout_budget.trim(),
-          network_policy: f.network_policy.trim(),
-          oracle_expectation: f.oracle_expectation.trim(),
-          noop_expectation: f.noop_expectation.trim()
-        },
-        m4_artifacts: {
-          confirmed: Boolean(f.m4_ok),
-          harbor_version: f.harbor_version.trim(),
-          files,
-          package_url: f.packageUrl.trim()
+    $('viewMain').innerHTML = `<div class="container">${contributionHeading()}
+      <form id="packageForm" class="form-card" novalidate>
+        <div class="package-intro"><h2>${esc(T('packageMode'))}</h2><p>${esc(T('packageIncompleteNote'))}</p></div>
+        <details class="submission-module" open>
+          <summary><span>01</span>${esc(T('moduleScience'))}</summary>
+          <div class="module-body">${draftControls()}
+            <div class="field"><label for="packageTitle">${esc(T('lblTaskTitle'))} <span class="req">*</span></label>
+              <input class="input" id="packageTitle" maxlength="200" value="${esc(f.title)}" required></div>
+            <div class="field"><label for="packageDescription">${esc(T('lblDescription'))} <span class="req">*</span></label>
+              <textarea class="textarea" id="packageDescription" maxlength="6000" required>${esc(f.description)}</textarea></div>
+          </div>
+        </details>
+        <details class="submission-module">
+          <summary><span>02</span>${esc(T('moduleData'))}<em>${esc(T('optionalLabel'))}</em></summary>
+          <div class="module-body"><div class="field"><label for="dataNotes">${esc(T('lblDataNotes'))}</label>
+            <textarea class="textarea" id="dataNotes" maxlength="4000" placeholder="${esc(T('phDataNotes'))}">${esc(f.dataNotes)}</textarea></div></div>
+        </details>
+        <details class="submission-module">
+          <summary><span>03</span>${esc(T('moduleEvaluation'))}<em>${esc(T('optionalLabel'))}</em></summary>
+          <div class="module-body"><div class="field"><label for="evaluationNotes">${esc(T('lblEvaluationNotes'))}</label>
+            <textarea class="textarea" id="evaluationNotes" maxlength="4000" placeholder="${esc(T('phEvaluationNotes'))}">${esc(f.evaluationNotes)}</textarea></div></div>
+        </details>
+        <details class="submission-module" open>
+          <summary><span>04</span>${esc(T('moduleMaterials'))}<em>${esc(T('moduleMaterialsHint'))}</em></summary>
+          <div class="module-body">
+            <div class="field"><label for="materialUrl">${esc(T('lblMaterialUrl'))}</label>
+              <input class="input" type="url" id="materialUrl" maxlength="2000" placeholder="https://..." value="${esc(f.materialUrl)}">
+              <small>${esc(T('materialUrlHint'))}</small></div>
+            <div class="material-picker">
+              <input class="visually-hidden" type="file" id="materialFiles" multiple>
+              <input class="visually-hidden" type="file" id="materialFolder" webkitdirectory directory multiple>
+              <button type="button" class="btn" id="btnChooseFiles">${esc(T('chooseFiles'))}</button>
+              <button type="button" class="btn" id="btnChooseFolder">${esc(T('chooseFolder'))}</button>
+            </div>
+            <div id="materialSummary" aria-live="polite">${materialSummaryHtml()}</div>
+            <div id="materialDownloadError" class="form-error" role="alert"></div>
+            <p class="material-note">${esc(T('materialSafety'))}</p>
+            <label class="check-confirm"><input type="checkbox" id="authorization" ${f.authorization ? 'checked' : ''}>
+              <span>${esc(T('authorizationText'))} <span class="req">*</span></span></label>
+          </div>
+        </details>
+        <div id="submissionError" class="form-error" role="alert"></div>
+        <div class="submission-actions"><button type="submit" class="btn primary">${esc(T('generateEmail'))}</button>${clearDraftButton()}</div>
+      </form></div>`;
+    bindContributionModes();
+    bindDraftControls();
+    for (const [id, key] of [['packageTitle', 'title'], ['packageDescription', 'description'], ['dataNotes', 'dataNotes'], ['evaluationNotes', 'evaluationNotes'], ['materialUrl', 'materialUrl']]) {
+      $(id).oninput = event => {
+        f[key] = event.target.value;
+        if (key === 'materialUrl') {
+          f.authorization = false;
+          $('authorization').checked = false;
         }
-      }
+        saveDraft();
+      };
+    }
+    $('authorization').onchange = event => { f.authorization = event.target.checked; };
+    $('btnChooseFiles').onclick = () => $('materialFiles').click();
+    $('btnChooseFolder').onclick = () => $('materialFolder').click();
+    for (const id of ['materialFiles', 'materialFolder']) {
+      $(id).onchange = event => {
+        selectMaterials(event.target.files);
+        event.target.value = '';
+        showMaterialError('');
+        $('materialSummary').innerHTML = materialSummaryHtml();
+        bindMaterialActions();
+      };
+    }
+    bindMaterialActions();
+    $('packageForm').onsubmit = event => {
+      event.preventDefault();
+      const error = validateSubmission('package');
+      if (error) { $('submissionError').textContent = error; return; }
+      showSubmissionPreview('package');
     };
   }
 
-  function validateStep(step) {
+  function bindMaterialActions() {
+    const zip = $('btnZipMaterials');
+    if (zip) zip.onclick = () => downloadMaterials().catch(error => showMaterialError(error.message === T('materialChanged') ? T('materialChanged') : T('zipFailed')));
+    const clear = $('btnClearMaterials');
+    if (clear) clear.onclick = () => {
+      clearMaterials();
+      showMaterialError('');
+      $('materialSummary').innerHTML = materialSummaryHtml();
+      bindMaterialActions();
+    };
+  }
+
+  function validateSubmission(mode) {
     const f = STATE.form;
-    if (step === 1) {
-      if (!STATE.nodes.some(n => n.id === f.node_id && n.dom === f.discipline)) return T('errNode');
-      if (!f.title.trim()) return T('errTitle');
-      if (!f.scope.trim()) return T('errScope');
-      if (!f.m1_ok) return T('errM1');
-    } else if (step === 2) {
-      if (!f.code_license.trim() || !f.data_license.trim()) return T('errLic');
-      if (!f.leakage_control.trim()) return T('errLeak');
-      if (f.dataset_sha256.trim() && !/^[a-f0-9]{64}$/i.test(f.dataset_sha256.trim())) return T('errSha');
-      if (!f.m2_ok) return T('errM2');
-    } else if (step === 3) {
-      if (!f.io_spec.trim() || !f.primary_metric.trim()) return T('errIO');
-      if (![f.hardware, f.harbor_version, f.network_policy, f.timeout_budget].every(v => v.trim())) return T('errBudget');
-      if (!f.m3_ok) return T('errM3');
-    } else if (step === 4) {
-      if (!f.submitter.trim()) return T('errSub');
-      if (!parsePackage(f.packageUrl.trim())) return T('errPackage');
-      if (STATE.folderCheck?.missing.length) return T('missingFiles') + STATE.folderCheck.missing.join(', ');
-      if (!f.m4_ok) return T('errM4');
+    if (!f.direction.trim()) return T('errDirection');
+    if (mode === 'recommend') {
+      if (!isHttpUrl(f.sourceUrl)) return T('errSourceUrl');
+      if (!f.why.trim()) return T('errWhy');
+      return '';
     }
-    return null;
+    if (!f.title.trim()) return T('errTitle');
+    if (!f.description.trim()) return T('errDescription');
+    if (f.materialUrl.trim() && !isHttpUrl(f.materialUrl)) return T('errMaterialUrl');
+    if (!f.materialUrl.trim() && !STATE.materialSets.package.items.length) return T('errMaterials');
+    if (!f.authorization) return T('errAuthorization');
+    return '';
   }
 
-  function computeStepDone() {
-    return [1, 2, 3, 4].map(s => validateStep(s) === null);
+  function submissionText(mode) {
+    const f = STATE.form;
+    const node = STATE.nodes.find(item => item.id === f.node_id);
+    const attachment = mode === 'package' ? materialAttachment('package') : null;
+    const lines = [];
+    if (mode === 'recommend') {
+      lines.push(T('mailKindRecommend'), T('lblDirection') + ': ' + f.direction.trim(), T('lblSourceUrl') + ': ' + f.sourceUrl.trim(), '', T('why') + ':', f.why.trim());
+    } else {
+      lines.push(T('mailKindPackage'), T('lblDirection') + ': ' + f.direction.trim(), T('lblTaskTitle') + ': ' + f.title.trim(), '', T('lblDescription') + ':', f.description.trim());
+      if (f.dataNotes.trim()) lines.push('', T('moduleData') + ':', f.dataNotes.trim());
+      if (f.evaluationNotes.trim()) lines.push('', T('moduleEvaluation') + ':', f.evaluationNotes.trim());
+      if (f.materialUrl.trim()) lines.push('', T('lblMaterialUrl') + ': ' + f.materialUrl.trim());
+    }
+    if (node) lines.push('', T('mailNode') + ': ' + node.id + ' · ' + nodeName(node));
+    if (attachment) lines.push('', T('mailAttachment', attachment.name));
+    return lines.join('\n');
   }
 
-  function syncStepperBadges() {
-    const done = computeStepDone();
-    document.querySelectorAll('[data-go-step]').forEach(btn => {
-      const n = Number(btn.dataset.goStep);
-      const isDone = done[n - 1];
-      btn.classList.toggle('done', isDone);
-      const numEl = btn.querySelector('.step-num');
-      if (numEl) numEl.textContent = isDone ? '✓' : String(n);
-    });
+  function showSubmissionPreview(mode) {
+    const f = STATE.form;
+    const attachment = mode === 'package' ? materialAttachment('package') : null;
+    STATE.submissionPreview = {
+      mode,
+      subject: '[' + T(mode === 'recommend' ? 'recommendMode' : 'packageMode') + '] ' + (mode === 'recommend' ? f.direction.trim() : f.title.trim()),
+      body: submissionText(mode),
+      recipient: configuredSubmissionEmail(),
+      attachment
+    };
+    renderSubmitWizard();
+  }
+
+  function submissionMailto(preview) {
+    return 'mailto:' + preview.recipient + '?subject=' + encodeURIComponent(preview.subject) + '&body=' + encodeURIComponent(preview.body);
+  }
+
+  function renderSubmissionPreview() {
+    const preview = STATE.submissionPreview;
+    const mailto = submissionMailto(preview);
+    const tooLong = mailto.length > 2000;
+    const canSend = Boolean(preview.recipient) && !tooLong;
+    const attachment = preview.attachment;
+    $('viewMain').innerHTML = `<div class="container">${contributionHeading()}
+      <section class="form-card email-preview" aria-labelledby="emailPreviewTitle">
+        <h2 id="emailPreviewTitle">${esc(T('emailPreviewTitle'))}</h2>
+        <p class="manual-note">${esc(T(attachment ? 'manualAttachNote' : 'manualSendNote'))}</p>
+        <div class="field"><label for="emailRecipient">${esc(T('mailRecipient'))}</label>
+          <input class="input" id="emailRecipient" value="${esc(preview.recipient)}" readonly>
+          ${preview.recipient ? '' : `<small class="form-error">${esc(T('emailNotConfigured'))}</small>`}</div>
+        <div class="field"><label for="emailSubject">${esc(T('mailSubject'))}</label>
+          <input class="input" id="emailSubject" value="${esc(preview.subject)}" readonly></div>
+        <div class="field"><label for="emailBody">${esc(T('mailBody'))}</label>
+          <textarea class="textarea email-body" id="emailBody" readonly>${esc(preview.body)}</textarea></div>
+        ${attachment ? `<div class="attachment-box"><p>${esc(T(attachment.kind === 'zip' ? 'attachZipHint' : 'attachOriginalHint', attachment.name))}</p>
+          <button type="button" class="btn" id="btnDownloadAttachment">${esc(T(attachment.kind === 'zip' ? 'downloadZip' : 'downloadOriginal'))}</button></div>` : ''}
+        <div id="materialDownloadError" class="form-error" role="alert"></div>
+        ${tooLong ? `<p class="form-error">${esc(T('emailTooLong'))}</p>` : ''}
+        ${attachment ? `<p class="material-note">${esc(T('mailClientNote'))}</p>` : ''}
+        <div class="submission-actions">
+          <button type="button" class="btn primary" id="btnOpenMail" ${canSend ? '' : 'disabled'}>${esc(T('openMail'))}</button>
+          <button type="button" class="btn" id="btnCopyMail">${esc(T('copyMail'))}</button>
+          <button type="button" class="btn" id="btnBackEdit">${esc(T('backEdit'))}</button>
+        </div>
+      </section></div>`;
+    bindContributionModes();
+    $('btnOpenMail').onclick = () => {
+      if (!canSend) return;
+      window.location.href = mailto;
+    };
+    $('btnCopyMail').onclick = async event => {
+      const copied = await copyText([
+        T('mailRecipient') + ': ' + (preview.recipient || T('emailNotConfigured')),
+        T('mailSubject') + ': ' + preview.subject,
+        '', preview.body
+      ].join('\n'), event.currentTarget, T('copied'));
+      if (copied) return;
+      showMaterialError(T('copyMailFailed'));
+      const body = $('emailBody');
+      if (body) body.select();
+    };
+    $('btnBackEdit').onclick = () => { STATE.submissionPreview = null; renderSubmitWizard(); };
+    const download = $('btnDownloadAttachment');
+    if (download) download.onclick = () => downloadMaterials().catch(error => showMaterialError(error.message === T('materialChanged') ? T('materialChanged') : T('zipFailed')));
   }
 
   function renderSubmitWizard() {
+    if (STATE.submissionPreview) return renderSubmissionPreview();
+    const node = STATE.nodes.find(item => item.id === STATE.form.node_id);
+    if (node) STATE.form.direction = nodeName(node);
     if (STATE.contributionMode === 'recommend') return renderRecommendation();
-    const f = STATE.form;
-    const domNodes = STATE.nodes.filter(n => n.dom === f.discipline);
-    if (domNodes.length && !domNodes.some(n => n.id === f.node_id)) {
-      f.node_id = domNodes[0].id;
-    }
-    const selNode = STATE.nodes.find(n => n.id === f.node_id);
-    const hasApi = isSafeApiUrl(CFG.submitApiUrl);
-    const repoOk = isRepoConfigured();
-    const stepDone = computeStepDone();
-
-    let stepHtml = '';
-    if (STATE.wizardStep === 1) {
-      stepHtml = `
-        <div class="form-grid">
-          <div class="field">
-            <label>${esc(T('lblDiscipline'))}<span class="req">*</span></label>
-            <select class="select" id="fDom">
-              ${DOMAINS.map(d => `<option value="${esc(d)}" ${f.discipline === d ? 'selected' : ''}>${esc(I18N.tDom(d))}</option>`).join('')}
-            </select>
-          </div>
-          <div class="field">
-            <label>${esc(T('lblBindNode', STATE.nodes.length))}<span class="req">*</span></label>
-            <select class="select" id="fNode">
-              ${domNodes.map(n => `<option value="${esc(n.id)}" ${f.node_id === n.id ? 'selected' : ''}>${esc(n.id)} · ${esc(n.short)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="field">
-            <label>${esc(T('lblTrack'))}<span class="req">*</span></label>
-            <select class="select" id="fTrack">
-              <option value="ai_track" ${f.track === 'ai_track' ? 'selected' : ''}>${esc(T('trackAi'))}</option>
-              <option value="science_track" ${f.track === 'science_track' ? 'selected' : ''}>${esc(T('trackSci'))}</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>${esc(T('lblQuadrant'))}</label>
-            <select class="select" id="fQuad" ${f.track === 'ai_track' ? '' : 'disabled'}>
-              <option value="pending" ${f.ai_quadrant === 'pending' ? 'selected' : ''}>${I18N.getLang() === 'en' ? 'Pending (to be assigned in review)' : '待评审确定 (Pending)'}</option>
-              <option value="Q1" ${f.ai_quadrant === 'Q1' ? 'selected' : ''}>${I18N.getLang() === 'en' ? 'Q1 · Fixed Data + Open Modeling' : 'Q1 · 固定数据 + 开放建模'}</option>
-              <option value="Q2" ${f.ai_quadrant === 'Q2' ? 'selected' : ''}>${I18N.getLang() === 'en' ? 'Q2 · Open Data + Fixed Modeling' : 'Q2 · 开放数据 + 固定建模'}</option>
-              <option value="Q3" ${f.ai_quadrant === 'Q3' ? 'selected' : ''}>${I18N.getLang() === 'en' ? 'Q3 · Open Data + Open Modeling' : 'Q3 · 开放数据 + 开放建模'}</option>
-              <option value="Q4" ${f.ai_quadrant === 'Q4' ? 'selected' : ''}>${I18N.getLang() === 'en' ? 'Q4 · Autonomous End-to-End R&D' : 'Q4 · 全自主端到端研发'}</option>
-            </select>
-          </div>
-          ${selNode ? `
-            <div class="field full">
-              <div class="node-preview">
-                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
-                  <span class="pill accent mono">${esc(selNode.id)}</span>
-                  <span class="pill">${esc(I18N.tLayer(selNode.layer))}</span>
-                  <span class="pill">${esc(I18N.tStatus(selNode.status))}</span>
-                </div>
-                <strong>${esc(selNode.title)}</strong>
-                <div style="color:var(--text-muted);margin-top:4px;">${esc(selNode.what)}</div>
-              </div>
-            </div>
-          ` : ''}
-          <div class="field full">
-            <label>${esc(T('lblTaskTitle'))}<span class="req">*</span></label>
-            <input class="input" id="fTitle" value="${esc(f.title)}" placeholder="${esc(T('phTaskTitle'))}" />
-          </div>
-          <div class="field full">
-            <label>${esc(T('lblScope'))}<span class="req">*</span></label>
-            <textarea class="textarea" id="fScope" placeholder="${esc(T('phScope'))}">${esc(f.scope)}</textarea>
-          </div>
-          <div class="field full">
-            <label>${esc(T('lblSciVal'))}</label>
-            <textarea class="textarea" id="fVal" placeholder="${esc(T('phSciVal'))}">${esc(f.scientific_value)}</textarea>
-          </div>
-        </div>
-        <label class="check-confirm">
-          <input type="checkbox" id="fM1Ok" ${f.m1_ok ? 'checked' : ''} />
-          <span>${T('m1Confirm')}</span>
-        </label>
-      `;
-    } else if (STATE.wizardStep === 2) {
-      stepHtml = `
-        <div class="form-grid">
-          <div class="field">
-            <label>${esc(T('lblCodeLic'))}<span class="req">*</span></label>
-            <input class="input" id="fCodeLic" value="${esc(f.code_license)}" placeholder="${esc(T('phCodeLic'))}" />
-            <small>${esc(T('hintCodeLic'))}</small>
-          </div>
-          <div class="field">
-            <label>${esc(T('lblDataLic'))}<span class="req">*</span></label>
-            <input class="input" id="fDataLic" value="${esc(f.data_license)}" placeholder="${esc(T('phDataLic'))}" />
-          </div>
-          <div class="field full">
-            <label>${esc(T('lblLeak'))}<span class="req">*</span></label>
-            <textarea class="textarea" id="fLeak" placeholder="${esc(T('phLeak'))}">${esc(f.leakage_control)}</textarea>
-            <small>${esc(T('hintLeak'))}</small>
-          </div>
-          <div class="field full">
-            <label>${esc(T('lblSha'))}</label>
-            <input class="input mono" id="fSha" value="${esc(f.dataset_sha256)}" placeholder="${esc(T('phSha'))}" />
-            <label class="btn sm">${esc(T('hashFile'))}<input class="hidden" type="file" id="hashFile" /></label>
-          </div>
-        </div>
-        <label class="check-confirm">
-          <input type="checkbox" id="fM2Ok" ${f.m2_ok ? 'checked' : ''} />
-          <span>${T('m2Confirm')}</span>
-        </label>
-      `;
-    } else if (STATE.wizardStep === 3) {
-      stepHtml = `
-        <div class="form-grid">
-          <div class="field full">
-            <label>${esc(T('lblIO'))}<span class="req">*</span></label>
-            <input class="input" id="fIO" value="${esc(f.io_spec)}" placeholder="${esc(T('phIO'))}" />
-          </div>
-          <div class="field">
-            <label>${esc(T('lblPrimary'))}<span class="req">*</span></label>
-            <input class="input" id="fPrimary" value="${esc(f.primary_metric)}" placeholder="${esc(T('phPrimary'))}" />
-          </div>
-          <div class="field">
-            <label>${esc(T('lblSecondary'))}</label>
-            <input class="input" id="fSecondary" value="${esc(f.secondary_metrics)}" placeholder="${esc(T('phSecondary'))}" />
-          </div>
-          <div class="field">
-            <label>${esc(T('lblHarborVer'))}</label>
-            <input class="input mono" id="fHarborVer" value="${esc(f.harbor_version)}" />
-          </div>
-          <div class="field">
-            <label>${esc(T('lblHardware'))}</label>
-            <input class="input" id="fHardware" value="${esc(f.hardware)}" />
-          </div>
-          <div class="field">
-            <label>${esc(T('lblTimeout'))}</label>
-            <input class="input" id="fTimeout" value="${esc(f.timeout_budget)}" />
-          </div>
-          <div class="field">
-            <label>${esc(T('lblNetPolicy'))}</label>
-            <input class="input" id="fNetPolicy" value="${esc(f.network_policy)}" />
-          </div>
-          <div class="field">
-            <label>${esc(T('lblOracleExp'))}</label>
-            <input class="input" id="fOracleExp" value="${esc(f.oracle_expectation)}" />
-          </div>
-          <div class="field">
-            <label>${esc(T('lblNoopExp'))}</label>
-            <input class="input" id="fNoopExp" value="${esc(f.noop_expectation)}" />
-          </div>
-        </div>
-        <label class="check-confirm">
-          <input type="checkbox" id="fM3Ok" ${f.m3_ok ? 'checked' : ''} />
-          <span>${T('m3Confirm')}</span>
-        </label>
-      `;
-    } else {
-      const manifestJson = JSON.stringify(buildManifestObject(), null, 2);
-      stepHtml = `
-        <div class="form-grid">
-          <div class="field">
-            <label>${esc(T('lblSubmitter'))}<span class="req">*</span></label>
-            <input class="input" id="fSub" value="${esc(f.submitter)}" placeholder="${esc(T('phSubmitter'))}" />
-          </div>
-          ${hasApi ? `<div class="field">
-            <label for="fInvite">${esc(T('lblInvite'))}</label>
-            <input class="input mono" id="fInvite" type="password" value="${esc(f.invite_code)}" autocomplete="off" />
-          </div>` : ''}
-          <div class="field full">
-            <label for="fPackage">${esc(T('packageLink'))} *</label>
-            <input class="input mono" id="fPackage" type="url" maxlength="500" value="${esc(f.packageUrl)}" placeholder="https://github.com/org/repo/tree/&lt;commit&gt;/tasks/my-task" />
-            <small>${esc(T('packageHint'))}</small>
-          </div>
-          <div class="field full">
-            <div class="package-links">
-              <label class="btn sm" for="checkFolder">${esc(T('checkFolder'))}</label>
-              <input id="checkFolder" type="file" webkitdirectory multiple class="hidden" />
-              <label><input type="checkbox" id="fSolution" ${f.hasSolution ? 'checked' : ''} /> ${esc(T('withSolution'))}</label>
-            </div>
-            <small id="checkResult" role="status"></small>
-          </div>
-          <div class="field full">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <label style="margin:0;">${T('lblManifestPrev')}</label>
-              <button type="button" class="btn sm" id="btnCopyJson">${esc(T('btnCopyJson'))}</button>
-            </div>
-            <pre class="code-preview" id="manifestPreview">${esc(manifestJson)}</pre>
-          </div>
-        </div>
-        <label class="check-confirm">
-          <input type="checkbox" id="fM4Ok" ${f.m4_ok ? 'checked' : ''} />
-          <span>${T('m4Confirm')}</span>
-        </label>
-        <p class="public-note">${esc(T('packageNote'))}</p>
-        <div id="submitFeedback" role="status"></div>
-      `;
-    }
-
-    $('viewMain').innerHTML = `
-      <div class="container">
-        ${contributionHeading()}
-        <div class="package-toolbar">
-          <span>${esc(T('packageScope'))}</span>
-          <button class="btn sm" id="btnClearDraft">${esc(T('btnClearDraft'))}</button>
-        </div>
-        ${packageRequirements()}
-        <div class="stepper">
-          ${T('steps').map(([n, t, s]) => `
-            <button class="step-pill ${STATE.wizardStep === n ? 'active' : ''} ${stepDone[n - 1] ? 'done' : ''}" data-go-step="${n}">
-              <span class="step-num">${stepDone[n - 1] ? '✓' : n}</span>
-              <span><b>${esc(t)}</b><small>${esc(s)}</small></span>
-            </button>
-          `).join('')}
-        </div>
-
-        <div class="form-card">
-          ${stepHtml}
-          <div id="stepErr" style="color:var(--rose);font-size:13px;font-weight:600;margin-top:10px;"></div>
-          <div class="wizard-footer">
-            <button class="btn" id="btnPrev" ${STATE.wizardStep === 1 ? 'disabled' : ''}>${esc(T('btnPrev'))}</button>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              ${STATE.wizardStep < 4 ? `
-                <button class="btn primary" id="btnNext">${esc(T('btnNext'))}</button>
-              ` : `
-                <button class="btn" id="btnDownloadJson">${esc(T('btnDownloadJson'))}</button>
-                ${repoOk ? `<button class="btn primary" id="btnGithubSubmit">${esc(T('btnGithubSubmit'))}</button>` : ''}
-                ${hasApi ? `<button class="btn emerald" id="btnApiSubmit">${esc(T('btnApiSubmit'))}</button>` : ''}
-              `}
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-
-    bindContributionModes();
-    $('btnClearDraft').onclick = () => {
-      if (!window.confirm(T('resetPackage'))) return;
-      const { discipline, node_id, paperUrl, repoUrl, why } = f;
-      STATE.form = { ...defaultForm(), discipline, node_id, paperUrl, repoUrl, why };
-      STATE.folderCheck = null;
-      STATE.wizardStep = 1;
-      saveDraft();
-      renderSubmitWizard();
-    };
-
-    const goStep = step => {
-      STATE.wizardStep = step;
-      renderSubmitWizard();
-      document.querySelector('.stepper').scrollIntoView({ block: 'start' });
-    };
-    document.querySelectorAll('[data-go-step]').forEach(btn => {
-      btn.onclick = () => goStep(Number(btn.dataset.goStep));
-    });
-
-    const onFieldChange = (resetConfirmation = true) => {
-      if (resetConfirmation) {
-        f['m' + STATE.wizardStep + '_ok'] = false;
-        $('fM' + STATE.wizardStep + 'Ok').checked = false;
-      }
-      f.m4_ok = false;
-      saveDraft();
-      syncStepperBadges();
-    };
-
-    if (STATE.wizardStep === 1) {
-      $('fDom').onchange = e => switchDraft(STATE.nodes.find(n => n.dom === e.target.value).id);
-      $('fNode').onchange = e => switchDraft(e.target.value);
-      $('fTrack').onchange = e => { f.track = e.target.value; f.m1_ok = false; onFieldChange(); renderSubmitWizard(); };
-      $('fQuad').onchange = e => { f.ai_quadrant = e.target.value; onFieldChange(); };
-      $('fTitle').oninput = e => { f.title = e.target.value; onFieldChange(); };
-      $('fScope').oninput = e => { f.scope = e.target.value; onFieldChange(); };
-      $('fVal').oninput = e => { f.scientific_value = e.target.value; onFieldChange(); };
-      $('fM1Ok').onchange = e => { f.m1_ok = e.target.checked; onFieldChange(false); };
-    } else if (STATE.wizardStep === 2) {
-      $('fCodeLic').oninput = e => { f.code_license = e.target.value; onFieldChange(); };
-      $('fDataLic').oninput = e => { f.data_license = e.target.value; onFieldChange(); };
-      $('fLeak').oninput = e => { f.leakage_control = e.target.value; onFieldChange(); };
-      $('fSha').oninput = e => { f.dataset_sha256 = e.target.value; onFieldChange(); };
-      $('hashFile').onchange = async e => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const input = $('fSha');
-        try {
-          if (file.size > 10 * 1024 * 1024) throw new Error(T('manifestSize'));
-          const digest = await computeSha256Hex(file);
-          if (!input.isConnected) return;
-          input.value = digest;
-          input.dispatchEvent(new Event('input'));
-          $('stepErr').textContent = '';
-        } catch (err) {
-          if (input.isConnected) $('stepErr').textContent = err.message;
-        }
-      };
-      $('fM2Ok').onchange = e => { f.m2_ok = e.target.checked; onFieldChange(false); };
-    } else if (STATE.wizardStep === 3) {
-      $('fIO').oninput = e => { f.io_spec = e.target.value; onFieldChange(); };
-      $('fPrimary').oninput = e => { f.primary_metric = e.target.value; onFieldChange(); };
-      $('fSecondary').oninput = e => { f.secondary_metrics = e.target.value; onFieldChange(); };
-      $('fHarborVer').oninput = e => { f.harbor_version = e.target.value; onFieldChange(); };
-      $('fHardware').oninput = e => { f.hardware = e.target.value; onFieldChange(); };
-      $('fTimeout').oninput = e => { f.timeout_budget = e.target.value; onFieldChange(); };
-      $('fNetPolicy').oninput = e => { f.network_policy = e.target.value; onFieldChange(); };
-      $('fOracleExp').oninput = e => { f.oracle_expectation = e.target.value; onFieldChange(); };
-      $('fNoopExp').oninput = e => { f.noop_expectation = e.target.value; onFieldChange(); };
-      $('fM3Ok').onchange = e => { f.m3_ok = e.target.checked; onFieldChange(false); };
-    } else {
-      const refreshPrev = () => {
-        saveDraft();
-        syncStepperBadges();
-        const pre = $('manifestPreview');
-        if (pre) pre.textContent = JSON.stringify(buildManifestObject(), null, 2);
-      };
-      const showCheck = () => {
-        const check = STATE.folderCheck;
-        $('checkResult').textContent = !check ? T('localOnly') : check.missing.length
-          ? T('missingFiles') + check.missing.join(', ') : T('presentFiles');
-        $('checkResult').classList.toggle('form-error', Boolean(check?.missing.length));
-        $('fSolution').disabled = Boolean(check);
-      };
-      const changePackage = () => {
-        f.m4_ok = false;
-        $('fM4Ok').checked = false;
-        $('stepErr').textContent = '';
-        $('submitFeedback').textContent = '';
-        refreshPrev();
-      };
-      showCheck();
-      $('fSub').oninput = e => { f.submitter = e.target.value; changePackage(); };
-      if (hasApi) $('fInvite').oninput = e => { f.invite_code = e.target.value; };
-      $('fPackage').oninput = e => {
-        f.packageUrl = e.target.value;
-        STATE.folderCheck = null;
-        $('checkFolder').value = '';
-        showCheck();
-        changePackage();
-      };
-      $('fSolution').onchange = e => { f.hasSolution = e.target.checked; changePackage(); };
-      $('fM4Ok').onchange = e => { f.m4_ok = e.target.checked; refreshPrev(); };
-      $('checkFolder').onchange = e => {
-        if (!e.target.files.length) return;
-        STATE.folderCheck = checkFolder(e.target.files);
-        f.hasSolution = STATE.folderCheck.solution;
-        $('fSolution').checked = f.hasSolution;
-        showCheck();
-        changePackage();
-      };
-      $('btnCopyJson').onclick = e => copyText(JSON.stringify(buildManifestObject(), null, 2), e.currentTarget, T('jsonCopied'));
-    }
-
-    $('btnPrev').onclick = () => {
-      if (STATE.wizardStep > 1) goStep(STATE.wizardStep - 1);
-    };
-
-    if (STATE.wizardStep < 4) {
-      $('btnNext').onclick = () => {
-        const err = validateStep(STATE.wizardStep);
-        if (err) { $('stepErr').textContent = '⚠️ ' + err; return; }
-        goStep(STATE.wizardStep + 1);
-      };
-    } else {
-      const checkAll = () => {
-        for (let s = 1; s <= 4; s++) {
-          const err = validateStep(s);
-          if (err) { $('stepErr').textContent = T('errModIncomplete', s, err); return false; }
-        }
-        $('stepErr').textContent = '';
-        return true;
-      };
-
-      $('btnDownloadJson').onclick = () => {
-        if (!checkAll()) return;
-        downloadFile(JSON.stringify(buildManifestObject(), null, 2), 'manifest.json');
-        $('submitFeedback').textContent = T('downloaded');
-      };
-
-      if (repoOk) $('btnGithubSubmit').onclick = () => {
-        if (!checkAll()) return;
-        const title = '[' + T('packageMode') + '] ' + f.node_id + ' · ' + f.title.trim().slice(0, 120);
-        const body = [
-          f.node_id + ' · ' + f.track,
-          f.packageUrl.trim(),
-          T('lblScope') + ': ' + f.scope.trim().slice(0, 300),
-          T('lblPrimary') + ': ' + f.primary_metric.trim().slice(0, 120),
-          T('attachManifest')
-        ].join('\n\n');
-        openIssue(title, body);
-        $('submitFeedback').textContent = T('attachManifest');
-      };
-
-      if (hasApi) $('btnApiSubmit').onclick = async () => {
-        if (!checkAll()) return;
-        if (!f.invite_code.trim()) {
-          $('stepErr').textContent = T('errInviteRequired');
-          return;
-        }
-        $('submitFeedback').innerHTML = T('fbApiSending');
-        try {
-          const resp = await fetch(CFG.submitApiUrl.trim(), {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'X-Expert-Invite': f.invite_code.trim()
-            },
-            body: JSON.stringify(buildManifestObject())
-          });
-          const data = await resp.json();
-          if (!resp.ok) throw new Error(data.detail || resp.statusText);
-          const safePrLink = isSafeGithubUrl(data.pr_url)
-            ? `<a href="${esc(data.pr_url)}" target="_blank" rel="noopener">${esc(data.pr_url)}</a>`
-            : '';
-          $('submitFeedback').innerHTML = T('fbApiSuccess', safePrLink);
-        } catch (err) {
-          $('submitFeedback').innerHTML = T('fbApiFail', esc(err.message));
-        }
-      };
-    }
+    return renderPackage();
   }
 
   async function init() {

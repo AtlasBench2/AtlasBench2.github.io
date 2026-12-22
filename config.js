@@ -15,6 +15,7 @@ window.SCIMODEL_CONFIG = {
     "lang": "zh-CN"
   },
   "submitApiUrl": "",
+  "submissionEmail": "zhujunwen@pjlab.org.cn",
   "atlasVersion": "v0.1",
   "atlasDate": "2026-12-11"
 };

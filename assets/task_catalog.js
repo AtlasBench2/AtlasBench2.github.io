@@ -136,7 +136,43 @@
   }
 
   function taskSummary(task, lang) {
+    const synopsis = task.insights?.synopsis;
+    if (synopsis) return text(synopsis[lang]) || text(synopsis.en) || text(synopsis.zh);
     return text(lang === 'en' ? task.summary_en : task.summary_zh) || text(task.summary_en) || text(task.summary_zh);
+  }
+
+  function publicAssessment(task) {
+    const data = task.insights?.assessment;
+    return data?.blind_stage === 'revealed' && data.ratings ? data : null;
+  }
+
+  function assessmentHtml(task, lang) {
+    const data = publicAssessment(task);
+    if (!data) return '';
+    const en = lang === 'en';
+    const axes = en
+      ? ['Scientific validity', 'Research value', 'Measurement fit', 'Declared readiness', 'Estimated difficulty']
+      : ['科学有效性', '研究价值', '测量匹配', '声明的运行准备度', '预估科学难度'];
+    const verbs = en
+      ? {read:'Read files', search:'Search', write:'Edit files', compute:'Compute', execute:'Run a command', submit:'Submit', tool:'Use a tool', message:'Agent message'}
+      : {read:'读取文件', search:'检索', write:'编辑文件', compute:'计算', execute:'执行命令', submit:'提交结果', tool:'调用工具', message:'模型发言'};
+    const rows = Array.from('SVMRD', (key, i) => {
+      const score = data.ratings[key];
+      const value = Number.isInteger(score) && score >= 1 && score <= 5 ? score + '/5' : '—';
+      const status = [1, 2, 3, 4, 5].map(n => data.checks?.[key + n]);
+      const checked = status.filter(x => ['pass', 'warn', 'fail'].includes(x)).length;
+      const passed = status.filter(x => x === 'pass').length;
+      const note = en ? `${passed} passed out of ${checked} assessed checks` : `已判断 ${checked} 项，${passed} 项通过`;
+      return `<dt>${key} · ${axes[i]}</dt><dd><strong>${value}</strong> · ${note}</dd>`;
+    }).join('');
+    const milestones = (data.milestones || []).filter(m => Number.isSafeInteger(m.step)).map(m => {
+      const actions = m.actions.filter(k => Object.hasOwn(verbs, k)).map(k => verbs[k]);
+      return `<li>${en ? 'Step ' + m.step : '第 ' + m.step + ' 步'} · ${actions.join(en ? ', ' : '、')}</li>`;
+    }).join('');
+    return `<h3>${en ? 'AI assessment of task design' : 'AI 题目设计评估'}</h3>
+      <p>${en ? 'Each dimension is scored independently. A dash marks unavailable or inapplicable scores.' : '五个维度分别评分。横线表示证据不足或不适用。'}</p>
+      <dl>${rows}</dl>
+      ${milestones ? `<h3>${en ? 'Selected agent actions' : 'AI 实跑关键步骤'}</h3><ul>${milestones}</ul>` : ''}`;
   }
 
   function searchText(task, nodeIds) {
@@ -148,6 +184,8 @@
       task.raw_title,
       task.title_en,
       task.title_zh,
+      task.insights?.synopsis?.zh,
+      task.insights?.synopsis?.en,
       task.summary_en,
       task.summary_zh,
       task.source_benchmark,
@@ -254,6 +292,8 @@
     taskBadge,
     rightsHtml,
     taskSummary,
+    publicAssessment,
+    assessmentHtml,
     filterTasks,
     disciplineCounts,
     sources,
