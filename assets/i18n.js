@@ -44,8 +44,19 @@
       navHome: '首页',
       navReviews: '科学任务库',
       navAtlas: '科学星图',
-      homeTitle: '科学问题与任务图谱',
-      homeMission: '按学科浏览科学问题和 AI 评测任务，通过虚构案例体验如何判断证据。',
+      homeEyebrow: (domains, nodes, tasks) => nodes && tasks
+        ? `ATLASBENCH² · 科学智能观测台 · ${domains} 学科 · ${nodes} 前沿问题 · ${tasks} 任务`
+        : 'ATLASBENCH² · 科学智能观测台',
+      homeTitle: '测绘科学智能的边界',
+      homeMission: '横跨 7 大学科、连接前沿科学问题与开源基准任务。我们不只记录 AI 做对了什么，更检验它是否真的经得起科学证据的推敲。',
+      homeAtlas: '进入科学星图',
+      astrolabeTag: 'ASTROLABE · 实时星盘',
+      astrolabeHint: '悬停锁星 · 点击直达',
+      astrolabeMeta: (tasks, sources) => tasks
+        ? `${tasks} 道公开任务 · ${sources} 个基准来源`
+        : '前沿待覆盖方向 · 欢迎补充任务',
+      astrolabeOpenNode: '查看问题',
+      astrolabeAria: 'AtlasBench² 交互式科学星盘，按学科展示真实科学问题分布',
       homeSearch: '查找任务',
       homeSuggestions: '试试',
       homeExamples: ['电池', '气候变化', '晶体稳定性'],
@@ -53,7 +64,6 @@
       homeStats: (sources, tasks) => `${sources} 个基准来源 · ${tasks} 道任务`,
       homeCount: count => count ? `${count} 道任务` : '暂无公开任务',
       homeAll: '全部任务',
-      homeAtlas: '探索科学星图',
       homeGuide: '如何选题',
       homeSteps: [
         ['确定科研方向', '搜索研究关键词，或在星图上选择具体的科学问题。'],
@@ -497,8 +507,19 @@
       navHome: 'Home',
       navReviews: 'Task Catalog',
       navAtlas: 'Scientific Atlas',
-      homeTitle: 'An Atlas of Scientific Problems and Tasks',
-      homeMission: 'Browse scientific problems and AI evaluation tasks by discipline, and experience how evidence is judged through a fictional case.',
+      homeEyebrow: (domains, nodes, tasks) => nodes && tasks
+        ? `ATLASBENCH² · SCIENTIFIC AI OBSERVATORY · ${domains} DISCIPLINES · ${nodes} PROBLEMS · ${tasks} TASKS`
+        : 'ATLASBENCH² · SCIENTIFIC AI OBSERVATORY',
+      homeTitle: 'Mapping the Frontier of Scientific AI',
+      homeMission: 'Spanning 7 disciplines to connect frontier scientific problems with open benchmark tasks—measuring not just what AI gets right, but what holds up under scientific evidence.',
+      homeAtlas: 'Open Scientific Atlas',
+      astrolabeTag: 'ASTROLABE · LIVE DIAL',
+      astrolabeHint: 'Hover to lock · Click to inspect',
+      astrolabeMeta: (tasks, sources) => tasks
+        ? `${tasks} public ${tasks === 1 ? 'task' : 'tasks'} · ${sources} ${sources === 1 ? 'benchmark' : 'benchmarks'}`
+        : 'Uncharted frontier · Seeking tasks',
+      astrolabeOpenNode: 'Inspect',
+      astrolabeAria: 'Interactive AtlasBench² scientific astrolabe showing real frontier problems across disciplines',
       homeSearch: 'Find tasks',
       homeSuggestions: 'Try',
       homeExamples: ['Battery', 'Climate', 'Crystal'],
@@ -506,7 +527,6 @@
       homeStats: (sources, tasks) => `${sources} benchmarks · ${tasks} tasks`,
       homeCount: count => count ? `${count} ${count === 1 ? 'task' : 'tasks'}` : 'No public tasks',
       homeAll: 'All tasks',
-      homeAtlas: 'Explore the atlas',
       homeGuide: 'Choosing a task',
       homeSteps: [
         ['Pick a research area', 'Search by keyword or explore scientific questions in the atlas.'],
@@ -938,10 +958,10 @@
   };
 
   Object.assign(DICT.zh, {
-    homeTitle: '科学问题与任务图谱',
-    homeMission: '按学科浏览科学问题和 AI 评测任务，通过虚构案例体验如何判断证据。',
-    homeExploreProblems: '探索科学问题',
-    homeViewCase: '看虚构案例',
+    homeTitle: '测绘科学智能的边界',
+    homeMission: '横跨 7 大学科、连接前沿科学问题与开源基准任务。我们不只记录 AI 做对了什么，更检验它是否真的经得起科学证据的推敲。',
+    homeExploreProblems: '探索科学问题版图',
+    homeViewCase: '什么是证据判读',
     homeProblemHint: '按学科找问题',
     problemDirTitle: '科学问题目录',
     problemDirDesc: '按学科或关键词浏览公开科学问题。数量仅表示公开单题索引，不代表已有正式评测报告。',
@@ -1016,10 +1036,10 @@
   });
 
   Object.assign(DICT.en, {
-    homeTitle: 'An Atlas of Scientific Problems and Tasks',
-    homeMission: 'Browse scientific problems and AI evaluation tasks by discipline, and experience how evidence is judged through a fictional case.',
-    homeExploreProblems: 'Explore scientific problems',
-    homeViewCase: 'View a fictional case',
+    homeTitle: 'Mapping the Frontier of Scientific AI',
+    homeMission: 'Spanning 7 disciplines to connect frontier scientific problems with open benchmark tasks—measuring not just what AI gets right, but what holds up under scientific evidence.',
+    homeExploreProblems: 'Explore Scientific Problems',
+    homeViewCase: 'How Evidence Is Judged',
     homeProblemHint: 'Find problems by discipline',
     problemDirTitle: 'Scientific problem directory',
     problemDirDesc: 'Browse public scientific problems by discipline or keyword. Counts describe the public single-task index only; they do not imply a formal evaluation report.',

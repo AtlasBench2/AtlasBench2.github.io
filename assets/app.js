@@ -1290,6 +1290,7 @@
   function render() {
     updateNavHighlight();
     if (!(STATE.view === 'tasks' && STATE.taskBoard && STATE.taskBoard.detailId)) destroyTaskDiscussion();
+    if (STATE.view !== 'home') destroyAstrolabe();
     const isAtlas = STATE.view === 'atlas';
     $('viewAtlas').classList.toggle('hidden', !isAtlas);
     $('viewMain').classList.toggle('hidden', isAtlas);
@@ -1543,121 +1544,671 @@
     `;
   }
 
-  // Decorative celestial globe. Points are illustrative, independent of catalog counts.
+  const ASTROLABE_RUNTIME = {
+    rafId: 0,
+    timerId: 0,
+    cleanup: null,
+    redraw: null
+  };
+
+  const ASTROLABE_SECTOR_CODES = {
+    '生命科学': 'BIO',
+    '物理与天文': 'PHY',
+    '化学与材料': 'CHEM',
+    '信息与计算': 'CS',
+    '地球与气候': 'EARTH',
+    '能源与工程': 'ENG',
+    '数学': 'MATH'
+  };
+
+  const ASTROLABE_COLORS = {
+    dark: {
+      '生命科学': '#34D399',
+      '物理与天文': '#C084FC',
+      '化学与材料': '#FBBF24',
+      '信息与计算': '#38BDF8',
+      '地球与气候': '#2DD4BF',
+      '能源与工程': '#FB7185',
+      '数学': '#818CF8'
+    },
+    light: {
+      '生命科学': '#059669',
+      '物理与天文': '#7C3AED',
+      '化学与材料': '#D97706',
+      '信息与计算': '#0284C7',
+      '地球与气候': '#0D9488',
+      '能源与工程': '#E11D48',
+      '数学': '#4F46E5'
+    }
+  };
+
+  function hashSeed(text) {
+    let h = 2166136261;
+    const str = String(text || '');
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0) / 4294967295;
+  }
+
+  function destroyAstrolabe() {
+    if (ASTROLABE_RUNTIME.rafId && typeof cancelAnimationFrame === 'function') {
+      cancelAnimationFrame(ASTROLABE_RUNTIME.rafId);
+    }
+    if (ASTROLABE_RUNTIME.timerId) clearInterval(ASTROLABE_RUNTIME.timerId);
+    if (typeof ASTROLABE_RUNTIME.cleanup === 'function') ASTROLABE_RUNTIME.cleanup();
+    ASTROLABE_RUNTIME.rafId = 0;
+    ASTROLABE_RUNTIME.timerId = 0;
+    ASTROLABE_RUNTIME.cleanup = null;
+    ASTROLABE_RUNTIME.redraw = null;
+  }
+
+  // Interactive precision scientific astrolabe driven by real catalog nodes and task coverage.
   function drawSky() {
-    const ctx = $('sky').getContext?.('2d');
-    if (!ctx) return;
-    const light = currentTheme() === 'light';
-    const teal = light ? '#048679' : '#60fce5';
-    const blue = light ? '#376ddd' : '#78bfff';
-    const star = light ? '#055775' : '#edffff';
-    const turn = Math.PI * 2;
-    const radius = 147;
-    let seed = 73;
-    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    ctx.setTransform(2, 0, 0, 2, 600, 416);
-    ctx.clearRect(-300, -208, 600, 450);
+    if (ASTROLABE_RUNTIME.redraw) {
+      ASTROLABE_RUNTIME.redraw();
+      return;
+    }
+    initAstrolabe();
+  }
 
-    function dot(x, y, r, color, alpha) {
-      ctx.globalAlpha = alpha;
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, turn);
-      ctx.fillStyle = color;
-      ctx.fill();
-    }
-    function glow(x, y, r, color, alpha) {
-      const fill = ctx.createRadialGradient(x, y, 0, x, y, r);
-      fill.addColorStop(0, color);
-      fill.addColorStop(1, color + '00');
-      dot(x, y, r, fill, alpha);
-    }
-    function ring(rx, ry, angle, color, alpha, width = 0.65, start = 0, end = turn) {
-      ctx.beginPath();
-      ctx.ellipse(0, 0, rx, ry, angle, start, end);
-      ctx.strokeStyle = color;
-      ctx.lineWidth = width;
-      ctx.globalAlpha = alpha;
-      ctx.stroke();
-    }
-    function beacon(x, y, size, color) {
-      glow(x, y, size * 9, color, light ? 0.34 : 0.53);
-      dot(x, y, size * 1.6, color, 0.34);
-      dot(x, y, size, star, 1);
-      if (size > 2) {
-        ctx.fillStyle = star;
-        ctx.fillRect(x - size * 4, y, size * 8, 0.6);
-        ctx.fillRect(x, y - size * 4, 0.6, size * 8);
-      }
+  function initAstrolabe() {
+    destroyAstrolabe();
+    const canvas = $('sky');
+    const ctx = canvas?.getContext?.('2d');
+    if (!canvas || !ctx) return;
+
+    const readoutEl = $('astrolabeReadout');
+    const stageEl = $('astrolabeStage');
+    const reducedMotion = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+
+    const sourceNodes = (catalogue ? STATE.nodes.filter(n => n.kind === 'question') : STATE.nodes) || [];
+    const byDomain = new Map(DOMAINS.map(d => [d, []]));
+    for (const node of sourceNodes) {
+      if (byDomain.has(node.dom)) byDomain.get(node.dom).push(node);
     }
 
-    glow(28, -28, 233, blue, 0.16);
-    glow(-62, 16, 171, teal, 0.13);
-    for (let i = 0; i < 850; i++) {
-      const x = random() * 600 - 300, y = random() * 438 - 208;
-      const opacity = Math.max(0, 1 - Math.hypot(x / 315, y / 231));
-      dot(x, y, random() * 0.95 + 0.2, i % 2 ? star : blue, opacity * random());
-    }
-    ring(189, 189, 0, blue, 0.28);
-    ctx.setLineDash([1, 4]);
-    ring(181, 181, 0, blue, 0.6, 3);
-    ctx.setLineDash([]);
-    ring(241, 101, -0.48, teal, 0.4);
-    ring(272, 75, -0.34, blue, 0.55);
-    ring(207, 113, 0.88, blue, 0.4);
-
-    const shell = ctx.createRadialGradient(-16, 13, 44, 0, 0, radius);
-    shell.addColorStop(0, light ? '#edf9ff' : '#08182f');
-    shell.addColorStop(0.86, light ? '#b6ddee' : '#103760');
-    shell.addColorStop(1, light ? '#97d4dc' : '#185071');
-    dot(0, 0, radius, shell, 0.8);
-    ring(radius, radius, 0, teal, 0.8, 1.1);
-    ctx.save();
-    ctx.rotate(0.41);
-    for (let i = 1; i < 12; i++) {
-      const angle = i * Math.PI / 12;
-      const r = radius * Math.sin(angle);
-      const offset = radius * Math.cos(angle);
-      ctx.save();
-      ctx.translate(0, offset * 0.98);
-      ring(r, r * 0.198, 0, blue, 0.37);
-      ctx.restore();
-      ring(Math.abs(offset), radius, 0, teal, 0.22);
-    }
-    ctx.restore();
-
-    // Project a star field onto the visible hemisphere and connect close neighbours.
-    const points = [];
-    for (let i = 0; i < 1850; i++) {
-      const a = random() * turn, z = random();
-      const r = radius * Math.sqrt(1 - z*z);
-      const x = Math.cos(a) * r, y = Math.sin(a) * r;
-      const color = x + y < 0 ? teal : blue;
-      dot(x, y, 0.3 + random() * 0.75, color, 0.18 + random() * 0.56);
-      if (i < 105) points.push({ x, y, z, color });
-    }
-    for (const p of points) {
-      ctx.beginPath();
-      for (const q of points) {
-        if (p.x < q.x && Math.hypot(p.x-q.x, p.y-q.y, (p.z-q.z)*radius) < 69) {
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
+    // Precompute real task & benchmark counts per node.
+    const nodeTaskCounts = new Map();
+    const nodeSources = new Map();
+    for (const task of STATE.harborTasks || []) {
+      const src = task.source_benchmark || '';
+      for (const nid of task.node_ids || []) {
+        nodeTaskCounts.set(nid, (nodeTaskCounts.get(nid) || 0) + 1);
+        if (src) {
+          if (!nodeSources.has(nid)) nodeSources.set(nid, new Set());
+          nodeSources.get(nid).add(src);
         }
       }
-      ctx.strokeStyle = p.color;
-      ctx.globalAlpha = 0.39;
-      ctx.lineWidth = 0.75;
-      ctx.stroke();
-      beacon(p.x, p.y, 0.6 + random() ** 4 * 2.3, p.color);
     }
-    ring(241, 101, -0.48, teal, 0.9, 1, 0, Math.PI);
-    ring(272, 75, -0.34, blue, 0.9, 1, 0, Math.PI);
-    ring(207, 113, 0.88, blue, 0.8, 0.8, 0, Math.PI);
-    for (const [rx, ry, angle, t] of [[241,101,-0.48,2.69],[241,101,-0.48,0.42],[272,75,-0.34,3.8],[207,113,0.88,5.95]]) {
+
+    const sectorCount = DOMAINS.length;
+    const sectorSpan = (Math.PI * 2) / sectorCount;
+    const baseAngle = -Math.PI / 2 - sectorSpan / 2;
+    const stars = [];
+
+    DOMAINS.forEach((dom, sIdx) => {
+      const list = (byDomain.get(dom) || []).slice().sort((a, b) => {
+        const diff = (nodeTaskCounts.get(b.id) || 0) - (nodeTaskCounts.get(a.id) || 0);
+        return diff || String(a.id).localeCompare(String(b.id));
+      });
+      const start = baseAngle + sIdx * sectorSpan;
+      const pad = sectorSpan * 0.11;
+      const usable = sectorSpan - pad * 2;
+      const count = list.length;
+
+      list.forEach((node, idx) => {
+        const tasks = nodeTaskCounts.get(node.id) || 0;
+        const sources = nodeSources.get(node.id)?.size || 0;
+        const j1 = hashSeed(node.id + ':a');
+        const j2 = hashSeed(node.id + ':r');
+        // Spread deterministically across sector angle with subtle organic variation.
+        const frac = count > 1 ? (idx + 0.5) / count : 0.5;
+        const angle = start + pad + usable * Math.min(0.96, Math.max(0.04, frac + (j1 - 0.5) * (0.7 / Math.max(count, 3))));
+        // High-coverage problems orbit inner/mid bands; unmapped frontier problems sit along outer rim.
+        let radiusNorm;
+        if (tasks > 0) {
+          const weight = Math.min(1, Math.log1p(tasks) / Math.log1p(36));
+          radiusNorm = 0.67 - weight * 0.34 + (j2 - 0.5) * 0.08;
+        } else {
+          radiusNorm = 0.72 + j2 * 0.14;
+        }
+        const azimuthDeg = (((angle + Math.PI / 2) * 180) / Math.PI + 360) % 360;
+        stars.push({
+          id: node.id,
+          dom,
+          sectorIndex: sIdx,
+          title: node.title || node.short || node.id,
+          short: node.short || node.title || node.id,
+          tasks,
+          sources,
+          angle,
+          radiusNorm,
+          azimuthDeg,
+          size: tasks > 0 ? 2.1 + Math.min(2.4, Math.sqrt(tasks) * 0.42) : 1.7
+        });
+      });
+    });
+
+    // Build an interleaved spotlight rotation across all 7 disciplines (favoring task-bearing nodes).
+    const playlist = [];
+    const perSector = DOMAINS.map((_, sIdx) =>
+      stars.map((s, i) => ({ s, i })).filter(x => x.s.sectorIndex === sIdx)
+    );
+    const maxLen = Math.max(0, ...perSector.map(arr => arr.length));
+    for (let rank = 0; rank < Math.min(maxLen, 4); rank++) {
+      for (const bucket of perSector) {
+        if (bucket[rank]) playlist.push(bucket[rank].i);
+      }
+    }
+    if (!playlist.length && stars.length) playlist.push(0);
+
+    let playCursor = 0;
+    let activeIdx = playlist.length ? playlist[0] : -1;
+    let hovering = false;
+    let pointerX = 0;
+    let pointerY = 0;
+    let width = 560;
+    let height = 460;
+    let dpr = 1;
+    let cx = 280;
+    let cy = 205;
+    let dialR = 158;
+    let vernierPhase = 0;
+    let reticleAngle = activeIdx >= 0 ? stars[activeIdx].angle : -Math.PI / 2;
+    let reticleRadiusNorm = activeIdx >= 0 ? stars[activeIdx].radiusNorm : 0.5;
+    let lastTime = 0;
+
+    function starXY(star) {
+      return {
+        x: cx + Math.cos(star.angle) * star.radiusNorm * dialR,
+        y: cy + Math.sin(star.angle) * star.radiusNorm * dialR
+      };
+    }
+
+    function syncReadout() {
+      if (!readoutEl) return;
+      const star = activeIdx >= 0 ? stars[activeIdx] : null;
+      if (!star) {
+        readoutEl.href = '#problems';
+        readoutEl.removeAttribute('data-discipline');
+        readoutEl.innerHTML = `
+          <span class="astrolabe-readout-top mono">
+            <span class="astrolabe-dot"></span>
+            <span>${esc(T('astrolabeTag'))}</span>
+          </span>
+          <strong class="astrolabe-readout-title">${esc(T('homeExploreProblems'))}</strong>
+          <span class="astrolabe-readout-meta">${esc(T('astrolabeHint'))}</span>`;
+        return;
+      }
+      readoutEl.href = '#problem/' + encodeURIComponent(star.id);
+      readoutEl.dataset.discipline = star.dom;
+      const az = String(star.azimuthDeg.toFixed(1)).padStart(5, '0') + '°';
+      readoutEl.innerHTML = `
+        <span class="astrolabe-readout-top mono">
+          <span class="astrolabe-dot"></span>
+          <span>${esc(star.id)}</span>
+          <span class="astrolabe-sep">·</span>
+          <span>${esc(I18N.tDom(star.dom))}</span>
+          <span class="astrolabe-az">AZ ${az}</span>
+        </span>
+        <strong class="astrolabe-readout-title">${esc(star.title)}</strong>
+        <span class="astrolabe-readout-meta">
+          <span>${esc(T('astrolabeMeta', star.tasks, star.sources))}</span>
+          <span class="astrolabe-go">${esc(T('astrolabeOpenNode'))} →</span>
+        </span>`;
+    }
+
+    function resize() {
+      const rect = stageEl?.getBoundingClientRect?.();
+      const targetW = rect && rect.width > 120 ? Math.round(rect.width) : 540;
+      const targetH = rect && rect.height > 120 ? Math.round(rect.height) : 456;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = targetW;
+      height = targetH;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      cx = width * 0.5;
+      const dockReserve = width < 520 ? 124 : 106;
+      const topReserve = 26;
+      const usableH = Math.max(200, height - dockReserve - topReserve);
+      cy = topReserve + usableH * 0.5;
+      dialR = Math.max(88, Math.min(width * 0.35, usableH * 0.395));
+    }
+
+    function renderFrame(dt) {
+      const light = currentTheme() === 'light';
+      const palette = light ? ASTROLABE_COLORS.light : ASTROLABE_COLORS.dark;
+      const teal = light ? '#007369' : '#65E5D1';
+      const ink = light ? '#0F172A' : '#E2E8F0';
+      const muted = light ? '#475569' : '#94A3B8';
+      const ringStroke = light ? 'rgba(15, 23, 42, 0.14)' : 'rgba(148, 163, 184, 0.18)';
+      const ringStrong = light ? 'rgba(0, 115, 105, 0.32)' : 'rgba(101, 229, 209, 0.34)';
+      const activeStar = activeIdx >= 0 ? stars[activeIdx] : null;
+
+      if (!reducedMotion) {
+        vernierPhase += dt * 0.11;
+      }
+
+      if (activeStar) {
+        if (reducedMotion) {
+          reticleAngle = activeStar.angle;
+          reticleRadiusNorm = activeStar.radiusNorm;
+        } else {
+          const ease = 1 - Math.exp(-dt * 8.5);
+          let delta = activeStar.angle - reticleAngle;
+          while (delta > Math.PI) delta -= Math.PI * 2;
+          while (delta < -Math.PI) delta += Math.PI * 2;
+          reticleAngle += delta * ease;
+          reticleRadiusNorm += (activeStar.radiusNorm - reticleRadiusNorm) * ease;
+        }
+      }
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      // Subtle observatory atmospheric glow (restrained, high-craft).
+      const bgGlow = ctx.createRadialGradient(cx, cy, dialR * 0.08, cx, cy, dialR * 1.38);
+      if (light) {
+        bgGlow.addColorStop(0, 'rgba(0, 115, 105, 0.07)');
+        bgGlow.addColorStop(0.55, 'rgba(2, 132, 199, 0.035)');
+        bgGlow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      } else {
+        bgGlow.addColorStop(0, 'rgba(56, 189, 248, 0.11)');
+        bgGlow.addColorStop(0.55, 'rgba(101, 229, 209, 0.045)');
+        bgGlow.addColorStop(1, 'rgba(8, 14, 27, 0)');
+      }
+      ctx.fillStyle = bgGlow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, dialR * 1.38, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Calibrated inner dial plate.
+      const plate = ctx.createRadialGradient(cx, cy, 0, cx, cy, dialR);
+      plate.addColorStop(0, light ? 'rgba(255, 255, 255, 0.65)' : 'rgba(12, 22, 42, 0.68)');
+      plate.addColorStop(1, light ? 'rgba(235, 242, 249, 0.40)' : 'rgba(8, 15, 30, 0.25)');
+      ctx.fillStyle = plate;
+      ctx.beginPath();
+      ctx.arc(cx, cy, dialR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Concentric calibrated orbits.
+      const orbits = [
+        { r: dialR * 0.34, dash: [] },
+        { r: dialR * 0.60, dash: [2.5, 4.5] },
+        { r: dialR * 0.85, dash: [] },
+        { r: dialR, dash: [] },
+        { r: dialR * 1.06, dash: [] }
+      ];
+      orbits.forEach((o, i) => {
+        ctx.save();
+        ctx.setLineDash(o.dash);
+        ctx.beginPath();
+        ctx.arc(cx, cy, o.r, 0, Math.PI * 2);
+        ctx.strokeStyle = i === 3 ? ringStrong : ringStroke;
+        ctx.lineWidth = i === 3 ? 1.05 : 0.75;
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Classical off-center astrolabe ecliptic circle.
       ctx.save();
-      ctx.rotate(angle);
-      beacon(rx * Math.cos(t), ry * Math.sin(t), 3, teal);
+      ctx.beginPath();
+      ctx.arc(cx - dialR * 0.11, cy - dialR * 0.08, dialR * 0.56, 0, Math.PI * 2);
+      ctx.strokeStyle = light ? 'rgba(0, 115, 105, 0.16)' : 'rgba(101, 229, 209, 0.15)';
+      ctx.lineWidth = 0.75;
+      ctx.setLineDash([4, 4]);
+      ctx.stroke();
       ctx.restore();
+
+      // Slowly counter-rotating precision vernier arcs on outer bezel.
+      const verniers = [
+        { r: dialR * 1.11, a: vernierPhase, len: 0.72, color: teal, alpha: light ? 0.42 : 0.45 },
+        { r: dialR * 1.11, a: vernierPhase + Math.PI, len: 0.48, color: muted, alpha: 0.32 },
+        { r: dialR * 1.03, a: -vernierPhase * 0.75 + 0.9, len: 0.55, color: teal, alpha: 0.28 }
+      ];
+      for (const v of verniers) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, v.r, v.a, v.a + v.len);
+        ctx.strokeStyle = v.color;
+        ctx.globalAlpha = v.alpha;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+        // Vernier end pip.
+        const px = cx + Math.cos(v.a) * v.r;
+        const py = cy + Math.sin(v.a) * v.r;
+        ctx.beginPath();
+        ctx.arc(px, py, 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = v.color;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Degree tick marks around outer bezel (120 ticks = every 3°).
+      ctx.save();
+      for (let deg = 0; deg < 360; deg += 3) {
+        const rad = (deg - 90) * (Math.PI / 180);
+        const major = deg % 45 === 0;
+        const medium = deg % 15 === 0;
+        const r0 = dialR * (major ? 0.975 : 1.0);
+        const r1 = dialR * (major ? 1.07 : medium ? 1.045 : 1.028);
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(rad) * r0, cy + Math.sin(rad) * r0);
+        ctx.lineTo(cx + Math.cos(rad) * r1, cy + Math.sin(rad) * r1);
+        ctx.strokeStyle = major ? ringStrong : ringStroke;
+        ctx.lineWidth = major ? 1.1 : 0.65;
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 7 Discipline sector spokes, color arcs & etched sector codes.
+      ctx.save();
+      ctx.font = '600 9.5px "JetBrains Mono", ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      DOMAINS.forEach((dom, sIdx) => {
+        const start = baseAngle + sIdx * sectorSpan;
+        const mid = start + sectorSpan / 2;
+        const end = start + sectorSpan;
+        const color = palette[dom] || teal;
+        const isCurrent = activeStar && activeStar.sectorIndex === sIdx;
+
+        // Hairline sector divider spoke.
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(start) * dialR * 0.14, cy + Math.sin(start) * dialR * 0.14);
+        ctx.lineTo(cx + Math.cos(start) * dialR, cy + Math.sin(start) * dialR);
+        ctx.strokeStyle = ringStroke;
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+
+        // Colored discipline rim arc.
+        ctx.beginPath();
+        ctx.arc(cx, cy, dialR * 0.955, start + 0.04, end - 0.04);
+        ctx.strokeStyle = color;
+        ctx.globalAlpha = isCurrent ? 0.92 : (light ? 0.34 : 0.28);
+        ctx.lineWidth = isCurrent ? 2.4 : 1.3;
+        ctx.stroke();
+
+        // Highlight active wedge gently.
+        if (isCurrent) {
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, dialR * 0.95, start, end);
+          ctx.closePath();
+          ctx.fillStyle = color;
+          ctx.globalAlpha = light ? 0.055 : 0.065;
+          ctx.fill();
+        }
+
+        // Etched sector code outside bezel.
+        const labelR = dialR * 1.155;
+        ctx.globalAlpha = isCurrent ? 0.98 : (light ? 0.62 : 0.56);
+        ctx.fillStyle = isCurrent ? color : muted;
+        ctx.fillText(ASTROLABE_SECTOR_CODES[dom] || '', cx + Math.cos(mid) * labelR, cy + Math.sin(mid) * labelR);
+      });
+      ctx.restore();
+
+      // Delicate intra-sector constellation filaments.
+      const coords = stars.map(starXY);
+      ctx.save();
+      for (let i = 0; i < stars.length; i++) {
+        const a = stars[i];
+        const pa = coords[i];
+        const isActiveA = i === activeIdx;
+        const color = palette[a.dom] || teal;
+        for (let j = i + 1; j < stars.length; j++) {
+          const b = stars[j];
+          if (a.sectorIndex !== b.sectorIndex) continue;
+          const pb = coords[j];
+          const dist = Math.hypot(pa.x - pb.x, pa.y - pb.y);
+          if (dist < dialR * 0.34) {
+            const highlight = isActiveA || j === activeIdx;
+            ctx.beginPath();
+            ctx.moveTo(pa.x, pa.y);
+            ctx.lineTo(pb.x, pb.y);
+            ctx.strokeStyle = color;
+            ctx.globalAlpha = highlight ? (light ? 0.42 : 0.46) : (light ? 0.11 : 0.10);
+            ctx.lineWidth = highlight ? 1.05 : 0.6;
+            ctx.stroke();
+          }
+        }
+      }
+      ctx.restore();
+
+      // Center astrolabe 4-point star emblem echoing AtlasBench² brand mark.
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = ringStrong;
+      ctx.lineWidth = 0.85;
+      ctx.beginPath();
+      ctx.arc(0, 0, dialR * 0.11, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = teal;
+      ctx.globalAlpha = light ? 0.82 : 0.88;
+      const cs = 7.5;
+      ctx.beginPath();
+      ctx.moveTo(0, -cs);
+      ctx.quadraticCurveTo(0.8, -0.8, cs, 0);
+      ctx.quadraticCurveTo(0.8, 0.8, 0, cs);
+      ctx.quadraticCurveTo(-0.8, 0.8, -cs, 0);
+      ctx.quadraticCurveTo(-0.8, -0.8, 0, -cs);
+      ctx.fill();
+      ctx.restore();
+
+      // Draw all real scientific problem stars.
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        const p = coords[i];
+        const color = palette[s.dom] || teal;
+        const isActive = i === activeIdx;
+
+        ctx.save();
+        if (s.tasks > 0) {
+          // Restrained halo for task-covered problems.
+          const haloR = s.size * (isActive ? 5.2 : 3.1);
+          const halo = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, haloR);
+          halo.addColorStop(0, color);
+          halo.addColorStop(1, color + '00');
+          ctx.globalAlpha = isActive ? 0.48 : (light ? 0.22 : 0.28);
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, haloR, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.globalAlpha = isActive ? 1 : 0.86;
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, isActive ? s.size + 0.9 : s.size, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.globalAlpha = 0.95;
+          ctx.fillStyle = light ? '#FFFFFF' : '#F8FAFC';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, Math.max(0.9, s.size * 0.42), 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Hollow precision marker for unmapped frontier problems.
+          ctx.globalAlpha = isActive ? 0.95 : (light ? 0.56 : 0.50);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = isActive ? 1.5 : 1.05;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, isActive ? 3.2 : 2.1, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Precision animated optical reticle locked onto active star.
+      if (activeStar) {
+        const rx = cx + Math.cos(reticleAngle) * reticleRadiusNorm * dialR;
+        const ry = cy + Math.sin(reticleAngle) * reticleRadiusNorm * dialR;
+        const activeColor = palette[activeStar.dom] || teal;
+
+        ctx.save();
+        // Azimuth sight ray from center through star to outer bezel.
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(reticleAngle) * dialR * 0.11, cy + Math.sin(reticleAngle) * dialR * 0.11);
+        ctx.lineTo(cx + Math.cos(reticleAngle) * dialR * 1.06, cy + Math.sin(reticleAngle) * dialR * 1.06);
+        ctx.strokeStyle = activeColor;
+        ctx.globalAlpha = light ? 0.30 : 0.34;
+        ctx.lineWidth = 0.85;
+        ctx.setLineDash([3, 3]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Bezel lock pip.
+        const bx = cx + Math.cos(reticleAngle) * dialR * 1.06;
+        const by = cy + Math.sin(reticleAngle) * dialR * 1.06;
+        ctx.globalAlpha = 0.95;
+        ctx.fillStyle = activeColor;
+        ctx.beginPath();
+        ctx.arc(bx, by, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Rotating 4-bracket optical reticle around star.
+        const bracketR = 13.5;
+        const spin = vernierPhase * 1.3;
+        ctx.strokeStyle = activeColor;
+        ctx.lineWidth = 1.35;
+        ctx.globalAlpha = 0.94;
+        for (let k = 0; k < 4; k++) {
+          const a0 = spin + k * (Math.PI / 2) + 0.22;
+          ctx.beginPath();
+          ctx.arc(rx, ry, bracketR, a0, a0 + 0.62);
+          ctx.stroke();
+        }
+
+        // Tiny 4-way optical crosshair ticks.
+        ctx.globalAlpha = 0.72;
+        ctx.lineWidth = 0.85;
+        const t0 = 6;
+        const t1 = 10;
+        ctx.beginPath();
+        ctx.moveTo(rx - t1, ry); ctx.lineTo(rx - t0, ry);
+        ctx.moveTo(rx + t0, ry); ctx.lineTo(rx + t1, ry);
+        ctx.moveTo(rx, ry - t1); ctx.lineTo(rx, ry - t0);
+        ctx.moveTo(rx, ry + t0); ctx.lineTo(rx, ry + t1);
+        ctx.stroke();
+
+        // Minimal floating node-ID tag beside reticle (auto-flips to stay within bounds).
+        const onRight = rx < cx + dialR * 0.42;
+        const lx = rx + (onRight ? 18 : -18);
+        const ly = ry - 14;
+        ctx.beginPath();
+        ctx.moveTo(rx + (onRight ? 10 : -10), ry - 9);
+        ctx.lineTo(lx, ly);
+        ctx.lineTo(lx + (onRight ? 10 : -10), ly);
+        ctx.strokeStyle = activeColor;
+        ctx.globalAlpha = 0.65;
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+
+        ctx.font = '600 10px "JetBrains Mono", ui-monospace, monospace';
+        ctx.textAlign = onRight ? 'left' : 'right';
+        ctx.textBaseline = 'middle';
+        ctx.globalAlpha = 0.95;
+        ctx.fillStyle = ink;
+        ctx.fillText(activeStar.id, lx + (onRight ? 13 : -13), ly);
+        ctx.restore();
+      }
     }
+
+    function pickNearest(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect?.();
+      if (!rect || !rect.width) return -1;
+      pointerX = clientX - rect.left;
+      pointerY = clientY - rect.top;
+      let best = -1;
+      let bestDist = 38;
+      for (let i = 0; i < stars.length; i++) {
+        const p = starXY(stars[i]);
+        const d = Math.hypot(pointerX - p.x, pointerY - p.y);
+        if (d < bestDist) {
+          bestDist = d;
+          best = i;
+        }
+      }
+      return best;
+    }
+
+    const onPointerMove = event => {
+      hovering = true;
+      const found = pickNearest(event.clientX, event.clientY);
+      canvas.style.cursor = found >= 0 ? 'pointer' : 'default';
+      if (found >= 0 && found !== activeIdx) {
+        activeIdx = found;
+        syncReadout();
+        if (reducedMotion) renderFrame(0);
+      }
+    };
+
+    const onPointerLeave = () => {
+      hovering = false;
+      canvas.style.cursor = 'default';
+    };
+
+    const onClick = event => {
+      const found = pickNearest(event.clientX, event.clientY);
+      const target = found >= 0 ? stars[found] : (activeIdx >= 0 ? stars[activeIdx] : null);
+      if (target) {
+        navigate('#problem/' + encodeURIComponent(target.id));
+      } else {
+        navigate('#atlas');
+      }
+    };
+
+    const onResize = () => {
+      resize();
+      renderFrame(0);
+    };
+
+    resize();
+    syncReadout();
+    renderFrame(0);
+
+    canvas.addEventListener?.('pointermove', onPointerMove);
+    canvas.addEventListener?.('pointerleave', onPointerLeave);
+    canvas.addEventListener?.('click', onClick);
+    window.addEventListener?.('resize', onResize);
+
+    if (playlist.length > 1 && typeof setInterval === 'function') {
+      ASTROLABE_RUNTIME.timerId = setInterval(() => {
+        if (hovering || STATE.view !== 'home') return;
+        playCursor = (playCursor + 1) % playlist.length;
+        activeIdx = playlist[playCursor];
+        syncReadout();
+        if (reducedMotion) renderFrame(0);
+      }, 4200);
+    }
+
+    if (!reducedMotion && typeof requestAnimationFrame === 'function') {
+      const tick = now => {
+        if (STATE.view !== 'home') {
+          destroyAstrolabe();
+          return;
+        }
+        const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
+        lastTime = now;
+        renderFrame(dt);
+        ASTROLABE_RUNTIME.rafId = requestAnimationFrame(tick);
+      };
+      ASTROLABE_RUNTIME.rafId = requestAnimationFrame(tick);
+    }
+
+    ASTROLABE_RUNTIME.redraw = () => {
+      resize();
+      syncReadout();
+      renderFrame(0);
+    };
+
+    ASTROLABE_RUNTIME.cleanup = () => {
+      canvas.removeEventListener?.('pointermove', onPointerMove);
+      canvas.removeEventListener?.('pointerleave', onPointerLeave);
+      canvas.removeEventListener?.('click', onClick);
+      window.removeEventListener?.('resize', onResize);
+    };
   }
 
   const DOMAIN_ICONS = {
@@ -1685,11 +2236,13 @@
     const examples = T('homeExamples');
     const searches = examples.filter(query => TASK_CATALOG.filterTasks(tasks, { query }, STATE.searchNodes).length)
       .map(query => `<a href="${esc(TASK_CATALOG.buildRoute({ query }))}">${esc(query)}</a>`).join('');
+    const problemCount = (catalogue ? STATE.nodes.filter(n => n.kind === 'question') : STATE.nodes).length;
     $('viewMain').innerHTML = `
       <div class="home-page">
         <section class="home-hero">
           <div class="container home-layout">
             <div class="home-intro">
+              <p class="home-observatory-tag mono"><span class="obs-dot" aria-hidden="true"></span><span>${esc(T('homeEyebrow', DOMAINS.length, problemCount, tasks.length))}</span></p>
               <h1 id="homeTitle">${esc(T('homeTitle'))}</h1>
               <p class="home-mission">${esc(T('homeMission'))}</p>
               <div class="home-actions">
@@ -1703,10 +2256,21 @@
               </form>
               ${searches ? `<div class="home-examples"><span>${esc(T('homeSuggestions'))}</span>${searches}</div>` : ''}
             </div>
-            <a class="atlas-portal" href="#atlas">
-              <canvas id="sky" width="1200" height="900" aria-hidden="true"></canvas>
-              <span>${esc(T('homeAtlas'))} <b aria-hidden="true">↗</b></span>
-            </a>
+            <div class="atlas-portal" id="astrolabeStage">
+              <div class="astrolabe-stamp mono" aria-hidden="true">
+                <span>${esc(T('astrolabeTag'))}</span>
+                <span>${esc(T('astrolabeHint'))}</span>
+              </div>
+              <canvas id="sky" role="img" aria-label="${esc(T('astrolabeAria'))}"></canvas>
+              <div class="astrolabe-dock">
+                <a class="astrolabe-readout" id="astrolabeReadout" href="#problems">
+                  <span class="astrolabe-readout-top mono"><span class="astrolabe-dot"></span><span>${esc(T('astrolabeTag'))}</span></span>
+                  <strong class="astrolabe-readout-title">${esc(T('homeExploreProblems'))}</strong>
+                  <span class="astrolabe-readout-meta">${esc(T('astrolabeHint'))}</span>
+                </a>
+                <a class="astrolabe-open" href="#atlas"><span>${esc(T('homeAtlas'))}</span><b aria-hidden="true">↗</b></a>
+              </div>
+            </div>
           </div>
         </section>
         <div class="container home-content">
@@ -1735,7 +2299,7 @@
       event.preventDefault();
       navigate(TASK_CATALOG.buildRoute({ query: $('homeQuery').value.trim() }));
     };
-    drawSky();
+    initAstrolabe();
   }
 
   function problemTasks(nodeId) {
