@@ -1016,12 +1016,12 @@
         heading = item.name;
         badge = L('评测来源','Benchmark');
         const targets = pl?.targets || card?.nodes || [];
-        content = card ? rightsFold(card) : '';
         if (card?.url && /^https?:\/\//i.test(card.url)) {
           content += `<a class="ev-link" target="_blank" rel="noopener noreferrer" href="${esc(card.url)}">${L('访问来源','Source')} ↗</a>`;
         }
         content += section(L('关联目录','Linked entries'), targets.map(jump).join('') || empty);
         content += section(L('背景关联','Context only'), (pl?.cross_targets || []).map(jump).join(''));
+        if (card) content += rightsFold(card);
       }
       $('inspHead').innerHTML = `<div class="insp-path">${esc(badge)}</div><h2>${esc(heading)}</h2>`;
       $('inspTabs').hidden = !tabs.length;
@@ -1280,7 +1280,7 @@
   }
   function rightsFold(item) {
     const rights = TASK_CATALOG.rightsHtml(item, LANG);
-    return rights ? `<details class="fold citation"><summary>${L('署名与许可范围', 'Attribution and license scope')}</summary>${rights}</details>` : '';
+    return rights ? `<details class="fold citation"><summary>${L('公开来源与许可', 'Public source and license')}</summary>${rights}</details>` : '';
   }
 
   function taskCard(t, nodeId) {
@@ -1303,11 +1303,11 @@
       </div>
       ${summary ? `<p>${renderSummaryHtml(summary)}</p>` : ''}
       ${secHtml}
-      ${rightsFold(t)}
       <div class="task-actions">
         ${taskBoardLink(L('查看任务详情', 'View task details'), nodeId, t.id)}
         ${u ? `<a class="ev-link" href="${u}" target="_blank" rel="noopener">${L('查看上游来源 ↗', 'View upstream source ↗')}</a>` : ''}
       </div>
+      ${rightsFold(t)}
     </article>`;
   }
   const HB_LIST = D.harbor_ext || [];
@@ -2767,13 +2767,13 @@
             }).join('')}
           </div>
         </div>` : ''}
-        ${extBenchCardHtml(o, par ? par.id : null)}
         ${o.domains?.length ? `<div class="sec-card"><div class="sec-title"><span>${L('覆盖学科', 'Covered Disciplines')}</span></div><p class="sec-p">${esc((o.domains || []).join(' · '))}</p></div>` : ''}
         ${o.nodes?.length ? `<div class="sec-card"><div class="sec-title"><span>${L('关联星图节点与关系', 'Linked Atlas Nodes')} (${(o.nodes || []).length})</span></div>${(o.nodes || []).map(nid => {
           const nd = nodeById(nid);
           const ed = EDGE_BY_KEY[o.id + '@' + nid];
           return nd ? `<button class="row-link" data-jump-node="${esc(nd.id)}"><span>[${esc(nd.id)}] ${esc(nd.short)}</span><span class="mono">${esc(ed ? ed.relation_type : nd.dom)} ↗</span></button>` : '';
         }).join('')}</div>` : ''}
+        ${extBenchCardHtml(o, par ? par.id : null)}
       `;
     } else if (typ === 'platform' && o) {
       const ht = HARBOR_TIER[o.tier] || HARBOR_TIER.partial;
@@ -3386,7 +3386,6 @@
             </div>
           </div>
           ${summary ? `<p class="sec-p">${renderSummaryHtml(summary)}</p>` : ''}
-          ${rightsFold(t)}
           <div class="task-actions">
             ${taskBoardLink(L('查看任务详情', 'View task details'), '', t.id)}
             ${u ? `<a href="${u}" target="_blank" rel="noopener" style="font-weight:600;">🔗 ${L('查看上游来源 ↗', 'View upstream source ↗')}</a>` : ''}
@@ -3397,6 +3396,7 @@
             }).join('') : `<span class="pill amber" style="font-size:10px;padding:1px 6px;">${L('待映射', 'Unmapped')}</span>`}
             ${(t.secondary_nodes && t.secondary_nodes.length) ? `<span style="color:var(--text-dim);margin-left:6px;">${L('关联参考（不计数）：', 'Ref (non-counting): ')}</span>` + t.secondary_nodes.map(s => `<button class="bid-tag" style="cursor:pointer;opacity:.85;" data-hb-jump="${esc(s.node_id)}" title="${esc(s.reason || '')}">${esc(s.node_id)} ↗</button>`).join('') : ''}
           </div>
+          ${rightsFold(t)}
         </article>`;
       }).join('') : `<div class="notice">${L('没有符合筛选条件的 Harbor 任务。', 'No matching Harbor tasks found.')}</div>`)
       + (list.length > hbTaskPageLimit ? `<div style="text-align:center;margin-top:12px;"><button class="icon-btn" id="hbLoadMoreBtn" style="padding:0 18px;">${L(`加载更多（剩余 ${list.length - hbTaskPageLimit} 道）`, `Load More (${list.length - hbTaskPageLimit} remaining)`)}</button></div>` : '');
@@ -3423,7 +3423,6 @@
               <span class="pill ${taskCnt ? 'emerald' : ''} mono" style="font-size:10.5px;padding:1.5px 7px;">${taskCnt ? L(`已挂载 ${taskCnt} 道候选任务`, `${taskCnt} Mounted Tasks`) : L('仅宏观生态参考 · 0 题', 'Macro Reference · 0 Tasks')}</span>
             </div>
           </div>
-          ${rightsFold(h)}
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:7px;font-size:11.5px;">
             ${u1 ? `<a href="${u1}" target="_blank" rel="noopener" style="font-weight:600;">${L('🔗 官方主入口 ↗', '🔗 Official Portal ↗')}</a>` : ''}
             ${u2 ? `<a href="${u2}" target="_blank" rel="noopener" style="font-weight:600;color:var(--violet);">${L('📄 论文/文档 ↗', '📄 Paper / Docs ↗')}</a>` : ''}
@@ -3433,6 +3432,7 @@
               return `<button class="bid-tag" style="cursor:pointer;" data-hb-jump="${esc(nid)}" title="${esc(ed?.relation_type || '')}">${esc(nid)} ↗</button>`;
             }).join('')}
           </div>
+          ${rightsFold(h)}
         </article>`;
       }).join('');
     }

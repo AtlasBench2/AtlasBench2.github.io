@@ -887,6 +887,20 @@
     return null;
   }
 
+  // Compact, only-declared resource summary shared by catalog cards and detail specs.
+  function taskResourceBrief(task) {
+    const cpus = resourceValue(task, ['environment.cpus']);
+    const memory = resourceValue(task, ['environment.memory_mb', 'environment.memory']);
+    const gpus = resourceValue(task, ['environment.gpus']);
+    const timeout = resourceValue(task, ['agent.timeout_sec']);
+    const parts = [];
+    if (cpus != null) parts.push(`CPU ${cpus}`);
+    if (gpus != null && Number(gpus) > 0) parts.push(`GPU ${gpus}`);
+    if (memory != null) parts.push(formatMemory(memory));
+    if (timeout != null) parts.push(formatDuration(timeout));
+    return parts.join(' · ');
+  }
+
   function taskNodeChips(task, title, topicLabel) {
     const fullNodeTitle = topicLabel && title === topicLabel ? topicLabel : '';
     const primary = (task.node_ids || []).map(nodeId => {
@@ -906,6 +920,7 @@
     const title = TASK_CATALOG.taskTitle(task, lang, topicLabel);
     const badge = TASK_CATALOG.taskBadge(task);
     const summary = TASK_CATALOG.taskSummary(task, lang);
+    const spec = taskResourceBrief(task);
     const hasReport = Boolean(TASK_CATALOG.publicAssessment(task) || TASK_CATALOG.reportsForTask(task, STATE.submissions, REPORTS).current);
     return `<article class="task-card" data-discipline="${esc(task.discipline)}">
       <div class="task-card-head">
@@ -918,9 +933,10 @@
       <h2><a href="${esc(taskBoardHref(task.id))}" title="${esc(title)}">${esc(title)}</a></h2>
       ${summary ? `<p class="task-card-summary">${esc(summary)}</p>` : ''}
       <div class="task-card-nodes" aria-label="${esc(T('taskBoardNodes'))}">${taskNodeChips(task, title, topicLabel)}</div>
+      ${spec ? `<div class="task-card-spec"><span>${esc(spec)}</span></div>` : ''}
       <div class="task-card-footer">
-        <div class="task-card-source"><span>${esc(T('taskBoardSource'))}</span><strong>${esc(task.source_benchmark)}</strong><code class="mono" title="${esc(T('taskBoardRevision'))} · ${esc(task.revision_id)}">${esc(String(task.revision_id || '').slice(0, 8))}</code></div>
-        <div class="task-card-meta"><span>${esc(taskTrackLabel(task.track))}</span><span class="${hasReport ? 'has-report' : ''}">${esc(T(hasReport ? 'taskWithReport' : 'taskNoReport'))}</span><b aria-hidden="true">→</b></div>
+        <div class="task-card-source"><strong>${esc(task.source_benchmark)}</strong><code class="mono" title="${esc(T('taskBoardRevision'))} · ${esc(task.revision_id)}">${esc(String(task.revision_id || '').slice(0, 8))}</code></div>
+        <div class="task-card-meta">${hasReport ? `<span class="has-report">${esc(T('taskWithReport'))}</span>` : ''}<b aria-hidden="true">→</b></div>
       </div>
     </article>`;
   }
@@ -977,17 +993,13 @@
           </div>` : ''}
           <div class="task-board-filters">
             <input class="input" id="taskBoardQuery" type="search" value="${esc(filters.query)}" placeholder="${esc(T('taskBoardSearchPh'))}" aria-label="${esc(T('taskBoardSearchPh'))}" />
-            <select class="input" id="taskBoardTrack" aria-label="${esc(T('taskBoardTrack'))}" aria-describedby="taskBoardTrackNotes">
+            <select class="input" id="taskBoardTrack" aria-label="${esc(T('taskBoardTrack'))}">
               <option value="all">${esc(T('taskBoardAllTracks'))}</option>
               <option value="science_track" ${filters.track === 'science_track' ? 'selected' : ''}>${esc(T('taskBoardScienceTrack'))}</option>
               <option value="ai_track" ${filters.track === 'ai_track' ? 'selected' : ''}>${esc(T('taskBoardAiTrack'))}</option>
             </select>
             <select class="input" id="taskBoardSource" aria-label="${esc(T('taskBoardSource'))}"><option value="all">${esc(T('taskBoardAllSources'))}</option>${sourceOptions}</select>
           </div>
-          <p class="task-board-track-notes" id="taskBoardTrackNotes">
-            <span><b>${esc(T('taskBoardScienceTrack'))}</b>${esc(T('taskBoardTrackNoteJoin'))}${esc(T('taskBoardTrackNoteScience'))}</span>
-            <span><b>${esc(T('taskBoardAiTrack'))}</b>${esc(T('taskBoardTrackNoteJoin'))}${esc(T('taskBoardTrackNoteAi'))}</span>
-          </p>
           <div class="task-board-disciplines" id="taskBoardDisciplines"></div>
         </section>
         <div class="task-board-toolbar">
@@ -1029,51 +1041,51 @@
       <div><dt>${esc(T('taskBoardTaskId'))}</dt><dd class="mono">${esc(task.id)}</dd></div>
       <div><dt>${esc(T('taskBoardTrack'))}</dt><dd>${esc(taskTrackLabel(task.track))}</dd></div>
       <div><dt>${esc(T('taskBoardSource'))}</dt><dd>${esc(task.source_benchmark)}</dd></div>
+      ${task.upstream_repo ? `<div><dt>${esc(T('taskBoardRepo'))}</dt><dd class="mono">${esc(task.upstream_repo)}</dd></div>` : ''}
       <div><dt>${esc(T('taskBoardRevision'))}</dt><dd class="mono">${esc(task.revision_id)}</dd></div>
       <div><dt>${esc(T('taskBoardCommit'))}</dt><dd class="mono">${esc(task.upstream_commit)}</dd></div>
       ${task.upstream_path ? `<div><dt>${esc(T('taskBoardPath'))}</dt><dd class="mono">${esc(task.upstream_path)}</dd></div>` : ''}
-      <div><dt>${esc(T('taskBoardPackage'))}</dt><dd>${esc(task.harbor_ready ? T('taskBoardReady') : T('taskBoardUpstreamOnly'))}</dd></div>
     </dl>`;
   }
 
-  function detailResources(task) {
+  function specKv(label, value) {
+    return `<span class="task-spec-kv"><span class="k">${esc(label)}</span><span class="v">${esc(value)}</span></span>`;
+  }
+
+  function detailSpecs(task) {
     const cpu = resourceValue(task, ['environment.cpus', 'verifier.environment.cpus']);
     const memory = resourceValue(task, ['environment.memory_mb', 'environment.memory', 'verifier.environment.memory_mb', 'verifier.environment.memory']);
     const gpu = resourceValue(task, ['environment.gpus', 'verifier.environment.gpus']);
     const storage = resourceValue(task, ['environment.storage_mb', 'verifier.environment.storage_mb']);
-    return `<div class="task-detail-columns">
-      <section><h2>${esc(T('taskBoardResources'))}</h2><dl class="task-detail-dl compact">
-        <div><dt>${esc(T('taskBoardCpu'))}</dt><dd>${esc(cpu == null ? T('taskBoardUndeclared') : cpu)}</dd></div>
-        <div><dt>${esc(T('taskBoardMemory'))}</dt><dd>${esc(formatMemory(memory))}</dd></div>
-        <div><dt>${esc(T('taskBoardGpu'))}</dt><dd>${esc(gpu == null ? T('taskBoardUndeclared') : gpu)}</dd></div>
-        <div><dt>${esc(T('taskBoardStorage'))}</dt><dd>${esc(formatMemory(storage))}</dd></div>
-      </dl></section>
-      <section><h2>${esc(T('taskBoardTimeouts'))}</h2><dl class="task-detail-dl compact">
-        <div><dt>${esc(T('taskBoardAgentTimeout'))}</dt><dd>${esc(formatDuration(resourceValue(task, ['agent.timeout_sec'])))}</dd></div>
-        <div><dt>${esc(T('taskBoardVerifierTimeout'))}</dt><dd>${esc(formatDuration(resourceValue(task, ['verifier.timeout_sec'])))}</dd></div>
-        <div><dt>${esc(T('taskBoardBuildTimeout'))}</dt><dd>${esc(formatDuration(resourceValue(task, ['environment.build_timeout_sec'])))}</dd></div>
-      </dl></section>
-    </div>`;
+    const resources = [
+      cpu == null ? '' : specKv(T('taskBoardCpu'), cpu),
+      memory == null ? '' : specKv(T('taskBoardMemory'), formatMemory(memory)),
+      gpu == null ? '' : specKv(T('taskBoardGpu'), gpu),
+      storage == null ? '' : specKv(T('taskBoardStorage'), formatMemory(storage))
+    ].filter(Boolean).join('');
+    const timeouts = [
+      resourceValue(task, ['agent.timeout_sec']) == null ? '' : specKv(T('taskBoardAgentTimeout'), formatDuration(resourceValue(task, ['agent.timeout_sec']))),
+      resourceValue(task, ['verifier.timeout_sec']) == null ? '' : specKv(T('taskBoardVerifierTimeout'), formatDuration(resourceValue(task, ['verifier.timeout_sec']))),
+      resourceValue(task, ['environment.build_timeout_sec']) == null ? '' : specKv(T('taskBoardBuildTimeout'), formatDuration(resourceValue(task, ['environment.build_timeout_sec'])))
+    ].filter(Boolean).join('');
+    const declared = `<span class="task-spec-empty">${esc(T('taskBoardUndeclared'))}</span>`;
+    return `<dl class="task-spec-list">
+      <div class="task-spec-row"><dt>${esc(T('taskSpecArea'))}</dt><dd class="task-spec-nodes">${detailNodes(task)}</dd></div>
+      <div class="task-spec-row"><dt>${esc(T('taskBoardResources'))}</dt><dd>${resources || declared}</dd></div>
+      <div class="task-spec-row"><dt>${esc(T('taskBoardTimeouts'))}</dt><dd>${timeouts || declared}</dd></div>
+    </dl>`;
   }
 
   function detailNodes(task) {
-    const entry = (nodeId, secondary, reason) => `<div class="task-detail-node${secondary ? ' secondary' : ''}"${reason ? ` title="${esc(reason)}"` : ''}>
-      <a href="#atlas/${encodeURIComponent(nodeId)}"><span>${esc(taskNodeLabel(nodeId))}</span><small>${esc(T(secondary ? 'taskBoardSecondaryNodes' : 'taskBoardOpenNode'))} ↗</small></a>
-      <a href="#problem/${encodeURIComponent(nodeId)}"><span>${esc(entryLinkLabel(taskNode(nodeId)))}</span><small>↗</small></a>
-    </div>`;
-    const primary = (task.node_ids || []).map(nodeId => entry(nodeId, false)).join('');
-    const secondary = (task.secondary_nodes || []).map(node => entry(node.node_id, true, node.reason || '')).join('');
-    return (catalogue ? catalogue.view(currentLang()).taskLabel(task) : '') + primary + secondary;
-  }
-
-  function taskPublicStatus(task, summary) {
-    const hasReport = Boolean(TASK_CATALOG.publicAssessment(task) || TASK_CATALOG.reportsForTask(task, STATE.submissions, REPORTS).current);
-    const status = (key, ready, readyKey, missingKey) => `<span class="task-public-status ${ready ? 'ready' : 'missing'}"><b>${esc(T(key))}</b>${esc(T(ready ? readyKey : missingKey))}</span>`;
-    return `<div class="task-public-statuses" aria-label="${esc(T('problemEvidenceTitle'))}">
-      ${status('taskStatusSummary', Boolean(summary), 'taskStatusSummaryReady', 'taskStatusSummaryMissing')}
-      ${status('taskStatusReport', hasReport, 'taskStatusReportReady', 'taskStatusReportMissing')}
-      ${status('taskStatusPackage', Boolean(task.harbor_ready), 'taskStatusPackageReady', 'taskStatusPackagePending')}
-    </div>`;
+    const chip = (nodeId, secondary, reason) => `<a class="task-spec-chip${secondary ? ' secondary' : ''}" href="#atlas/${encodeURIComponent(nodeId)}"${reason ? ` title="${esc(reason)}"` : ''}>${esc(taskNodeLabel(nodeId))} <span aria-hidden="true">↗</span></a>`;
+    const primary = (task.node_ids || []).map(nodeId => chip(nodeId, false)).join('');
+    const secondary = (task.secondary_nodes || []).map(node => chip(node.node_id, true, node.reason || '')).join('');
+    const first = (task.node_ids || [])[0];
+    const problem = first ? `<a class="task-spec-problem" href="#problem/${encodeURIComponent(first)}">${esc(T('taskBoardProblemLink'))} →</a>` : '';
+    const label = catalogue ? catalogue.view(currentLang()).taskLabel(task) : '';
+    return (primary || secondary || label)
+      ? `${label}${primary}${secondary}${problem}`
+      : `<span class="task-spec-empty">${esc(T('taskBoardUndeclared'))}</span>`;
   }
 
   function detailReports(task) {
@@ -1104,7 +1116,6 @@
     const instructionUrl = safeExternalUrl(task.instruction_url);
     const sourceUrl = safeExternalUrl(task.url);
     const summary = TASK_CATALOG.taskSummary(task, lang);
-    const nodes = detailNodes(task);
     const rights = TASK_CATALOG.rightsHtml(task, lang);
     $('viewMain').innerHTML = `
       <div class="container task-detail">
@@ -1119,21 +1130,31 @@
           </div>
           <h1>${esc(title)}</h1>
           <div class="task-byline">${esc(task.source_benchmark)} · <code>${esc(String(task.revision_id || '').slice(0, 8))}</code></div>
-          ${taskPublicStatus(task, summary)}
-          <p class="task-detail-summary">${esc(summary || T('taskNoSummary'))}</p>
           <div class="task-detail-actions">
             ${instructionUrl ? `<a class="btn primary" href="${esc(instructionUrl)}" target="_blank" rel="noopener">${esc(T('taskBoardOriginal'))} ↗</a>` : ''}
             ${sourceUrl && sourceUrl !== instructionUrl ? `<a class="btn" href="${esc(sourceUrl)}" target="_blank" rel="noopener">${esc(T(instructionUrl ? 'taskBoardPinnedSource' : 'taskBoardSourcePage'))} ↗</a>` : ''}
             ${discussionIdentity ? `<button type="button" class="btn" id="taskDiscussionJump">${esc(T('taskDiscussionJump'))} <span aria-hidden="true">↓</span></button>` : ''}
           </div>
         </header>
+        <section class="task-detail-section task-spec" aria-labelledby="taskSpecTitle">
+          <h2 id="taskSpecTitle">${esc(T('taskBoardSpecs'))}</h2>
+          ${detailSpecs(task)}
+        </section>
+        <section class="task-detail-section task-context" aria-labelledby="taskContextTitle">
+          <h2 id="taskContextTitle">${esc(T('taskScientificContext'))}</h2>
+          <p class="task-detail-summary">${esc(summary || T('taskNoSummary'))}</p>
+        </section>
+        <section class="task-detail-section">
+          <h2>${esc(T('taskBoardReports'))}</h2>
+          <div class="task-detail-reports">${detailReports(task)}</div>
+          <a class="method-link" href="#overview">${esc(T('navOverview'))} →</a>
+        </section>
         ${discussionIdentity ? `
           <section class="task-detail-section task-discussion" id="task-discussion" aria-labelledby="taskDiscussionTitle">
             <h2 id="taskDiscussionTitle" tabindex="-1">${esc(T('taskDiscussionTitle'))}</h2>
             <p class="task-discussion-prompt">${esc(T('taskDiscussionPrompt'))}</p>
             ${summary ? '' : `<p class="task-discussion-note">${esc(T('taskDiscussionNoSummary'))}</p>`}
-            <p class="task-discussion-note">${esc(T('taskDiscussionAccess'))}</p>
-            <p class="task-discussion-note">${esc(T('taskDiscussionGuide'))}</p>
+            <p class="task-discussion-note">${esc(T('taskDiscussionAccess'))} ${esc(T('taskDiscussionGuide'))}</p>
             <p class="task-discussion-warning">${esc(T('taskDiscussionPublic'))}</p>
             <div class="task-discussion-mount" id="taskDiscussionMount" data-state="loading">
               <div class="giscus task-discussion-giscus" id="${esc(discussionIdentity.containerId)}"></div>
@@ -1145,19 +1166,11 @@
               </div>
             </div>
           </section>` : ''}
-        ${rights ? `<section class="task-detail-section"><h2>${esc(T('taskBoardRightsSource'))}</h2>${rights}</section>` : ''}
-        ${nodes ? `<section class="task-detail-section"><h2>${esc(T('taskBoardNodes'))}</h2><div class="task-detail-nodes">${nodes}</div></section>` : ''}
-        <section class="task-detail-section">
-          <h2>${esc(T('taskBoardReports'))}</h2>
-          <div class="task-detail-reports">${detailReports(task)}</div>
-          <a class="method-link" href="#overview">${esc(T('navOverview'))} →</a>
-        </section>
         <details class="task-detail-section task-runtime">
-          <summary>${esc(T('taskRuntime'))}<span>${esc(T(task.harbor_ready ? 'taskBoardReady' : 'taskBoardUpstreamOnly'))}</span></summary>
-          <p>${esc(T('taskPackageNote'))}</p>
-          ${detailResources(task)}
-          <h2>${esc(T('taskBoardRuntime'))}</h2>${detailDefinition(task)}
+          <summary>${esc(T('taskBoardRuntime'))}</summary>
+          ${detailDefinition(task)}
         </details>
+        ${rights ? `<details class="task-detail-section task-detail-rights"><summary>${esc(T('taskBoardRightsSource'))}</summary>${rights}</details>` : ''}
       </div>`;
 
     if (!discussionIdentity) return;

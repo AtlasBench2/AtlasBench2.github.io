@@ -344,12 +344,12 @@
         heading = item.name;
         badge = L('评测来源','Benchmark');
         const targets = pl?.targets || card?.nodes || [];
-        content = card ? rightsFold(card) : '';
         if (card?.url && /^https?:\/\//i.test(card.url)) {
           content += `<a class="ev-link" target="_blank" rel="noopener noreferrer" href="${esc(card.url)}">${L('访问来源','Source')} ↗</a>`;
         }
         content += section(L('关联目录','Linked entries'), targets.map(jump).join('') || empty);
         content += section(L('背景关联','Context only'), (pl?.cross_targets || []).map(jump).join(''));
+        if (card) content += rightsFold(card);
       }
       $('inspHead').innerHTML = `<div class="insp-path">${esc(badge)}</div><h2>${esc(heading)}</h2>`;
       $('inspTabs').hidden = !tabs.length;

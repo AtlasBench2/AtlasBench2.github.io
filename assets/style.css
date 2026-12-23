@@ -828,9 +828,6 @@ input::placeholder { color: var(--text-muted); opacity: 1; }
 .task-board-disciplines button[aria-pressed="true"] b { color: var(--mint); }
 .task-board-filters { display: grid; grid-template-columns: 1fr 200px minmax(205px,260px); gap: 10px; }
 .task-board-filters .input { min-width: 0; width: 100%; }
-.task-board-track-notes { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 10px; color: var(--text-muted); font-size: 12px; line-height: 1.5; }
-.task-board-track-notes span { max-width: 52ch; }
-.task-board-track-notes b { color: var(--text-2); font-weight: 600; }
 .task-board-count { color: var(--text-muted); font-size: 12.5px; }
 .task-board-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 14px; }
 .task-card {
@@ -879,6 +876,12 @@ input::placeholder { color: var(--text-muted); opacity: 1; }
 .task-card-source strong { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .task-card-source code { margin-left: auto; flex-shrink: 0; color: var(--text-muted); font-size: 10.5px; }
 .task-card-nodes { display: flex; gap: 5px; flex-wrap: wrap; max-height: 47px; overflow: hidden; margin-bottom: 16px; }
+.task-card-spec { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.task-card-spec span {
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding: 1px 7px; border-radius: 4px; background: var(--surface-elev);
+  color: var(--text-muted); font-family: var(--font-mono); font-size: 10.5px;
+}
 .task-node-chip {
   max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   padding: 1px 7px; border-radius: 4px;
@@ -909,6 +912,35 @@ input::placeholder { color: var(--text-muted); opacity: 1; }
 .task-detail-dl dd { color: var(--text-2); overflow-wrap: anywhere; }
 .task-detail-dl.compact { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .task-detail-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.task-spec-list {
+  display: grid; margin: 0; border: 1px solid var(--border);
+  border-radius: var(--radius-sm); overflow: hidden;
+}
+.task-spec-row { display: grid; grid-template-columns: 168px minmax(0, 1fr); border-bottom: 1px solid var(--border); }
+.task-spec-row:last-child { border-bottom: 0; }
+.task-spec-row dt {
+  padding: 11px 14px; background: var(--bg-2); border-right: 1px solid var(--border);
+  color: var(--text-muted); font-size: 12px; font-weight: 700;
+}
+.task-spec-row dd {
+  margin: 0; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 6px 16px;
+  align-items: center; color: var(--text-2); font-size: 12.5px; min-width: 0;
+}
+.task-spec-nodes { gap: 6px 8px; }
+.task-spec-chip {
+  display: inline-flex; gap: 4px; align-items: center; max-width: 100%;
+  padding: 2px 8px; border: 1px solid var(--border-strong); border-radius: 999px;
+  background: var(--surface-elev); color: var(--text-2); font-size: 11.5px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.task-spec-chip.secondary { border-style: dashed; color: var(--text-muted); }
+.task-spec-chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.task-spec-problem { font-size: 11.5px; color: var(--mint); white-space: nowrap; }
+.task-spec-kv { display: inline-flex; gap: 5px; align-items: baseline; }
+.task-spec-kv .k { font-size: 10px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-dim); }
+.task-spec-kv .v { font-family: var(--font-mono); font-size: 11.5px; color: var(--text); }
+.task-spec-empty { color: var(--text-muted); }
+.task-context .task-detail-summary { margin: 0; }
 .task-detail-nodes, .task-detail-reports { display: grid; gap: 8px; }
 .task-detail-node, .task-report-link {
   display: flex; justify-content: space-between; align-items: center; gap: 14px;
@@ -941,7 +973,8 @@ input::placeholder { color: var(--text-muted); opacity: 1; }
 .rights-note { font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
 .rights-note p + p { margin-top: 6px; }
 .rights-note a { text-decoration: underline; text-underline-offset: 3px; }
-.task-runtime summary { cursor: pointer; font-size: 16px; font-weight: 600; }
+.task-runtime > summary, .task-detail-rights > summary { cursor: pointer; font-size: 16px; font-weight: 600; }
+.task-detail-rights > .rights-note { margin-top: 12px; }
 .task-runtime summary span { font-size: 12.5px; margin-left: 14px; color: var(--text-muted); font-weight: 500; }
 .task-runtime p { margin: 12px 0 16px; }
 .task-runtime .task-detail-columns { border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 18px; }
@@ -995,12 +1028,6 @@ input::placeholder { color: var(--text-muted); opacity: 1; }
 .case-evidence h3 { font-size: 15px; margin-bottom: 10px; }
 .case-feedback { min-height: 3.5em; margin: 12px 0 0; color: var(--text-muted); }
 .expert-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.task-public-statuses { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-.task-public-status { border: 1px solid var(--border-strong); border-radius: 999px; padding: 5px 10px; color: var(--text-muted); font-size: 12px; }
-.task-public-status b { color: var(--text-2); margin-right: 6px; }
-.task-public-status.ready { border-color: rgba(52,211,153,.40); }
-.task-public-status.ready b { color: var(--emerald); }
-.task-public-status.missing b { color: var(--amber); }
 .task-detail-node > a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-width: 0; color: var(--text-2); }
 .task-detail-node > a + a { border-left: 1px solid var(--border-strong); padding-left: 12px; color: var(--mint); }
 .rights-canary { margin-top: 8px; }
@@ -1022,10 +1049,10 @@ input::placeholder { color: var(--text-muted); opacity: 1; }
   .task-board-filters .input { padding: 8px; }
   .task-board-filters input { font-size: 16px; }
   .task-board-disciplines { gap: 4px; }
-  .task-board-track-notes { flex-direction: column; gap: 4px; margin-top: 8px; }
-  .task-board-track-notes span { max-width: none; }
   .task-board-disciplines button { padding: 5px 7px; font-size: 12px; }
   .task-detail-columns, .task-detail-dl { grid-template-columns: minmax(0, 1fr); }
+  .task-spec-row { grid-template-columns: minmax(0, 1fr); }
+  .task-spec-row dt { border-right: 0; border-bottom: 1px solid var(--border); }
   .task-detail-section { padding: 16px; }
   .task-detail-node, .task-report-link { align-items: flex-start; flex-direction: column; gap: 4px; }
   .task-detail .task-card-discipline { flex-shrink: 1; }
