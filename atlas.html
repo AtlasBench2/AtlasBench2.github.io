@@ -812,18 +812,12 @@
       method: L('方法', 'Methods'), evaluation: L('评测专题', 'Evaluations'),
       candidate: L('候选', 'Candidates'), branch: L('子领域', 'Subfields')
     };
-    const kinds = {
-      scope: L('子目标检验', 'Subgoal test'), proxy: L('代理指标', 'Proxy'),
-      support: L('辅助环节', 'Supporting step'), method: L('方法', 'Method'),
-      evaluation: L('评测专题', 'Evaluation'), branch: L('仅到子领域', 'Subfield only')
-    };
     const roles = {
       '议程':'Agenda', '规划':'Plan', '具名问题':'Named problem', '学科议程':'Field agenda',
       '专项议程':'Program', '实证':'Study', '原书目':'Bibliography', '综述':'Review',
       '评测':'Evaluation', '规范':'Standard', '数据':'Data', '线索':'Lead',
       '综述与倡议':'Review or initiative', '榜单':'List'
     };
-    const taskLabel = task => `<span class="catalogue-tag">${esc(kinds[task.association])}</span>`;
     const entries = data.entries.filter(n => n.kind !== 'discipline').map(n => {
       const title = titleOf(n);
       const what = english ? n.criterion_en : n.criterion_zh || n.scope_zh;
@@ -884,9 +878,9 @@
       ${s.url ? `<a href="${esc(s.url)}" rel="noopener noreferrer" target="_blank">${esc(s.title)} ↗</a>` : `<b>${esc(s.title)}</b>`}
       ${!english && s.locator ? `<p>${esc(s.locator)}</p>` : ''}</div>`;
     const section = (title, body) => body ? `<section class="sec-card catalogue-section"><h3>${title}</h3>${body}</section>` : '';
-    const taskCounts = entry => {
-      const groups = group(tasksByEntry.get(entry.id) || [], 'association');
-      return [...groups].map(([type, tasks]) => `<span class="catalogue-tag">${kinds[type]} · ${tasks.length}</span>`).join(' ');
+    const linkedTaskCount = entry => {
+      const count = tasksByEntry.get(entry.id)?.length || 0;
+      return count ? `<p class="sec-p">${L(`关联任务 ${count} 道`, `Linked tasks: ${count}`)}</p>` : '';
     };
     const sourcesFor = entry => {
       const seen = new Set();
@@ -912,7 +906,7 @@
         section('评测边界', esc(entry.evaluation_scope_zh));
     };
     const evidence = entry => `<div class="catalogue-detail"><div class="catalogue-meta">${names[entry.kind]} · ${esc(byId.get(entry.trunk).title)}</div>
-      ${scope(entry)}${taskCounts(entry)}${sourcesFor(entry)}</div>`;
+      ${scope(entry)}${linkedTaskCount(entry)}${sourcesFor(entry)}</div>`;
     const jump = id => {
       const n = byId.get(id);
       if (!n) return '';
@@ -989,7 +983,7 @@
           content = sourcesFor(item);
         } else if (st.tab === 'tasks') {
           content = tasks.length ? `<div class="catalogue-action">${taskBoardLink(L('在任务库筛选','Filter in task catalog'),item.id)}</div>
-            <div>${taskCounts(item)}</div>${tasks.map(task => `<div>${taskLabel(task)}${taskCard(task,item.id)}</div>`).join('')}` :
+            ${tasks.map(task => taskCard(task,item.id)).join('')}` :
             `<p class="sec-p">${L('当前没有直接挂在此处的获准任务。','No approved tasks are assigned here.')}</p>`;
           content += section(L('相关评测平台及来源','Assessment platforms and sources'), benches.map(b =>
             `<button class="row-link" data-platform="${esc(b.id)}">${esc(b.name)} ↗</button>`).join(''));
@@ -1001,7 +995,6 @@
             content = `<p class="catalogue-lead">${esc(item.what)}</p>${scope(item)}`;
             content += section(L('相关入口','Related entries'), linked(item.id));
           }
-          if (tasks.length) content += `<div>${taskCounts(item)}</div>`;
           content += `<div class="catalogue-action">${problemLink(item)}
           ${tasks.length ? taskBoardLink(L(`查看 ${tasks.length} 条关联任务`,`Browse ${tasks.length} linked tasks`),item.id) : ''}</div>`;
           if (!tasks.length && item.kind === 'question') content += `<p class="sec-p">${L('暂无对应的获准任务。','No matching approved tasks.')}</p>`;
@@ -1102,7 +1095,7 @@
       };
     }
     const api = { tasks: data.tasks, entries, main, map, byId, resolve, covered, description, coverage,
-      taskLabel, countLabel, choose, switcher, evidence, inspect, search, chrome, mount, library: refList, names };
+      countLabel, choose, switcher, evidence, inspect, search, chrome, mount, library: refList, names };
     cache.set(lang, api);
     return api;
   };

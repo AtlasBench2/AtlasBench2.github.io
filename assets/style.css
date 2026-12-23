@@ -875,19 +875,12 @@ input::placeholder { color: var(--text-muted); opacity: 1; }
 .task-card-source span { color: var(--text-muted); flex-shrink: 0; }
 .task-card-source strong { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .task-card-source code { margin-left: auto; flex-shrink: 0; color: var(--text-muted); font-size: 10.5px; }
-.task-card-nodes { display: flex; gap: 5px; flex-wrap: wrap; max-height: 47px; overflow: hidden; margin-bottom: 16px; }
 .task-card-spec { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
 .task-card-spec span {
   max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   padding: 1px 7px; border-radius: 4px; background: var(--surface-elev);
   color: var(--text-muted); font-family: var(--font-mono); font-size: 10.5px;
 }
-.task-node-chip {
-  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  padding: 1px 7px; border-radius: 4px;
-  color: var(--text-2); background: var(--surface-elev); font-size: 11.5px;
-}
-.task-node-chip.secondary { color: var(--text-muted); border: 1px dashed var(--border); }
 .task-board-empty {
   grid-column: 1 / -1; padding: 42px 20px; text-align: center; color: var(--text-muted);
   background: var(--card); border: 1px dashed var(--border-strong); border-radius: var(--radius);
@@ -933,7 +926,6 @@ input::placeholder { color: var(--text-muted); opacity: 1; }
   background: var(--surface-elev); color: var(--text-2); font-size: 11.5px;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.task-spec-chip.secondary { border-style: dashed; color: var(--text-muted); }
 .task-spec-chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 .task-spec-problem { font-size: 11.5px; color: var(--mint); white-space: nowrap; }
 .task-spec-kv { display: inline-flex; gap: 5px; align-items: baseline; }

@@ -901,19 +901,6 @@
     return parts.join(' · ');
   }
 
-  function taskNodeChips(task, title, topicLabel) {
-    const fullNodeTitle = topicLabel && title === topicLabel ? topicLabel : '';
-    const primary = (task.node_ids || []).map(nodeId => {
-      const node = taskNode(nodeId);
-      const label = taskNodeLabel(nodeId);
-      if (label === title) return '';
-      if (fullNodeTitle && node && ((node.short || '').trim() === fullNodeTitle || (node.title || '').trim() === fullNodeTitle)) return '';
-      return `<span class="task-node-chip" title="${esc(label)}">${esc(label)}</span>`;
-    }).join('');
-    const secondary = (task.secondary_nodes || []).map(node => `<span class="task-node-chip secondary" title="${esc(node.reason || taskNodeLabel(node.node_id))}">${esc(taskNodeLabel(node.node_id))}</span>`).join('');
-    return (catalogue ? catalogue.view(currentLang()).taskLabel(task) : '') + primary + secondary;
-  }
-
   function taskCard(task) {
     const lang = currentLang();
     const topicLabel = taskTopicLabel(task);
@@ -932,7 +919,6 @@
       </div>
       <h2><a href="${esc(taskBoardHref(task.id))}" title="${esc(title)}">${esc(title)}</a></h2>
       ${summary ? `<p class="task-card-summary">${esc(summary)}</p>` : ''}
-      <div class="task-card-nodes" aria-label="${esc(T('taskBoardNodes'))}">${taskNodeChips(task, title, topicLabel)}</div>
       ${spec ? `<div class="task-card-spec"><span>${esc(spec)}</span></div>` : ''}
       <div class="task-card-footer">
         <div class="task-card-source"><strong>${esc(task.source_benchmark)}</strong><code class="mono" title="${esc(T('taskBoardRevision'))} · ${esc(task.revision_id)}">${esc(String(task.revision_id || '').slice(0, 8))}</code></div>
@@ -1077,15 +1063,12 @@
   }
 
   function detailNodes(task) {
-    const chip = (nodeId, secondary, reason) => `<a class="task-spec-chip${secondary ? ' secondary' : ''}" href="#atlas/${encodeURIComponent(nodeId)}"${reason ? ` title="${esc(reason)}"` : ''}>${esc(taskNodeLabel(nodeId))} <span aria-hidden="true">↗</span></a>`;
-    const primary = (task.node_ids || []).map(nodeId => chip(nodeId, false)).join('');
-    const secondary = (task.secondary_nodes || []).map(node => chip(node.node_id, true, node.reason || '')).join('');
-    const first = (task.node_ids || [])[0];
-    const problem = first ? `<a class="task-spec-problem" href="#problem/${encodeURIComponent(first)}">${esc(T('taskBoardProblemLink'))} →</a>` : '';
-    const label = catalogue ? catalogue.view(currentLang()).taskLabel(task) : '';
-    return (primary || secondary || label)
-      ? `${label}${primary}${secondary}${problem}`
-      : `<span class="task-spec-empty">${esc(T('taskBoardUndeclared'))}</span>`;
+    const nodeIds = [...new Set([...(task.node_ids || []), ...(task.secondary_nodes || []).map(node => node.node_id)])];
+    const chips = nodeIds.map(id => `<a class="task-spec-chip" href="#atlas/${encodeURIComponent(id)}">${esc(taskNodeLabel(id))} <span aria-hidden="true">↗</span></a>`).join('');
+    const first = nodeIds[0];
+    const hasQuestion = first && (!catalogue || catalogue.view(currentLang()).byId.get(first)?.kind === 'question');
+    const problem = hasQuestion ? `<a class="task-spec-problem" href="#problem/${encodeURIComponent(first)}">${esc(T('taskBoardProblemLink'))} →</a>` : '';
+    return chips ? chips + problem : `<span class="task-spec-empty">${esc(T('taskBoardUndeclared'))}</span>`;
   }
 
   function detailReports(task) {
