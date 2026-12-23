@@ -545,16 +545,25 @@
   }
 
   async function loadData() {
+    const isEn = currentLang() === 'en';
+    const subsUrl = isEn ? './data/submissions_en.json' : './data/submissions.json';
     if (catalogue) {
       const view = catalogue.view(currentLang());
       STATE.nodes = view.entries;
       STATE.searchNodes = [...catalogue.view('zh').entries, ...catalogue.view('en').entries];
       STATE.harborTasks = view.tasks;
       STATE.submissions = [];
+      if (!catalogue.preview) {
+        try {
+          const response = await fetch(subsUrl, { cache: 'no-cache' });
+          if (response.ok) STATE.submissions = (await response.json()).items || [];
+        } catch (_) {
+          const fallback = await loadFallbackScript();
+          STATE.submissions = (isEn ? fallback.submissions_en : fallback.submissions)?.items || [];
+        }
+      }
       return;
     }
-    const isEn = currentLang() === 'en';
-    const subsUrl = isEn ? './data/submissions_en.json' : './data/submissions.json';
     const tasksUrl = './data/harbor_tasks.json';
     if (window.location.protocol !== 'file:') {
       try {
@@ -1168,8 +1177,8 @@
   }
 
   function handleRoute() {
-    const raw = (window.location.hash || '').replace(/^#/, '') || (catalogue ? 'atlas' : '');
-    if (catalogue && (raw === 'submit' || raw.startsWith('submit/'))) {
+    const raw = (window.location.hash || '').replace(/^#/, '') || (catalogue?.preview ? 'atlas' : '');
+    if (catalogue?.preview && (raw === 'submit' || raw.startsWith('submit/'))) {
       navigate('#problems');
       return;
     }

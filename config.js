@@ -16,7 +16,7 @@ window.SCIMODEL_CONFIG = {
   },
   "submitApiUrl": "",
   "submissionEmail": "zhujunwen@pjlab.org.cn",
-  "atlasVersion": "v0.1",
-  "atlasDate": "2026-12-11"
+  "atlasVersion": "v2",
+  "atlasDate": "2026-12-22"
 };
 window.ATLASBENCH2_CONFIG = window.SCIMODEL_CONFIG;

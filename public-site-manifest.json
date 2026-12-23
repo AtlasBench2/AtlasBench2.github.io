@@ -4,8 +4,8 @@
   "generator": "astrolabe.publish",
   "site": {
     "name": "AtlasBench²",
-    "atlas_version": "v0.1",
-    "atlas_date": "2026-12-11",
+    "atlas_version": "v2",
+    "atlas_date": "2026-12-22",
     "giscus_enabled": true,
     "submit_api_configured": false
   },
@@ -17,8 +17,8 @@
     },
     {
       "path": "assets/app.js",
-      "bytes": 182843,
-      "sha256": "374d0a96fdc0ba731b0ab1d9da5574070417f83e90ae47f5fb45aceb45ac3b86"
+      "bytes": 183258,
+      "sha256": "797f1ad2a80f7df2616617441ff913af56a920416adf79281d0bfb0be56c4848"
     },
     {
       "path": "assets/i18n.js",
@@ -42,13 +42,13 @@
     },
     {
       "path": "atlas.html",
-      "bytes": 188167,
-      "sha256": "fa606bbf45f4aae204991a77e97b3f63a76f127cab7f94cafbd3d016ada94dad"
+      "bytes": 976114,
+      "sha256": "5e8c096caba4449d023fd2d2d25cf57324dbea1068313099e509de15e2591334"
     },
     {
       "path": "config.js",
-      "bytes": 733,
-      "sha256": "cc1f10a0fdf365b980249b5856f424327c70f7270098cbba25362b006e3890c3"
+      "bytes": 731,
+      "sha256": "e5184968fe923f9e8c54a167c8583a4413db8b2e526cfab091f50df3d0403bcb"
     },
     {
       "path": "data/atlas_base.json",
@@ -92,8 +92,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 3739,
-      "sha256": "fc57c1a1bd50767b504d3300ccbe9bfaa779ca20cf629408657b5f580b047523"
+      "bytes": 791677,
+      "sha256": "e73dc1e1ba25072fe2c5462c578e52aa228fd2c630fbe3f141e2f20682a2ddfb"
     },
     {
       "path": "schemas/audit_record.schema.json",
