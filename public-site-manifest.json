@@ -42,8 +42,8 @@
     },
     {
       "path": "atlas.html",
-      "bytes": 976114,
-      "sha256": "5e8c096caba4449d023fd2d2d25cf57324dbea1068313099e509de15e2591334"
+      "bytes": 1089879,
+      "sha256": "59d4856a1e117f1636cacc086ae81661a4ef75929a5d0bf24fabe570703a4ea4"
     },
     {
       "path": "config.js",
@@ -72,13 +72,13 @@
     },
     {
       "path": "data/fallback_bundle.js",
-      "bytes": 2096697,
-      "sha256": "2b742b098e0a05409379c2b048d3d77f3f887eb0ee650fe6668c1299d326f691"
+      "bytes": 2195837,
+      "sha256": "5969b96f7b028a8bf545448aa90d06ed9d640ef58277d8429ea7f31128bd031d"
     },
     {
       "path": "data/harbor_tasks.json",
-      "bytes": 589554,
-      "sha256": "760e85b4032c04d6a9ca7f0321e38696c3700aa65db36cf346994942f5aba501"
+      "bytes": 688694,
+      "sha256": "0e26a060ada2c1e012235ad772c7d04f55aa1a45fd76adbbc8603464cbcc3589"
     },
     {
       "path": "data/submissions.json",
@@ -92,8 +92,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 791677,
-      "sha256": "e73dc1e1ba25072fe2c5462c578e52aa228fd2c630fbe3f141e2f20682a2ddfb"
+      "bytes": 890964,
+      "sha256": "a762f97d5b3e2483892ce31ded4f98bd20129d8c3f1673b5e949f10835c8c846"
     },
     {
       "path": "schemas/audit_record.schema.json",
