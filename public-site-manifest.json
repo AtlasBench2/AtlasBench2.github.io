@@ -17,13 +17,13 @@
     },
     {
       "path": "assets/app.js",
-      "bytes": 182016,
-      "sha256": "9250b9061b0fa9c87edf5d49d9d0ef9fef3262e8539edaa3df8c1dda231f7500"
+      "bytes": 192081,
+      "sha256": "cb21952125f80a2adc7c57c7a39cb004150d63ced0c7c8fe57f588ac28b60d31"
     },
     {
       "path": "assets/i18n.js",
-      "bytes": 76358,
-      "sha256": "ea774382b16efafe0fc044043c85f54999165ea48049502dd10dc1dd0ff93d93"
+      "bytes": 83147,
+      "sha256": "5e75427d9c352392e71247cbe7b5195ead7e2c34905fe6688549e1f11aa9f685"
     },
     {
       "path": "assets/reports.js",
@@ -32,8 +32,8 @@
     },
     {
       "path": "assets/style.css",
-      "bytes": 62152,
-      "sha256": "b37135442547e0adbfad0288ced8022f81c18944f17411a7a8064af9187f2ffa"
+      "bytes": 64202,
+      "sha256": "04386b8f53297908b27c4d754e0d95784d8f3ddb47a17ffb52ca5c85a3e06650"
     },
     {
       "path": "assets/task_catalog.js",

@@ -44,11 +44,17 @@
       node_id: '',
       direction: '',
       customDirection: '',
-      title: '',
-      description: '',
       sourceUrl: '',
       why: '',
+      title: '',
+      summary: '',
+      capabilities: '',
+      instructionTask: '',
+      instructionInput: '',
+      instructionOutput: '',
+      instructionConstraints: '',
       dataNotes: '',
+      environmentNotes: '',
       evaluationNotes: '',
       materialUrl: '',
       authorization: false
@@ -84,7 +90,15 @@
     return base;
   }
 
-  function saveDraft(mode = STATE.contributionMode) {
+  function submissionPath() {
+    return STATE.contributionMode === 'package' ? STATE.packageMode : 'recommend';
+  }
+
+  function touchSubmission() {
+    STATE.documentVersion += 1;
+  }
+
+  function saveDraft(mode = submissionPath()) {
     try {
       const draft = { ...STATE.form, authorization: false };
       const id = draft.node_id || UNASSIGNED_DRAFT_ID;
@@ -118,9 +132,12 @@
     hideDemo: false,
     searchQ: '',
     contributionMode: 'recommend',
+    packageMode: 'organize',
+    documentVersion: 0,
     materialSets: {
       recommend: { items: [], error: '', zip: null, zipVersion: -1, version: 0 },
-      package: { items: [], error: '', zip: null, zipVersion: -1, version: 0 }
+      organize: { items: [], error: '', zip: null, zipVersion: -1, version: 0 },
+      existing: { items: [], error: '', zip: null, zipVersion: -1, version: 0 }
     },
     submissionPreview: null,
     form: loadDraft('recommend', null, true)
@@ -696,10 +713,11 @@
     if (!node) return;
     saveDraft();
     if (node.id !== STATE.form.node_id) {
-      STATE.form = loadDraft(STATE.contributionMode, node);
+      STATE.form = loadDraft(submissionPath(), node);
       clearMaterials();
     }
     STATE.form.direction = nodeName(node);
+    touchSubmission();
     STATE.submissionPreview = null;
     saveDraft();
   }
@@ -707,8 +725,9 @@
   function switchDraft(nodeId) {
     saveDraft();
     const node = STATE.nodes.find(item => item.id === nodeId);
-    STATE.form = node ? loadDraft(STATE.contributionMode, node) : loadDraft(STATE.contributionMode);
+    STATE.form = node ? loadDraft(submissionPath(), node) : loadDraft(submissionPath());
     clearMaterials();
+    touchSubmission();
     STATE.submissionPreview = null;
     history.replaceState(null, '', node ? '#submit/' + encodeURIComponent(node.id) : '#submit');
     renderSubmitWizard();
@@ -795,6 +814,7 @@
 
   async function applyLang(lang, notifyAtlas = true) {
     const next = I18N.setLang(lang);
+    touchSubmission();
     const savedQuery = TASK_DISCUSSION_RUNTIME.location?.params;
     if (savedQuery?.has('lang')) savedQuery.set('lang', next);
     if (window.location.search) {
@@ -3371,11 +3391,13 @@
   }
 
   function activeMaterialSet() {
-    return STATE.materialSets[STATE.contributionMode];
+    return STATE.materialSets[submissionPath()];
   }
 
-  function materialAttachment(mode = STATE.contributionMode) {
+  function materialAttachment(mode = submissionPath()) {
     const items = STATE.materialSets[mode].items;
+    if (mode === 'recommend') return null;
+    if (mode === 'organize') return { kind: 'zip', name: MATERIAL_ZIP_NAME, count: items.length + 2 };
     if (!items.length) return null;
     if (items.length === 1 && !items[0].path.includes('/')) {
       return { kind: 'original', name: items[0].name, path: items[0].path };
@@ -3391,7 +3413,8 @@
     set.zip = null;
     set.zipVersion = -1;
     set.version += 1;
-    if (STATE.contributionMode === 'package') {
+    touchSubmission();
+    if (submissionPath() !== 'recommend') {
       STATE.form.authorization = false;
       const authorization = $('authorization');
       if (authorization) authorization.checked = false;
@@ -3401,6 +3424,7 @@
   function selectMaterials(fileList) {
     clearMaterials();
     const set = activeMaterialSet();
+    const mode = submissionPath();
     if (fileList && fileList.length > MATERIAL_MAX_FILES) {
       set.error = T('materialTooMany', MATERIAL_MAX_FILES);
       return;
@@ -3408,14 +3432,20 @@
     const files = Array.from(fileList || []);
     const issues = [];
     const seen = new Set();
+    const generatedNames = new Set(['readme.md', 'instruction.md']);
     let total = 0;
     const selected = files.map(file => {
       const path = String(file.webkitRelativePath || file.name || '').replace(/\\/g, '/');
       const segments = path.split('/');
       const unsafe = !path || segments.some(segment => !segment || segment === '.' || segment === '..' || /[\u0000-\u001f]/.test(segment));
-      const hidden = segments.some(segment => segment.startsWith('.'));
-      const sensitive = /(^|[\/_.-])(secret|credentials?|password|tokens?|private|id_rsa)([\/_.-]|$)|\.(pem|key)$/i.test(path);
+      const hidden = segments.some(segment => segment.startsWith('.') && segment !== '.gitignore');
+      const sensitive = /(^|[\/_.-])(secret|credentials?|password|tokens?|private|id_rsa|answers?|solutions?|ground[_-]?truth)([\/_.-]|$)|\.(pem|key)$/i.test(path);
+      const existingZip = mode === 'organize' && /\.zip$/i.test(file.name || path);
+      const generatedConflict = mode === 'organize' && segments.length <= 2 &&
+        generatedNames.has(segments[segments.length - 1].toLocaleLowerCase('en-US'));
       if (unsafe || hidden || sensitive) issues.push(path || file.name || '?');
+      if (existingZip) set.error = T('materialExistingZip');
+      else if (generatedConflict && !set.error) set.error = T('materialDocumentConflict');
       const key = path.toLocaleLowerCase('en-US');
       if (seen.has(key)) issues.push(path + ' (duplicate)');
       seen.add(key);
@@ -3423,9 +3453,10 @@
       return { file, name: file.name, path, size: file.size };
     });
     if (total > MATERIAL_MAX_BYTES) {
-      set.error = T('materialTooLarge', '64 MB');
+      if (!set.error) set.error = T('materialTooLarge', '64 MB');
       return;
     }
+    if (set.error) return;
     if (issues.length) {
       set.error = T('materialRejected', issues.slice(0, 8).join(', ') + (issues.length > 8 ? '…' : ''));
       return;
@@ -3441,14 +3472,14 @@
 
   function materialSummaryHtml() {
     const set = activeMaterialSet();
-    if (set.error) return `<div class="form-error" role="alert">${esc(set.error)}</div>`;
+    if (set.error) return `<div class="form-error" role="alert">${esc(set.error)}</div>
+      <button type="button" class="btn" id="btnClearMaterials">${esc(T('clearMaterials'))}</button>`;
     if (!set.items.length) return `<p class="material-empty">${esc(T('materialNone'))}</p>`;
     const total = set.items.reduce((sum, item) => sum + item.size, 0);
     const shown = set.items.slice(0, 8).map(item => `<li><code>${esc(item.path)}</code><span>${esc(formatBytes(item.size))}</span></li>`).join('');
     const more = set.items.length > 8 ? `<li>${esc(T('materialMore', set.items.length - 8))}</li>` : '';
-    const action = materialAttachment().kind === 'zip'
-      ? `<button type="button" class="btn" id="btnZipMaterials">${esc(T('downloadZip'))}</button>`
-      : `<p class="material-note">${esc(T('singleFileHint'))}</p>`;
+    const action = materialAttachment().kind === 'original'
+      ? `<p class="material-note">${esc(T('singleFileHint'))}</p>` : '';
     return `<div class="material-summary"><p>${esc(T('materialSelected', set.items.length, formatBytes(total)))}</p>
       <ul class="material-list">${shown}${more}</ul>${action}
       <button type="button" class="btn" id="btnClearMaterials">${esc(T('clearMaterials'))}</button></div>`;
@@ -3456,21 +3487,25 @@
 
   async function downloadMaterials() {
     showMaterialError('');
-    const mode = STATE.contributionMode;
+    const mode = submissionPath();
     const set = STATE.materialSets[mode];
     const version = set.version;
+    const documentVersion = STATE.documentVersion;
     const items = set.items.slice();
     const attachment = materialAttachment(mode);
+    if (set.error) throw new Error(set.error);
     if (!attachment) return;
+    const documents = mode === 'organize' ? generatedDocuments() : null;
+    const snapshotMatches = () => set.version === version && STATE.documentVersion === documentVersion &&
+      submissionPath() === mode && (!documents || JSON.stringify(generatedDocuments()) === JSON.stringify(documents));
+    if (!snapshotMatches()) throw new Error(T('materialChanged'));
     if (attachment.kind === 'original') {
       downloadBlob(items[0].file, items[0].name);
       return;
     }
-    let zip = set.zipVersion === version ? set.zip : null;
-    if (!zip) zip = await buildMaterialZip(items);
-    if (set.version !== version || STATE.contributionMode !== mode) throw new Error(T('materialChanged'));
-    set.zip = zip;
-    set.zipVersion = version;
+    const entries = mode === 'organize' ? generatedDocumentFiles(documents).concat(items) : items;
+    const zip = await buildMaterialZip(entries);
+    if (!snapshotMatches() || set.error) throw new Error(T('materialChanged'));
     downloadBlob(zip, MATERIAL_ZIP_NAME);
   }
 
@@ -3493,20 +3528,34 @@
     </div>`;
   }
 
+  function packageModeSwitchHtml() {
+    return `<div class="package-modes" role="group" aria-label="${esc(T('packageModes'))}">
+      ${['organize', 'existing'].map(mode => `<button type="button" class="btn" data-package-mode="${mode}" aria-pressed="${STATE.packageMode === mode}">${esc(T(mode + 'Mode'))}</button>`).join('')}
+    </div>`;
+  }
+
+  function switchSubmissionPath(nextPath) {
+    const nextMode = nextPath === 'recommend' ? 'recommend' : 'package';
+    const nextPackageMode = nextMode === 'package' && nextPath !== 'package' ? nextPath : STATE.packageMode;
+    if (nextMode === STATE.contributionMode && nextPackageMode === STATE.packageMode) return;
+    saveDraft();
+    const node = STATE.nodes.find(item => item.id === STATE.form.node_id);
+    STATE.contributionMode = nextMode;
+    STATE.packageMode = nextPackageMode;
+    STATE.form = loadDraft(submissionPath(), node);
+    if (activeMaterialSet().nodeId !== STATE.form.node_id) clearMaterials();
+    touchSubmission();
+    STATE.submissionPreview = null;
+    history.replaceState(null, '', node ? '#submit/' + encodeURIComponent(node.id) : '#submit');
+    renderSubmitWizard();
+  }
+
   function bindContributionModes() {
     document.querySelectorAll('[data-mode]').forEach(btn => {
-      btn.onclick = () => {
-        const nextMode = btn.dataset.mode;
-        if (nextMode === STATE.contributionMode) return;
-        saveDraft();
-        const node = STATE.nodes.find(item => item.id === STATE.form.node_id);
-        STATE.contributionMode = nextMode;
-        STATE.form = loadDraft(nextMode, node);
-        if (activeMaterialSet().nodeId !== STATE.form.node_id) clearMaterials();
-        STATE.submissionPreview = null;
-        history.replaceState(null, '', node ? '#submit/' + encodeURIComponent(node.id) : '#submit');
-        renderSubmitWizard();
-      };
+      btn.onclick = () => switchSubmissionPath(btn.dataset.mode);
+    });
+    document.querySelectorAll('[data-package-mode]').forEach(btn => {
+      btn.onclick = () => switchSubmissionPath(btn.dataset.packageMode);
     });
   }
 
@@ -3533,7 +3582,7 @@
 
   function clearCurrentDraft() {
     if (!window.confirm(T('confirmClearDraft'))) return;
-    const mode = STATE.contributionMode;
+    const mode = submissionPath();
     const id = STATE.form.node_id || UNASSIGNED_DRAFT_ID;
     const node = STATE.nodes.find(item => item.id === STATE.form.node_id);
     try {
@@ -3542,6 +3591,7 @@
     } catch (_) {}
     STATE.form = loadDraft(mode, node);
     clearMaterials();
+    touchSubmission();
     STATE.submissionPreview = null;
     renderSubmitWizard();
   }
@@ -3554,8 +3604,140 @@
       f.direction = event.target.value;
       f.customDirection = f.direction;
       saveDraft();
+      touchSubmission();
+      refreshDocumentPreview();
     };
     $('btnClearDraft').onclick = clearCurrentDraft;
+  }
+
+  function markdownSection(title, value) {
+    const text = String(value || '').trim();
+    return text ? `## ${title}\n\n${text}\n` : '';
+  }
+
+  function generatedDocuments() {
+    const f = STATE.form;
+    const materials = STATE.materialSets.organize.items.map(item => '- `' + item.path + '`').join('\n');
+    const readme = [`# ${f.title.trim() || T('docUntitled')}\n`,
+      markdownSection(T('docDirection'), f.direction.trim()),
+      markdownSection(T('docOverview'), f.summary.trim()),
+      markdownSection(T('docCapabilities'), f.capabilities.trim()),
+      markdownSection(T('docDataLicense'), f.dataNotes.trim()),
+      markdownSection(T('docEnvironment'), f.environmentNotes.trim()),
+      markdownSection(T('docEvaluation'), f.evaluationNotes.trim()),
+      markdownSection(T('docLinks'), f.materialUrl.trim()),
+      markdownSection(T('docFiles'), materials)
+    ].filter(Boolean).join('\n').trim() + '\n';
+    const instruction = [`# ${f.title.trim() || T('docUntitled')}\n`,
+      markdownSection(T('docTask'), f.instructionTask.trim()),
+      markdownSection(T('docInput'), f.instructionInput.trim()),
+      markdownSection(T('docOutput'), f.instructionOutput.trim()),
+      markdownSection(T('docConstraints'), f.instructionConstraints.trim())
+    ].filter(Boolean).join('\n').trim() + '\n';
+    return { readme, instruction };
+  }
+
+  function generatedDocumentFiles(documents = generatedDocuments()) {
+    return [['README.md', documents.readme], ['instruction.md', documents.instruction]].map(([path, text]) => {
+      const bytes = new TextEncoder().encode(text);
+      return {
+        name: path,
+        path,
+        size: bytes.length,
+        file: {
+          name: path,
+          size: bytes.length,
+          lastModified: Date.now(),
+          arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength)
+        }
+      };
+    });
+  }
+
+  function harborGuideHtml() {
+    return `<details class="harbor-guide">
+      <summary>${esc(T('harborGuideTitle'))}</summary>
+      <div><p>${esc(T('harborGuideIntro'))}</p>
+        <ul><li>${esc(T('harborGuideReadme'))}</li><li>${esc(T('harborGuideInstruction'))}</li>
+          <li>${esc(T('harborGuideTaskToml'))}</li><li>${esc(T('harborGuideEnvironment'))}</li>
+          <li>${esc(T('harborGuideVerifier'))}</li></ul>
+        <p>${esc(T('harborGuideCaution'))}</p>
+        <a href="https://docs.harborframework.com/tasks/overview" target="_blank" rel="noopener noreferrer">${esc(T('harborGuideLink'))} ↗</a>
+      </div></details>`;
+  }
+
+  function materialFieldsHtml() {
+    const f = STATE.form;
+    return `<div class="field"><label for="materialUrl">${esc(T('lblMaterialUrl'))}</label>
+      <input class="input" type="url" id="materialUrl" maxlength="2000" placeholder="https://..." value="${esc(f.materialUrl)}">
+      <small>${esc(T('materialUrlHint'))}</small></div>
+      <div class="material-picker">
+        <input class="visually-hidden" type="file" id="materialFiles" multiple>
+        <input class="visually-hidden" type="file" id="materialFolder" webkitdirectory directory multiple>
+        <button type="button" class="btn" id="btnChooseFiles">${esc(T('chooseFiles'))}</button>
+        <button type="button" class="btn" id="btnChooseFolder">${esc(T('chooseFolder'))}</button>
+      </div>
+      <div id="materialSummary" aria-live="polite">${materialSummaryHtml()}</div>
+      <div id="materialDownloadError" class="form-error" role="alert"></div>
+      <p class="material-note">${esc(T('materialSafety'))}</p>
+      <label class="check-confirm"><input type="checkbox" id="authorization" ${f.authorization ? 'checked' : ''}>
+        <span>${esc(T('authorizationText'))} <span class="req">*</span></span></label>`;
+  }
+
+  function bindMaterialFields() {
+    const f = STATE.form;
+    $('materialUrl').oninput = event => {
+      f.materialUrl = event.target.value;
+      f.authorization = false;
+      $('authorization').checked = false;
+      saveDraft();
+      touchSubmission();
+      refreshDocumentPreview();
+    };
+    $('authorization').onchange = event => { f.authorization = event.target.checked; };
+    $('btnChooseFiles').onclick = () => $('materialFiles').click();
+    $('btnChooseFolder').onclick = () => $('materialFolder').click();
+    for (const id of ['materialFiles', 'materialFolder']) {
+      $(id).onchange = event => {
+        selectMaterials(event.target.files);
+        event.target.value = '';
+        showMaterialError('');
+        $('materialSummary').innerHTML = materialSummaryHtml();
+        bindMaterialActions();
+        refreshDocumentPreview();
+      };
+    }
+    bindMaterialActions();
+  }
+
+  function refreshDocumentPreview() {
+    const documents = generatedDocuments();
+    const readme = $('readmePreview');
+    const instruction = $('instructionPreview');
+    if (readme) readme.textContent = documents.readme;
+    if (instruction) instruction.textContent = documents.instruction;
+  }
+
+  function documentPreviewHtml() {
+    const documents = generatedDocuments();
+    return `<details class="document-preview">
+      <summary>${esc(T('documentPreviewTitle'))}</summary>
+      <div class="document-preview-grid">
+        <section><h3>README.md</h3><pre id="readmePreview">${esc(documents.readme)}</pre></section>
+        <section><h3>instruction.md</h3><pre id="instructionPreview">${esc(documents.instruction)}</pre></section>
+      </div></details>`;
+  }
+
+  function bindTextFields(fields) {
+    const f = STATE.form;
+    for (const [id, key] of fields) {
+      $(id).oninput = event => {
+        f[key] = event.target.value;
+        saveDraft();
+        touchSubmission();
+        refreshDocumentPreview();
+      };
+    }
   }
 
   function renderRecommendation() {
@@ -3579,8 +3761,8 @@
       </form></div>`;
     bindContributionModes();
     bindDraftControls();
-    $('sourceUrl').oninput = event => { f.sourceUrl = event.target.value; saveDraft(); };
-    $('why').oninput = event => { f.why = event.target.value; saveDraft(); };
+    $('sourceUrl').oninput = event => { f.sourceUrl = event.target.value; saveDraft(); touchSubmission(); };
+    $('why').oninput = event => { f.why = event.target.value; saveDraft(); touchSubmission(); };
     $('recommendForm').onsubmit = event => {
       event.preventDefault();
       const error = validateSubmission('recommend');
@@ -3589,93 +3771,106 @@
     };
   }
 
-  function renderPackage() {
+  function renderOrganize() {
     const f = STATE.form;
     $('viewMain').innerHTML = `<div class="container">${contributionHeading()}
-      <form id="packageForm" class="form-card" novalidate>
-        <div class="package-intro"><h2>${esc(T('packageMode'))}</h2><p>${esc(T('packageIncompleteNote'))}</p></div>
+      <form id="organizeForm" class="form-card" novalidate>
+        <div class="package-intro">${packageModeSwitchHtml()}<h2>${esc(T('organizeMode'))}</h2><p>${esc(T('organizeIntro'))}</p></div>
         <details class="submission-module" open>
-          <summary><span>01</span>${esc(T('moduleScience'))}</summary>
+          <summary><span>01</span>${esc(T('moduleIntroduction'))}</summary>
           <div class="module-body">${draftControls()}
-            <div class="field"><label for="packageTitle">${esc(T('lblTaskTitle'))} <span class="req">*</span></label>
-              <input class="input" id="packageTitle" maxlength="200" value="${esc(f.title)}" required></div>
-            <div class="field"><label for="packageDescription">${esc(T('lblDescription'))} <span class="req">*</span></label>
-              <textarea class="textarea" id="packageDescription" maxlength="6000" required>${esc(f.description)}</textarea></div>
+            <div class="field"><label for="taskTitle">${esc(T('lblTaskTitle'))} <span class="req">*</span></label>
+              <input class="input" id="taskTitle" maxlength="200" value="${esc(f.title)}" required></div>
+            <div class="field"><label for="taskSummary">${esc(T('lblSummary'))} <span class="req">*</span></label>
+              <textarea class="textarea" id="taskSummary" maxlength="3000" placeholder="${esc(T('phSummary'))}" required>${esc(f.summary)}</textarea></div>
+            <div class="field"><label for="capabilities">${esc(T('lblCapabilities'))} <em>${esc(T('optionalLabel'))}</em></label>
+              <input class="input" id="capabilities" maxlength="1000" value="${esc(f.capabilities)}"></div>
           </div>
-        </details>
-        <details class="submission-module">
-          <summary><span>02</span>${esc(T('moduleData'))}<em>${esc(T('optionalLabel'))}</em></summary>
-          <div class="module-body"><div class="field"><label for="dataNotes">${esc(T('lblDataNotes'))}</label>
-            <textarea class="textarea" id="dataNotes" maxlength="4000" placeholder="${esc(T('phDataNotes'))}">${esc(f.dataNotes)}</textarea></div></div>
-        </details>
-        <details class="submission-module">
-          <summary><span>03</span>${esc(T('moduleEvaluation'))}<em>${esc(T('optionalLabel'))}</em></summary>
-          <div class="module-body"><div class="field"><label for="evaluationNotes">${esc(T('lblEvaluationNotes'))}</label>
-            <textarea class="textarea" id="evaluationNotes" maxlength="4000" placeholder="${esc(T('phEvaluationNotes'))}">${esc(f.evaluationNotes)}</textarea></div></div>
         </details>
         <details class="submission-module" open>
-          <summary><span>04</span>${esc(T('moduleMaterials'))}<em>${esc(T('moduleMaterialsHint'))}</em></summary>
+          <summary><span>02</span>${esc(T('moduleInstruction'))}</summary>
           <div class="module-body">
-            <div class="field"><label for="materialUrl">${esc(T('lblMaterialUrl'))}</label>
-              <input class="input" type="url" id="materialUrl" maxlength="2000" placeholder="https://..." value="${esc(f.materialUrl)}">
-              <small>${esc(T('materialUrlHint'))}</small></div>
-            <div class="material-picker">
-              <input class="visually-hidden" type="file" id="materialFiles" multiple>
-              <input class="visually-hidden" type="file" id="materialFolder" webkitdirectory directory multiple>
-              <button type="button" class="btn" id="btnChooseFiles">${esc(T('chooseFiles'))}</button>
-              <button type="button" class="btn" id="btnChooseFolder">${esc(T('chooseFolder'))}</button>
-            </div>
-            <div id="materialSummary" aria-live="polite">${materialSummaryHtml()}</div>
-            <div id="materialDownloadError" class="form-error" role="alert"></div>
-            <p class="material-note">${esc(T('materialSafety'))}</p>
-            <label class="check-confirm"><input type="checkbox" id="authorization" ${f.authorization ? 'checked' : ''}>
-              <span>${esc(T('authorizationText'))} <span class="req">*</span></span></label>
+            <div class="field"><label for="instructionTask">${esc(T('lblInstructionTask'))} <span class="req">*</span></label>
+              <textarea class="textarea" id="instructionTask" maxlength="6000" placeholder="${esc(T('phInstructionTask'))}" required>${esc(f.instructionTask)}</textarea></div>
+            <div class="field"><label for="instructionInput">${esc(T('lblInstructionInput'))}</label>
+              <textarea class="textarea compact" id="instructionInput" maxlength="3000" placeholder="${esc(T('phInstructionInput'))}">${esc(f.instructionInput)}</textarea></div>
+            <div class="field"><label for="instructionOutput">${esc(T('lblInstructionOutput'))} <span class="req">*</span></label>
+              <textarea class="textarea compact" id="instructionOutput" maxlength="3000" placeholder="${esc(T('phInstructionOutput'))}" required>${esc(f.instructionOutput)}</textarea></div>
+            <div class="field"><label for="instructionConstraints">${esc(T('lblInstructionConstraints'))}</label>
+              <textarea class="textarea compact" id="instructionConstraints" maxlength="3000" placeholder="${esc(T('phInstructionConstraints'))}">${esc(f.instructionConstraints)}</textarea></div>
           </div>
         </details>
+        <details class="submission-module">
+          <summary><span>03</span>${esc(T('moduleDataEnvironment'))}<em>${esc(T('optionalLabel'))}</em></summary>
+          <div class="module-body"><div class="field"><label for="dataNotes">${esc(T('lblDataNotes'))}</label>
+            <textarea class="textarea compact" id="dataNotes" maxlength="4000" placeholder="${esc(T('phDataNotes'))}">${esc(f.dataNotes)}</textarea></div>
+            <div class="field"><label for="environmentNotes">${esc(T('lblEnvironmentNotes'))}</label>
+              <textarea class="textarea compact" id="environmentNotes" maxlength="4000" placeholder="${esc(T('phEnvironmentNotes'))}">${esc(f.environmentNotes)}</textarea></div></div>
+        </details>
+        <details class="submission-module" open>
+          <summary><span>04</span>${esc(T('moduleEvaluationDelivery'))}</summary>
+          <div class="module-body"><div class="field"><label for="evaluationNotes">${esc(T('lblEvaluationNotes'))}</label>
+            <textarea class="textarea compact" id="evaluationNotes" maxlength="4000" placeholder="${esc(T('phEvaluationNotes'))}">${esc(f.evaluationNotes)}</textarea></div>
+            ${materialFieldsHtml()}</div>
+        </details>
+        ${documentPreviewHtml()}
+        ${harborGuideHtml()}
         <div id="submissionError" class="form-error" role="alert"></div>
         <div class="submission-actions"><button type="submit" class="btn primary">${esc(T('generateEmail'))}</button>${clearDraftButton()}</div>
       </form></div>`;
     bindContributionModes();
     bindDraftControls();
-    for (const [id, key] of [['packageTitle', 'title'], ['packageDescription', 'description'], ['dataNotes', 'dataNotes'], ['evaluationNotes', 'evaluationNotes'], ['materialUrl', 'materialUrl']]) {
-      $(id).oninput = event => {
-        f[key] = event.target.value;
-        if (key === 'materialUrl') {
-          f.authorization = false;
-          $('authorization').checked = false;
-        }
-        saveDraft();
-      };
-    }
-    $('authorization').onchange = event => { f.authorization = event.target.checked; };
-    $('btnChooseFiles').onclick = () => $('materialFiles').click();
-    $('btnChooseFolder').onclick = () => $('materialFolder').click();
-    for (const id of ['materialFiles', 'materialFolder']) {
-      $(id).onchange = event => {
-        selectMaterials(event.target.files);
-        event.target.value = '';
-        showMaterialError('');
-        $('materialSummary').innerHTML = materialSummaryHtml();
-        bindMaterialActions();
-      };
-    }
-    bindMaterialActions();
-    $('packageForm').onsubmit = event => {
+    bindTextFields([
+      ['taskTitle', 'title'], ['taskSummary', 'summary'], ['capabilities', 'capabilities'],
+      ['instructionTask', 'instructionTask'], ['instructionInput', 'instructionInput'], ['instructionOutput', 'instructionOutput'],
+      ['instructionConstraints', 'instructionConstraints'], ['dataNotes', 'dataNotes'], ['environmentNotes', 'environmentNotes'],
+      ['evaluationNotes', 'evaluationNotes']
+    ]);
+    bindMaterialFields();
+    $('organizeForm').onsubmit = event => {
       event.preventDefault();
-      const error = validateSubmission('package');
+      const error = validateSubmission('organize');
       if (error) { $('submissionError').textContent = error; return; }
-      showSubmissionPreview('package');
+      showSubmissionPreview('organize');
+    };
+  }
+
+  function renderExisting() {
+    const f = STATE.form;
+    $('viewMain').innerHTML = `<div class="container">${contributionHeading()}
+      <form id="existingForm" class="form-card" novalidate>
+        <div class="package-intro">${packageModeSwitchHtml()}<h2>${esc(T('existingMode'))}</h2><p>${esc(T('existingIntro'))}</p></div>
+        <section class="existing-fields">${draftControls()}
+          <div class="field"><label for="taskTitle">${esc(T('lblTaskTitle'))} <span class="req">*</span></label>
+            <input class="input" id="taskTitle" maxlength="200" value="${esc(f.title)}" required></div>
+          ${materialFieldsHtml()}
+        </section>
+        <p class="material-note">${esc(T('existingNoValidationNote'))}</p>
+        ${harborGuideHtml()}
+        <div id="submissionError" class="form-error" role="alert"></div>
+        <div class="submission-actions"><button type="submit" class="btn primary">${esc(T('generateEmail'))}</button>${clearDraftButton()}</div>
+      </form></div>`;
+    bindContributionModes();
+    bindDraftControls();
+    bindTextFields([['taskTitle', 'title']]);
+    bindMaterialFields();
+    $('existingForm').onsubmit = event => {
+      event.preventDefault();
+      const error = validateSubmission('existing');
+      if (error) { $('submissionError').textContent = error; return; }
+      showSubmissionPreview('existing');
     };
   }
 
   function bindMaterialActions() {
-    const zip = $('btnZipMaterials');
-    if (zip) zip.onclick = () => downloadMaterials().catch(error => showMaterialError(error.message === T('materialChanged') ? T('materialChanged') : T('zipFailed')));
     const clear = $('btnClearMaterials');
     if (clear) clear.onclick = () => {
       clearMaterials();
       showMaterialError('');
       $('materialSummary').innerHTML = materialSummaryHtml();
+      const submissionError = $('submissionError');
+      if (submissionError) submissionError.textContent = '';
+      refreshDocumentPreview();
       bindMaterialActions();
     };
   }
@@ -3688,10 +3883,16 @@
       if (!f.why.trim()) return T('errWhy');
       return '';
     }
+    const set = STATE.materialSets[mode];
+    if (set.error) return set.error;
     if (!f.title.trim()) return T('errTitle');
-    if (!f.description.trim()) return T('errDescription');
+    if (mode === 'organize') {
+      if (!f.summary.trim()) return T('errSummary');
+      if (!f.instructionTask.trim()) return T('errInstructionTask');
+      if (!f.instructionOutput.trim()) return T('errInstructionOutput');
+    }
     if (f.materialUrl.trim() && !isHttpUrl(f.materialUrl)) return T('errMaterialUrl');
-    if (!f.materialUrl.trim() && !STATE.materialSets.package.items.length) return T('errMaterials');
+    if (mode === 'existing' && !f.materialUrl.trim() && !STATE.materialSets.existing.items.length) return T('errMaterials');
     if (!f.authorization) return T('errAuthorization');
     return '';
   }
@@ -3699,15 +3900,16 @@
   function submissionText(mode) {
     const f = STATE.form;
     const node = STATE.nodes.find(item => item.id === f.node_id);
-    const attachment = mode === 'package' ? materialAttachment('package') : null;
+    const attachment = materialAttachment(mode);
     const lines = [];
     if (mode === 'recommend') {
-      lines.push(T('mailKindRecommend'), T('lblDirection') + ': ' + f.direction.trim(), T('lblSourceUrl') + ': ' + f.sourceUrl.trim(), '', T('why') + ':', f.why.trim());
+      lines.push(T('mailKindRecommend'), T('lblDirection') + ': ' + f.direction.trim(),
+        T('lblSourceUrl') + ': ' + f.sourceUrl.trim(), '', T('why') + ':', f.why.trim());
     } else {
-      lines.push(T('mailKindPackage'), T('lblDirection') + ': ' + f.direction.trim(), T('lblTaskTitle') + ': ' + f.title.trim(), '', T('lblDescription') + ':', f.description.trim());
-      if (f.dataNotes.trim()) lines.push('', T('moduleData') + ':', f.dataNotes.trim());
-      if (f.evaluationNotes.trim()) lines.push('', T('moduleEvaluation') + ':', f.evaluationNotes.trim());
-      if (f.materialUrl.trim()) lines.push('', T('lblMaterialUrl') + ': ' + f.materialUrl.trim());
+      lines.push(T(mode === 'organize' ? 'mailKindOrganize' : 'mailKindExisting'),
+        T('lblDirection') + ': ' + f.direction.trim(), T('lblTaskTitle') + ': ' + f.title.trim());
+      if (mode === 'organize') lines.push(T('mailDraftNote'));
+      if (f.materialUrl.trim()) lines.push(T('lblMaterialUrl') + ': ' + f.materialUrl.trim());
     }
     if (node) lines.push('', T('mailNode') + ': ' + node.id + ' · ' + nodeName(node));
     if (attachment) lines.push('', T('mailAttachment', attachment.name));
@@ -3716,13 +3918,13 @@
 
   function showSubmissionPreview(mode) {
     const f = STATE.form;
-    const attachment = mode === 'package' ? materialAttachment('package') : null;
     STATE.submissionPreview = {
       mode,
-      subject: '[' + T(mode === 'recommend' ? 'recommendMode' : 'packageMode') + '] ' + (mode === 'recommend' ? f.direction.trim() : f.title.trim()),
+      subject: '[' + T(mode === 'recommend' ? 'recommendMode' : 'packageMode') + '] ' +
+        (mode === 'recommend' ? f.direction.trim() : f.title.trim()),
       body: submissionText(mode),
       recipient: configuredSubmissionEmail(),
-      attachment
+      attachment: materialAttachment(mode)
     };
     renderSubmitWizard();
   }
@@ -3738,6 +3940,7 @@
     const canSend = Boolean(preview.recipient) && !tooLong;
     const attachment = preview.attachment;
     $('viewMain').innerHTML = `<div class="container">${contributionHeading()}
+      ${preview.mode === 'recommend' ? '' : packageModeSwitchHtml()}
       <section class="form-card email-preview" aria-labelledby="emailPreviewTitle">
         <h2 id="emailPreviewTitle">${esc(T('emailPreviewTitle'))}</h2>
         <p class="manual-note">${esc(T(attachment ? 'manualAttachNote' : 'manualSendNote'))}</p>
@@ -3777,7 +3980,10 @@
     };
     $('btnBackEdit').onclick = () => { STATE.submissionPreview = null; renderSubmitWizard(); };
     const download = $('btnDownloadAttachment');
-    if (download) download.onclick = () => downloadMaterials().catch(error => showMaterialError(error.message === T('materialChanged') ? T('materialChanged') : T('zipFailed')));
+    if (download) download.onclick = () => downloadMaterials().catch(error => {
+      const message = error.message === T('materialChanged') ? T('materialChanged') : error.message || T('zipFailed');
+      showMaterialError(message === T('materialChanged') || message === T('zipFailed') ? message : T('zipFailed'));
+    });
   }
 
   function renderSubmitWizard() {
@@ -3785,7 +3991,7 @@
     const node = STATE.nodes.find(item => item.id === STATE.form.node_id);
     if (node) STATE.form.direction = nodeName(node);
     if (STATE.contributionMode === 'recommend') return renderRecommendation();
-    return renderPackage();
+    return STATE.packageMode === 'existing' ? renderExisting() : renderOrganize();
   }
 
   async function init() {
