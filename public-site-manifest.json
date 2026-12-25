@@ -42,8 +42,8 @@
     },
     {
       "path": "atlas.html",
-      "bytes": 1089305,
-      "sha256": "0eac333dcd1aa7d3c2db07850c3bc3c1a94252663efea77438781b85dc08c911"
+      "bytes": 1047594,
+      "sha256": "f02b34b1ac8e911935db853d9bfedf707c2e60276ea8cdef221f7a773f5a6233"
     },
     {
       "path": "config.js",
@@ -52,13 +52,13 @@
     },
     {
       "path": "data/atlas_base.json",
-      "bytes": 679316,
-      "sha256": "f881b193e1d3e52021e1071ece0860c280ad941f3612a272011e546caef32b97"
+      "bytes": 677674,
+      "sha256": "7bbf8cd03e6014ba7efebfb4377d242c300b32de582f06a940e9288bae00d188"
     },
     {
       "path": "data/atlas_base_en.json",
-      "bytes": 744433,
-      "sha256": "7b6ee35e16da29ddaf6735ff97d24f09e7eef9c0cb5375eaa825bd5f9430b7df"
+      "bytes": 742743,
+      "sha256": "8c78a9004f3331bdf90dbd8ea2ebe7c5f7ab321647da4357976abdbc642b3cbf"
     },
     {
       "path": "data/atlas_nodes_index.json",
@@ -72,13 +72,13 @@
     },
     {
       "path": "data/fallback_bundle.js",
-      "bytes": 2195837,
-      "sha256": "5969b96f7b028a8bf545448aa90d06ed9d640ef58277d8429ea7f31128bd031d"
+      "bytes": 2146484,
+      "sha256": "102c312b5cfe1895cf016372c41976cf93a93a2da83105cec062f3fa7655a030"
     },
     {
       "path": "data/harbor_tasks.json",
-      "bytes": 688694,
-      "sha256": "0e26a060ada2c1e012235ad772c7d04f55aa1a45fd76adbbc8603464cbcc3589"
+      "bytes": 642673,
+      "sha256": "a1d1c2b8d0784ed6f68e628efc05e354d96b02adf6c7986169befda11b711eb1"
     },
     {
       "path": "data/submissions.json",
@@ -92,8 +92,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 890394,
-      "sha256": "0f5b4249a18795622372711157b839c86eafec96f53d4cc2959b17cd15e28446"
+      "bytes": 848683,
+      "sha256": "69537e8c624c715d8dded86e559acc21d5c66fa2763792ddcec91f02df5b5a64"
     },
     {
       "path": "schemas/audit_record.schema.json",
